@@ -5,10 +5,22 @@ import { SITE } from '../config';
 import { asset } from '../lib/asset';
 import { released } from '../lib/release';
 
-/* What Pro unlocks, from the apps' ProFeature lists (iOS Entitlements.swift, Android ProFeature). From 1.6 the library is 16
-   built-in programs and every one but Beginner Foundation is Pro, so "the other four programs" is a 1.2 fact and stays behind
-   the release flag (RELEASING.md). */
+/* What Pro unlocks, from the app's Pro card: barforge shared/contracts/store.json paywallBullets. The barforge gate
+   (scripts/gate.d/85-pricing-lists.sh) fails when the list between the pro-list markers misses a feature the app sells.
+   From 1.6 the library is 16 built-in programs and every one but Beginner Foundation is Pro, so "the other four
+   programs" is a 1.2 fact and stays behind the release flag (RELEASING.md). */
 const V16 = released('1.6');
+
+const PRO_V16 = [ /* pro-list:start */
+  'Unlimited bar-path analyses, with side-by-side compare and rep consistency',
+  'Technique Doctor reading your last 20 filmed lifts, not just your last 5',
+  '15 more programs, from Daily Max and Wave Loading to four Classic Systems',
+  'Build your own programs and complexes',
+  'Meet Planner and Meet Day: blocks back from your meet, warm-up pacing and the attempt board',
+  'The cycle report when a program ends',
+  'Strength Drivers: the full breakdown of what is moving your lifts',
+  'Import data from a VBT sensor you already own',
+/* pro-list:end */ ];
 
 export function Pricing() {
   const { free, pro } = SITE.pricing;
@@ -28,16 +40,7 @@ export function Pricing() {
       ] : []),
       'Levels, streaks, badges, and Apple Health or Health Connect sync',
     ] },
-    { t: pro.name, price: pro.monthly, sub: pro.yearly, note: 'The coaching: full video analysis and the rest of the programs.', highlight: true, items: V16 ? [
-      'Unlimited bar-path analyses, with side-by-side compare and rep consistency',
-      'Full Technique Doctor history',
-      '15 more programs, from Daily Max and Wave Loading to four Classic Systems',
-      'Build your own programs and complexes',
-      'Meet Planner and Meet Day: blocks back from your meet, warm-up pacing and the attempt board',
-      'The cycle report when a program ends',
-      'The full breakdown of what is moving your lifts',
-      'Import data from a VBT sensor you already own',
-    ] : [
+    { t: pro.name, price: pro.monthly, sub: pro.yearly, note: 'The coaching: full video analysis and the rest of the programs.', highlight: true, items: V16 ? PRO_V16 : [
       'Unlimited bar-path analyses, with side-by-side compare',
       'Full Technique Doctor history',
       'The other four programs: Strength, Specification, Peak, and Masters',
