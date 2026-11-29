@@ -97,7 +97,7 @@ A line appears only when that thing fell behind the weeks you trained. If someth
 <!-- /since -->
 
 :::note[Android]
-On Android the sleep, resting heart rate and HRV come from Health Connect instead of Apple Health, and the message reads "Connect Health Connect to see if sleep and recovery matter for you." Tap **Connect Health Connect** under **To learn more** on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. Health Connect hands over only the last 30 days unless you also allow older data, so if you have not, the screen offers **Read older Health Connect data**. Until it has enough history, sleep, resting heart rate and HRV stay on "keep logging".
+On Android the sleep, resting heart rate and HRV come from Health Connect instead of Apple Health, and the message reads "Connect Health Connect to see if sleep and recovery matter for you." Tap **Connect Health Connect** under <!-- until 1.7 -->**To learn more**<!-- /until --><!-- since 1.7 -->**What would sharpen this**<!-- /since --> on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. Health Connect hands over only the last 30 days unless you also allow older data, so if you have not, the screen offers **Read older Health Connect data**. Until it has enough history, sleep, resting heart rate and HRV stay on <!-- until 1.7 -->"keep logging"<!-- /until --><!-- since 1.7 -->a Health Connect line in that card, which counts the days it has<!-- /since -->.
 :::
 
 ### When Apple Health cannot be read
