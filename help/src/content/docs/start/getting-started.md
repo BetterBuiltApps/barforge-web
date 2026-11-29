@@ -11,7 +11,7 @@ covers:
 verified_for: "1.5"
 ---
 
-Barforge Weightlifting is a training companion for Olympic weightlifting. It helps you plan a session, log every set, film a lift and trace the bar, and keep track of your records. This page covers the first launch and where things live.
+Barforge Weightlifting is a training companion for competitive weightlifting. It helps you plan a session, log every set, film a lift and trace the bar, and keep track of your records. This page covers the first launch and where things live.
 
 These guides cover Barforge Weightlifting on iPhone and on Android. Where the two differ, a note says so.
 

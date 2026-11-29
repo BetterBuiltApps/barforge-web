@@ -39,7 +39,7 @@ export function StructuredData() {
     name: 'Barforge Weightlifting',
     '@id': 'https://barforgeweightlifting.com/#app',
     applicationCategory: 'HealthApplication',
-    applicationSubCategory: 'Olympic weightlifting: snatch and clean & jerk',
+    applicationSubCategory: 'Competitive weightlifting: snatch and clean & jerk',
     // Android is live on Google Play (SITE.android.released).
     operatingSystem: SITE.android.released ? 'iOS, Android' : 'iOS',
     image: 'https://barforgeweightlifting.com/assets/og.png',
@@ -58,7 +58,7 @@ export function StructuredData() {
         'Home Screen widgets, and Lock Screen widgets and Siri on iPhone',
       ] : []),
     ],
-    description: 'Snatch. Clean & Jerk. Measured. Film a lift and see where the bar went. Get the fix before your next set. Barforge Weightlifting programs your cycle and gets you through meet day. Built for one sport: the snatch and the clean & jerk.',
+    description: 'Snatch. Clean & Jerk. Measured. Film a lift and see where the bar went. Get the fix before your next set. Barforge Weightlifting programs your cycle and gets you through meet day. Built for competitive weightlifting: the snatch and the clean & jerk.',
     url: 'https://barforgeweightlifting.com/',
     // Same reasoning as AppStoreButton (Chrome.jsx): don't tell Google there
     // are live purchasable offers for an app that isn't in the App Store
