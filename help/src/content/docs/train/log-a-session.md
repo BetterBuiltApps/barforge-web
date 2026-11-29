@@ -9,6 +9,8 @@ covers:
   - LiftingLab/Features/Train/Complex/ComplexSequenceRow.swift
   - LiftingLab/Features/Train/Complex/ComplexDemoView.swift
   - LiftingLab/Domain/WarmUpEngine.swift
+  - LiftingLab/Domain/WarmUpFloor.swift
+  - LiftingLab/Features/Train/Session/SessionExerciseHub.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/TrainDashboardScreen.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/ActiveSessionScreen.kt
   - LiftingLab/Features/Train/Session/SetQuantityControl.swift
@@ -18,7 +20,7 @@ covers:
   - LiftingLab/Features/Train/Session/MissRiskHeadsUpBanner.swift
   - LiftingLab/Domain/Coaching/MissRiskCopy.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SessionSetFocusCard.kt
-verified_for: "1.6"
+verified_for: "1.7"
 ---
 
 <video controls playsinline preload="none" poster="/help/videos/v2/B2-poster.webp" width="300" aria-describedby="B2-desc">
@@ -70,6 +72,12 @@ A program day you started late and carried past midnight stays open, so the app 
 
 <!-- /since -->
 
+<!-- since 1.7 -->
+
+The exercise list says how it works until you log your first set: **Tap a lift to start. Hold to remove.** Tap any card to log its sets, in whatever order suits the gym, and press and hold a card to remove that exercise. Each card ends in an arrow to show it opens. Before your first set a short tip explains the lift cards, and another explains the **Off**, **Light**, **Normal** and **Heavy** chips over a block. Tips never show while you are logging a set or resting.
+
+<!-- /since -->
+
 ## The set card
 
 The session shows one set at a time. You see the exercise, the weight in large type, the target reps, and a picture of the bar with the plates on each side. The classic lifts, squats, pulls and presses open with warm-up sets first, starting with the empty bar. These are labelled as warm-ups and are not counted as training.<!-- since 1.5 --> When the same lift comes back later in the session, such as back-off sets after a heavy top set, it has no second warm-up: you are already warm from the first.<!-- /since -->
@@ -83,6 +91,14 @@ Every warm-up is lighter than your first working set. When your working sets cli
 Heavy singles are the exception. When every working set is a single, you get at least the empty bar and the two heaviest warm-up steps, even for one working set. A squat single also gets a step at 85%, so a 180 kg single warms up with the bar, 126 and 153.
 
 You can see and change your warm-up steps in **Settings > Training > Warm-Up Ramp**. The preview there shows what you get before a few working sets and before a single.
+
+<!-- since 1.7 -->
+
+Warm-ups never step down. If you put more on a warm-up set than it asked for, the warm-up sets after it climb from that weight to your first working set, spaced evenly, so the next one is never lighter than the one you just lifted. A warm-up weight you typed yourself is left as you set it.
+
+If you raise a working set and miss it, the sets after it that were planned at the same weight stay at the weight you chose instead of dropping back. Lighter back-off sets keep their own weight.
+
+<!-- /since -->
 
 :::note[Android]
 Android uses the same rule and gives the same warm-up weights.
@@ -153,6 +169,12 @@ In a workout you built yourself, tap the circled dots beside the exercise name a
 
 Once you log a set, the rest timer starts. By default it counts up so you can see how long you have rested. In **Settings > Training** you can turn on the countdown timer, which signals when rest is up even if your phone is locked. It keeps running if you leave the session and come back<!-- since 1.5 -->, and adding an exercise from the session list does not restart it<!-- /since -->.
 
+<!-- since 1.7 -->
+
+The rest timer sits below **Made** and **Miss**, so the buttons stay where your thumb is. It also shows what is on the bar next, such as **Next: 72 kg × 2**, so you can load the bar while you rest. With the countdown on, the phone buzzes when rest is over.
+
+<!-- /since -->
+
 <!-- since 1.6 -->
 
 On a built-in program, the rest starts at what suits the program's phase, and a line under the timer gives the range and why. With the Meet Planner (Pro), it tightens to two to three minutes in the last three weeks before a planned A or B meet. A rest written on the set always wins, and once you change the default rest in **Settings > Training**, your number is always kept. A program you wrote yourself has no phase, so it keeps your default.
@@ -170,6 +192,16 @@ If you turn on **Spoken rest cues** in **Settings > Accessibility**, the phone s
 ## The Accessibility view
 
 If you prop your phone on the floor, or you simply want bigger controls, turn on the Accessibility view. Tap the **A** in the session's top corner, or go to **Settings > Accessibility**. The weight, reps and set label become very large, white on black. **Made** and **Miss** grow into huge buttons, and gray controls get a clear outline. You can still type or step the weight and set the reps.
+
+<!-- since 1.7 -->
+
+On a set that asks for an effort, such as RPE 8, the Accessibility view shows the effort to aim for under the weight, the same place as the standard view.
+
+:::note[Android]
+At large text sizes, the session's top bar shows the back arrow without its label, lets the workout name wrap onto two lines, and keeps the **A** and **KG** buttons large enough to tap.
+:::
+
+<!-- /since -->
 
 :::tip
 Switching the view on and off mid-session never changes your logged sets.
