@@ -4,7 +4,8 @@ One switch controls what barforgeweightlifting.com and barforgeweightlifting.com
 
 | Value | What the site and guides show |
 |---|---|
-| unset or `1.2` | What is live in the App Store today. Unreleased content is **not in the build at all** (not just hidden). |
+| unset | The default in `tools/release.mjs`: `1.6`, live on the App Store and Google Play since 2026-11-29. |
+| `1.2` | The iPhone release before 1.6, kept for rolling back. Unreleased content is **not in the build at all** (not just hidden). |
 | `1.5` | Everything tagged "since 1.5": the guide text, the full video summaries and 1.5 videos, the CSV line, the Complexes guide. |
 | `1.6` | Everything tagged "since 1.5" and "since 1.6", and nothing tagged "until 1.6". iOS goes straight from 1.2 to 1.6 (1.5 was never submitted on iOS), so this one value releases both. This is the value for the 1.6 launch. |
 
@@ -14,14 +15,15 @@ The deploy fails (`tools/release-guard.mjs`) if anything for a release that has 
 
 1. **Look first (optional, any time):** `tools/preview-release.sh 1.6`, then open http://localhost:4173/. This builds both sites for 1.6 and serves them locally. Nothing is deployed.
 2. **Flip it, at the moment the apps go live.** Either:
-   - **Merge the release commit** (branch `site/1.6`, last commit "Release: the site and guides describe Barforge Weightlifting 1.6"). It sets `DEFAULT_RELEASE` to `'1.6'`, so the push to `main` deploys 1.6 by itself (`tools/**` is in the deploy's paths). Leave the `APP_RELEASE` variable unset, or it overrides the default.
+   - **Merge the release commit** (for 1.6 this was `site/release-1.6`, merged 2026-11-29). It sets `DEFAULT_RELEASE` to `'1.6'`, so the push to `main` deploys 1.6 by itself (`tools/**` is in the deploy's paths). Leave the `APP_RELEASE` variable unset, or it overrides the default.
    - **Or without merging:** `gh variable set APP_RELEASE --body 1.6 -R BetterBuiltApps/barforge-web && gh workflow run deploy.yml -R BetterBuiltApps/barforge-web`. This leaves `llms.txt` describing 1.2, so merge the release commit afterwards and delete the variable.
    The deploy takes about one to two minutes. Tip: set the App Store release to manual, so you press it and the deploy within the same minute.
 3. **Check:** the workflow summary says `Built for APP_RELEASE=1.6` (or `default (live)` after a merge, which is now 1.6); open barforgeweightlifting.com and barforgeweightlifting.com/help, and the What's new guide.
 4. **To undo:** set the `APP_RELEASE` variable to `1.2` and run the workflow again (the variable wins over the default).
 
 ## After the release is out
-- In `tools/release.mjs` set `DEFAULT_RELEASE` to `'1.5'` and delete the `APP_RELEASE` variable, so a plain push keeps showing 1.5.
+- Done 2026-11-29 (1.6 live on both stores): `DEFAULT_RELEASE` is `'1.6'` and `llms.txt` describes 1.6. Leave the `APP_RELEASE` variable unset, so a plain push keeps showing 1.6.
+- Once 1.6 is the only version anyone runs, the `since 1.5`, `since 1.6` and `until 1.6` markers and the `released('1.6')` branches can be unwrapped.
 - Four Help descriptions (`units-and-data`, `programs`, `prs-and-log-book`, `locker`) were made neutral because frontmatter cannot be gated. Restore the CSV, cycle report, rep records and help wording if you want it.
 - Re-check the items listed under "Needs a decision" below.
 
