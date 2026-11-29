@@ -1,19 +1,23 @@
 # Barforge Weightlifting
 
-> Barforge Weightlifting is a training app for competitive weightlifting (the snatch and the clean & jerk). It programs a 12-week cycle, analyzes lifts from phone video frame by frame, explains why a lift missed, and runs meet day. Available on iPhone (App Store) and Android (Google Play). It is built by Better Built Apps LLC, St. Petersburg, Florida, USA.
+> Barforge Weightlifting is a training app for competitive weightlifting (the snatch and the clean & jerk). It programs the training cycle, analyzes lifts from phone video frame by frame, explains why a lift missed, and runs meet day. Available on iPhone (App Store) and Android (Google Play). It is built by Better Built Apps LLC, St. Petersburg, Florida, USA.
 
 ## What the app does
 
-- Training cycles: five periodized programs (Beginner Foundation, Strength, Specification, Peak, Masters) plus an adaptive daily workout builder shaped by your own training record.
+- Training cycles: 16 built-in programs, from Beginner Foundation to Daily Max, Wave Loading and four Classic Systems, plus your own programs and complexes and an adaptive daily workout builder shaped by your own training record.
+- Learn the Lifts: step-by-step progressions for the snatch, clean and jerk.
 - Bar Trace video analysis: reads bar speed, path and phase timing from a phone video. No sensor or extra hardware. When tracking is weak the app says so instead of showing a number it cannot support. Analysis runs on-device.
 - Technique Doctor: diagnoses the likely cause of a missed or off-pattern lift.
-- Meet Day: warm-up pacing and an attempt board for competition day.
-- Training log, PR tracker, illustrated exercise library, training calculators, kg and lb units, levels, streaks and badges, and Apple Health sync on iPhone.
+- Meet Planner and Meet Day: training blocks worked back from a meet, then warm-up pacing and an attempt board for competition day.
+- Cycle report when a program ends, and Strength Drivers: the habits in your log that go with your strongest weeks.
+- Training log, PR tracker, an illustrated library of 84 movements, training calculators, kg and lb units, levels, streaks and badges, Apple Health on iPhone and Health Connect on Android.
+- Import training history from a spreadsheet, CSV, Hevy or Strong.
+- Widgets on both platforms (next session, best lifts, meet countdown). On iPhone, Lock Screen widgets and Siri and Shortcuts.
 
 ## Pricing
 
-- Free: unlimited training log, adaptive daily workouts, Beginner Foundation program, Technique Doctor, PR tracker, exercise library, calculators, warm-up generator, three bar-path analyses per month. No account required.
-- Pro: $12.99 per month or $99.99 per year (USD). Unlimited bar-path analyses with side-by-side compare, full Technique Doctor history, the other four programs, Meet Day, and import from a velocity sensor you already own.
+- Free: unlimited training log, adaptive daily workouts, Beginner Foundation program, Learn the Lifts, Technique Doctor (your last 5 filmed lifts), PR tracker, exercise library, calculators, warm-up generator, history import, widgets, three bar-path analyses per month. No account required.
+- Pro: $12.99 per month or $99.99 per year (USD). Unlimited bar-path analyses with side-by-side compare and rep consistency, the Technique Doctor reading your last 20 filmed lifts, the other 15 built-in programs, building your own programs and complexes, the Meet Planner and Meet Day, the cycle report, the full Strength Drivers breakdown, and import from a velocity sensor you already own.
 
 ## Privacy
 
