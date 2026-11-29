@@ -1,6 +1,6 @@
 ---
 title: Light, dark and your gym's look
-description: Pick a light or dark theme, let the app follow your phone, or give it a look from the platform.
+description: Pick a light or dark theme, give the app a look from the platform, or put your gym on it.
 covers:
   - shared/ios/App/Theme/Theme.swift
   - shared/ios/App/Features/Me/SettingsView.swift
@@ -8,6 +8,7 @@ covers:
   - shared/android/core-ui/src/main/java/com/betterbuiltapps/liftinglab/theme/Theme.kt
   - shared/ios/App/Features/Me/ThemeLookView.swift
   - weightlifting/data/theme-presets.json
+  - shared/ios/App/Features/Me/GymBrandingView.swift
 verified_for: "1.7"
 since: "1.7"
 ---
@@ -62,6 +63,19 @@ A look gives the app the feel of the platform. It changes the accent colour and 
 Looks never change what a colour means. Made stays green and missed stays red, and the bar trace, its phases and your grade letters look the same in every look.
 
 If your Pro subscription ends, a Pro look switches back to the app's own colours. Your choice comes back when Pro does.
+
+## Put your gym on it (Pro)
+
+With **Pro**, **Settings > Appearance > Gym Branding** makes the app your gym's:
+
+- **Logo:** pick an image from your photos. It shows top left on the Train screen and on your workout, and in the top corner of your share videos. The Barforge Weightlifting logo stays where it is.
+- **Accent:** pick one of the swatches or any colour. The app checks it against the light and dark backgrounds. If it would be hard to read, the app adjusts it and tells you, and it shows you how it will look in each theme. If a colour looks too much like made or missed, the app warns you.
+- **Background:** neutral, or a light shade of warm, cool or your accent.
+- **Your gym:** the gym's name, a short motto, the year it was founded and a team or club name. The name and year show under your name on the Train screen.
+
+A gym accent takes over from a look. Made and missed, the bar trace and your grades keep their colours.
+
+If Pro ends, the app goes back to your look or its own colours, and your gym's logo and details are kept for when Pro comes back.
 
 :::note[Android]
 On Android the theme is in **Locker > Settings > Appearance** too. The status bar and navigation bar follow the theme you pick.
