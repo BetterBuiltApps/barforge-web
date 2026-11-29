@@ -8,7 +8,7 @@ import videos from '@videos';
 import { SITE } from '../config';
 import { STATIONS, gapAfter, HERO_WEEK_PX } from './Arc';
 
-// The overview video: ML0 (live items only) until the release that has the full master M0.
+// The hero video: PT1 "Four lifts, one pattern", set by HERO in the video project's scripts/v2/web-export.mjs.
 const HERO_VIDEO = videos.videos[videos.hero];
 
 function HealthBadgeNote() {
