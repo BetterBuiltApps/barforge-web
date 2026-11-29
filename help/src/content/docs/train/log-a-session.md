@@ -20,7 +20,7 @@ covers:
   - LiftingLab/Features/Train/Session/MissRiskHeadsUpBanner.swift
   - LiftingLab/Domain/Coaching/MissRiskCopy.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SessionSetFocusCard.kt
-verified_for: "1.7"
+verified_for: "1.6"
 ---
 
 <video controls playsinline preload="none" poster="/help/videos/v2/B2-poster.webp" width="300" aria-describedby="B2-desc">
