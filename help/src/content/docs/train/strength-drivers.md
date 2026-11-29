@@ -8,6 +8,8 @@ covers:
   - LiftingLab/Features/Train/StrengthDrivers/DriverDetailView.swift
   - LiftingLab/Features/Train/StrengthDrivers/DriverComponents.swift
   - LiftingLab/Features/Train/StrengthDrivers/StrengthDriversService.swift
+  - LiftingLab/Features/Train/StrengthDrivers/DriverGapViews.swift
+  - LiftingLab/Domain/Progression/StrengthDriversGaps.swift
   - LiftingLab/Features/Train/Dashboard/StrengthTrendTile.swift
   - LiftingLab/Features/Train/Session/DriverNudgeBanner.swift
   - LiftingLab/Domain/Progression/StrengthDrivers.swift
@@ -59,14 +61,40 @@ Per kilo is a simple way to compare your strength with your own weight. It does 
 Before it can tell you anything, the app needs:
 
 - **About 12 weeks of training** with the tracked lifts (snatch, clean and jerk, front squat, back squat and strict press). A lift counts once you have trained it in at least four different weeks in that time.
+<!-- until 1.7 -->
 - **About eight weeks of entries** for each thing it checks. Until then, the factor says what to log, for example:
   - **Bodyweight:** "Log your weight weekly to see if it matters."
   - **Sleep and eating ratings:** "Rate sleep and food when you start a session."
   - **Fatigue:** "Add a weekly reflection."
   - **Effort:** "Log RPE on your working sets."
+<!-- /until -->
+<!-- since 1.7 -->
+- **About eight weeks of entries** for each thing it checks.
+<!-- /since -->
 - **Apple Health** for sleep, resting heart rate and HRV. Turn on **Suggest readiness** under Settings, then Apple Health. If it is off, the app says: "Connect Apple Health to see if sleep and recovery matter for you." The app reads up to a year of this history, and it reads it only when that switch is on.
 
 Until there is enough data, the tile says how many more weeks it needs.
+
+<!-- since 1.7 -->
+### What would sharpen this
+
+Pro shows a **What would sharpen this** card on the What's moving your lifts screen. Each line names one thing the app is waiting for, and counts it, so you know exactly what is missing instead of being told to wait:
+
+| Line | What it counts | What to do |
+|---|---|---|
+| Strength readings | Weeks with a tracked lift so far, out of the 12 needed | Keep training |
+| A lift, for example "Clean and jerk in 2 weeks" | Weeks you trained that lift. It joins your strength line once it is in 4 | Train it more often, if your plan has it |
+| RPE | How many of your sets have an RPE, and how many weeks have it on at least 5 sets, out of 8 | Answer the effort question after **Made** instead of skipping it |
+| Make rate | Weeks with fewer than 10 barbell attempts | None needed; it fills in on its own with more attempts |
+| Bodyweight | Weeks with a weight logged, out of 8 | Tap **Log weight** |
+| Reflections | Weekly reflections, needed in 8 weeks to read fatigue | Tap **Add reflection** |
+| A rating that never changes, for example "Your sleep ratings are always 3" | The same answer every time can't show a pattern | Rate each day as it really was |
+| Pain | An open injury with no pain check-in | Tap **Check in pain** |
+| Apple Health | Health is connected, but has little or no sleep or heart data | Wear your watch, overnight too |
+| Anything else, for example eating ratings | Weeks with an entry, out of 8 | Rate it when you start a session |
+
+A line appears only when that thing fell behind the weeks you trained. If something is in every week you trained, it is just waiting on time, and the strength readings line already says how long.
+<!-- /since -->
 
 :::note[Android]
 On Android the sleep, resting heart rate and HRV come from Health Connect instead of Apple Health, and the message reads "Connect Health Connect to see if sleep and recovery matter for you." Tap **Connect Health Connect** under **To learn more** on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. Health Connect hands over only the last 30 days unless you also allow older data, so if you have not, the screen offers **Read older Health Connect data**. Until it has enough history, sleep, resting heart rate and HRV stay on "keep logging".
@@ -80,7 +108,7 @@ A failed read is never shown as you having no sleep or heart data. The What's mo
 - **The read worked but found nothing.** "Apple Health returned no sleep, HRV or resting heart rate." iPhone does not tell the app whether that is because nothing is recorded or because reading it is not allowed, so the line says both and points you to the Health app to check access.
 - **Health is not on this device.** The line says sleep and recovery are left out.
 
-While any of these applies, sleep, HRV and resting heart rate drop out of the "keep logging" list, because logging more would not help.
+While any of these applies, sleep, HRV and resting heart rate drop out of the <!-- until 1.7 -->"keep logging" list<!-- /until --><!-- since 1.7 -->**What would sharpen this** card<!-- /since -->, because logging more would not help.
 
 :::note[Android]
 On Android the same lines name Health Connect, for example "Health Connect couldn't be read just now", with the same 15 minute wait and the same "Your training log isn't affected." Health Connect does say whether reading is allowed, so Android splits the empty case in two: "None is recorded yet", or reading "isn't allowed", with a pointer to allow access in Health Connect.
