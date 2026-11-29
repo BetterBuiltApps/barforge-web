@@ -38,7 +38,7 @@ For a spreadsheet, **Date**, **Exercise**, **Reps** and **Weight** are needed, a
 
 ## How rows are handled
 
-- **Exercises** are matched to the app's library by name. A name that does not match is skipped and listed for you, with how many rows it covers. The app never invents an exercise. The library is an Olympic weightlifting list, so a bench press or a machine exercise is listed rather than imported. "Squat (Barbell)" is read as the back squat, "(Barbell)" is ignored on other names, and "and" matches "&". Nothing else is guessed.
+- **Exercises** are matched to the app's library by name. A name that does not match is skipped and listed for you, with how many rows it covers. The app never invents an exercise. The library is a competitive weightlifting list, so a bench press or a machine exercise is listed rather than imported. "Squat (Barbell)" is read as the back squat, "(Barbell)" is ignored on other names, and "and" matches "&". Nothing else is guessed.
 - **Timed, distance and bodyweight movements** are skipped.
 - **Sets you already have** are skipped. A set counts as a duplicate when the day, the exercise and the set number are the same. Without a **Set** column, the set number is the row's order for that exercise in that session. A skipped row still counts, so you can fix a name in the file and import again without adding a set twice.
 - **Dates written as 3/4/2025** are read in your phone's date order. When that was a guess, the review screen warns you.
