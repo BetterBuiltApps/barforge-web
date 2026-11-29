@@ -82,14 +82,14 @@ Pro shows a **What would sharpen this** card on the What's moving your lifts scr
 
 | Line | What it counts | What to do |
 |---|---|---|
-| Strength readings | Weeks with a tracked lift so far, out of the 12 needed | Keep training |
+| Strength readings | Weeks with a tracked lift so far, out of the 12 needed. A deload week does not count | Keep training |
 | A lift, for example "Clean and jerk in 2 weeks" | Weeks you trained that lift. It joins your strength line once it is in 4 | Train it more often, if your plan has it |
 | RPE | How many of your sets have an RPE, and how many weeks have it on at least 5 sets, out of 8 | Answer the effort question after **Made** instead of skipping it |
 | Make rate | Weeks with fewer than 10 barbell attempts | None needed; it fills in on its own with more attempts |
 | Bodyweight | Weeks with a weight logged, out of 8 | Tap **Log weight** |
 | Reflections | Weekly reflections, needed in 8 weeks to read fatigue | Tap **Add reflection** |
 | A rating that never changes, for example "Your sleep ratings are always 3" | The same answer every time can't show a pattern | Rate each day as it really was |
-| Pain | An open injury with no pain check-in | Tap **Check in pain** |
+| Pain | Weeks where an injury was open and had no pain check-in, so pain is unknown | Tap **Check in pain**, shown while the injury is still open |
 | Apple Health | Health is connected, but has little or no sleep or heart data | Wear your watch, overnight too |
 | Anything else, for example eating ratings | Weeks with an entry, out of 8 | Rate it when you start a session |
 
