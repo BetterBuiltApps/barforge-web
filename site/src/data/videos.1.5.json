@@ -1,5 +1,5 @@
 {
-  "hero": "M0",
+  "hero": "PT1",
   "tabs": [
     {
       "key": "start",
@@ -128,18 +128,54 @@
     }
   ],
   "videos": {
-    "M0": {
-      "id": "M0",
-      "title": "Barforge Weightlifting, all of it",
-      "kind": "summary",
-      "plan": "Mixed",
-      "hook": "No account. No signup. Just lift.",
-      "body": "Everything Barforge Weightlifting does.",
-      "seconds": 45,
-      "mp4": "assets/video/v2/M0.mp4",
-      "poster": "assets/video/v2/M0-poster.webp",
-      "vtt": "assets/video/v2/M0.vtt",
-      "stills": []
+    "PT1": {
+      "id": "PT1",
+      "title": "Four lifts, one pattern",
+      "kind": "item",
+      "plan": "Free",
+      "hook": "Four lifts. One pattern.",
+      "body": "My clean and jerks, 63 to 72 kg.",
+      "seconds": 39,
+      "mp4": "assets/video/v2/PT1.mp4",
+      "poster": "assets/video/v2/PT1-poster.webp",
+      "vtt": "assets/video/v2/PT1.vtt",
+      "stills": [
+        {
+          "src": "assets/stills/PT1-1-600.webp",
+          "large": "assets/stills/PT1-1-900.webp",
+          "alt": "Lift one, 63 kg. Film it. Get a grade. Graded a C. Screen from the app."
+        },
+        {
+          "src": "assets/stills/PT1-2-600.webp",
+          "large": "assets/stills/PT1-2-900.webp",
+          "alt": "Lifts two and three. Heavier, then heavier. Still a C. 68 kg, then 70 kg. Screen from the app."
+        },
+        {
+          "src": "assets/stills/PT1-3-600.webp",
+          "large": "assets/stills/PT1-3-900.webp",
+          "alt": "Lift four, 72 kg. Heaviest lift. Best grade, a B. Screen from the app."
+        },
+        {
+          "src": "assets/stills/PT1-4-600.webp",
+          "large": "assets/stills/PT1-4-900.webp",
+          "alt": "Compare. First lift vs best lift. Bar drift down from 27 cm to 15 cm. Screen from the app."
+        },
+        {
+          "src": "assets/stills/PT1-5-600.webp",
+          "large": "assets/stills/PT1-5-900.webp",
+          "alt": "Lift four, 72 kg. 78 out of 100. Catching high. Received 20 cm above parallel. Screen from the app."
+        },
+        {
+          "src": "assets/stills/PT1-6-600.webp",
+          "large": "assets/stills/PT1-6-900.webp",
+          "alt": "Clean and jerk trend. Path score up 8. Bar speed down. Across my last 12 Clean & Jerk clips. Screen from the app."
+        },
+        {
+          "src": "assets/stills/PT1-7-600.webp",
+          "large": "assets/stills/PT1-7-900.webp",
+          "alt": "Build My Workout. My bar traces shaped my workout. Front Squat is in today's session for it. Screen from the app."
+        }
+      ]
     },
     "BR1": {
       "id": "BR1",
