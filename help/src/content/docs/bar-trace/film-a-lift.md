@@ -183,15 +183,45 @@ Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phon
 
 <!-- since 1.5 -->
 
+<!-- until 1.7 -->
+
 The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+
+<!-- /until -->
+
+<!-- since 1.7 -->
+
+The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+
+<!-- /since -->
 
 - **Learning** is the most forgiving. Every part of the grade allows a wider margin, and catch depth is coached but not graded, so a power catch while you are learning does not cost points.
 - **Standard** grades catch depth against the lift you tagged.
 - **Advanced** allows the narrowest margins.
+<!-- since 1.7 -->
+- **Masters** is for masters lifters: wider margins than Standard, and a catch a few centimeters above parallel costs no points (3 cm, a centimeter more from 50, 60 and 70, up to 6 cm).
+<!-- /since -->
 
 The same clip never scores lower at a gentler level, so moving from Advanced to Learning can only keep or raise the grade.
 
 The grades on the Bar Trace tab follow the level too: change it, go back to the list, and every clip is graded at the new level, not the one it was first graded at.
+
+<!-- since 1.7 -->
+
+### Grading that fits your body
+
+Some bodies can't reach a full squat catch yet, or shouldn't while something heals. The grade allows for it, and always says so.
+
+- **Mobility**: in **Settings** under Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
+- **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce (or a long-term one is flaring), and allows 4 cm once it is in Rebuild. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
+
+Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
+
+:::note[Android]
+The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room.
+:::
+
+<!-- /since -->
 
 <!-- /since -->
 

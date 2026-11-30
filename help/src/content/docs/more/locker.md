@@ -47,6 +47,9 @@ Open Settings from the Locker. The main rows are:
 - **Reset Your Numbers**: coming back from illness or injury? Enter what you can lift now and workouts load from that. Your records stay untouched.
 - **Apple Health** (Health Connect on Android): four switches for adapting rest, suggesting readiness, saving workouts and syncing bodyweight.
 - **Film Room**: the grading level for technique grades. It changes the technique grade only.
+<!-- since 1.7 -->
+  Masters is the default for masters lifters, and **Mobility** (squat depth and overhead) lets the grade allow for a body that can't reach a full catch yet. See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
+<!-- /since -->
 <!-- since 1.6 -->
 
 - **Session Coaching**: **Hold to verify**, off until you turn it on. On technique sets of a lift with a catch, the set card reminds you to hold the receiving position for a slow two or three count before you recover. It never stops you logging the set and times nothing.
