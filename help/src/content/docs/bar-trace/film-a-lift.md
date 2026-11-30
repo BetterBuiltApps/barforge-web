@@ -4,6 +4,9 @@ description: Record or import a clip, mark the plate, and read the bar path Barf
 covers:
   - Docs/FEATURES.md#Tab 2, Bar Trace
   - LiftingLab/Features/BarPath/BarPathHomeView.swift
+  - LiftingLab/Features/BarPath/BarPathClipList.swift
+  - LiftingLab/Features/BarPath/BarPathArchivedView.swift
+  - LiftingLab/Domain/BarPath/ClipLibrary.swift
   - LiftingLab/Features/BarPath/AnalysisAllowanceGate.swift
   - LiftingLab/Features/BarPath/DelayedReplayView.swift
   - LiftingLab/Features/BarPath/Share/ShareClipView.swift
@@ -218,6 +221,18 @@ On the Bar Trace tab, **Sort** your clips by newest, oldest, best grade or heavi
 - **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since -->
 - **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
 - **Re-analyze** and **Delete** are in the menu on the result screen.
+
+<!-- since 1.7 -->
+
+### Sort, filter and archive your clips
+
+- **Sort:** tap the order shown above your analyses (it reads **Newest** at first) and pick Newest, Oldest, Best grade or Heaviest. The app remembers your choice.
+- **Filter by lift:** once your list holds more than one lift, chips under the heading show one lift at a time, or **All**. Clips with no lift tagged have their own **Untagged** chip.
+- **Archive a clip:** press and hold it (long-press on Android) and choose **Archive**. It leaves the list and the Compare picker, but it still counts in your trends and lift history, and the video stays on your device and in iCloud.
+- **See archived clips:** an **Archived** row with the count appears under the list once something is archived. Press and hold a clip there and choose **Unarchive** to put it back.
+- **Tidy many at once:** choose **Select** from the same menu, tick the clips, then **Archive** or **Delete**. **Archive clips older than 90 days** in the same menu archives every older clip in one go, after asking first.
+
+<!-- /since -->
 
 :::note
 Free users can run three analyses a month. Pro removes the limit. A failed trace does not count against it<!-- since 1.5 -->, and re-analyzing a clip you already have is always free<!-- /since -->.
