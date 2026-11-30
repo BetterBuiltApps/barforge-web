@@ -1,0 +1,29 @@
+{
+  "$comment": "Written by docs/product/tools/feature_value.py --write-surfaces from the paywall order (feature value). barforge-web site/src/sections/Pricing.jsx sorts its Pro list by it; shared/codegen/check_pricing_lists.py checks the site's copy. Never edit by hand.",
+  "weightlifting": [
+    "unlimitedBarPath",
+    "compareLifts",
+    "techniqueHistory",
+    "premiumPrograms",
+    "strengthDrivers",
+    "customPrograms",
+    "complexBuilder",
+    "cycleReport",
+    "meetDay",
+    "aiExport",
+    "gymBranding",
+    "vbtImport"
+  ],
+  "powerlifting": [
+    "unlimitedBarPath",
+    "compareLifts",
+    "premiumPrograms",
+    "strengthDrivers",
+    "cycleReport",
+    "meetDay",
+    "aiExport",
+    "gymBranding",
+    "customPrograms",
+    "vbtImport"
+  ]
+}
