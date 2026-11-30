@@ -33,7 +33,7 @@ Open your profile to set your name, coach's name, date of birth, bodyweight, wei
 Other sections in the Locker:
 
 - **My Gyms**: your home, club and competition gyms, each with its own bar and plates. Workouts and tools use your default gym.
-- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.
+- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment. Full guide: [Train around an injury with Body](/help/more/body/).
 
 ## Progress, XP and badges
 

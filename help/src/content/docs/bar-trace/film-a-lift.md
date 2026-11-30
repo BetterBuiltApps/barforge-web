@@ -192,6 +192,27 @@ The grades on the Bar Trace tab follow the level too: change it, go back to the 
 
 <!-- /since -->
 
+<!-- since 1.7 -->
+
+## Masters grading and mobility
+
+Standard grading stays as it is. Two additions let the grade fit your body:
+
+- **Masters** is a grading level for masters lifters, with wider tolerances and a more forgiving catch depth. If you have never picked a level and your date of birth puts you in a masters age group, it is chosen for you. A level you pick yourself always wins.
+- **Mobility** is two settings in **Settings** under Film Room, next to the grading level: squat depth (Full, Limited or Very limited) and overhead (Full or Limited). If you set Very limited, catch depth is coached but not graded.
+
+Injuries you log in [Body](/help/more/body/) can widen the depth allowance too, depending on the area and its stage. The score card ends with an **Adjusted for** line that lists what was applied, so you can always see why a grade moved. The ideal depth is still parallel.
+
+<!-- /since -->
+
+<!-- since 1.7 -->
+
+## Sort, filter and archive your clips
+
+On the Bar Trace tab, **Sort** your clips by newest, oldest, best grade or heaviest, and filter by lift. To clear the list without losing anything, **Archive** a clip from its menu. Archived clips stay in your trends and history and keep their video, they just leave the list and the compare picker. Open **Archived** at the bottom of the list to bring one back. You can also archive every clip older than 90 days in one step, after a confirmation.
+
+<!-- /since -->
+
 ## Share, compare and manage
 
 - **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since -->
