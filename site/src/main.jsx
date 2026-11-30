@@ -28,13 +28,12 @@ function App() {
       <SiteNav />
       {/* Order is the argument: the promise and the overview video first (Hero), then proof straight away (ProofStrip), then every
           area on video (Watch), then the cycle from twelve weeks out to the platform (Arc), the engine that shapes every session
-          (Engine) and the record it leaves (Record). A download ask follows each stretch. Pricing and FAQ close because they
+          (Engine) and the record it leaves (Record). One download ask follows that walkthrough; the hero badges open the page and Pricing closes the asks. Pricing and FAQ close because they
           answer questions the page has by then earned the right to be asked. Contact is last for the same reason. */}
       <main id="main">
         <Hero />
         <ProofStrip />
         <Watch />
-        <DownloadRow title="Seen enough? Try it." />
         <Arc />
         <Engine />
         <Record />

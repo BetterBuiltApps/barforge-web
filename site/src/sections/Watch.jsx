@@ -45,6 +45,10 @@ export function Watch() {
             title="See it in 45 seconds."
             body="Start with the overview. Then open any area. Short videos, with sound and captions."
           />
+          <p className="watch-foot">
+            Pro marks a feature that Pro unlocks. Barforge Weightlifting is free to download, with no account needed.{' '}
+            <a href="/help/">Step by step guides</a>
+          </p>
         </Reveal>
 
         <div className="watch-tabs" role="tablist" aria-label="Areas of the app" onKeyDown={onKeyDown}>
@@ -73,13 +77,13 @@ export function Watch() {
         </div>
 
         {/* Share the lift: the branded share clip, story 4 of the feature-value study (barforge
-            docs/product/feature-value-2026-11.md). Only what 1.6 ships: the Share Video changes of the next release (grade square,
-            MAKE stamp, gym card) are left out, because a released() branch still puts its text in the bundle. */}
+            docs/product/feature-value-2026-11.md). Plain speech, no feature name as a noun, and no speed graph
+            (the app dropped it). */}
         {data.videos.F9 && (
           <Reveal>
             <div className="split watch-share" style={{ '--split-cols': 'minmax(0,1fr) minmax(0,1fr)', alignItems: 'start' }}>
               <SiteHead title="Post the lift with the trace on it." max={520}
-                body={'Film a lift and Share Video burns the bar path into the clip, in phase colours, with the stats you pick: weight, speed and path score. Story or square, made on your phone, ready to post. Free.'} />
+                body={'Film a lift and share it with the bar path drawn right on it, in the same phase colours you see in the app. Pick the numbers that matter to you, story or square, and post it straight from your phone. Free.'} />
               <div className="shot-row">
                 <VideoClip clip={data.videos.F9} />
                 <StillShot s={still('F9', 2)} />
@@ -88,10 +92,6 @@ export function Watch() {
           </Reveal>
         )}
 
-        <p className="watch-foot">
-          Pro marks a feature that Pro unlocks. Barforge Weightlifting is free to download, with no account needed.{' '}
-          <a href="/help/">Step by step guides</a>
-        </p>
       </div>
     </section>
   );

@@ -24,19 +24,19 @@ const CARDS = [
   {
     tier: 'Free',
     title: 'Sore knee? It trains around it.',
-    body: 'Log the sore spot in Body and pick a stage: Protect, Reintroduce or Rebuild. Lifts that load it are swapped or softened, and a pain check-in tells it when to ease back in. It changes your training, not your treatment.',
+    body: 'Log the sore spot in Body and say where you are with it: protecting it, bringing it back, or rebuilding. Your sessions swap or soften the lifts that load it, and a quick pain check tells it when to ease back in. It changes your training, not your treatment.',
     href: '/help/more/locker/',
   },
   {
     tier: 'Pro',
     title: 'What is really moving your lifts?',
-    body: 'Strength Drivers reads your own log, bodyweight, sleep, resting heart rate, sessions and load, and finds the habits that go with your strongest weeks. Then it says what to try next. Patterns, not proof. The tile on Train is free; the full breakdown is Pro.',
+    body: 'Strength Drivers looks through your own log for the habits that go with your strongest weeks, like how you slept or how often you trained, and tells you what to try next. Patterns, not proof. The tile on Train is free; the full breakdown is Pro.',
     href: '/help/train/strength-drivers/',
   },
   {
     tier: 'Pro',
     title: 'Complexes, built and placed for you.',
-    body: 'Chain lifts on one bar and the builder checks every gap, floor to rack, rack to overhead. The weakest lift sets the weight, a demo walks the sequence, and the daily builder places your complexes. Running one is free; building them is Pro.',
+    body: 'Chain lifts on one bar and it checks that each one flows into the next, then sets the weight from the part you are weakest at. Your daily sessions make room for them. Running a complex is free; building them is Pro.',
     href: '/help/train/complexes/',
   },
 ];
@@ -49,7 +49,7 @@ export function Engine() {
           <div className="split" style={{ '--split-cols': 'minmax(0,1fr) minmax(0,1fr)', alignItems: 'start' }}>
             <div style={{ display: 'grid', gap: 28 }}>
               <SiteHead title="It already knows how you train." max={560}
-                body="Before it builds today's session, Barforge Weightlifting reads your last month: how often you trained, how long sessions ran, where your misses clustered. Then it scales volume, intensity and rest to match. It never rewrites your program, and it shows its work." />
+                body="Every day of that cycle starts here. Before it builds today's session, Barforge Weightlifting reads your last month: how often you trained, how long sessions ran, where your misses clustered. Then it scales volume, intensity and rest to match. It never rewrites your program, and it shows its work." />
               <dl className="engine-facts">
                 {FACTS.map(([k, v]) => (
                   <div key={k}><dt>{k}</dt><dd>{v}</dd></div>

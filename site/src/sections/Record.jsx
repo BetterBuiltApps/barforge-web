@@ -12,17 +12,17 @@ const BEATS = [
   {
     s: ['F4', 1],
     caption: 'A grade and one thing to fix',
-    body: 'Film a lift. It gets a grade out of 100, the timing of every phase, and the one fault the trace measured, with a cue and drills. If the clip is too hard to read, it says so instead of guessing.',
+    body: 'Film a lift and you get a grade out of 100 and the one fault the trace measured, with a cue and drills to fix it. If it cannot read the clip, it tells you instead of guessing.',
   },
   {
     s: ['PT1', 4],
     caption: 'Compare two lifts (Pro)',
-    body: 'Put two lifts side by side or overlaid, both bar paths drawn, and see what changed: here, bar drift down from 27 cm to 15 cm.',
+    body: 'Put two lifts side by side and see what changed. Here the bar drifted 27 cm on the first lift and 15 cm on the best one.',
   },
   {
     s: ['N9', 2],
     caption: 'Getting better, or not',
-    body: 'Every result is set against your last lifts at a similar weight: turnover, peak speed and bar drift, with a trend once you have a few.',
+    body: 'Each result is measured against your last lifts at a similar weight, so you can see whether your technique is actually getting better.',
   },
 ];
 
