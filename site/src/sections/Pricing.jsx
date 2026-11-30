@@ -20,6 +20,9 @@ const PRO_V16 = [ /* pro-list:start */
   'The cycle report when a program ends',
   'Strength Drivers: the full breakdown of what is moving your lifts',
   'Import data from a VBT sensor you already own',
+  ...(released('1.7') ? [
+    'Analyze with AI: your training log as one file for ChatGPT, Claude or Gemini, with your name and injuries left out by default',
+  ] : []),
 /* pro-list:end */ ];
 
 export function Pricing() {
@@ -37,6 +40,7 @@ export function Pricing() {
         'Learn the Lifts, step by step',
         'Import your history from a spreadsheet, CSV, Hevy or Strong',
         'Home Screen widgets for your next session and best lifts',
+        'Body: log an injury, and your sessions work around it stage by stage',
       ] : []),
       'Levels, streaks, badges, and Apple Health or Health Connect sync',
     ] },
