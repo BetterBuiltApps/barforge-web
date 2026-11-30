@@ -181,8 +181,6 @@ Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phon
 
 ## Pick a grading level
 
-<!-- since 1.5 -->
-
 <!-- until 1.7 -->
 
 The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
@@ -198,8 +196,11 @@ The technique grade is marked at a grading level: **Learning**, **Standard**, **
 - **Learning** is the most forgiving. Every part of the grade allows a wider margin, and catch depth is coached but not graded, so a power catch while you are learning does not cost points.
 - **Standard** grades catch depth against the lift you tagged.
 - **Advanced** allows the narrowest margins.
+
 <!-- since 1.7 -->
+
 - **Masters** is for masters lifters: wider margins than Standard, and a catch a few centimeters above parallel costs no points (3 cm, a centimeter more from 50, 60 and 70, up to 6 cm).
+
 <!-- /since -->
 
 The same clip never scores lower at a gentler level, so moving from Advanced to Learning can only keep or raise the grade.
@@ -223,7 +224,6 @@ The same levels, mobility settings and Adjusted for line are on Android, in Sett
 
 <!-- /since -->
 
-<!-- /since -->
 
 <!-- since 1.7 -->
 
