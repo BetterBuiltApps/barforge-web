@@ -108,16 +108,14 @@ a:hover { color: var(--amber); }
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
-/* One turn, not forever: motion that runs past 5s needs a pause control
-   (WCAG 2.2.2), and a single sweep still draws the eye to the Pro card. It starts
-   when the card scrolls into view (data-sweep, set in Pricing.jsx): started on
-   page load it finished long before anyone reached Pricing. */
-.animated-border[data-sweep]::before {
-  animation: owl-border-rotate 3.5s linear 1;
+/* The amber arc circles the Pro card continuously (David, 2026-11-30). WCAG 2.2.2 asks for a way to stop motion
+   that runs past 5 s: visitors with Reduce Motion on get a still ring. */
+.animated-border::before {
+  animation: owl-border-rotate 3.5s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animated-border[data-sweep]::before { animation: none; }
+  .animated-border::before { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
