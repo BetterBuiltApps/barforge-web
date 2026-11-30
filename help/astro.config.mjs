@@ -25,6 +25,7 @@ const CATALOG_REDIRECTS = {
   '/more/strength-ratios': '/more/tools/',
   '/more/reset-your-numbers': '/more/locker/',
   '/more/health': '/more/locker/',
+  '/more/settings': '/more/locker/',
   '/more/widgets': '/more/add-the-widget/',
   '/more/import-history': '/start/import-your-history/',
   '/more/clip-storage': '/start/units-and-data/',
