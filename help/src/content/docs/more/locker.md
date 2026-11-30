@@ -39,23 +39,7 @@ Other sections in the Locker:
 
 <!-- /since -->
 
-- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.7 --> The row's second line reads "Injuries and pain, trained around".<!-- /since -->
-
-## Body
-
-Body is where you tell the app about something sore. It is for training around a problem, not for treating it.
-
-1. Open **Locker**, then **Body**.
-2. Log an area you are training around and rate the pain.
-3. Check in when you want to update the pain rating. The app uses the latest check-in.
-
-While an injury is active, workouts you build swap or lighten the exercises that load that area, and the draft says why. As the pain rating settles, the workout goes back toward normal. If pain is sharp or does not ease, see a clinician.
-
-<!-- since 1.7 -->
-
-The check-in sheet can also point here. If the same muscle is marked sore in three check-ins within two weeks and you have no active injury, a tip offers to open Body with the nearest area chosen.
-
-<!-- /since -->
+- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.7 --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
 
 ## Progress, XP and badges
 
@@ -69,6 +53,9 @@ Open Settings from the Locker. The main rows are:
 - **Reset Your Numbers**: coming back from illness or injury? Enter what you can lift now and workouts load from that. Your records stay untouched.
 - **Apple Health** (Health Connect on Android): four switches for adapting rest, suggesting readiness, saving workouts and syncing bodyweight.
 - **Film Room**: the grading level for technique grades. It changes the technique grade only.
+<!-- since 1.7 -->
+  Masters is the default for masters lifters, and **Mobility** (squat depth and overhead) lets the grade allow for a body that can't reach a full catch yet. See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
+<!-- /since -->
 <!-- since 1.6 -->
 
 - **Session Coaching**: **Hold to verify**, off until you turn it on. On technique sets of a lift with a catch, the set card reminds you to hold the receiving position for a slow two or three count before you recover. It never stops you logging the set and times nothing.

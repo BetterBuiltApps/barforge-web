@@ -10,7 +10,6 @@ import { released } from '../lib/release';
    From 1.6 the library is 16 built-in programs and every one but Beginner Foundation is Pro, so "the other four
    programs" is a 1.2 fact and stays behind the release flag (RELEASING.md). */
 const V16 = released('1.6');
-const V17 = released('1.7');
 
 const PRO_V16 = [ /* pro-list:start */
   'Unlimited bar-path analyses, with side-by-side compare and rep consistency',
@@ -21,8 +20,8 @@ const PRO_V16 = [ /* pro-list:start */
   'The cycle report when a program ends',
   'Strength Drivers: the full breakdown of what is moving your lifts',
   'Import data from a VBT sensor you already own',
-  ...(V17 ? [
-    'Analyze with AI: your log as one file for ChatGPT or Claude, with you choosing what goes in',
+  ...(released('1.7') ? [
+    'Analyze with AI: your training log as one file for ChatGPT, Claude or Gemini, with your name and injuries left out by default',
     'Gym Branding: your gym logo, colour and name on the app and your shared clips',
   ] : []),
 /* pro-list:end */ ];
@@ -42,6 +41,7 @@ export function Pricing() {
         'Learn the Lifts, step by step',
         'Import your history from a spreadsheet, CSV, Hevy or Strong',
         'Home Screen widgets for your next session and best lifts',
+        'Body: log an injury, and your sessions work around it stage by stage',
       ] : []),
       'Levels, streaks, badges, and Apple Health or Health Connect sync',
     ] },

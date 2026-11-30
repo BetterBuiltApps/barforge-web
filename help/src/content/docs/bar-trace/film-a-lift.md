@@ -4,6 +4,9 @@ description: Record or import a clip, mark the plate, and read the bar path Barf
 covers:
   - Docs/FEATURES.md#Tab 2, Bar Trace
   - LiftingLab/Features/BarPath/BarPathHomeView.swift
+  - LiftingLab/Features/BarPath/BarPathClipList.swift
+  - LiftingLab/Features/BarPath/BarPathArchivedView.swift
+  - LiftingLab/Domain/BarPath/ClipLibrary.swift
   - LiftingLab/Features/BarPath/AnalysisAllowanceGate.swift
   - LiftingLab/Features/BarPath/DelayedReplayView.swift
   - LiftingLab/Features/BarPath/Share/ShareClipView.swift
@@ -180,15 +183,66 @@ Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phon
 
 <!-- since 1.5 -->
 
+<!-- until 1.7 -->
+
 The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+
+<!-- /until -->
+
+<!-- since 1.7 -->
+
+The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+
+<!-- /since -->
 
 - **Learning** is the most forgiving. Every part of the grade allows a wider margin, and catch depth is coached but not graded, so a power catch while you are learning does not cost points.
 - **Standard** grades catch depth against the lift you tagged.
 - **Advanced** allows the narrowest margins.
+<!-- since 1.7 -->
+- **Masters** is for masters lifters: wider margins than Standard, and a catch a few centimeters above parallel costs no points (3 cm, a centimeter more from 50, 60 and 70, up to 6 cm).
+<!-- /since -->
 
 The same clip never scores lower at a gentler level, so moving from Advanced to Learning can only keep or raise the grade.
 
 The grades on the Bar Trace tab follow the level too: change it, go back to the list, and every clip is graded at the new level, not the one it was first graded at.
+
+<!-- since 1.7 -->
+
+### Grading that fits your body
+
+Some bodies can't reach a full squat catch yet, or shouldn't while something heals. The grade allows for it, and always says so.
+
+- **Mobility**: in **Settings** under Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
+- **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce (or a long-term one is flaring), and allows 4 cm once it is in Rebuild. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
+
+Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
+
+:::note[Android]
+The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room.
+:::
+
+<!-- /since -->
+
+<!-- /since -->
+
+<!-- since 1.7 -->
+
+## Masters grading and mobility
+
+Standard grading stays as it is. Two additions let the grade fit your body:
+
+- **Masters** is a grading level for masters lifters, with wider tolerances and a more forgiving catch depth. If you have never picked a level and your date of birth puts you in a masters age group, it is chosen for you. A level you pick yourself always wins.
+- **Mobility** is two settings in **Settings** under Film Room, next to the grading level: squat depth (Full, Limited or Very limited) and overhead (Full or Limited). If you set Very limited, catch depth is coached but not graded.
+
+Injuries you log in [Body](/help/more/body/) can widen the depth allowance too, depending on the area and its stage. The score card ends with an **Adjusted for** line that lists what was applied, so you can always see why a grade moved. The ideal depth is still parallel.
+
+<!-- /since -->
+
+<!-- since 1.7 -->
+
+## Sort, filter and archive your clips
+
+On the Bar Trace tab, **Sort** your clips by newest, oldest, best grade or heaviest, and filter by lift. To clear the list without losing anything, **Archive** a clip from its menu. Archived clips stay in your trends and history and keep their video, they just leave the list and the compare picker. Open **Archived** at the bottom of the list to bring one back. You can also archive every clip older than 90 days in one step, after a confirmation.
 
 <!-- /since -->
 
@@ -197,6 +251,18 @@ The grades on the Bar Trace tab follow the level too: change it, go back to the 
 - **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since -->
 - **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
 - **Re-analyze** and **Delete** are in the menu on the result screen.
+
+<!-- since 1.7 -->
+
+### Sort, filter and archive your clips
+
+- **Sort:** tap the order shown above your analyses (it reads **Newest** at first) and pick Newest, Oldest, Best grade or Heaviest. The app remembers your choice.
+- **Filter by lift:** once your list holds more than one lift, chips under the heading show one lift at a time, or **All**. Clips with no lift tagged have their own **Untagged** chip.
+- **Archive a clip:** press and hold it (long-press on Android) and choose **Archive**. It leaves the list and the Compare picker, but it still counts in your trends and lift history, and the video stays on your device and in iCloud.
+- **See archived clips:** an **Archived** row with the count appears under the list once something is archived. Press and hold a clip there and choose **Unarchive** to put it back.
+- **Tidy many at once:** choose **Select** from the same menu, tick the clips, then **Archive** or **Delete**. **Archive clips older than 90 days** in the same menu archives every older clip in one go, after asking first.
+
+<!-- /since -->
 
 :::note
 Free users can run three analyses a month. Pro removes the limit. A failed trace does not count against it<!-- since 1.5 -->, and re-analyzing a clip you already have is always free<!-- /since -->.
