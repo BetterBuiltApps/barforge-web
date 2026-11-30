@@ -198,7 +198,9 @@ export function Arc() {
           </div>
         </Station>
 
-        {/* -8w, the transformation pair: what you tell it, what you get back. */}
+        {/* -8w, the transformation pair: what you tell it, what you get back. Then the card that says why, which is the part
+            of Build My Workout the feature-value study (barforge docs/product/feature-value-2026-11.md, story 1) found most
+            hidden in the app. */}
         <Station id="daily" week={8} unit="weeks out" title="Tell it how you feel. It builds the day."
                  className="arc-station--pair">
           <p className="arc-lede">
@@ -218,10 +220,29 @@ export function Arc() {
               <figcaption className="arc-pair-cap">What you get back</figcaption>
             </figure>
           </div>
+          <div className="arc-row arc-why">
+            <div>
+              <p className="arc-lede">
+                Then it tells you why. A card on every built session, How this session was built, names what
+                shaped it, line by line: Squats, last trained 9 days ago. Nothing changes without a reason you can read.
+              </p>
+              <dl className="arc-facts">
+                <div><dt>How you feel</dt><dd>A Tired check-in eases the top sets</dd></div>
+                <div><dt>A missed day</dt><dd>What you have gone longest without comes first</dd></div>
+                <div><dt>A sore spot</dt><dd>Lifts that load it are left out</dd></div>
+                <div><dt>Your meet</dt><dd>A taper week trains lighter</dd></div>
+              </dl>
+              <p className="arc-lede arc-lede--quiet">Free, like the session it explains.</p>
+            </div>
+            <div className="arc-close-shots">
+              <StillShot s={still('N10', 3)} caption="How this session was built" />
+            </div>
+          </div>
         </Station>
 
-        {/* -4w, the signature station. Darkest, tightest, the trace as hero. */}
-        <Station id="miss" week={4} unit="weeks out" title="It missed. See where it went."
+        {/* -4w, the signature station. Darkest, tightest, the trace as hero. The story is Miss Coach (tag the miss, get the cue);
+            the grade and the fix from a filmed lift lead the Record section further down. */}
+        <Station id="miss" week={4} unit="weeks out" title="It missed. Find out why."
                  className="arc-station--dark">
           <div className="arc-miss">
             <div className="arc-miss-trace">
@@ -236,28 +257,33 @@ export function Arc() {
             </div>
             <div className="arc-miss-body">
               <p className="arc-lede">
-                Film the set on your phone. Barforge Weightlifting traces the bar, grades the lift and names the one
-                thing to fix. No sensor, no pairing.
+                Missed it? Tag why: in front, behind, a press-out, a drop. Barforge Weightlifting hands you the
+                cue and the drills for that miss, right on the set card, and you go on with the session.
               </p>
               <p className="arc-lede arc-lede--quiet">
-                If it can't see the lift clearly, it says so. No made-up numbers.
+                The tags add up. Technique Doctor reads them with your filmed lifts and names the fault that keeps
+                coming back. Film the lift and the trace shows where the bar went. Free.
               </p>
               <div className="arc-miss-shots">
-                <StillShot s={still('F4', 1)} />
                 <StillShot s={still('B7', 1)} />
+                <StillShot s={still('B7', 2)} />
               </div>
             </div>
           </div>
         </Station>
 
         {/* -1w, deliberately dense and numeric after the dark, open station above. */}
-        <Station id="peak" week={1} unit="week out" title="The week the numbers matter."
+        <Station id="peak" week={1} unit="week out" title="Pick the meet. It plans back from there."
                  className="arc-station--dense">
           <div className="arc-dense">
             <div className="arc-row">
               <div>
                 <p className="arc-lede">
-                  Taper week is arithmetic. Barforge Weightlifting does it from your own lifts, not a table.
+                  Pick the meet and the Meet Planner works back from it: training blocks, a taper, a dress rehearsal
+                  and your bodyweight against your class limit. Your daily sessions follow the plan. Meet Planner is Pro.
+                </p>
+                <p className="arc-lede arc-lede--quiet">
+                  Then the last week is arithmetic, and the tools do it from your own lifts, not a table. Free.
                 </p>
                 <dl className="arc-facts">
                   <div><dt>Sinclair</dt><dd>Your total, scored for your bodyweight</dd></div>
@@ -267,8 +293,8 @@ export function Arc() {
                 </dl>
               </div>
               <div className="arc-dense-shots">
-                <StillShot s={still('I8', 1)} />
-                <StillShot s={still('I4', 1)} />
+                <StillShot s={still('J5', 2)} />
+                <StillShot s={still('J5', 3)} />
               </div>
             </div>
           </div>
