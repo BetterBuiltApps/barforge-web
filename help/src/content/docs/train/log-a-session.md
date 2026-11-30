@@ -9,6 +9,7 @@ covers:
   - LiftingLab/Features/Train/Complex/ComplexSequenceRow.swift
   - LiftingLab/Features/Train/Complex/ComplexDemoView.swift
   - LiftingLab/Domain/WarmUpEngine.swift
+  - LiftingLab/Domain/Progression/RepTargetCarry.swift
   - LiftingLab/Domain/WarmUpFloor.swift
   - LiftingLab/Features/Train/Session/SessionExerciseHub.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/TrainDashboardScreen.kt
@@ -132,6 +133,14 @@ To log a set:
 2. Check **Reps done**. Left alone, it counts the full target if you make the lift and zero if you miss. Nudge it if you did more or fewer.<!-- since 1.5 --> The count stops at 50.<!-- /since -->
 3. Tap **Made** or **Miss**.
 4. If you miss, you can tag what went wrong. The app then suggests causes, drills and cues for that fault.<!-- since 1.5 --> Tagged misses also count in [Technique Doctor](/help/train/technique-doctor/).<!-- /since -->
+
+<!-- since 1.7 -->
+
+On a squat, pull, press or accessory, the reps you log can move the sets still to come. Finish a set short of its reps and the next sets come down to a weight you should make for their reps at the planned effort. Beat the target by two or more reps at RPE 8 or less and they go up, by no more than 5%. The new weights land on your plates, and the line under the weight says why, for example "Down from 100 kg: your last set was 6 of 8 reps at RPE 10". A weight you typed yourself is never changed. The snatch, clean, jerk and their variants never change on their own during a session.
+
+When the app offers one more set after an easy last set, the weight it suggests on a squat, pull or press is worked out the same way, and is never lighter than your last set.
+
+<!-- /since -->
 
 Some sets ask how hard it felt. Pick the answer that fits, from easy to all out.<!-- since 1.5 --> Rating a working set as all out holds the next sets at that weight instead of climbing.<!-- /since -->
 
