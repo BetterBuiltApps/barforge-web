@@ -27,7 +27,6 @@ const PRO_V16 = [ /* pro-list:start */
 /* pro-list:end */ ];
 
 export function Pricing() {
-  const [sweep, setSweep] = React.useState(false);
   const { free, pro } = SITE.pricing;
   const tiers = [
     { t: free.name, price: free.price, note: 'Everything you need to train, forever, no account required.', highlight: false, items: [
@@ -71,13 +70,6 @@ export function Pricing() {
         <div className="pricing-grid">
           {tiers.map((tier) => (
             <Card key={tier.t} className={tier.highlight ? 'animated-border' : undefined}
-              /* The Pro ring sweeps once when the card scrolls into view, not on page load, when Pricing is far below the
-                 fold and the sweep would finish unseen (styles.css .animated-border[data-sweep]). */
-              {...(tier.highlight ? {
-                viewport: { once: true, amount: 0.5 },
-                onViewportEnter: () => setSweep(true),
-                'data-sweep': sweep || undefined,
-              } : {})}
               style={{
               background: 'var(--bg)', display: 'grid', gap: 14, alignContent: 'start',
               border: tier.highlight ? 'var(--border-accent-1)' : 'none',
