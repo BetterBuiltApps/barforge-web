@@ -204,12 +204,12 @@ export function Arc() {
         <Station id="daily" week={8} unit="weeks out" title="Tell it how you feel. It builds the day."
                  className="arc-station--pair">
           <p className="arc-lede">
-            Tap Fresh, Normal, Tired or Smoked. Weights back off when you do. Or build a session around
-            your energy, your sore spots and the time you have.
+            Short on time, low on energy, nursing a sore shoulder? Say so, and it builds today's session around it.
+            Running a program instead? One tap before you start, Fresh to Smoked, and the weights ease to match.
           </p>
           <div className="arc-pair">
             <figure className="arc-pair-half">
-              <StillShot s={still('B13', 1)} />
+              <StillShot s={still('C1', 1)} />
               <figcaption className="arc-pair-cap">What you tell it</figcaption>
             </figure>
             <div className="arc-pair-arrow" aria-hidden="true">
@@ -223,16 +223,15 @@ export function Arc() {
           <div className="arc-row arc-why">
             <div>
               <p className="arc-lede">
-                Then it tells you why. A card on every built session, How this session was built, names what
-                shaped it, line by line: Squats, last trained 9 days ago. Nothing changes without a reason you can read.
+                Then it tells you why. Every session it builds comes with a short card, How this session was built,
+                that gives the reasons in plain words: Squats, last trained 9 days ago.
               </p>
               <dl className="arc-facts">
                 <div><dt>How you feel</dt><dd>A Tired check-in eases the top sets</dd></div>
                 <div><dt>A missed day</dt><dd>What you have gone longest without comes first</dd></div>
-                <div><dt>A sore spot</dt><dd>Lifts that load it are left out</dd></div>
+                <div><dt>A sore spot</dt><dd>Lifts that load it are swapped or left out</dd></div>
                 <div><dt>Your meet</dt><dd>A taper week trains lighter</dd></div>
               </dl>
-              <p className="arc-lede arc-lede--quiet">Free, like the session it explains.</p>
             </div>
             <div className="arc-close-shots">
               <StillShot s={still('N10', 3)} caption="How this session was built" />

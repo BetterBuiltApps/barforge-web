@@ -107,13 +107,17 @@ a:hover { color: var(--amber); }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  /* One turn, not forever: motion that runs past 5s needs a pause control
-     (WCAG 2.2.2), and a single sweep still draws the eye to the Pro card. */
+}
+/* One turn, not forever: motion that runs past 5s needs a pause control
+   (WCAG 2.2.2), and a single sweep still draws the eye to the Pro card. It starts
+   when the card scrolls into view (data-sweep, set in Pricing.jsx): started on
+   page load it finished long before anyone reached Pricing. */
+.animated-border[data-sweep]::before {
   animation: owl-border-rotate 3.5s linear 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animated-border::before { animation: none; }
+  .animated-border[data-sweep]::before { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -204,7 +208,7 @@ a:hover { color: var(--amber); }
 .watch-share { margin-top: clamp(48px, 6vw, 80px); }
 
 .watch-foot {
-  margin: 40px 0 0;
+  margin: 16px 0 0;
   max-width: 640px;
   font: var(--type-caption);
   color: var(--text-tertiary);
@@ -790,6 +794,12 @@ a:hover { color: var(--amber); }
 /* Name and email share a row, message spans both. A single column put a 15
    character name in a 630px box, which reads as a form that does not know what
    it is asking for, and made the whole thing taller than the heading beside it. */
+/* The founder note beside the contact form: a quiet card, first person. */
+.founder-note { border-left: 2px solid var(--amber); padding: 4px 0 4px 18px; max-width: 420px; }
+.founder-note-title { margin: 0 0 8px; font: var(--type-headline); color: var(--text-primary); }
+.founder-note-body { margin: 0; font: var(--type-subheadline); color: var(--text-secondary); }
+@media (max-width: 640px) { .founder-note { margin-inline: auto; } }
+
 .contact-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
