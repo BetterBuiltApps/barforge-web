@@ -22,6 +22,7 @@ const PRO_V16 = [ /* pro-list:start */
   'Import data from a VBT sensor you already own',
   ...(released('1.7') ? [
     'Analyze with AI: your training log as one file for ChatGPT, Claude or Gemini, with your name and injuries left out by default',
+    'Gym Branding: your gym logo, colour and name on the app and your shared clips',
   ] : []),
 /* pro-list:end */ ];
 

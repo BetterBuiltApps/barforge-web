@@ -33,7 +33,13 @@ Open your profile to set your name, coach's name, date of birth, bodyweight, wei
 Other sections in the Locker:
 
 - **My Gyms**: your home, club and competition gyms, each with its own bar and plates. Workouts and tools use your default gym.
-- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment. Full guide: [Train around an injury with Body](/help/more/body/).
+<!-- since 1.7 -->
+
+- **Explore features**: the first row. It lists what the app can do, with search and filters, and counts how many you have tried (see [Explore features and tips](/help/more/explore-features/)).
+
+<!-- /since -->
+
+- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.7 --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
 
 ## Progress, XP and badges
 
@@ -82,6 +88,17 @@ The Subscription section shows your plan and lets you view Pro. **Restore Purcha
 ## Help and support
 
 Help now lives in Settings. **Quick Start** works offline. **How-to Guides** opens these articles and needs an internet connection. **Contact Support** opens the support page.
+
+<!-- /since -->
+
+<!-- since 1.7 -->
+
+Two more rows sit in the same section:
+
+- **Tips and feature ideas** is on by default. Turn it off to hide the feature card on Train and the tips. What's New then opens only when you open it from Settings.
+- **Reset tips** brings back tips and cards you have closed or used. On iPhone they return from the next launch. On Android they return at once.
+
+See [Explore features and tips](/help/more/explore-features/).
 
 <!-- /since -->
 
