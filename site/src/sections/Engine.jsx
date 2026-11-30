@@ -1,5 +1,6 @@
 import React from 'react';
 import { siteWrap, SiteHead, StillShot } from './Chrome';
+import { Card } from '../design-system';
 import { Reveal } from '../lib/Reveal';
 import { still } from '../lib/stills';
 import { released } from '../lib/release';
@@ -14,6 +15,30 @@ const FACTS = [
   ...(released('1.5')
     ? [['Technique', 'Bar Trace caught "Bar Swung Away" twice on film. Technique Doctor named it, and today\'s session swaps in Segment Clean to fix it.']]
     : []),
+];
+
+/* Three more things the engine does, from the feature-value study's top ten (barforge docs/product/feature-value-2026-11.md:
+   story 5 Body, story 9 Strength Drivers, story 8 complexes). Text cards: there is no still of Strength Drivers yet, and three
+   cards of one shape read better than two phones and a gap. Each links to its guide. */
+const CARDS = [
+  {
+    tier: 'Free',
+    title: 'Sore knee? It trains around it.',
+    body: 'Log the sore spot in Body and pick a stage: Protect, Reintroduce or Rebuild. Lifts that load it are swapped or softened, and a pain check-in tells it when to ease back in. It changes your training, not your treatment.',
+    href: '/help/more/locker/',
+  },
+  {
+    tier: 'Pro',
+    title: 'What is really moving your lifts?',
+    body: 'Strength Drivers reads your own log, bodyweight, sleep, resting heart rate, sessions and load, and finds the habits that go with your strongest weeks. Then it says what to try next. Patterns, not proof. The tile on Train is free; the full breakdown is Pro.',
+    href: '/help/train/strength-drivers/',
+  },
+  {
+    tier: 'Pro',
+    title: 'Complexes, built and placed for you.',
+    body: 'Chain lifts on one bar and the builder checks every gap, floor to rack, rack to overhead. The weakest lift sets the weight, a demo walks the sequence, and the daily builder places your complexes. Running one is free; building them is Pro.',
+    href: '/help/train/complexes/',
+  },
 ];
 
 export function Engine() {
@@ -39,6 +64,18 @@ export function Engine() {
               <StillShot s={still('B13', 2)} />
               <StillShot s={still('C3', 2)} caption="Every pick says why it is there" />
             </div>
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="engine-cards engine-lower">
+            {CARDS.map((c) => (
+              <Card key={c.title} padding={22} style={{ background: 'var(--bg)', display: 'grid', gap: 10, alignContent: 'start' }}>
+                <p className={`engine-card-tier${c.tier === 'Pro' ? ' engine-card-tier--pro' : ''}`}>{c.tier}</p>
+                <h3 className="engine-card-title">{c.title}</h3>
+                <p className="engine-card-body">{c.body}</p>
+                <a className="engine-card-link" href={c.href}>How it works</a>
+              </Card>
+            ))}
           </div>
         </Reveal>
       </div>

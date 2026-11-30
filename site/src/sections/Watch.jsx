@@ -1,5 +1,5 @@
 import React from 'react';
-import { siteWrap, SiteHead } from './Chrome';
+import { siteWrap, SiteHead, StillShot } from './Chrome';
 import { Reveal } from '../lib/Reveal';
 import { VideoClip } from '../lib/VideoClip';
 // The data file is picked at build time for the release being built (vite.config.js, alias @videos): videos.<release>.json,
@@ -7,6 +7,7 @@ import { VideoClip } from '../lib/VideoClip';
 // captions and paths are not in the shipped JavaScript.
 import data from '@videos';
 import { released } from '../lib/release';
+import { still } from '../lib/stills';
 
 /* Videos that show something a later release removed, keyed to that release. Until the video project re-renders them they
    leave the gallery once the flag reaches it. F3 shows the referee lights, which both apps dropped before 1.6 (iOS 93cce2f,
@@ -70,6 +71,22 @@ export function Watch() {
             {clips.map((c) => <VideoClip key={c.id} clip={c} />)}
           </div>
         </div>
+
+        {/* Share the lift: the branded share clip, story 4 of the feature-value study (barforge
+            docs/product/feature-value-2026-11.md). Only what 1.6 ships: the Share Video changes of the next release (grade square,
+            MAKE stamp, gym card) are left out, because a released() branch still puts its text in the bundle. */}
+        {data.videos.F9 && (
+          <Reveal>
+            <div className="split watch-share" style={{ '--split-cols': 'minmax(0,1fr) minmax(0,1fr)', alignItems: 'start' }}>
+              <SiteHead title="Post the lift with the trace on it." max={520}
+                body={'Film a lift and Share Video burns the bar path into the clip, in phase colours, with the stats you pick: weight, speed and path score. Story or square, made on your phone, ready to post. Free.'} />
+              <div className="shot-row">
+                <VideoClip clip={data.videos.F9} />
+                <StillShot s={still('F9', 2)} />
+              </div>
+            </div>
+          </Reveal>
+        )}
 
         <p className="watch-foot">
           Pro marks a feature that Pro unlocks. Barforge Weightlifting is free to download, with no account needed.{' '}
