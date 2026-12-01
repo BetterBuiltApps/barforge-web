@@ -407,7 +407,7 @@ ${header(c.slug)}
 ${c.form(c.example)}
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite">${results[c.calc](c.example)}</div>
-<p class="calc-nudge">${esc(c.appLine.split('.')[0])}. <a href="${getLink(c.slug)}" data-cta="inline">Get Barforge free</a></p>
+<p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="${getLink(c.slug)}" data-cta="inline">Get Barforge free</a></p>
 </section>
 ${c.note ? `<p class="calc-note">${esc(c.note)}</p>` : ''}
 </div>
