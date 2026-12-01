@@ -166,13 +166,13 @@ When the tracker lost the bar for much of a clip, its speeds and distances are n
 
 <!-- /since -->
 
-<!-- until 1.7 -->
+<!-- until next -->
 
 The share screen starts with bar speed, path score and the velocity graph switched off. You can switch them on yourself.
 
 <!-- /until -->
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 The share screen starts with bar speed and the grade switched off, even if you left them on last time. You can switch them on yourself.
 
@@ -210,7 +210,7 @@ The grades on the Bar Trace tab follow the level too: change it, go back to the 
 
 ## Share, compare and manage
 
-- **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since --><!-- since 1.7 --> The trace is drawn in phase colours whenever the app found the lift's phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled "Path grade" ("Strength grade" for a squat, bench or deadlift graded on bar speed), and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.<!-- /since -->
+- **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since --><!-- since next --> The trace is drawn in phase colours whenever the app found the lift's phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled "Path grade" ("Strength grade" for a squat, bench or deadlift graded on bar speed), and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.<!-- /since -->
 - **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
 - **Re-analyze** and **Delete** are in the menu on the result screen.
 
