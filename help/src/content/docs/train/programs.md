@@ -89,7 +89,7 @@ A lift is only backed off after a stall when you were really straining on it: a 
 
 <!-- /since -->
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 ### Reps count too
 
