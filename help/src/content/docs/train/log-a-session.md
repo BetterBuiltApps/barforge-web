@@ -72,7 +72,7 @@ A program day you started late and carried past midnight stays open, so the app 
 
 <!-- /since -->
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 The exercise list says how it works until you log your first set: **Tap a lift to start. Hold to remove.** Tap any card to log its sets, in whatever order suits the gym, and press and hold a card to remove that exercise. Each card ends in an arrow to show it opens. Before your first set a short tip explains the lift cards, and another explains the **Off**, **Light**, **Normal** and **Heavy** chips over a block. Tips never show while you are logging a set or resting.
 
@@ -92,7 +92,7 @@ Heavy singles are the exception. When every working set is a single, you get at 
 
 You can see and change your warm-up steps in **Settings > Training > Warm-Up Ramp**. The preview there shows what you get before a few working sets and before a single.
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 Warm-ups never step down. If you put more on a warm-up set than it asked for, the warm-up sets after it climb from that weight to your first working set, spaced evenly, so the next one is never lighter than the one you just lifted. A warm-up weight you typed yourself is left as you set it.
 
@@ -169,7 +169,7 @@ In a workout you built yourself, tap the circled dots beside the exercise name a
 
 Once you log a set, the rest timer starts. By default it counts up so you can see how long you have rested. In **Settings > Training** you can turn on the countdown timer, which signals when rest is up even if your phone is locked. It keeps running if you leave the session and come back<!-- since 1.5 -->, and adding an exercise from the session list does not restart it<!-- /since -->.
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 The rest timer sits below **Made** and **Miss**, so the buttons stay where your thumb is. It also shows what is on the bar next, such as **Next: 72 kg × 2**, so you can load the bar while you rest. With the countdown on, the phone buzzes when rest is over.
 
@@ -193,7 +193,7 @@ If you turn on **Spoken rest cues** in **Settings > Accessibility**, the phone s
 
 If you prop your phone on the floor, or you simply want bigger controls, turn on the Accessibility view. Tap the **A** in the session's top corner, or go to **Settings > Accessibility**. The weight, reps and set label become very large, white on black. **Made** and **Miss** grow into huge buttons, and gray controls get a clear outline. You can still type or step the weight and set the reps.
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 On a set that asks for an effort, such as RPE 8, the Accessibility view shows the effort to aim for under the weight, the same place as the standard view.
 
