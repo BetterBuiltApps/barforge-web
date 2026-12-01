@@ -96,6 +96,8 @@ You can see and change your warm-up steps in **Settings > Training > Warm-Up Ram
 
 Warm-ups never step down. If you put more on a warm-up set than it asked for, the warm-up sets after it climb from that weight to your first working set, spaced evenly, so the next one is never lighter than the one you just lifted. A warm-up weight you typed yourself is left as you set it.
 
+Warm up at or past your first working weight and the app takes it as a strong day: your working sets move up, by up to 10%, and the warm-ups ahead keep climbing but stay below them. Fix a mistyped warm-up and they go back.
+
 If you raise a working set and miss it, the sets after it that were planned at the same weight stay at the weight you chose instead of dropping back. Lighter back-off sets keep their own weight.
 
 <!-- /since -->
