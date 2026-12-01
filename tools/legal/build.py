@@ -189,7 +189,10 @@ def page(body: str, meta: dict, updated: str) -> str:
 <link rel="canonical" href="https://barforgeweightlifting.com/{meta['slug']}/" />
 <meta name="theme-color" content="#1A1A1A" />
 <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="msapplication-config" content="/browserconfig.xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Barforge Weightlifting" />
