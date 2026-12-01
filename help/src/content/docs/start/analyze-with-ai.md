@@ -9,8 +9,8 @@ covers:
   - shared/contracts/ai-export.schema.json
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/AnalyzeWithAIScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/data/aiexport/AIExportGatherer.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.7"
+since: "1.7"
 ---
 
 **Analyze with AI** turns your training log into one file that an AI assistant can read. Attach it in ChatGPT, Claude or Gemini and ask about your own training: which lifts are moving, what your misses have in common, what a realistic next target is. It is part of Pro.

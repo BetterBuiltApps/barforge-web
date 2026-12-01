@@ -79,6 +79,8 @@ On iPhone, widgets can also go on your Lock Screen, where they can be seen witho
 
 On Android, there are no Lock Screen widgets and no voice commands. A long-press shortcut on the app icon opens the Log PR screen.
 
+If you turn on calendar sync, the app writes your planned sessions and meets to your device calendar and updates or removes only the events it wrote; they stay in your calendar account and never reach us.
+
 When you import a training history from a spreadsheet, the app reads only the file you choose, or the cells you copied when you tap Paste. It does not look at your clipboard at any other time. Everything is read and checked on your device, and nothing is saved until you confirm.
 
 On Android, a program or session file shared to Barforge Weightlifting from another app asks you before it is saved.
@@ -199,7 +201,7 @@ Your training data benefits from the security of your device and, on iPhone, you
 
 We may update this policy as the app changes. We'll post the updated version here with a new effective date. If a change is significant, we'll make a reasonable effort to let you know inside the app.
 
-This privacy policy is effective as of 2026-11-23.
+This privacy policy is effective as of 2026-12-01.
 
 **Contact**
 

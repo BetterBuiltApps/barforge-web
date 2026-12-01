@@ -107,9 +107,11 @@ a:hover { color: var(--amber); }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  /* One turn, not forever: motion that runs past 5s needs a pause control
-     (WCAG 2.2.2), and a single sweep still draws the eye to the Pro card. */
-  animation: owl-border-rotate 3.5s linear 1;
+}
+/* The amber arc circles the Pro card continuously (David, 2026-11-30). WCAG 2.2.2 asks for a way to stop motion
+   that runs past 5 s: visitors with Reduce Motion on get a still ring. */
+.animated-border::before {
+  animation: owl-border-rotate 3.5s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -200,8 +202,11 @@ a:hover { color: var(--amber); }
   justify-content: start;
   margin-top: 44px;
 }
+/* The share strip under the gallery: same split as the rest of the page, set off from the tabs above it. */
+.watch-share { margin-top: clamp(48px, 6vw, 80px); }
+
 .watch-foot {
-  margin: 40px 0 0;
+  margin: 16px 0 0;
   max-width: 640px;
   font: var(--type-caption);
   color: var(--text-tertiary);
@@ -350,6 +355,12 @@ a:hover { color: var(--amber); }
   justify-content: center;
   align-items: start;
 }
+
+/* Record's lead row: three beats, each a captioned still and one sentence under it, kept to the still's width so the
+   three columns stay the media size. */
+.record-beat { display: grid; gap: 8px; width: min(100%, var(--media-w)); align-content: start; }
+.record-beat-body { margin: 0; font: var(--type-subheadline); color: var(--text-secondary); }
+@media (max-width: 640px) { .record-beat { text-align: center; } }
 
 /* Proof strip: five facts under the hero. A hairline-bordered row, wrapping on narrow screens. */
 .engine-facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -597,6 +608,7 @@ a:hover { color: var(--amber); }
   align-items: center;
   gap: clamp(12px, 2vw, 28px);
 }
+.arc-why { margin-top: clamp(32px, 4vw, 52px); }
 .arc-pair-half { margin: 0; display: grid; justify-items: center; gap: 10px; }
 .arc-pair-cap {
   font: var(--type-label);
@@ -681,6 +693,35 @@ a:hover { color: var(--amber); }
 }
 .engine-facts dd { margin: 0; font: var(--type-caption); color: var(--text-tertiary); }
 
+/* Engine: three text cards under the split (Body, Strength Drivers, complexes). Three across on desktop, one column once the
+   split above stacks. The tier label is grey for Free and amber for Pro, the same rule as the Pricing tier headings. */
+.engine-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+}
+@media (max-width: 980px) { .engine-cards { grid-template-columns: minmax(0, 1fr); } }
+.engine-card-tier {
+  margin: 0;
+  font: var(--type-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.engine-card-tier--pro { color: var(--amber); }
+.engine-card-title { margin: 0; font: var(--type-headline); color: var(--text-primary); }
+.engine-card-body { margin: 0; font: var(--type-subheadline); color: var(--text-secondary); }
+.engine-card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: var(--type-subheadline);
+  color: var(--text-secondary);
+  text-decoration: underline;
+  align-self: end;
+}
+
 /* margin-top lives here, not inline, so the media query below can win: an
    inline style beats a stylesheet rule of the same property regardless of
    the query (the same trap Chrome.jsx's .site-nav-cta comment describes). */
@@ -751,6 +792,12 @@ a:hover { color: var(--amber); }
 /* Name and email share a row, message spans both. A single column put a 15
    character name in a 630px box, which reads as a form that does not know what
    it is asking for, and made the whole thing taller than the heading beside it. */
+/* The founder note beside the contact form: a quiet card, first person. */
+.founder-note { border-left: 2px solid var(--amber); padding: 4px 0 4px 18px; max-width: 420px; }
+.founder-note-title { margin: 0 0 8px; font: var(--type-headline); color: var(--text-primary); }
+.founder-note-body { margin: 0; font: var(--type-subheadline); color: var(--text-secondary); }
+@media (max-width: 640px) { .founder-note { margin-inline: auto; } }
+
 .contact-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
