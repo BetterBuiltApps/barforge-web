@@ -60,11 +60,22 @@ export function Contact() {
     <section id="contact" style={{ padding: 'clamp(60px,7vw,110px) 0', background: 'var(--surface)' }}>
       <div style={siteWrap}>
         <Reveal className="split" style={{ '--split-cols': 'minmax(0,0.85fr) minmax(0,1.15fr)', alignItems: 'start' }}>
-          <SiteHead
-            title="Have a question?"
-            max={420}
-            body="Got a question the FAQ didn't answer? Ask it here. Bug reports and feature requests land in the same inbox, and a real person reads every message: a software engineer and weightlifter who built Lifting Lab to run his own training."
-          />
+          <div style={{ display: 'grid', gap: 28, alignContent: 'start' }}>
+            <SiteHead
+              title="Have a question?"
+              max={420}
+              body="Got a question the FAQ didn't answer? Ask it here. Bug reports, feature requests and privacy requests (start the message with “Privacy request”) land in the same inbox, and a real person reads every message: me."
+            />
+            {/* The founder note: first person on purpose, the one place on the page that is. Everything else speaks to the lifter. */}
+            <div className="founder-note">
+              <h3 className="founder-note-title">Why I built this</h3>
+              <p className="founder-note-body">
+                I'm a weightlifter and a software engineer. The training apps I tried could count sets, but none could show me
+                where the bar went on a missed snatch without extra hardware, ease a session after a bad night, or tell me when to
+                take my next warm-up when the flight ran long. So I built the one I wanted, and I train with it.
+              </p>
+            </div>
+          </div>
 
           <form className="contact-form" onSubmit={onSubmit}>
             {/* Not user-facing, but real fields, so FormData picks them up. */}
@@ -108,6 +119,12 @@ export function Contact() {
                 data-state={status}
               >
                 {note}
+              </p>
+              {/* Notice at the point of collection (GDPR Art. 13). */}
+              <p className="contact-privacy">
+                Sending this form passes your name, email address and message to Web3Forms, a
+                form-relay service that emails it to the developer. It is used only to reply to
+                you. <a href={`${SITE.links.privacy || '/privacy/'}#if-you-contact-us`}>How we handle it</a>
               </p>
             </div>
           </form>

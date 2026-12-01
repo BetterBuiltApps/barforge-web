@@ -1,5 +1,6 @@
 import React from 'react';
 import { siteWrap, SiteHead, StillShot } from './Chrome';
+import { Card } from '../design-system';
 import { Reveal } from '../lib/Reveal';
 import { still } from '../lib/stills';
 import { released } from '../lib/release';
@@ -16,6 +17,30 @@ const FACTS = [
     : []),
 ];
 
+/* Three more things the engine does, from the feature-value study's top ten (barforge docs/product/feature-value-2026-11.md:
+   story 5 Body, story 9 Strength Drivers, story 8 complexes). Text cards: there is no still of Strength Drivers yet, and three
+   cards of one shape read better than two phones and a gap. Each links to its guide. */
+const CARDS = [
+  {
+    tier: 'Free',
+    title: 'Sore knee? It trains around it.',
+    body: 'Log the sore spot in Body and say where you are with it: protecting it, bringing it back, or rebuilding. Your sessions swap or soften the lifts that load it, and a quick pain check tells it when to ease back in. It changes your training, not your treatment.',
+    href: '/help/more/locker/',
+  },
+  {
+    tier: 'Pro',
+    title: 'What is really moving your lifts?',
+    body: 'Strength Drivers looks through your own log for the habits that go with your strongest weeks, like how you slept or how often you trained, and tells you what to try next. Patterns, not proof. The tile on Train is free; the full breakdown is Pro.',
+    href: '/help/train/strength-drivers/',
+  },
+  {
+    tier: 'Pro',
+    title: 'Complexes, built and placed for you.',
+    body: 'Chain lifts on one bar and it checks that each one flows into the next, then sets the weight from the part you are weakest at. Your daily sessions make room for them. Running a complex is free; building them is Pro.',
+    href: '/help/train/complexes/',
+  },
+];
+
 export function Engine() {
   return (
     <section id="engine" style={{ padding: 'clamp(60px,7vw,110px) 0' }}>
@@ -24,7 +49,7 @@ export function Engine() {
           <div className="split" style={{ '--split-cols': 'minmax(0,1fr) minmax(0,1fr)', alignItems: 'start' }}>
             <div style={{ display: 'grid', gap: 28 }}>
               <SiteHead title="It already knows how you train." max={560}
-                body="Before it builds today's session, Lifting Lab reads your last month: how often you trained, how long sessions ran, where your misses clustered. Then it scales volume, intensity and rest to match. It never rewrites your program, and it shows its work." />
+                body="Every day of that cycle starts here. Before it builds today's session, Barforge Weightlifting reads your last month: how often you trained, how long sessions ran, where your misses clustered. Then it scales volume, intensity and rest to match. It never rewrites your program, and it shows its work." />
               <dl className="engine-facts">
                 {FACTS.map(([k, v]) => (
                   <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
@@ -39,6 +64,18 @@ export function Engine() {
               <StillShot s={still('B13', 2)} />
               <StillShot s={still('C3', 2)} caption="Every pick says why it is there" />
             </div>
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="engine-cards engine-lower">
+            {CARDS.map((c) => (
+              <Card key={c.title} padding={22} style={{ background: 'var(--bg)', display: 'grid', gap: 10, alignContent: 'start' }}>
+                <p className={`engine-card-tier${c.tier === 'Pro' ? ' engine-card-tier--pro' : ''}`}>{c.tier}</p>
+                <h3 className="engine-card-title">{c.title}</h3>
+                <p className="engine-card-body">{c.body}</p>
+                <a className="engine-card-link" href={c.href}>How it works</a>
+              </Card>
+            ))}
           </div>
         </Reveal>
       </div>

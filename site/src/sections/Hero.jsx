@@ -8,7 +8,7 @@ import videos from '@videos';
 import { SITE } from '../config';
 import { STATIONS, gapAfter, HERO_WEEK_PX } from './Arc';
 
-// The overview video: ML0 (live items only) until the release that has the full master M0.
+// The hero video: PT1 "Four lifts, one pattern", set by HERO in the video project's scripts/v2/web-export.mjs.
 const HERO_VIDEO = videos.videos[videos.hero];
 
 function HealthBadgeNote() {
@@ -56,8 +56,8 @@ export function Hero() {
             margin: 0, maxWidth: '52ch', fontSize: 19, lineHeight: 1.55,
             color: 'var(--text-secondary)',
           }}>
-            Film a lift and see where the bar went. Get the fix before your next set. Built for one sport:
-            the snatch and the clean & jerk.
+            Film a lift and see where the bar went. Get the fix before your next set. Built for competitive
+            weightlifting: the snatch and the clean & jerk.
           </p>
           <p style={{
             margin: 0, fontSize: 17, fontWeight: 'var(--weight-bold)', color: 'var(--text-primary)',
@@ -84,7 +84,7 @@ export function Hero() {
             </div>
           </div>
           <div style={{ width: '100%', display: 'grid', justifyItems: 'center' }}>
-            <StillShot s={still('F3', 1)} priority lcp caption="One grade out of 100, checked against the competition rules" />
+            <StillShot s={still('F3', 1)} priority lcp caption="One grade out of 100 for the lift" />
           </div>
         </div>
       </div>

@@ -1,7 +1,8 @@
-# Lifting Lab, marketing site
+# Barforge Weightlifting, marketing site
 
-A single-page React 18 site on Vite 6, deployed to GitHub Pages at **liftinglab.app**.
-It markets the Lifting Lab iOS app, which lives in a sibling repo (`../LiftingLab`).
+A single-page React 18 site on Vite 6, deployed to GitHub Pages at **barforgeweightlifting.com**.
+It markets the Barforge Weightlifting app, whose iOS and Android source live in the sibling monorepo
+(`../barforge`, under `apps/weightlifting-ios` and `apps/weightlifting-android`).
 
 ## What actually ships
 
@@ -18,7 +19,7 @@ never touches:
 | `guidelines/` | 21 `*.card.html` spec cards. Documentation. |
 | `ui_kits/marketing_site/` | The prototype ancestor of `site/src/sections/`. Superseded. |
 | `ui_kits/ios_app/` | An HTML recreation of the iPhone app. **Read-only.** See below. |
-| `help/` | The how-to guides (Starlight). **Also ships**, at `liftinglab.app/help/`. See below. |
+| `help/` | The how-to guides (Starlight). **Also ships**, at `barforgeweightlifting.com/help/`. See below. |
 | `_ds_bundle.js`, `_ds_manifest.json` | Generated dumps. Derived, not authored. |
 
 Editing anything outside `site/` and `tokens/` expecting the site to change is
@@ -30,14 +31,14 @@ the most likely wasted hour in this repo.
 byte-identical duplicate at `site/src/tokens/` that nothing kept in sync; it was
 deleted.
 
-The real source of truth is the **iOS app**: `../LiftingLab/LiftingLab/Theme/Theme.swift`.
+The real source of truth is the **iOS app**: `../barforge/apps/weightlifting-ios/BarforgeWeightlifting/Theme/Theme.swift`.
 `tokens/colors.css` mirrors it, and each value carries a `/* BPColor.x */`
 comment naming its Swift origin. Names deliberately differ in places
 (`BPColor.background` is `--bg`, `phasePurple` is `--phase-transition`), so that
 comment, not the variable name, is the mapping.
 
 **Change order is fixed:** `Theme.swift` → `tokens/*.css`. Never the reverse.
-`../LiftingLab/Scripts/check-design-tokens.sh --report` verifies the two agree;
+`../barforge/apps/weightlifting-ios/Scripts/check-design-tokens.sh --report` verifies the two agree;
 it runs as a `Stop` hook in the app repo and exits 0 here (this repo can't see
 the Swift).
 
@@ -71,8 +72,9 @@ failing and no visual error on desktop.** After any layout edit, verify at
 - **Amber is an accent, not a fill.** Black label on amber; never amber text on
   amber (`--accent-fg` is `#000`).
 - **Honest UI.** The app's rule applies to marketing copy too: don't claim a
-  capability the app doesn't ship. `site/src/config.js` has `released: false`,
-  which gates every App Store CTA, respect it.
+  capability the app doesn't ship. `site/src/config.js` has `released` (App
+  Store) and `android.released` (Google Play), which gate every store CTA;
+  both are true now that both apps are live.
 - **No Olympic marks** or IWF branding beyond descriptive body copy.
 - Tap targets: 44px minimum, 56px (`--tap-target-chalky`) for anything a lifter
   hits with chalked hands.
@@ -87,10 +89,11 @@ no test to catch a bad port.
 
 ## Releases: nothing unreleased goes live early
 
-What the site and the guides say is controlled by one flag, `APP_RELEASE` (`tools/release.mjs`): `1.2` is what the App Store ships
-today, `1.5` is the next release. Copy, guide text, videos and stills for a feature that is not in the live app must be tagged
-"since <version>" so they stay out of the build until the flag is flipped on release day. Read `RELEASING.md` for how to tag content,
-how to preview a release, and how to flip it. `tools/release-guard.mjs` fails the deploy if unreleased content is in the output.
+What the site and the guides say is controlled by one flag, `APP_RELEASE` (`tools/release.mjs`), which defaults to
+`DEFAULT_RELEASE`, the version live in the App Store. Copy, guide text, videos and stills for a feature that is not in the
+live app must be tagged **`next`** (`<!-- since next -->`, `since: "next"`, `released('next')`), never a guessed version
+number. The release is automatic: the hourly auto-release workflow sees the new App Store version, rewrites every `next`
+to it and deploys (`RELEASING.md`). `tools/release-guard.mjs` fails the deploy if unreleased content is in the output.
 
 ## Page rules that are easy to break
 
@@ -113,20 +116,14 @@ as an import rather than a style choice.
 Note for anyone editing an SVG: a doubled hyphen is illegal inside an XML
 comment, so avoid writing flag names like `--export-type` there.
 
-## The logo is generated, not drawn
+## The logo comes from the brand package
 
-`site/public/assets/logo.svg` (the lockup) and `site/public/assets/mark.svg`
-(the flask alone, used as the favicon) are **build outputs**. Do not hand edit
-the path data. Regenerate with `tools/wordmark/` and read its README first.
-
-The wordmark is Nunito, outlined to paths. That is deliberate: Nunito is the
-same face `tokens/fonts.css` loads for display type, so the logo and the
-headings are one type system. It is also the only face in the stack whose
-licence (SIL OFL) permits outlining glyphs into a logo; SF Pro Rounded, which
-the CSS stack prefers ahead of it on Apple devices, does not.
-
-The favicon points at `mark.svg`, not `logo.svg`. The lockup is 3.5:1, so a
-browser fitting it into a 16px box drew the flask about 4px wide.
+`site/public/assets/logo.svg` (the full wordmark) is the approved file from the brand package
+(`brand/barforge/logo/full/svg/barforge-weightlifting-color-on-dark.svg` in the asset library), with its embedded
+Content Credentials metadata stripped (artwork untouched). `mark.svg`, `favicon.ico`, `apple-touch-icon.png` and
+`assets/icon-192.png` / `icon-512.png` are the app icon (charcoal B on amber, source in the monorepo at
+`apps/weightlifting-ios/Branding/app-icon/`). `og.svg` / `og.png` is the wordmark centred on charcoal. Never redraw,
+retype or recolor the wordmark. `tools/wordmark/` generated the old flask logo and is obsolete.
 
 ## The how-to guides (`help/`)
 
@@ -143,11 +140,23 @@ only what a Release build ships, Pro marked). Its dark theme in
 ## Regenerating the page images
 
 The home page no longer uses app screenshots. Every image of the app is a **still from a walkthrough video** (a headline above a
-phone), made by the video project (`Lifting Lab - Videos`, `scripts/v2/web-export.mjs`) and read through `site/src/lib/stills.js`
+phone), made by the video project (`../barforge/videos`, `scripts/v2/web-export.mjs`) and read through `site/src/lib/stills.js`
 and `StillShot` in `Chrome.jsx`. To change one: re-render the video in the video project, run `node scripts/v2/web-export.mjs`
 there, review the new `site/src/data/stills.<release>.json` and `site/public/assets/stills/`, and commit. The old PNGs in
 `site/public/assets/screens/` are unreferenced; delete them when you are sure nothing needs them. Alt text lives in the data
 file and describes what is in the still, so re-read it after a redesign.
+
+## The free calculators (`/calculators/`)
+
+Static pages, not React: `site/scripts/calculators/build.mjs` writes `site/calculators/**/index.html` (committed, and
+rewritten by `npm run build`), with the copy for every page in that one file. The math is `site/src/calculators/math.js`,
+mirrored from the app (`../barforge/shared/ios/Core/Sources/BarforgeCore`: SinclairData, OneRepMax, Plates, PlateSolver,
+RatioCatalog); change the app first, then math.js. `render.js` draws a result both into the built HTML (so crawlers and
+no-JavaScript visitors get a real answer) and live in the browser (`main.js`). `npm run test:calculators --prefix site`
+checks the math against the app's own test values and fails if the committed pages are stale. The generator also
+writes the calculator entries in `site/public/sitemap.xml` (between the `calculators:start` and `calculators:end`
+markers), so a new calculator is in the sitemap automatically; bump a page's `updated` date when its content changes. Download buttons go to
+`/get/?src=calc-<slug>`, which passes the source to Google Play as the install referrer.
 
 ## Commands
 

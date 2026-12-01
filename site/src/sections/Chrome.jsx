@@ -37,7 +37,7 @@ export function SiteNav() {
     }}>
     <nav aria-label="Primary">
       <div style={{ ...siteWrap, display: 'flex', alignItems: 'center', gap: 28, height: 68 }}>
-        <a href="#main" aria-label="Lifting Lab, back to top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }); }} style={{ display: 'inline-flex' }}>
+        <a href="#main" aria-label="Barforge Weightlifting, back to top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }); }} style={{ display: 'inline-flex' }}>
           <img src={asset('assets/logo.svg')} alt="" style={{ height: 34 }} />
         </a>
         <span style={{ flex: 1 }} />
@@ -64,7 +64,7 @@ export function SiteNav() {
             e.preventDefault();
             window.scrollTo({ top: el.offsetTop - 88, behavior: prefersReduced ? 'auto' : 'smooth' });
           }}>
-            Get Lifting Lab
+            Get Barforge Weightlifting
           </Button>
         </span>
         <button
@@ -94,7 +94,7 @@ export function SiteNav() {
               {/* The CTA the bar cannot fit at this width. */}
               <a href="#pricing" onClick={() => setMenuOpen(false)}
                  style={{ font: 'var(--type-headline)', fontWeight: 700, color: 'var(--amber)', padding: '14px 0' }}>
-                Get Lifting Lab
+                Get Barforge Weightlifting
               </a>
             </div>
           </motion.div>
@@ -212,7 +212,7 @@ function ComingSoonPill({ height, children }) {
 }
 
 /** App Store / Google Play CTA, used in hero and pricing. On Android
- * (`useDevice`, same UA sniff liftinglab.app/get uses), this reads
+ * (`useDevice`, same UA sniff barforgeweightlifting.com/get uses), this reads
  * SITE.android: with a released listing it shows Google's official badge
  * linked to Play; before that it shows a "coming soon" pill rather than a
  * store badge nothing backs.
@@ -228,24 +228,43 @@ export function AppStoreButton({ size = 'large' }) {
   const device = useDevice();
   const height = APP_STORE_BADGE_HEIGHT[size];
 
+  const playReady = SITE.android.released && SITE.android.playStoreUrl;
+  const playBadge = (
+    <a href={SITE.android.playStoreUrl} aria-label="Get it on Google Play">
+      {/* The official badge, scaled only. The artwork carries its own clear
+          space (visible badge is 166 of 250px tall), so the element is
+          sized to 250/166 of the height the visible badge should have. */}
+      <img
+        src={asset(SITE.googlePlayBadgeSrc)}
+        alt="Get it on Google Play"
+        width={Math.round(height * 1.506 * (646 / 250))}
+        height={Math.round(height * 1.506)}
+        style={{ display: 'block', height: height * 1.506, width: 'auto' }}
+      />
+    </a>
+  );
+
   if (device === 'android') {
-    if (SITE.android.released && SITE.android.playStoreUrl) {
-      return (
-        <a href={SITE.android.playStoreUrl} aria-label="Get it on Google Play">
-          {/* The official badge, scaled only. The artwork carries its own clear
-              space (visible badge is 166 of 250px tall), so the element is
-              sized to 250/166 of the height the visible badge should have. */}
+    if (playReady) return playBadge;
+    return <ComingSoonPill height={height}>Coming soon to Google Play</ComingSoonPill>;
+  }
+
+  // A desktop visitor (and the prerendered snapshot crawlers read) gets both
+  // stores, since both apps are live. Apple asks for the black badge whenever
+  // another platform's badge sits beside it, as on /get.
+  if (device === 'other' && SITE.released && playReady) {
+    return (
+      <span style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'var(--copy-justify, flex-start)' }}>
+        <a href={SITE.links.appStore} aria-label={SITE.ctaPrimary}>
           <img
-            src={asset(SITE.googlePlayBadgeSrc)}
-            alt="Get it on Google Play"
-            width={Math.round(height * 1.506 * (646 / 250))}
-            height={Math.round(height * 1.506)}
-            style={{ display: 'block', height: height * 1.506, width: 'auto' }}
+            src={asset(SITE.appStoreBadgeBlackSrc)}
+            alt="Download on the App Store"
+            style={{ height, display: 'block', padding: height / 4 }}
           />
         </a>
-      );
-    }
-    return <ComingSoonPill height={height}>Coming soon to Google Play</ComingSoonPill>;
+        {playBadge}
+      </span>
+    );
   }
 
   // Pre-release, this doesn't fall back to an unlinked copy of the real
@@ -301,10 +320,12 @@ const HEALTH_BADGE_HEIGHT = 40;
 /** A plain download button for the repeated asks lower on the page. Apple's badge rules allow one App Store badge per layout,
  * so the badge itself stays in the hero and in Pricing; these rows use a normal button that goes to the same store listing
  * (Google Play on Android). Never the Apple logo, never a copy of the badge artwork. */
-export function DownloadButton({ children = 'Download Lifting Lab' }) {
+export function DownloadButton({ children = 'Download Barforge Weightlifting' }) {
   const device = useDevice();
   const android = device === 'android';
-  const href = android ? SITE.android.playStoreUrl : SITE.links.appStore;
+  // A desktop visitor goes to /get, which shows both store badges; a phone goes straight to its own store.
+  const href = android ? SITE.android.playStoreUrl
+    : device === 'other' && SITE.android.released ? SITE.links.get : SITE.links.appStore;
   if (android ? !SITE.android.released : !SITE.released) return null;
   return (
     <Button as="a" variant="primary" size="large" href={href}>

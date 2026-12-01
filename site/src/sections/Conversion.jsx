@@ -8,7 +8,7 @@ const FACTS = [
   ['No account', 'No signup. Just lift.'],
   ['On your phone', 'Video analysis never leaves the device.'],
   ['Free to start', 'Logging, Beginner Foundation, every calculator.'],
-  ['78 movements', 'Every one illustrated.'],
+  ['84 movements', 'Every one illustrated.'],
   ['Offline first', 'Train with no signal.'],
 ];
 
@@ -34,7 +34,7 @@ export function ProofStrip() {
    says Pro is free: only the download is. */
 export function DownloadRow({ title = 'Ready to lift?' }) {
   return (
-    <section aria-label={`Download Lifting Lab: ${title}`} className="download-row">
+    <section aria-label={`Download Barforge Weightlifting: ${title}`} className="download-row">
       <div style={siteWrap}>
         <Reveal>
           <div className="download-row-inner">

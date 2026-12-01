@@ -1,4 +1,44 @@
 {
+  "PT1": {
+    "plan": "Free",
+    "stills": [
+      {
+        "src": "assets/stills/PT1-1-600.webp",
+        "large": "assets/stills/PT1-1-900.webp",
+        "alt": "Lift one, 63 kg. Film it. Get a grade. Graded a C. Screen from the app."
+      },
+      {
+        "src": "assets/stills/PT1-2-600.webp",
+        "large": "assets/stills/PT1-2-900.webp",
+        "alt": "Lifts two and three. Heavier, then heavier. Still a C. 68 kg, then 70 kg. Screen from the app."
+      },
+      {
+        "src": "assets/stills/PT1-3-600.webp",
+        "large": "assets/stills/PT1-3-900.webp",
+        "alt": "Lift four, 72 kg. Heaviest lift. Best grade, a B. Screen from the app."
+      },
+      {
+        "src": "assets/stills/PT1-4-600.webp",
+        "large": "assets/stills/PT1-4-900.webp",
+        "alt": "Compare. First lift vs best lift. Bar drift down from 27 cm to 15 cm. Screen from the app."
+      },
+      {
+        "src": "assets/stills/PT1-5-600.webp",
+        "large": "assets/stills/PT1-5-900.webp",
+        "alt": "Lift four, 72 kg. 78 out of 100. Catching high. Received 20 cm above parallel. Screen from the app."
+      },
+      {
+        "src": "assets/stills/PT1-6-600.webp",
+        "large": "assets/stills/PT1-6-900.webp",
+        "alt": "Clean and jerk trend. Path score up 8. Bar speed down. Across my last 12 Clean & Jerk clips. Screen from the app."
+      },
+      {
+        "src": "assets/stills/PT1-7-600.webp",
+        "large": "assets/stills/PT1-7-900.webp",
+        "alt": "Build My Workout. My bar traces shaped my workout. Front Squat is in today's session for it. Screen from the app."
+      }
+    ]
+  },
   "BR1": {
     "plan": "Free",
     "stills": [
@@ -35,7 +75,7 @@
       {
         "src": "assets/stills/B1-2-600.webp",
         "large": "assets/stills/B1-2-900.webp",
-        "alt": "Step 2 · Plates. Plates worked out for you. 98 kg exact, shown per side. Screen from the app."
+        "alt": "Step 2 · Plates. Plates worked out for you. 82 kg exact, shown per side. Screen from the app."
       },
       {
         "src": "assets/stills/B1-3-600.webp",
@@ -155,22 +195,17 @@
       {
         "src": "assets/stills/F3-1-600.webp",
         "large": "assets/stills/F3-1-900.webp",
-        "alt": "Step 1 · The grade. One grade out of 100 for the lift. Pull under, bar path and rhythm. Screen from the app."
+        "alt": "Technique grade. A grade out of 100 for every lift. A letter and a ring, at a glance. Screen from the app."
       },
       {
         "src": "assets/stills/F3-2-600.webp",
         "large": "assets/stills/F3-2-900.webp",
-        "alt": "Step 2 · The rules. Checked against competition rules. Every rule listed with its number. Screen from the app."
+        "alt": "What it scores. Pull under, bar path and rhythm. Each part gets its own bar. Screen from the app."
       },
       {
         "src": "assets/stills/F3-3-600.webp",
         "large": "assets/stills/F3-3-900.webp",
-        "alt": "Step 3 · Not sure?. Can't see a rule? It says so. Graded on the bar alone. Screen from the app."
-      },
-      {
-        "src": "assets/stills/F3-4-600.webp",
-        "large": "assets/stills/F3-4-900.webp",
-        "alt": "Step 4 · The lights. No clear view? No guess. It says Can't judge, not a guess. Screen from the app."
+        "alt": "Honest grade. Can't see your body? It says so. Then it grades the bar alone. Screen from the app."
       }
     ]
   },
@@ -180,12 +215,12 @@
       {
         "src": "assets/stills/F9-1-600.webp",
         "large": "assets/stills/F9-1-900.webp",
-        "alt": "Share Video. Your lift, with the bar path burned in. Story or square, with a speed graph. Screen from the app."
+        "alt": "Share the lift. Your lift, with the bar path drawn on. Story or square, made on your phone. Screen from the app."
       },
       {
         "src": "assets/stills/F9-2-600.webp",
         "large": "assets/stills/F9-2-900.webp",
-        "alt": "Make it yours. Phase colors, your choice of stats. Weight, speed and path score on or off. Screen from the app."
+        "alt": "Make it yours. Show the numbers you want. Weight, bar speed and your grade. Screen from the app."
       }
     ]
   },
@@ -290,7 +325,7 @@
       {
         "src": "assets/stills/M1-2-600.webp",
         "large": "assets/stills/M1-2-900.webp",
-        "alt": "Search. Type a word. Find the section. Try export. Three guides come up. Screen from the app."
+        "alt": "Search. Type a word. Find the section. Try export. Two guides come up. Screen from the app."
       },
       {
         "src": "assets/stills/M1-3-600.webp",
@@ -350,7 +385,7 @@
       {
         "src": "assets/stills/C3-2-600.webp",
         "large": "assets/stills/C3-2-900.webp",
-        "alt": "Lab Notes. Every pick says why it is there. Seen in 4 recent lifts. Miss tags agree. Screen from the app."
+        "alt": "Lab Notes. Every pick says why it is there. Seen in 3 of your recent filmed lifts. Screen from the app."
       },
       {
         "src": "assets/stills/C3-3-600.webp",
@@ -370,7 +405,7 @@
       {
         "src": "assets/stills/F4-2-600.webp",
         "large": "assets/stills/F4-2-900.webp",
-        "alt": "Fix with. Drills to fix it, handed to you. Muscle, tall and scarecrow snatch. Screen from the app."
+        "alt": "Fix with. Drills to fix it, handed to you. Hang snatch, high pull, muscle snatch. Screen from the app."
       }
     ]
   },

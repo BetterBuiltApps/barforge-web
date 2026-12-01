@@ -1,9 +1,12 @@
 ---
 title: Film a lift and read your bar path
-description: Record or import a clip, mark the plate, and read the bar path Lifting Lab traces for you.
+description: Record or import a clip, mark the plate, and read the bar path Barforge Weightlifting traces for you.
 covers:
   - Docs/FEATURES.md#Tab 2, Bar Trace
   - LiftingLab/Features/BarPath/BarPathHomeView.swift
+  - LiftingLab/Features/BarPath/BarPathClipList.swift
+  - LiftingLab/Features/BarPath/BarPathArchivedView.swift
+  - LiftingLab/Domain/BarPath/ClipLibrary.swift
   - LiftingLab/Features/BarPath/AnalysisAllowanceGate.swift
   - LiftingLab/Features/BarPath/DelayedReplayView.swift
   - LiftingLab/Features/BarPath/Share/ShareClipView.swift
@@ -12,7 +15,9 @@ covers:
   - LiftingLab/Features/BarPath/PlateSeedView.swift
   - LiftingLab/Features/BarPath/CaptureResultView.swift
   - LiftingLab/Features/BarPath/BarPathPlayerView.swift
-  - LiftingLab/Features/BarPath/JudgingLightsCard.swift
+  - LiftingLab/Domain/BarPath/LiftJudging.swift
+  - LiftingLab/Domain/BarPath/BarPathScore.swift
+  - LiftingLab/Domain/BarPath/GradingStandard.swift
   - LiftingLab/Features/BarPath/ScoreRingCard.swift
   - LiftingLab/Features/BarPath/TechniqueFindingsCard.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
@@ -23,7 +28,8 @@ covers:
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CaptureResultScreen.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/DelayedReplayScreen.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/BarPathPlayerScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/JudgingLightsCard.kt
+  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/LiftJudging.kt
+  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/BarPathScore.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/TechniqueFindingsCard.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/ShareClipScreen.kt
   - LiftingLab/Features/BarPath/BarPathCompareView.swift
@@ -36,7 +42,12 @@ covers:
   - LiftingLab/Features/BarPath/PhotoLibrarySaver.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/PlateSeedScreen.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CameraCaptureScreen.kt
-verified_for: "1.5"
+  - LiftingLab/Features/BarPath/BarTraceProgressCard.swift
+  - LiftingLab/Features/BarPath/ConsistencyCard.swift
+  - LiftingLab/Domain/BarPath/ProgressComparison.swift
+  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/PlayerCards.kt
+  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ConsistencyCard.kt
+verified_for: "1.6"
 ---
 
 Bar Trace turns a video of your lift into a line showing where the bar travelled, plus a grade and the things worth fixing. You can film inside the app or bring in a clip you already have.
@@ -74,10 +85,10 @@ Standing too close is the most common problem: the plate looks oversized and the
 
 <!-- since 1.5 -->
 
-A clip you record in the app is also saved to your photo library, so the video survives a new phone or a reinstall. The first time, iPhone asks for permission to add to Photos. If you decline, or a save fails, the app tells you once: your recordings then live only inside Lifting Lab and are left out of iCloud backup, so a new phone will not bring them over. You can allow "Add Photos Only" in Settings. Clips you import already live in your library and are not copied again.
+A clip you record in the app is also saved to your photo library, so the video survives a new phone or a reinstall. The first time, iPhone asks for permission to add to Photos. If you decline, or a save fails, the app tells you once: your recordings then live only inside Barforge Weightlifting and are left out of iCloud backup, so a new phone will not bring them over. You can allow "Add Photos Only" in Settings. Clips you import already live in your library and are not copied again.
 
 :::note[Android]
-Recorded clips are copied to your gallery, in the Movies folder under Lifting Lab, on Android 10 and newer, with no permission prompt. If the phone refuses the copy or it fails, for example with no free space, Lifting Lab tells you once for each of those two cases that it holds the only copy of the clip, so a new phone or a reinstall will not bring it over. On Android 9 and older the clip stays in the app only, so keep your own copy if you want one.
+Recorded clips are copied to your gallery, in the Movies folder under Barforge Weightlifting, on Android 10 and newer, with no permission prompt. If the phone refuses the copy or it fails, for example with no free space, Barforge Weightlifting tells you once for each of those two cases that it holds the only copy of the clip, so a new phone or a reinstall will not bring it over. On Android 9 and older the clip stays in the app only, so keep your own copy if you want one.<!-- since 1.6 --> Moving to a new phone with Android's phone-to-phone transfer, on Android 12 and newer, brings the clips you filmed in Barforge Weightlifting across with the rest of your training. Google's cloud backup does not carry them.<!-- /since -->
 :::
 
 <!-- /since -->
@@ -102,15 +113,49 @@ If the trace fails, the app takes you back to the circle. Most failures are a ci
 
 ## Read the result
 
-The bar path is traced on your phone (on iPhone with Apple's built-in vision tools, on Android with its own on-device analysis). From the top of the result screen down you get:
+The bar path is traced on your phone<!-- since 1.5 -->, the same way on iPhone and Android<!-- /since -->. From the top of the result screen down you get:
+
+<!-- until 1.6 -->
 
 1. Your video with the traced path.
-2. Whether the lift would count, shown as three referee-style lights (for the snatch, clean, and their variations).
+2. Whether the lift would count, shown as three referee-style lights (for the snatch, the clean and jerk, and their variations). See [How the lights judge a clean and jerk](#how-the-lights-judge-a-clean-and-jerk).
 3. A technique grade, with a bar for each part of the lift.
 4. What to fix first, with drills that address it.<!-- since 1.5 --> To see which faults keep coming back across your lifts, open [Technique Doctor](/help/train/technique-doctor/).<!-- /since -->
 5. Speed, phase and position details. Tap a row or drag the graph to jump to that moment in the video.
 
-Once you have two or more lifts of the same type, numbers are compared with your own average.<!-- since 1.5 --> Speed and bar height depend on the weight, so those are only compared with your clips within about 10% of this weight (90 to 110 kg around a 100 kg lift), and a new Speed PR is judged the same way: a light clip never holds the record for a heavy attempt. Peak speed counts only the upward pull, never a bar you dropped.<!-- /since --> If something could not be read, the card says why.
+Once you have two or more lifts of the same type, numbers are compared with your own average.<!-- since 1.5 --> Speed and bar height depend on the weight, so those are only compared with your clips within about 10% of this weight (90 to 110 kg around a 100 kg lift), and a new Speed PR is judged the same way: a light clip never holds the record for a heavy attempt. Peak speed counts only the upward pull, never a bar you dropped. A number is only called "vs your average" once at least two of your other clips have that number, because one other clip is not an average. A clip that is missing a number, for example a peak speed that could not be read, does not count towards it.<!-- /since --> If something could not be read, the card says why.
+
+<!-- /until -->
+
+<!-- since 1.6 -->
+
+1. Your video with the traced path.
+2. A technique grade, with a bar for each part of the lift and the grading level it was marked at.
+3. What to fix first, with drills that address it. To see which faults keep coming back across your lifts, open [Technique Doctor](/help/train/technique-doctor/).
+4. A tip on where to put the phone, only when the clip itself showed a problem, such as the plate leaving the top of the frame.
+5. **Breakdown**: only the numbers that show whether you are getting better or tell you what to fix. A part with nothing to say is left out.
+
+There are no referee lights and no separate speed tiles any more. From one phone camera the lights rarely gave a verdict you could use, and a raw number with nothing to compare it against did not tell you what to do.
+
+### Are you getting better?
+
+At the top of Breakdown, the lift is compared with your last lifts of the same kind at a similar weight, within about 10% (90 to 110 kg around a 100 kg lift), up to the five most recent. You see turnover time (for snatches and cleans), peak speed and bar drift, each as this lift against the last one that has it, for example **0.30 s, was 0.38 s: faster**. Once there are three earlier lifts, a small trend line shows where the last few went. Mean pull speed and bar height are not compared, because neither is better simply for being higher or lower.
+
+When there is nothing to compare with, one line says why: the clip is not tagged with its lift and weight, the tracking was not good enough to trust, or this is your first lift at this weight. Film it again at a similar weight and the screen starts showing whether you are improving.
+
+Under it, **Lift Phases** shows the pull, the turnover (marked **On time** or **Slow**, with a cue when it is slow) and how far under the bar's highest point you caught it, and **Positions** lists only the positions that are off target. Tap a position to jump to that moment in the video.
+
+A speed PR still only counts against your clips at a similar weight, peak speed counts only the upward pull, and if something could not be read, the screen says why.
+
+### Rep consistency (Pro)
+
+Film three or more reps of one lift at one weight in a workout, each from its set, and the result scores how alike their bar paths were, from 0 to 100, with the average spread in centimetres. The score only appears when there is one: too few reps, rough tracking or a clip imported on its own shows nothing. Compare shows the same score for two clips from one workout at one weight.
+
+:::note[Android]
+Android shows the same comparison, phases, positions and consistency score.
+:::
+
+<!-- /since -->
 
 <!-- since 1.5 -->
 
@@ -120,7 +165,23 @@ The Setup note about your hips and knees only appears for lifts that start from 
 
 <!-- since 1.5 -->
 
-When the tracker lost the bar for much of a clip, its speeds and distances are not trusted. That clip is left out of your trend charts (the card says how many), it is not scored against your average, and it can never set a speed PR. Compare still shows both clips' numbers but not the differences between them, and the share screen starts with bar speed, path score and the velocity graph switched off. You can switch them on yourself.
+When the tracker lost the bar for much of a clip, its speeds and distances are not trusted. That clip is left out of your trend charts (the card says how many), it is not scored against your average, and it can never set a speed PR. Compare still shows both clips' numbers but not the differences between them.
+
+<!-- /since -->
+
+<!-- until next -->
+
+The share screen starts with bar speed, path score and the velocity graph switched off. You can switch them on yourself.
+
+<!-- /until -->
+
+<!-- since next -->
+
+The share screen starts with bar speed and the grade switched off, even if you left them on last time. You can switch them on yourself.
+
+<!-- /since -->
+
+<!-- since 1.5 -->
 
 ## Replay it a few seconds late
 
@@ -128,11 +189,96 @@ Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phon
 
 <!-- /since -->
 
+<!-- until 1.6 -->
+
+## How the lights judge a clean and jerk
+
+<!-- /until -->
+
+## Pick a grading level
+
+<!-- until 1.7 -->
+
+The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+
+<!-- /until -->
+
+<!-- since 1.7 -->
+
+The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+
+<!-- /since -->
+
+- **Learning** is the most forgiving. Every part of the grade allows a wider margin, and catch depth is coached but not graded, so a power catch while you are learning does not cost points.
+- **Standard** grades catch depth against the lift you tagged.
+- **Advanced** allows the narrowest margins.
+
+<!-- since 1.7 -->
+
+- **Masters** is for masters lifters: wider margins than Standard, and a catch a few centimeters above parallel costs no points (3 cm, a centimeter more from 50, 60 and 70, up to 6 cm).
+
+<!-- /since -->
+
+The same clip never scores lower at a gentler level, so moving from Advanced to Learning can only keep or raise the grade.
+
+The grades on the Bar Trace tab follow the level too: change it, go back to the list, and every clip is graded at the new level, not the one it was first graded at.
+
+<!-- since 1.7 -->
+
+### Grading that fits your body
+
+Some bodies can't reach a full squat catch yet, or shouldn't while something heals. The grade allows for it, and always says so.
+
+- **Mobility**: in **Settings** under Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
+- **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce (or a long-term one is flaring), and allows 4 cm once it is in Rebuild. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
+
+Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
+
+:::note[Android]
+The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room.
+:::
+
+<!-- /since -->
+
+
+<!-- since 1.7 -->
+
+## Masters grading and mobility
+
+Standard grading stays as it is. Two additions let the grade fit your body:
+
+- **Masters** is a grading level for masters lifters, with wider tolerances and a more forgiving catch depth. If you have never picked a level and your date of birth puts you in a masters age group, it is chosen for you. A level you pick yourself always wins.
+- **Mobility** is two settings in **Settings** under Film Room, next to the grading level: squat depth (Full, Limited or Very limited) and overhead (Full or Limited). If you set Very limited, catch depth is coached but not graded.
+
+Injuries you log in [Body](/help/more/body/) can widen the depth allowance too, depending on the area and its stage. The score card ends with an **Adjusted for** line that lists what was applied, so you can always see why a grade moved. The ideal depth is still parallel.
+
+<!-- /since -->
+
+<!-- since 1.7 -->
+
+## Sort, filter and archive your clips
+
+On the Bar Trace tab, **Sort** your clips by newest, oldest, best grade or heaviest, and filter by lift. To clear the list without losing anything, **Archive** a clip from its menu. Archived clips stay in your trends and history and keep their video, they just leave the list and the compare picker. Open **Archived** at the bottom of the list to bring one back. You can also archive every clip older than 90 days in one step, after a confirmation.
+
+<!-- /since -->
+
 ## Share, compare and manage
 
-- **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge.<!-- /since -->
-- **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Lifting Lab shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
+- **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since --><!-- since next --> The trace is drawn in phase colours whenever the app found the lift's phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled "Path grade" ("Strength grade" for a squat, bench or deadlift graded on bar speed), and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.<!-- /since -->
+- **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
 - **Re-analyze** and **Delete** are in the menu on the result screen.
+
+<!-- since 1.7 -->
+
+### Sort, filter and archive your clips
+
+- **Sort:** tap the order shown above your analyses (it reads **Newest** at first) and pick Newest, Oldest, Best grade or Heaviest. The app remembers your choice.
+- **Filter by lift:** once your list holds more than one lift, chips under the heading show one lift at a time, or **All**. Clips with no lift tagged have their own **Untagged** chip.
+- **Archive a clip:** press and hold it (long-press on Android) and choose **Archive**. It leaves the list and the Compare picker, but it still counts in your trends and lift history, and the video stays on your device and in iCloud.
+- **See archived clips:** an **Archived** row with the count appears under the list once something is archived. Press and hold a clip there and choose **Unarchive** to put it back.
+- **Tidy many at once:** choose **Select** from the same menu, tick the clips, then **Archive** or **Delete**. **Archive clips older than 90 days** in the same menu archives every older clip in one go, after asking first.
+
+<!-- /since -->
 
 :::note
 Free users can run three analyses a month. Pro removes the limit. A failed trace does not count against it<!-- since 1.5 -->, and re-analyzing a clip you already have is always free<!-- /since -->.

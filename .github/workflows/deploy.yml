@@ -62,13 +62,17 @@ jobs:
           cache-dependency-path: |
             site/package-lock.json
             help/package-lock.json
+      # Fails the deploy while legal/privacy-policy.md still carries the
+      # placeholder privacy email (tools/legal/build.py, PLACEHOLDER).
+      - name: Legal placeholder gate
+        run: RELEASE=1 python3 tools/legal/build.py --check
       - name: Install dependencies
         working-directory: site
         run: npm ci
       - name: Build
         working-directory: site
         run: npm run build
-      # The guides are served at liftinglab.app/help/ (astro base: /help), so
+      # The guides are served at barforgeweightlifting.com/help/ (astro base: /help), so
       # their build output is copied under the site's dist after the site build.
       - name: Install help dependencies
         working-directory: help
@@ -80,6 +84,11 @@ jobs:
         run: |
           mkdir -p site/dist/help
           cp -R help/dist/. site/dist/help/
+      # Holding mode (tools/holding.mjs): set the repository variable HOLDING to 1 and run this workflow to publish only
+      # /privacy/, /terms/ and a plain notice, with no marketing, guides, media or analytics. Unset it to restore the site.
+      - name: Holding mode
+        if: ${{ vars.HOLDING == '1' }}
+        run: node tools/holding.mjs
       # Fails the deploy if content for a release that has not been reached is anywhere in the output.
       - name: Release guard
         run: node tools/release-guard.mjs

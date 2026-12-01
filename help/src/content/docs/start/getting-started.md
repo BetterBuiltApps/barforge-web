@@ -1,5 +1,5 @@
 ---
-title: Get started with Lifting Lab
+title: Get started with Barforge Weightlifting
 description: A first look at the app's tabs and what to expect the first time you open it.
 covers:
   - Docs/FEATURES.md#Onboarding
@@ -11,9 +11,9 @@ covers:
 verified_for: "1.5"
 ---
 
-Lifting Lab is a training companion for Olympic weightlifting. It helps you plan a session, log every set, film a lift and trace the bar, and keep track of your records. This page covers the first launch and where things live.
+Barforge Weightlifting is a training companion for competitive weightlifting. It helps you plan a session, log every set, film a lift and trace the bar, and keep track of your records. This page covers the first launch and where things live.
 
-These guides cover Lifting Lab on iPhone and on Android. Where the two differ, a note says so.
+These guides cover Barforge Weightlifting on iPhone and on Android. Where the two differ, a note says so.
 
 <video controls playsinline preload="none" poster="/help/videos/v2/L4-poster.webp" width="300" aria-describedby="L4-desc">
   <source src="/help/videos/v2/L4.mp4" type="video/mp4">
@@ -50,7 +50,7 @@ Along the bottom of the screen you will find:
 - **Train.** Your home screen. It shows what is waiting for you today, your week, recent records, and shortcuts to programs, your PRs, your Log Book (a history of every session) and the exercise library. This is where you log sets.
 - **Bar Trace.** Film a lift and the app traces the path of the bar so you can see what went wrong and what to fix.
 - **Build** (the plus button in the middle). The one place to start something new. See below.
-- **Tools.** Offline calculators and helpers: warm-ups, training percentages, plate loading, a kg and lb converter, a one-rep-max estimator and strength ratios. Some meet-day tools are Pro.
+- **Tools.** Offline calculators and helpers: warm-ups, training percentages, plate loading, a kg and lb converter, a one-rep-max estimator and strength ratios.<!-- since 1.6 --> The exercise library and a hand care guide are there too.<!-- /since --> Some meet-day tools are Pro.
 - **Locker.** Your profile, your gyms and plates, your level and streak, and Settings.
 
 ## Starting something new with Build

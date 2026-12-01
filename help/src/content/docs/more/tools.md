@@ -7,12 +7,18 @@ covers:
   - LiftingLab/Features/Tools/BarbellLoaderView.swift
   - LiftingLab/Features/Tools/OneRMView.swift
   - LiftingLab/Features/Tools/ToolRoute.swift
+  - LiftingLab/Features/Train/ExerciseLibrary/ExerciseLibraryView.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/ToolsHubScreen.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/BarbellLoaderScreen.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/OneRMScreen.kt
   - LiftingLab/Features/Compete/MeetDayView.swift
   - LiftingLab/Features/Compete/MeetPlannerView.swift
-verified_for: "1.5"
+  - LiftingLab/Domain/Competition/MeetCountdown.swift
+  - LiftingLab/Domain/RecentWin.swift
+  - LiftingLab/Features/Tools/HandCareView.swift
+  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/HandCareScreen.kt
+  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/TrainingPercentScreen.kt
+verified_for: "1.6"
 ---
 
 The Tools tab holds quick calculators and planners. They work offline, and weights show in the unit you chose in Settings.
@@ -38,11 +44,20 @@ The Tools tab holds quick calculators and planners. They work offline, and weigh
 
 <!-- /since -->
 
+<!-- since 1.6 -->
+
+- **Exercise Library**: every lift in the app, with demos, cues and a search. It is also on the Train tab. It includes hamstring and posterior chain work such as Romanian, dumbbell, single-leg and snatch-grip RDLs, leg curls, Nordic curls and barbell hip thrusts. Leg curls need a leg curl machine, which you can add to your gym in Locker, under My Gyms.
+- **Hand Care**: keeping calluses low, looking after your hands while you train, what to do when the skin tears, and when to get it looked at. General care tips, not medical advice.
+
+<!-- /since -->
+
 **Calculate**
 
-- **Training %**: working weights at each percentage of a lift, with the plates to load.<!-- since 1.5 --> A lift you reset under Reset Your Numbers loads from that number, not its old record.<!-- /since -->
+- **Training %**: working weights at each percentage of a lift, with the plates to load.<!-- since 1.5 --> A lift you reset under Reset Your Numbers loads from that number, not its old record.<!-- /since --><!-- since 1.6 --> Its intensity zones guide has five bands that line up with the rest of the app, including the reps per set in the table above it.<!-- /since -->
 - **Barbell Loader**: shows which plates to put on the bar for a target weight.
-- **kg and lb**: converts between the two.
+- **kg ↔ lb**: converts between the two.
+
+The Sinclair, 1RM, plate, percentage and ratio calculators are also free on the web, without the app, at [barforgeweightlifting.com/calculators](/calculators/).
 
 **Diagnose**
 
@@ -51,11 +66,15 @@ The Tools tab holds quick calculators and planners. They work offline, and weigh
 
 **Compete**
 
-- **Meet Day** (Pro): a warm-up room and six-attempt board<!-- since 1.5 -->, with a clock for attempt timing and a check of your attempts against the platform rules. Type your official weigh-in on the setup screen, or change it on the meet screen once you have weighed in: the Sinclair score and the saved meet use that number, not the weight in your profile. The attempt count, the warm-up marker and the clock stay where you left them if you switch tabs or the app closes mid-meet. The warm-ups build to your first attempt as it stands on the board, so if you change your opener, the warm-ups and the hold weight change with it. The warm-up card only shows a **Hold** weight while the session is running long and you should repeat a lighter set to mark time, and it never asks for more than the heaviest warm-up you have taken. If you have not taken a warm-up yet, it says **Wait**<!-- /since -->.
+- **Meet Day** (Pro): a warm-up room and six-attempt board<!-- since 1.5 -->, with a clock for attempt timing and a check of your attempts against the platform rules. Type your official weigh-in on the setup screen, or change it on the meet screen once you have weighed in: the Sinclair score and the saved meet use that number, not the weight in your profile. The attempt count, the warm-up marker and the clock stay where you left them if you switch tabs or the app closes mid-meet.<!-- /since --><!-- since 1.6 --> So does the lift you switched to, on iPhone and on Android, including when you back out to the Tools tab and return.<!-- /since --><!-- since 1.5 --> The warm-ups build to your first attempt as it stands on the board, so if you change your opener, the warm-ups and the hold weight change with it. The warm-up card only shows a **Hold** weight while the session is running long and you should repeat a lighter set to mark time, and it never asks for more than the heaviest warm-up you have taken. If you have not taken a warm-up yet, it says **Wait**<!-- /since -->.
 
 <!-- since 1.5 -->
 
-- **Meet Planner** (Pro): counts down to your meets and works your training blocks backward from them. Opening it does not plan a meet: nothing is saved until you change the name, date, priority or target class. In the days before a meet, workouts you build drop their volume, use lighter loads in the last two days, and give only recovery work on meet day.
+- **Meet Planner** (Pro): counts down to your meets and works your training blocks backward from them. Opening it does not plan a meet: nothing is saved until you change the name, date, priority or target class. In the days before a meet, workouts you build drop their volume, use lighter loads in the last two days, and give only recovery work on meet day. The easing starts 14 days out: about 80% of the usual volume until a week out, then about 60% with no heavier loads than you have recently planned, then the lightest volume the builder allows at light loads for the last two days. Programs already include their own taper, so it applies to workouts the app builds for you. Once a meet's date has passed, the next meet you listed under **Later meets** takes over: workouts you build taper toward it and the widget counts down to it. The planner itself keeps the passed meet at the top until you clear it. Siri's countdown on iPhone moves on to the later meet too.
+
+:::note[Android]
+The Meet Planner on Android is **Pro** as well, and has the same **Taper** section, with the same 14 days and the same three steps.
+:::
 
 <!-- /since -->
 
@@ -88,7 +107,7 @@ Opening a tool from a workout or a logged set can fill in the weight for you.
 Estimates get less reliable as reps go up, so sets of five or fewer give the best guide.
 
 :::note
-An estimated PR is only a starting point. It stays your PR, and programs keep loading from it, until you log a heavier single. A lift you make at a meet that is heavier than anything you have actually lifted is still saved as a competition PR, even when the estimate is higher. To let your real lifts take over from an estimate, delete it from the lift's history in the PR Tracker.
+An estimated PR is only a starting point. It stays your PR, and programs keep loading from it, until you log a heavier single. A lift you make at a meet that is heavier than anything you have actually lifted is still saved as a competition PR, even when the estimate is higher. To let your real lifts take over from an estimate, delete it from the lift's history in the PR Tracker.<!-- since 1.5 --> Saving an estimate is not announced as a new PR: it never shows in the **NEW PR** banner or the **Recent PRs** strip on the Train tab.<!-- /since -->
 :::
 
 ## Strength Ratios in a nutshell

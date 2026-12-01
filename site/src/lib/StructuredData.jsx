@@ -1,6 +1,7 @@
 import React from 'react';
 import { SITE } from '../config';
 import { FAQ_ITEMS } from '../sections/FAQFooter';
+import { released } from './release';
 
 /* Renders four JSON-LD blocks. Plain <script> tags in the render tree
    rather than a head-manipulation effect, so they exist on first paint and
@@ -35,24 +36,30 @@ export function StructuredData() {
   const softwareApplication = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Lifting Lab',
-    '@id': 'https://liftinglab.app/#app',
+    name: 'Barforge Weightlifting',
+    '@id': 'https://barforgeweightlifting.com/#app',
     applicationCategory: 'HealthApplication',
-    applicationSubCategory: 'Weightlifting training',
+    applicationSubCategory: 'Competitive weightlifting: snatch and clean & jerk',
     // Android is live on Google Play (SITE.android.released).
     operatingSystem: SITE.android.released ? 'iOS, Android' : 'iOS',
-    image: 'https://liftinglab.app/assets/og.png',
-    publisher: { '@id': 'https://liftinglab.app/#org' },
+    image: 'https://barforgeweightlifting.com/assets/og.png',
+    publisher: { '@id': 'https://barforgeweightlifting.com/#org' },
     featureList: [
       '12-week and peaking training cycles',
       'Frame-by-frame bar-path video analysis',
       'Technique Doctor diagnosis of missed lifts',
       'Adaptive daily workouts',
       'Meet Day warm-up pacing and attempt board',
-      'Apple Health sync',
+      'Apple Health and Health Connect sync',
+      // 1.6 additions (release flag, RELEASING.md).
+      ...(released('1.6') ? [
+        'Meet Planner with training blocks worked back from your meet',
+        'Import training history from a spreadsheet, CSV, Hevy or Strong',
+        'Home Screen widgets, and Lock Screen widgets and Siri on iPhone',
+      ] : []),
     ],
-    description: 'Lifting Lab programs your cycle, analyzes your lifts frame by frame, tells you why it missed, and gets you through meet day. Built for one sport: the snatch and the clean & jerk.',
-    url: 'https://liftinglab.app/',
+    description: 'Snatch. Clean & Jerk. Measured. Film a lift and see where the bar went. Get the fix before your next set. Barforge Weightlifting programs your cycle and gets you through meet day. Built for competitive weightlifting: the snatch and the clean & jerk.',
+    url: 'https://barforgeweightlifting.com/',
     // Same reasoning as AppStoreButton (Chrome.jsx): don't tell Google there
     // are live purchasable offers for an app that isn't in the App Store
     // yet. Google can surface `offers` as a price rich result, which would
@@ -82,12 +89,15 @@ export function StructuredData() {
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': 'https://liftinglab.app/#org',
+    '@id': 'https://barforgeweightlifting.com/#org',
     name: 'Better Built Apps LLC',
-    alternateName: 'Lifting Lab',
-    url: 'https://liftinglab.app/',
-    logo: 'https://liftinglab.app/assets/mark.svg',
-    sameAs: [SITE.links.instagram, SITE.links.tiktok].filter(Boolean),
+    alternateName: 'Barforge Weightlifting',
+    url: 'https://barforgeweightlifting.com/',
+    logo: 'https://barforgeweightlifting.com/assets/mark.svg',
+    // Only our own, claimed profiles. Omitted while none are set in config.js.
+    ...([SITE.links.instagram, SITE.links.tiktok].filter(Boolean).length
+      ? { sameAs: [SITE.links.instagram, SITE.links.tiktok].filter(Boolean) }
+      : {}),
     address: {
       '@type': 'PostalAddress',
       streetAddress: '7901 4th St N STE 300',
@@ -101,10 +111,10 @@ export function StructuredData() {
   const website = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': 'https://liftinglab.app/#website',
-    name: 'Lifting Lab',
-    url: 'https://liftinglab.app/',
-    publisher: { '@id': 'https://liftinglab.app/#org' },
+    '@id': 'https://barforgeweightlifting.com/#website',
+    name: 'Barforge Weightlifting',
+    url: 'https://barforgeweightlifting.com/',
+    publisher: { '@id': 'https://barforgeweightlifting.com/#org' },
     inLanguage: 'en',
   };
 

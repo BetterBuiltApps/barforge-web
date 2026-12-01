@@ -3451,7 +3451,7 @@ Object.assign(window, {
 
 // ui_kits/marketing_site/Comparison.jsx
 try { (() => {
-const COMPARISON_ROWS = [['Hardware required', 'No', 'No', 'Yes $249+'], ['Built for competitive weightlifting', 'Yes', '\u2013', '\u2013'], ['Adapts today\u2019s session to how you feel', 'Yes', '\u2013', '\u2013'], ['Periodized programs', 'Yes', '\u2013', '\u2013'], ['Lift phase breakdown', 'Yes', '\u2013', '\u2013'], ['Illustrated exercise library', 'Yes', '\u2013', '\u2013'], ['Miss diagnosis + corrective drills', 'Yes', '\u2013', '\u2013'], ['Meet day planning', 'Yes', '\u2013', '\u2013'], ['Sinclair, Robi, IWF classes', 'Yes', '\u2013', '\u2013'], ['Plate loading for your gym', 'Yes', '\u2013', '\u2013'], ['Bar path video', 'Yes', 'Yes', 'Yes'], ['Bar velocity', 'Camera', 'Camera', 'Sensor'], ['Imports hardware VBT data', 'Yes', '\u2013', '\u2013'], ['Unlimited free training history', 'Yes', '\u2013', 'Yes'], ['Training log book & reflections', 'Yes', '\u2013', '\u2013'], ['Team roster & leaderboards', '\u2013', 'Yes', 'Yes'], ['Android', '\u2013', 'Yes', 'Yes']];
+const COMPARISON_ROWS = [['Hardware required', 'No', 'No', 'Yes $249+'], ['Built for competitive weightlifting', 'Yes', '\u2013', '\u2013'], ['Adapts today\u2019s session to how you feel', 'Yes', '\u2013', '\u2013'], ['Periodized programs', 'Yes', '\u2013', '\u2013'], ['Lift phase breakdown', 'Yes', '\u2013', '\u2013'], ['Illustrated exercise library', 'Yes', '\u2013', '\u2013'], ['Miss diagnosis + corrective drills', 'Yes', '\u2013', '\u2013'], ['Meet day planning', 'Yes', '\u2013', '\u2013'], ['Sinclair, Robi, IWF classes', 'Yes', '\u2013', '\u2013'], ['Plate loading for your gym', 'Yes', '\u2013', '\u2013'], ['Bar path video', 'Yes', 'Yes', 'Yes'], ['Bar velocity', 'Camera', 'Camera', 'Sensor'], ['Imports hardware VBT data', 'Yes', '\u2013', '\u2013'], ['Unlimited free training history', 'Yes', '\u2013', 'Yes'], ['Training log book & reflections', 'Yes', '\u2013', '\u2013'], ['Team roster & leaderboards', '\u2013', 'Yes', 'Yes'], ['Android', 'Yes', 'Yes', 'Yes']];
 function Comparison() {
   return /*#__PURE__*/React.createElement("section", {
     id: "compare",
@@ -3778,7 +3778,7 @@ function FAQItem({
   }, a));
 }
 function FAQ() {
-  const items = [['Is it really free?', 'Yes. Training log, the adaptive daily builder, all five programs, the PR tracker, the illustrated exercise library, every calculator, and three bar-path analyses a month never expire and never lock.'], ['Do I have to follow a fixed program?', 'No. Tell OWL how you feel, what\u2019s sore, and how much time you have, and it builds the session \u2014 or run one of the five periodized programs if you want a full cycle. Either way, nothing is locked: reorder, swap, or adjust anything before or during the workout.'], ['Do I need any hardware?', 'No. Bar Trace reads speed, path and phase timing from a phone video \u2014 no sensor, no clip-on unit, no pairing.'], ['How accurate is the video analysis?', 'It depends on the clip: side-on, whole bar in frame, steady phone. When tracking is weak, OWL says so and shows the evidence, rather than giving you a number it can\u2019t back up.'], ['Does my data leave my phone?', 'No. Analysis runs on-device. Nothing is uploaded, and there\u2019s no account required to use it.'], ['Kilos only?', 'Yes \u2014 kg is the only unit, matching IWF competition and the way the sport is actually coached.'], ['Android?', 'Not yet. OWL is iOS-only today.'], ['Do I have to fill any of this in?', 'No. Every field is optional, nothing is scored, and skipping it costs you nothing. OWL suggests a reflection every few weeks and that suggestion is dismissible.']];
+  const items = [['Is it really free?', 'Yes. Training log, the adaptive daily builder, all five programs, the PR tracker, the illustrated exercise library, every calculator, and three bar-path analyses a month never expire and never lock.'], ['Do I have to follow a fixed program?', 'No. Tell OWL how you feel, what\u2019s sore, and how much time you have, and it builds the session \u2014 or run one of the five periodized programs if you want a full cycle. Either way, nothing is locked: reorder, swap, or adjust anything before or during the workout.'], ['Do I need any hardware?', 'No. Bar Trace reads speed, path and phase timing from a phone video \u2014 no sensor, no clip-on unit, no pairing.'], ['How accurate is the video analysis?', 'It depends on the clip: side-on, whole bar in frame, steady phone. When tracking is weak, OWL says so and shows the evidence, rather than giving you a number it can\u2019t back up.'], ['Does my data leave my phone?', 'No. Analysis runs on-device. Nothing is uploaded, and there\u2019s no account required to use it.'], ['Kilos only?', 'Yes \u2014 kg is the only unit, matching IWF competition and the way the sport is actually coached.'], ['Android?', 'Yes. Barforge Weightlifting is on the App Store for iPhone and on Google Play for Android.'], ['Do I have to fill any of this in?', 'No. Every field is optional, nothing is scored, and skipping it costs you nothing. OWL suggests a reflection every few weeks and that suggestion is dismissible.']];
   return /*#__PURE__*/React.createElement("section", {
     id: "faq",
     style: {
@@ -3844,7 +3844,7 @@ function SiteFooter() {
       font: 'var(--type-caption)',
       color: 'var(--text-tertiary)'
     }
-  }, "Built for competitive weightlifting. Sinclair coefficients are the official 2021\u20132024 IWF values. World-record data should be verified against iwf.sport. Lifting Lab is not affiliated with, endorsed by, or connected to the IWF, USA Weightlifting, or any equipment manufacturer.")));
+  }, "Built for competitive weightlifting. Sinclair coefficients are the official 2021\u20132024 IWF values. World-record data should be verified against iwf.sport. Barforge Weightlifting is not affiliated with, endorsed by, or connected to the IWF, USA Weightlifting, or any equipment manufacturer.")));
 }
 Object.assign(window, {
   FAQItem,
@@ -4255,7 +4255,7 @@ function Pricing() {
     price: free.price,
     note: 'Unlimited training log and history, forever.',
     highlight: false,
-    items: ['Adaptive daily workout builder \u2014 feel, soreness, equipment, time', 'All 5 periodized programs', 'PR tracker', 'Illustrated exercise library (71 movements)', 'Log book \u2014 per-session notes, periodic reflections, and trends', 'Every calculator \u2014 plate loader, 1RM, % table, Prilepin, Sinclair, Robi, ratios, world records', 'Warm-up generator', 'Learn the Lifts', '3 bar-path analyses per month', 'HealthKit + Strava', 'CSV export']
+    items: ['Adaptive daily workout builder \u2014 feel, soreness, equipment, time', 'All 5 periodized programs', 'PR tracker', 'Illustrated exercise library (84 movements)', 'Log book \u2014 per-session notes, periodic reflections, and trends', 'Every calculator \u2014 plate loader, 1RM, % table, Prilepin, Sinclair, Robi, ratios, world records', 'Warm-up generator', 'Learn the Lifts', '3 bar-path analyses per month', 'HealthKit + Strava', 'CSV export']
   }, {
     t: pro.name,
     price: pro.monthly,

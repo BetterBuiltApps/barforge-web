@@ -1,0 +1,518 @@
+// Writes the free calculator pages: site/calculators/index.html (the hub) and
+// site/calculators/<slug>/index.html, one per calculator.
+//
+// Why generated static HTML, not React routes: these pages exist to be found by
+// search engines and quoted by AI answer engines, and most of those crawlers do
+// not run JavaScript. So every page is complete HTML: the answer-first
+// paragraph, a worked example already calculated (by the same render function
+// the browser uses), the formula, a reference table, the FAQ and the JSON-LD.
+// main.js only makes the calculator live on top of that.
+//
+// Run by `npm run build` before Vite, so the pages always match this file and
+// math.js; the output is committed too, so `npm run dev` serves them and a
+// reviewer can read them. `node scripts/calculators/build.mjs --check` fails if
+// the committed pages are stale.
+//
+// Writing rules (CLAUDE.md, PRODUCT.md): no em or en dashes, nothing the app
+// does not ship, no Olympic or IWF marks beyond descriptive text, ranges called
+// rough guides, training numbers called estimates.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SITE } from '../../src/config.js';
+import { results, barOptions, esc } from '../../src/calculators/render.js';
+import { SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber } from '../../src/calculators/math.js';
+import { APP_RELEASE, released } from '../../../tools/release.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const siteDir = resolve(here, '../..');
+const ORIGIN = 'https://barforgeweightlifting.com';
+const UPDATED = '2026-12-01';
+const UPDATED_TEXT = 'December 2026';
+
+// The app stills the pages show, with their alt text, from the data file for the
+// release being built (the same choice vite.config.js makes for the homepage).
+const stillsFile = readdirSync(resolve(siteDir, 'src/data'))
+  .map((f) => f.match(/^stills\.(\d+(?:\.\d+)*)\.json$/))
+  .filter((m) => m && released(m[1]))
+  .sort((a, b) => a[1].localeCompare(b[1], undefined, { numeric: true }))
+  .pop();
+if (!stillsFile) throw new Error(`no stills data for APP_RELEASE ${APP_RELEASE}`);
+const STILLS = JSON.parse(readFileSync(resolve(siteDir, 'src/data', stillsFile[0]), 'utf8'));
+function still(id) {
+  const s = STILLS[id]?.stills?.[0];
+  if (!s) throw new Error(`still ${id} is not in ${stillsFile[0]}`);
+  return s;
+}
+
+const TRAINING_NOTE = 'These numbers are estimates for general information, not coaching or medical advice. Train within your ability, and stop if something hurts.';
+
+// Field helpers for the forms. Every input has a visible label and a 56px
+// target (chalky hands, PRODUCT.md).
+const numberField = (name, label, value, opts = {}) =>
+  `<label class="calc-field${opts.wide ? ' is-wide' : ''}"><span>${label}</span><input type="number" name="${name}" inputmode="decimal" min="0" step="${opts.step ?? 'any'}" value="${value}"${opts.placeholder ? ` placeholder="${opts.placeholder}"` : ''}></label>`;
+const unitField = (value = 'kg') =>
+  `<label class="calc-field is-unit"><span>Unit</span><select name="unit"><option value="kg"${value === 'kg' ? ' selected' : ''}>kg</option><option value="lb"${value === 'lb' ? ' selected' : ''}>lb</option></select></label>`;
+const segmented = (name, legend, options, value) =>
+  `<fieldset class="calc-seg"><legend>${legend}</legend>${options.map(([v, l]) =>
+    `<label><input type="radio" name="${name}" value="${v}"${v === value ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>`;
+const barField = (unit, value) =>
+  `<label class="calc-field is-wide"><span>Bar</span><select name="bar">${barOptions(unit, value)}</select></label>`;
+
+// The calculators, in the order the hub lists them.
+const CALCULATORS = [
+  {
+    slug: 'sinclair',
+    calc: 'sinclair',
+    name: 'Sinclair calculator',
+    group: 'Competition',
+    line: 'Score your total for your bodyweight',
+    title: 'Sinclair calculator: weightlifting Sinclair score and coefficient',
+    description: 'Free Sinclair calculator for weightlifting. Enter bodyweight and total to get your Sinclair score and coefficient, men or women, kg or lb. Uses the IWF 2021-2024 coefficients.',
+    lead: 'A Sinclair total adjusts a weightlifting total for bodyweight, so lifters of different sizes can be compared on one scale. Enter your bodyweight and your total (best snatch plus best clean and jerk) to get your Sinclair score.',
+    meta: `Uses the ${SINCLAIR.cycle} coefficients, the latest set confirmed. Same math as the Barforge app.`,
+    example: { sex: 'men', unit: 'kg', bodyweight: '81', total: '300' },
+    form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${numberField('total', 'Total', e.total)}${unitField(e.unit)}</div>`,
+    still: 'I8',
+    appLine: 'The Sinclair tool in Barforge fills in your bodyweight and your best total from your own log, so the score stays current as your PRs go up.',
+    how: `<p>Lighter lifters get a bigger multiplier. The coefficient tells you how much to multiply your total by to compare it with a lifter at the reference bodyweight, b.</p>
+<ol>
+<li>If your bodyweight is below b, the coefficient is 10 to the power of A × (log10(bodyweight ÷ b))².</li>
+<li>If your bodyweight is b or more, the coefficient is 1.</li>
+<li>Sinclair total = your total × the coefficient.</li>
+</ol>
+<dl class="calc-consts">
+<div><dt>Men</dt><dd>A = ${SINCLAIR.men.a}, b = ${SINCLAIR.men.b} kg</dd></div>
+<div><dt>Women</dt><dd>A = ${SINCLAIR.women.a}, b = ${SINCLAIR.women.b} kg</dd></div>
+</dl>
+<p><strong>Worked example.</strong> An 81 kg man with a 300 kg total: log10(81 ÷ 193.609) is -0.3784. Squared, that is 0.1432, and times A it is 0.1035. Ten to that power is a coefficient of 1.2691, so his Sinclair total is 300 × 1.2691 = 380.7.</p>`,
+    table: () => {
+      const rows = [];
+      for (let w = 45; w <= 125; w += 5) rows.push(`<tr><th scope="row">${w} kg</th><td>${sinclairCoefficient('men', w).toFixed(4)}</td><td>${sinclairCoefficient('women', w).toFixed(4)}</td></tr>`);
+      return { heading: 'Sinclair coefficient table', intro: 'The coefficient at common bodyweights. Multiply your total by the number in your column.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Bodyweight</th><th scope="col">Men</th><th scope="col">Women</th></tr></thead><tbody>${rows.join('')}</tbody></table>` };
+    },
+    faq: [
+      ['What is a good Sinclair score?', 'It depends on your level and how long you have trained. The most useful comparison is your own Sinclair over time: it rises when your total grows faster than your bodyweight.'],
+      ['Why does my Sinclair go down when I gain weight?', 'A heavier bodyweight gets a smaller coefficient. If your total does not rise enough to make up for it, your Sinclair total drops.'],
+      ['Is Sinclair the same as Robi points?', 'No. Sinclair scales your total to a reference bodyweight. Robi points compare your total with the world record in your bodyweight category. Barforge calculates both.'],
+      ['Which Sinclair coefficients does this calculator use?', `The ${SINCLAIR.cycle} coefficients, the latest set we have confirmed. When a newer set is confirmed, this page and the app change together.`],
+      ['Can I use pounds?', 'Yes. Pick lb and enter your numbers in pounds. The Sinclair total is always given in kilograms, because the coefficients are defined in kilograms.'],
+    ],
+  },
+  {
+    slug: 'one-rep-max',
+    calc: 'oneRepMax',
+    name: '1RM calculator',
+    group: 'Training',
+    line: 'Estimate your max from a lighter set',
+    title: '1RM calculator: estimate your one-rep max from reps',
+    description: 'Free one-rep max calculator. Enter a weight and reps to estimate your 1RM with the Epley formula, compare Brzycki, Lombardi and O\'Connor, and get training percentages. kg or lb.',
+    lead: 'A 1RM calculator estimates the most you could lift for one rep from a heavier set of several reps. Enter the weight and the reps you did, and it gives your estimated one-rep max and the training percentages from it.',
+    meta: 'Uses the Epley formula, the default in the Barforge app, with three others for comparison. Most accurate from sets of 2 to 6 reps.',
+    example: { unit: 'kg', weight: '100', reps: '5' },
+    form: (e) => `<div class="calc-fields">${numberField('weight', 'Weight lifted', e.weight)}<label class="calc-field"><span>Reps</span><select name="reps">${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}"${String(i + 1) === e.reps ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label>${unitField(e.unit)}</div>`,
+    still: 'G1',
+    appLine: 'Barforge estimates your max from any set you log, saves it as a PR if you want, and loads every program percentage off it.',
+    how: `<p>Each formula turns a set of several reps into an estimated single. They agree closely at low reps and drift apart as reps go up, which is why a set of 2 to 6 reps gives the most useful estimate.</p>
+<ul>
+<li><strong>Epley:</strong> weight × (1 + reps ÷ 30)</li>
+<li><strong>Brzycki:</strong> weight × 36 ÷ (37 - reps)</li>
+<li><strong>Lombardi:</strong> weight × reps to the power of 0.10</li>
+<li><strong>O'Connor:</strong> weight × (1 + 0.025 × reps)</li>
+</ul>
+<p>A single is already a one-rep max, so at 1 rep every formula gives the weight itself.</p>
+<p><strong>Worked example.</strong> 100 kg for 5 reps with Epley: 100 × (1 + 5 ÷ 30) = 116.7, so about 117 kg.</p>`,
+    table: () => {
+      const reps = [2, 3, 4, 5, 6, 8, 10];
+      const rows = reps.map((r) => `<tr><th scope="row">${r} reps</th><td>${(100 / (1 + r / 30)).toFixed(0)}%</td></tr>`).join('');
+      return { heading: 'Reps and percentage of max', intro: 'Roughly what share of your one-rep max you can lift for a given number of reps, by the Epley formula. Read it the other way to pick a weight for a set.',
+        html: `<table class="calc-table"><thead><tr><th scope="col">Reps</th><th scope="col">Percent of 1RM</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How accurate is a 1RM calculator?', 'It is an estimate. It is closest for sets of 2 to 6 reps taken close to failure, and less reliable for high-rep sets. For the snatch and the clean and jerk, technique limits a heavy single more than a formula can know, so treat the number as a guide.'],
+      ['Which 1RM formula is best?', 'No formula is right for everyone. Epley is the most widely used and is the one the Barforge app uses by default. The table shows all four so you can see how much they differ for your set.'],
+      ['Should I use this for the snatch and clean and jerk?', 'It works best for strength lifts like squats and pulls. For the classic lifts, a recent heavy single in training is a better max to work from.'],
+      ['How do I use my estimated max?', 'Use it to set training weights. The percentages under the result, or the percentage chart calculator, turn it into the weights for each set.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'barbell-plates',
+    calc: 'plates',
+    name: 'Barbell plate calculator',
+    group: 'Lift balance and loading',
+    line: 'Which plates go on each side',
+    title: 'Barbell plate calculator: what plates to load, kg or lb',
+    description: 'Free barbell plate calculator. Enter a target weight and bar to see exactly which plates go on each side, with competition kg plates or lb gym plates.',
+    lead: 'A barbell plate calculator tells you which plates to put on each side of the bar to reach a target weight. Enter the weight and your bar, and it lists the plates for one side, largest first.',
+    meta: 'Uses a weightlifting competition set in kg (25 down to 0.5 kg change plates) or a standard lb set. Never loads more than the target.',
+    example: { unit: 'kg', target: '100', bar: '20' },
+    form: (e) => `<div class="calc-fields">${numberField('target', 'Target weight', e.target)}${unitField(e.unit)}${barField(e.unit, e.bar)}</div>`,
+    still: 'I4',
+    appLine: 'The Barbell Loader in Barforge uses the plates your own gym has, and every working set in your session shows its plates beside it.',
+    how: `<p>Take the bar off the target, halve what is left, and fill that side with the biggest plates that fit, then the next size down. The calculator checks every combination, so a big plate never blocks an exact fit from smaller ones.</p>
+<p><strong>Worked example.</strong> 100 kg on a 20 kg bar leaves 80 kg, which is 40 kg a side: one 25 and one 15.</p>
+<p>If a target cannot be built exactly from the plates, the calculator loads the closest weight below it and says so.</p>`,
+    table: () => {
+      const rows = [60, 70, 80, 90, 100, 110, 120, 130, 140, 150].map((t) => {
+        const html = results.plates({ unit: 'kg', target: String(t), bar: '20' });
+        const side = html.match(/Each side<\/span><span[^>]*>([^<]*)</)?.[1] ?? '';
+        return `<tr><th scope="row">${t} kg</th><td>${side}</td></tr>`;
+      }).join('');
+      return { heading: 'Plate loading chart, 20 kg bar', intro: `Plates for each side on a 20 kg bar with competition plates (${PLATES.kg.join(', ')} kg).`,
+        html: `<table class="calc-table"><thead><tr><th scope="col">Total</th><th scope="col">Each side</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How much does a barbell weigh?', 'A men\'s weightlifting bar weighs 20 kg and a women\'s bar 15 kg. Many gyms in the US use a 45 lb bar. Pick yours in the calculator.'],
+      ['What plates are in a weightlifting set?', 'Bumper plates of 25, 20, 15 and 10 kg, a 5 kg plate, and change plates of 2.5, 2, 1.5, 1 and 0.5 kg. Each size has its own colour, so the loading is easy to check from the side.'],
+      ['Why does it load less than I asked for?', 'Some targets cannot be built from the plates. With 0.5 kg as the smallest change plate, a bar moves in steps of 1 kg, so the calculator gives the closest weight below your target.'],
+      ['Do the collars count?', 'Competition collars weigh 2.5 kg each. This calculator leaves them out, as most training does. If you use competition collars, take 5 kg off the target before you enter it.'],
+    ],
+  },
+  {
+    slug: 'percentage-chart',
+    calc: 'percentage',
+    name: 'Weightlifting percentage chart',
+    group: 'Training',
+    line: 'Working weights from 50 to 105 percent',
+    title: 'Weightlifting percentage chart: training weights from your max',
+    description: 'Free weightlifting percentage chart. Enter your max to get working weights from 50% to 105%, rounded to loadable weights, with the plates for each side.',
+    lead: 'A weightlifting percentage chart turns your one-rep max into the working weights a program asks for, from 50% to 105%. Enter your max and it lists each weight, rounded to what the plates can load, with the plates for each side.',
+    meta: 'Weights round down to what a competition plate set can load, so the bar never goes over the percentage.',
+    example: { unit: 'kg', max: '100', bar: '20' },
+    form: (e) => `<div class="calc-fields">${numberField('max', 'Your max (1RM)', e.max)}${unitField(e.unit)}${barField(e.unit, e.bar)}</div>`,
+    still: 'I4',
+    appLine: 'Barforge works out every set from your own maxes as you train, with the plates to load, so there is nothing to calculate between sets.',
+    how: `<p>Each working weight is your max × the percentage. Programs write sets as a percentage so the same plan fits lifters of any strength, and so the weights move up when your max does.</p>
+<p>The chart rounds each weight down to the nearest one your plates can build, so a set at 80% never ends up heavier than 80%.</p>
+<p><strong>Worked example.</strong> With a 100 kg snatch, 80% is 80 kg: a 20 kg bar with 25 + 5 on each side.</p>`,
+    table: () => {
+      const rows = CHART_PERCENTAGES.map((p) => `<tr><th scope="row">${p}%</th><td>${p >= 90 ? 'Heavy singles and doubles' : p >= 80 ? 'Strength work, 2 to 3 reps' : p >= 70 ? 'Technique under load, 3 to 4 reps' : 'Warm-ups and technique, 3 to 5 reps'}</td></tr>`).join('');
+      return { heading: 'What the percentages are used for', intro: 'A rough guide to how weightlifting programs use each range. Your program\'s own numbers come first.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Percent</th><th scope="col">Typical use</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['Which max should I use?', 'Use a max you have lifted recently and well. An old or ground-out max makes every percentage too heavy. If you only have a set of several reps, estimate your max with the 1RM calculator first.'],
+      ['Why does the chart go above 100%?', 'Some programs ask for an attempt just above your best, usually 102% to 105%, when a new max is due. Take those only when the lighter sets have moved well.'],
+      ['Why is the weight a little under the exact percentage?', 'Plates come in fixed sizes, so the chart loads the closest weight it can build without going over.'],
+      ['Can I use it for squats and pulls?', 'Yes. Enter the max for that lift. Pulls are often programmed off your snatch or clean and jerk max rather than their own.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'snatch-to-clean-and-jerk-ratio',
+    calc: 'snatchCj',
+    name: 'Snatch to clean and jerk ratio',
+    group: 'Lift balance and loading',
+    line: 'Is your snatch holding back your total?',
+    title: 'Snatch to clean and jerk ratio calculator',
+    description: 'Free snatch to clean and jerk ratio calculator. See your snatch as a percentage of your clean and jerk, whether it sits in the usual 78% to 83% range, and which lift to work on.',
+    lead: 'Most weightlifters snatch about 78% to 83% of their clean and jerk. Enter both lifts to see your snatch to clean and jerk ratio, whether it sits in that range, and which lift is holding back your total.',
+    meta: 'The usual range is a rough guide drawn from public community benchmarks, the same range the Barforge app uses.',
+    example: { snatch: '100', cj: '125' },
+    form: (e) => `<div class="calc-fields">${numberField('snatch', 'Best snatch', e.snatch)}${numberField('cj', 'Best clean and jerk', e.cj)}</div><p class="calc-hint">Any unit, as long as both lifts use the same one.</p>`,
+    still: 'F3',
+    appLine: 'Barforge watches this ratio from your own PRs and, when one lift falls behind, steers your sessions toward the work that closes the gap.',
+    how: `<p>Divide your snatch by your clean and jerk and multiply by 100 to get your snatch as a percentage of your clean and jerk. Coaches also write it the other way round, as clean and jerk ÷ snatch.</p>
+<p>The usual range is a snatch of about 78% to 83% of the clean and jerk, which is a clean and jerk of 1.20 to 1.28 times the snatch.</p>
+<ul>
+<li><strong>Above the range:</strong> the snatch is strong for your clean and jerk. Clean and jerk strength and confidence are the next gains.</li>
+<li><strong>Below the range:</strong> the clean and jerk is strong for your snatch. Snatch technique and positions are the next gains.</li>
+</ul>
+<p><strong>Worked example.</strong> A 100 kg snatch and a 125 kg clean and jerk: 100 ÷ 125 = 80%, right in the usual range.</p>`,
+    table: () => {
+      const rows = [100, 120, 140, 160, 180, 200].map((cj) => `<tr><th scope="row">${cj}</th><td>${Math.ceil(cj / 1.28)} to ${Math.floor(cj / 1.2)}</td></tr>`).join('');
+      return { heading: 'Snatch to match your clean and jerk', intro: 'The snatch that sits in the usual range for a given clean and jerk. Works in kg or lb.',
+        html: `<table class="calc-table"><thead><tr><th scope="col">Clean and jerk</th><th scope="col">Snatch in the usual range</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What is a good snatch to clean and jerk ratio?', 'A snatch of about 78% to 83% of your clean and jerk is the usual range. Outside it is common and not a fault in itself; it points to the lift with the most room to grow.'],
+      ['Is my snatch too low?', 'If your snatch is under about 78% of your clean and jerk, your snatch is likely limited by technique and positions rather than strength, since your clean and jerk shows the strength is there.'],
+      ['Does the ratio change with level?', 'It varies between lifters and through a career. Beginners often swing outside the range as one lift clicks before the other. Use it as a guide, not a target to hit exactly.'],
+      ['What other ratios matter in weightlifting?', 'Squats against the classic lifts, power variations against the full lifts, and more. The strength ratios calculator checks ten of them at once.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'strength-ratios',
+    calc: 'ratios',
+    name: 'Weightlifting strength ratios',
+    group: 'Lift balance and loading',
+    line: 'Squats and pulls against your classic lifts',
+    title: 'Weightlifting strength ratios calculator: find your weak lift',
+    description: 'Free weightlifting strength ratio calculator. Compare your snatch, clean and jerk, squats and power lifts against usual ranges to see which lift is holding you back.',
+    lead: 'Weightlifting strength ratios compare lifts that go together, such as your front squat and your clean, to show which one is holding the other back. Enter the lifts you know, and each pair is checked against its usual range.',
+    meta: 'Ten ratios, the same ones and the same ranges the Barforge app watches. The ranges are rough guides drawn from public community benchmarks. Leave a lift empty to skip it.',
+    example: { snatch: '100', cj: '125', clean: '128', frontSquat: '145', backSquat: '165', powerSnatch: '84', powerClean: '106', snatchBalance: '', overheadSquat: '' },
+    form: (e) => `<div class="calc-fields is-grid">${['snatch', 'cj', 'clean', 'frontSquat', 'backSquat', 'powerSnatch', 'powerClean', 'snatchBalance', 'overheadSquat']
+      .map((k) => numberField(k, LIFT_NAMES[k], e[k], { placeholder: 'Optional' })).join('')}</div><p class="calc-hint">Any unit, as long as every lift uses the same one.</p>`,
+    still: 'D9',
+    appLine: 'Barforge reads these ratios from your own PRs, shows them in your cycle report, and builds sessions that work on the lift that is behind.',
+    how: `<p>Each ratio is one lift divided by the other. Squats and pulls build the strength; the snatch and the clean and jerk turn it into a lift. When a ratio sits outside its usual range, it points to whether strength or technique is the limiter.</p>
+<p>Inside the range the two lifts are in balance. Just outside it is a lean worth watching. Further out is the clearest sign of where your next gains are.</p>
+<p><strong>Worked example.</strong> A 145 kg front squat and a 128 kg clean: 145 ÷ 128 = 1.13, at the bottom of the usual 1.13 to 1.21 range, so more front squat strength would support the clean.</p>`,
+    table: () => {
+      const rows = RATIOS.map((r) => `<tr><th scope="row">${esc(r.name)}</th><td>${r.min.toFixed(2)} to ${r.max.toFixed(2)}</td></tr>`).join('');
+      return { heading: 'Usual ranges', intro: 'Each ratio is the first lift divided by the second. Rough guides, not standards.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Ratio</th><th scope="col">Usual range</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What is the most important ratio in weightlifting?', 'The snatch to clean and jerk ratio, because both lifts make your total. After that, front squat to clean shows whether your legs or your technique limit your clean.'],
+      ['How much should I front squat compared with my clean?', 'A front squat of about 1.13 to 1.21 times your clean is the usual range. Much lower suggests leg strength is the limiter; much higher suggests technique and turnover are.'],
+      ['How much should I back squat compared with my snatch?', 'A snatch of about 65% to 71% of your back squat is the usual range.'],
+      ['My ratios are outside the range. Is something wrong?', 'Not necessarily. Body proportions, training age and how recent your maxes are all move ratios. Use them to choose what to train next, not as a verdict.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+];
+
+const getLink = (slug) => `/get/?src=calc-${slug}`;
+
+// ---------- page parts ----------
+
+function head({ title, description, path, jsonLd, depth }) {
+  const css = `${'../'.repeat(depth)}src/calculators/calculators.css`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- Generated by site/scripts/calculators/build.mjs. Edit that file, not this one. -->
+<!-- Google Analytics loads only after the visitor accepts, from /consent.js. -->
+<script src="/consent.js" defer></script>
+<title>${esc(title)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="${esc(description)}" />
+<link rel="canonical" href="${ORIGIN}${path}" />
+<meta name="theme-color" content="#1A1A1A" />
+<meta name="apple-itunes-app" content="app-id=6804514003" />
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Barforge Weightlifting" />
+<meta property="og:url" content="${ORIGIN}${path}" />
+<meta property="og:title" content="${esc(title)}" />
+<meta property="og:description" content="${esc(description)}" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="${ORIGIN}/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The Barforge Weightlifting wordmark." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${esc(title)}" />
+<meta name="twitter:description" content="${esc(description)}" />
+<meta name="twitter:image" content="${ORIGIN}/assets/og.png" />
+<link rel="stylesheet" href="${css}" />
+${jsonLd.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>`;
+}
+
+function header(slug) {
+  return `<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="wrap nav" aria-label="Main">
+<a class="nav-logo" href="/"><img src="/assets/logo.svg" alt="Barforge Weightlifting home" width="160" height="36" /></a>
+<div class="nav-links">
+<a href="/">App</a>
+<a href="/calculators/"${slug ? '' : ' aria-current="page"'}>Calculators</a>
+<a href="/#pricing">Pricing</a>
+<a href="/help/">Help</a>
+</div>
+<a class="btn btn-small" href="${getLink(slug || 'hub')}" data-cta="nav">Get the free app</a>
+</nav>
+</header>`;
+}
+
+function appCard(c) {
+  const s = still(c.still);
+  return `<aside class="app-card" aria-labelledby="app-card-title">
+<img class="app-icon" src="/assets/mark.svg" alt="" width="56" height="56" />
+<h2 id="app-card-title">This calculator is built into Barforge</h2>
+<p>${esc(c.appLine)}</p>
+<img class="app-still" src="/${s.src}" srcset="/${s.src} 600w, /${s.large} 900w" sizes="240px" alt="${esc(s.alt)}" width="240" height="427" loading="lazy" />
+<a class="btn btn-block" href="${getLink(c.slug)}" data-cta="side">Get Barforge, free</a>
+<p class="app-fine">iPhone and Android. Free tier, no account needed.</p>
+</aside>`;
+}
+
+function band(slug) {
+  const s = still('I4');
+  return `<section class="band" aria-labelledby="band-title">
+<img class="band-still" src="/${s.src}" alt="${esc(s.alt)}" width="150" height="267" loading="lazy" />
+<div class="band-body">
+<h2 id="band-title">Stop doing the math between sets</h2>
+<ul>
+<li>Every calculator on this site, inside the app, offline</li>
+<li>Programs that set your weights from your own maxes</li>
+<li>Bar path and a technique grade from a phone video, no sensor</li>
+<li>A free tier with no account, on iPhone and Android</li>
+</ul>
+<div class="badges">
+<a href="${SITE.links.appStore}" data-cta="badge-ios"><img src="/assets/app-store-badge-black.svg" alt="Download on the App Store" width="144" height="48" /></a>
+<a href="${SITE.links.playStore}" data-cta="badge-android"><img src="/assets/google-play-badge.png" alt="Get it on Google Play" width="186" height="72" /></a>
+</div>
+</div>
+</section>`;
+}
+
+function footer() {
+  return `<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer"><a href="/">Home</a><a href="/calculators/">Calculators</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></nav>
+<p>Barforge Weightlifting is not affiliated with, endorsed by, or connected to the IWF, USA Weightlifting, or any equipment manufacturer. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+</div>
+</footer>`;
+}
+
+const organization = { '@type': 'Organization', name: 'Better Built Apps LLC', url: ORIGIN };
+const breadcrumbs = (items) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${ORIGIN}${path}` })),
+});
+
+function calculatorPage(c) {
+  const path = `/calculators/${c.slug}/`;
+  const table = c.table();
+  const others = CALCULATORS.filter((o) => o.slug !== c.slug);
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url: `${ORIGIN}${path}`,
+      description: c.description, applicationCategory: 'SportsApplication', operatingSystem: 'Any (web browser)',
+      isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      dateModified: UPDATED, publisher: organization, inLanguage: 'en',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    breadcrumbs([['Home', '/'], ['Calculators', '/calculators/'], [c.name, path]]),
+  ];
+  return `${head({ title: `${c.title} | Barforge`, description: c.description, path, jsonLd, depth: 2 })}
+<body data-calculator="${c.slug}">
+${header(c.slug)}
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/calculators/">Calculators</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(c.name)}</span></nav>
+<div class="hero">
+<div class="hero-main">
+<h1>${esc(c.name)}</h1>
+<p class="lead">${esc(c.lead)}</p>
+<p class="meta">${esc(c.meta)} Updated ${UPDATED_TEXT}.</p>
+<section class="calc-card" aria-label="${esc(c.name)}">
+<form data-calc="${c.calc}" novalidate>
+${c.form(c.example)}
+</form>
+<div id="calc-result" class="calc-result" aria-live="polite">${results[c.calc](c.example)}</div>
+<p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="${getLink(c.slug)}" data-cta="inline">Get Barforge free</a></p>
+</section>
+${c.note ? `<p class="calc-note">${esc(c.note)}</p>` : ''}
+</div>
+${appCard(c)}
+</div>
+
+<section class="prose" aria-labelledby="how">
+<h2 id="how">How it works</h2>
+${c.how}
+</section>
+
+<section class="prose" aria-labelledby="table">
+<h2 id="table">${esc(table.heading)}</h2>
+<p>${esc(table.intro)}</p>
+<div class="calc-table-wrap">${table.html}</div>
+</section>
+
+<section class="prose" aria-labelledby="faq">
+<h2 id="faq">Questions</h2>
+${c.faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</section>
+
+${band(c.slug)}
+
+<section aria-labelledby="more">
+<h2 id="more">More free calculators</h2>
+<div class="card-grid">
+${others.map((o) => `<a class="link-card" href="/calculators/${o.slug}/"><strong>${esc(o.name)}</strong><span>${esc(o.line)}</span></a>`).join('\n')}
+<a class="link-card" href="/calculators/"><strong>All calculators</strong><span>Every free tool in one place</span></a>
+</div>
+</section>
+</main>
+${footer()}
+<script type="module" src="../../src/calculators/main.js"></script>
+</body>
+</html>
+`;
+}
+
+function hubPage() {
+  const path = '/calculators/';
+  const groups = ['Competition', 'Training', 'Lift balance and loading'];
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free weightlifting calculators', url: `${ORIGIN}${path}`,
+      description: 'Free weightlifting calculators: Sinclair, 1RM, barbell plates, percentage chart, snatch to clean and jerk ratio and strength ratios.',
+      dateModified: UPDATED, publisher: organization, inLanguage: 'en',
+      mainEntity: { '@type': 'ItemList', itemListElement: CALCULATORS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${ORIGIN}/calculators/${c.slug}/` })) },
+    },
+    breadcrumbs([['Home', '/'], ['Calculators', path]]),
+  ];
+  return `${head({ title: 'Free weightlifting calculators: Sinclair, 1RM, plates and ratios | Barforge', description: jsonLd[0].description + ' kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
+<body data-calculator="hub">
+${header(null)}
+<main id="main" class="wrap">
+<h1 class="hub-title">Free weightlifting calculators</h1>
+<p class="lead">Sinclair, one-rep max, plate loading, percentages and lift ratios for the snatch and the clean and jerk. Free, no sign-up, in kg or lb. Every one is also built into the Barforge app, where it fills in your own numbers.</p>
+${groups.map((g) => `<section class="hub-group" aria-labelledby="g-${g.split(' ')[0].toLowerCase()}">
+<h2 id="g-${g.split(' ')[0].toLowerCase()}">${g}</h2>
+<div class="card-grid">
+${CALCULATORS.filter((c) => c.group === g).map((c) => `<a class="link-card" href="/calculators/${c.slug}/"><strong>${esc(c.name)}</strong><span>${esc(c.line)}</span></a>`).join('\n')}
+</div>
+</section>`).join('\n')}
+${band('hub')}
+</main>
+${footer()}
+<script type="module" src="../src/calculators/main.js"></script>
+</body>
+</html>
+`;
+}
+
+// ---------- write or check ----------
+
+const pages = [['calculators/index.html', hubPage()], ...CALCULATORS.map((c) => [`calculators/${c.slug}/index.html`, calculatorPage(c)])];
+// The calculator block of public/sitemap.xml, between its markers. Generated
+// here so a calculator added to CALCULATORS is in the sitemap without anyone
+// having to remember. lastmod is a calculator's own `updated`, else UPDATED.
+const sitemapFile = resolve(siteDir, 'public/sitemap.xml');
+const sitemapEntry = (path, lastmod, priority) =>
+  `  <url>\n    <loc>${ORIGIN}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
+const sitemapBlock = sitemapEntry('/calculators/', UPDATED, '0.8')
+  + CALCULATORS.map((c) => sitemapEntry(`/calculators/${c.slug}/`, c.updated ?? UPDATED, '0.7')).join('');
+const sitemapNow = readFileSync(sitemapFile, 'utf8');
+const markers = /(  <!-- calculators:start[^\n]*-->\n)[\s\S]*?(  <!-- calculators:end -->)/;
+if (!markers.test(sitemapNow)) throw new Error('public/sitemap.xml is missing the calculators:start / calculators:end markers');
+const sitemapNext = sitemapNow.replace(markers, (_, a, b) => a + sitemapBlock + b);
+pages.push(['public/sitemap.xml', sitemapNext]);
+
+const check = process.argv.includes('--check');
+let stale = [];
+for (const [rel, html] of pages) {
+  if (rel.endsWith('.xml')) { /* the sitemap: no copy checks */ } else if (/[\u2013\u2014]/.test(html)) throw new Error(`${rel} contains an em or en dash`);
+  else if (/olympic/i.test(html)) throw new Error(`${rel} mentions "Olympic"`);
+  const file = resolve(siteDir, rel);
+  if (check) {
+    if (!existsSync(file) || readFileSync(file, 'utf8') !== html) stale.push(rel);
+  } else {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html);
+  }
+}
+if (check && stale.length) {
+  console.error(`Stale calculator pages, run: node scripts/calculators/build.mjs\n  ${stale.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(check ? `calculator pages and sitemap up to date (${pages.length - 1} pages)` : `wrote ${pages.length - 1} calculator pages and the sitemap entries`);
+

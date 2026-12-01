@@ -1,4 +1,4 @@
-/* Lifting Lab landing page, configuration. The app is live on the App Store,
+/* Barforge Weightlifting landing page, configuration. The app is live on the App Store,
    so every CTA on the site reads from `released` below and shows the real
    download badge and listing link. Flip back to false only if the listing
    is ever pulled. */
@@ -26,10 +26,19 @@ export const SITE = {
     // The how-to guides: a separate Astro build that deploy.yml copies into
     // dist/help (see help/README.md).
     help: '/help/',
+    // The free calculators (scripts/calculators/build.mjs), static pages of their own.
+    calculators: '/calculators/',
+    // The device-detecting smart link (get.js): one store for a phone, both
+    // badges for anyone else.
+    get: '/get/',
     privacy: '/privacy/',
     terms: '/terms/',
-    instagram: 'https://www.instagram.com/liftinglabapp/',
-    tiktok: 'https://www.tiktok.com/@liftinglabapp',
+    // Left empty on purpose. instagram.com/barforge belongs to an unrelated company
+    // ("Barforge LTD"), not to us, and the TikTok handle is not claimed yet. Set both
+    // to our real profiles once they exist: the footer icons, the Organization
+    // sameAs in StructuredData.jsx and public/llms.txt all depend on them.
+    instagram: '',
+    tiktok: '',
     // No `support` mailto any more. It sent people out to a mail client, which
     // most never came back from, and the contact form is now the one route in.
     // The footer drops any link whose href is missing, so nothing else changed.
@@ -39,7 +48,7 @@ export const SITE = {
     playStore: 'https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab',
   },
   // Mirrors `released` above, but for the Android app. /get (the smart link
-  // at liftinglab.app/get) reads this to decide whether an Android visitor
+  // at barforgeweightlifting.com/get) reads this to decide whether an Android visitor
   // gets sent to a real Play Store listing or sees a "coming soon" message.
   // The app is live on Google Play, so this is true. Flip it back to false
   // only if the listing is ever pulled.
@@ -56,7 +65,7 @@ export const SITE = {
     // whatever we do with it, so there is nothing here to hide and no .env to
     // add. Rotate it in the Web3Forms dashboard if it ever attracts spam.
     accessKey: 'cd2da567-17a7-4cfb-834a-88534b13fa37',
-    subject: 'Lifting Lab site: new message',
+    subject: 'Barforge Weightlifting site: new message',
   },
   // Official badge, US/UK English, white lockup (product owner's call, over
   // the black lockup Apple states as its preferred default). The App Store
@@ -65,6 +74,9 @@ export const SITE = {
   // that the listing is live, so AppStoreButton (Chrome.jsx) renders this
   // artwork, linked to `links.appStore` above.
   appStoreBadgeSrc: 'assets/app-store-badge-white.svg',
+  // The black lockup, for when the Google Play badge sits beside it (desktop
+  // visitors see both stores, see AppStoreButton in Chrome.jsx, and /get).
+  appStoreBadgeBlackSrc: 'assets/app-store-badge-black.svg',
   // Official "Get it on Google Play" badge (English, generic), downloaded from
   // play.google.com/intl/en_us/badges/. Scale only: Google's brand guidelines
   // forbid recoloring or redrawing it. The PNG ships with its required clear

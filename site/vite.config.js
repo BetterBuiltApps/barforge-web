@@ -1,25 +1,37 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { APP_RELEASE, released } from '../tools/release.mjs';
+import { APP_RELEASE, compareVersions, released } from '../tools/release.mjs';
 
 // Data files for the release being built: the newest src/data/<name>.<release>.json that is not above APP_RELEASE.
 // videos.* feeds the gallery (@videos), stills.* feeds the page sections (@stills). Both are written by the video project's
 // scripts/v2/web-export.mjs, so a release that is not reached is not imported and its paths are not in the shipped JavaScript.
+// The free calculator pages, one static index.html each, written by
+// scripts/calculators/build.mjs (which `npm run build` runs first).
+const calculatorPages = () => {
+  const dir = resolve(__dirname, 'calculators');
+  if (!existsSync(dir)) return {};
+  const pages = { calculators: resolve(dir, 'index.html') };
+  for (const slug of readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+    pages[`calculators-${slug}`] = resolve(dir, slug, 'index.html');
+  }
+  return pages;
+};
+
 const dataFile = (name) => {
   const v = readdirSync(resolve(__dirname, 'src/data'))
-    .map((f) => f.match(new RegExp(`^${name}\\.(\\d+(?:\\.\\d+)*)\\.json$`)))
+    .map((f) => f.match(new RegExp(`^${name}\\.(\\d+(?:\\.\\d+)*|next)\\.json$`)))
     .filter((m) => m && released(m[1]))
     .map((m) => m[1])
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .sort(compareVersions)
     .pop();
   if (!v) throw new Error(`no src/data/${name}.<release>.json for APP_RELEASE ${APP_RELEASE}`);
   return resolve(__dirname, `src/data/${name}.${v}.json`);
 };
 
-// Served at the custom domain liftinglab.app (see public/CNAME), so assets
-// resolve from the root. Switch back to '/lifting-lab-website/' if the
+// Served at the custom domain barforgeweightlifting.com (see public/CNAME), so assets
+// resolve from the root. Switch back to '/barforge-web/' if the
 // custom domain is ever removed and this falls back to the github.io URL.
 export default defineConfig({
   base: '/',
@@ -44,6 +56,7 @@ export default defineConfig({
         privacy: resolve(__dirname, 'privacy/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
         get: resolve(__dirname, 'get/index.html'),
+        ...calculatorPages(),
       },
     },
   },
