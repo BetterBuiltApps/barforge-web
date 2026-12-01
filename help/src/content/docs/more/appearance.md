@@ -9,11 +9,11 @@ covers:
   - shared/ios/App/Features/Me/ThemeLookView.swift
   - weightlifting/data/theme-presets.json
   - shared/ios/App/Features/Me/GymBrandingView.swift
-verified_for: "1.7"
-since: "1.7"
+verified_for: "next"
+since: "next"
 ---
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 Barforge Weightlifting comes in a dark theme and a light theme. Both are free.
 
