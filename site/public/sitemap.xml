@@ -24,8 +24,7 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-  <!-- The free calculators, written by scripts/calculators/build.mjs. Bump
-       lastmod when a page's content changes. -->
+  <!-- calculators:start (written by scripts/calculators/build.mjs; edit there) -->
   <url>
     <loc>https://barforgeweightlifting.com/calculators/</loc>
     <lastmod>2026-12-01</lastmod>
@@ -68,4 +67,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- calculators:end -->
 </urlset>

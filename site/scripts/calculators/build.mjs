@@ -483,11 +483,25 @@ ${footer()}
 // ---------- write or check ----------
 
 const pages = [['calculators/index.html', hubPage()], ...CALCULATORS.map((c) => [`calculators/${c.slug}/index.html`, calculatorPage(c)])];
+// The calculator block of public/sitemap.xml, between its markers. Generated
+// here so a calculator added to CALCULATORS is in the sitemap without anyone
+// having to remember. lastmod is a calculator's own `updated`, else UPDATED.
+const sitemapFile = resolve(siteDir, 'public/sitemap.xml');
+const sitemapEntry = (path, lastmod, priority) =>
+  `  <url>\n    <loc>${ORIGIN}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
+const sitemapBlock = sitemapEntry('/calculators/', UPDATED, '0.8')
+  + CALCULATORS.map((c) => sitemapEntry(`/calculators/${c.slug}/`, c.updated ?? UPDATED, '0.7')).join('');
+const sitemapNow = readFileSync(sitemapFile, 'utf8');
+const markers = /(  <!-- calculators:start[^\n]*-->\n)[\s\S]*?(  <!-- calculators:end -->)/;
+if (!markers.test(sitemapNow)) throw new Error('public/sitemap.xml is missing the calculators:start / calculators:end markers');
+const sitemapNext = sitemapNow.replace(markers, (_, a, b) => a + sitemapBlock + b);
+pages.push(['public/sitemap.xml', sitemapNext]);
+
 const check = process.argv.includes('--check');
 let stale = [];
 for (const [rel, html] of pages) {
-  if (/[\u2013\u2014]/.test(html)) throw new Error(`${rel} contains an em or en dash`);
-  if (/olympic/i.test(html)) throw new Error(`${rel} mentions "Olympic"`);
+  if (rel.endsWith('.xml')) { /* the sitemap: no copy checks */ } else if (/[\u2013\u2014]/.test(html)) throw new Error(`${rel} contains an em or en dash`);
+  else if (/olympic/i.test(html)) throw new Error(`${rel} mentions "Olympic"`);
   const file = resolve(siteDir, rel);
   if (check) {
     if (!existsSync(file) || readFileSync(file, 'utf8') !== html) stale.push(rel);
@@ -500,5 +514,5 @@ if (check && stale.length) {
   console.error(`Stale calculator pages, run: node scripts/calculators/build.mjs\n  ${stale.join('\n  ')}`);
   process.exit(1);
 }
-console.log(check ? `calculator pages up to date (${pages.length})` : `wrote ${pages.length} calculator pages`);
+console.log(check ? `calculator pages and sitemap up to date (${pages.length - 1} pages)` : `wrote ${pages.length - 1} calculator pages and the sitemap entries`);
 

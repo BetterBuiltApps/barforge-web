@@ -153,7 +153,9 @@ rewritten by `npm run build`), with the copy for every page in that one file. Th
 mirrored from the app (`../barforge/shared/ios/Core/Sources/BarforgeCore`: SinclairData, OneRepMax, Plates, PlateSolver,
 RatioCatalog); change the app first, then math.js. `render.js` draws a result both into the built HTML (so crawlers and
 no-JavaScript visitors get a real answer) and live in the browser (`main.js`). `npm run test:calculators --prefix site`
-checks the math against the app's own test values and fails if the committed pages are stale. Download buttons go to
+checks the math against the app's own test values and fails if the committed pages are stale. The generator also
+writes the calculator entries in `site/public/sitemap.xml` (between the `calculators:start` and `calculators:end`
+markers), so a new calculator is in the sitemap automatically; bump a page's `updated` date when its content changes. Download buttons go to
 `/get/?src=calc-<slug>`, which passes the source to Google Play as the install referrer.
 
 ## Commands
