@@ -26,6 +26,8 @@ export const SITE = {
     // The how-to guides: a separate Astro build that deploy.yml copies into
     // dist/help (see help/README.md).
     help: '/help/',
+    // The free calculators (scripts/calculators/build.mjs), static pages of their own.
+    calculators: '/calculators/',
     // The device-detecting smart link (get.js): one store for a phone, both
     // badges for anyone else.
     get: '/get/',

@@ -19,6 +19,18 @@
 - Free: unlimited training log, adaptive daily workouts, Beginner Foundation program, Learn the Lifts, Technique Doctor (your last 5 filmed lifts), PR tracker, exercise library, calculators, warm-up generator, history import, widgets, three bar-path analyses per month. No account required.
 - Pro: $12.99 per month or $99.99 per year (USD). Unlimited bar-path analyses with side-by-side compare and rep consistency, the Technique Doctor reading your last 20 filmed lifts, the other 15 built-in programs, building your own programs and complexes, the Meet Planner and Meet Day, the cycle report, the full Strength Drivers breakdown, and import from a velocity sensor you already own.
 
+## Free calculators
+
+Free weightlifting calculators on the website, using the same formulas as the app. Each page has the formula, a worked example and a reference table.
+
+- [Free weightlifting calculators](https://barforgeweightlifting.com/calculators/): the hub.
+- [Sinclair calculator](https://barforgeweightlifting.com/calculators/sinclair/): Sinclair total and coefficient from bodyweight and total. Coefficient = 10^(A × (log10(bodyweight ÷ b))²) below b, else 1. IWF 2021-2024 values: men A = 0.722762521, b = 193.609 kg; women A = 0.787004341, b = 153.757 kg. Example: an 81 kg man with a 300 kg total has a coefficient of 1.2691 and a Sinclair total of 380.7.
+- [1RM calculator](https://barforgeweightlifting.com/calculators/one-rep-max/): estimated one-rep max from a set of 1 to 10 reps. Epley (the app's default): weight × (1 + reps ÷ 30), with Brzycki, Lombardi and O'Connor for comparison. Example: 100 kg for 5 reps is about 117 kg.
+- [Barbell plate calculator](https://barforgeweightlifting.com/calculators/barbell-plates/): plates per side for a target weight on a 20, 15 or 10 kg bar or a 45 lb bar, never over the target. Example: 100 kg on a 20 kg bar is 25 + 15 each side.
+- [Weightlifting percentage chart](https://barforgeweightlifting.com/calculators/percentage-chart/): working weights from 50% to 105% of a max, rounded down to loadable weights, with the plates for each.
+- [Snatch to clean and jerk ratio](https://barforgeweightlifting.com/calculators/snatch-to-clean-and-jerk-ratio/): the snatch as a percentage of the clean and jerk. The usual range is about 78% to 83% (clean and jerk 1.20 to 1.28 times the snatch), a rough guide from public community benchmarks.
+- [Weightlifting strength ratios](https://barforgeweightlifting.com/calculators/strength-ratios/): ten lift ratios (squats, power lifts, snatch balance and overhead squat against the classic lifts) checked against usual ranges, the same ones the app uses.
+
 ## Privacy
 
 - Video analysis runs on the device. No clip or lift data is sent anywhere to be scored.
@@ -28,6 +40,7 @@
 ## Links
 
 - [Home](https://barforgeweightlifting.com/): the full product overview, FAQ and pricing.
+- [Free weightlifting calculators](https://barforgeweightlifting.com/calculators/): Sinclair, 1RM, plates, percentages and lift ratios.
 - [How-to guides](https://barforgeweightlifting.com/help/): step-by-step help for iPhone and Android.
 - [Privacy policy](https://barforgeweightlifting.com/privacy/)
 - [Terms of service](https://barforgeweightlifting.com/terms/)
