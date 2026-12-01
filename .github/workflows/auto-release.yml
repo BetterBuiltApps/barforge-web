@@ -1,0 +1,64 @@
+name: Auto-release the site with the app
+
+# When a new Barforge Weightlifting version goes live on the App Store, the site and the guides switch to it by
+# themselves: everything tagged "next" becomes that version and the site is deployed. Nobody has to remember it.
+# See RELEASING.md. Runs hourly; "Run workflow" checks now, and its version box forces a release (for example when
+# Android ships first, or to repair a run).
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release this version now instead of reading the App Store (leave empty to check the store)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare the App Store with the site
+        id: check
+        env:
+          LIVE_VERSION: ${{ inputs.version }}
+        run: node tools/live-version.mjs
+      - name: Promote "next" to the live version
+        if: steps.check.outputs.promote == 'true'
+        run: node tools/promote-release.mjs "${{ steps.check.outputs.live }}"
+      - name: Commit to main
+        if: steps.check.outputs.promote == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Release: the site and guides describe the app ${{ steps.check.outputs.live }} (auto-release)"
+          git push origin HEAD:main
+      # A push made with GITHUB_TOKEN does not start other workflows, so the deploy is started explicitly.
+      - name: Deploy
+        if: steps.check.outputs.promote == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main -R "${{ github.repository }}"
+      - name: Summary
+        run: |
+          if [ "${{ steps.check.outputs.promote }}" = "true" ]; then
+            echo "Released the site for ${{ steps.check.outputs.live }} (was ${{ steps.check.outputs.current }}); deploy started." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "App Store ${{ steps.check.outputs.live }}, site ${{ steps.check.outputs.current }}: nothing to release." >> "$GITHUB_STEP_SUMMARY"
+          fi

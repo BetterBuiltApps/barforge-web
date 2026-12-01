@@ -21,7 +21,7 @@
 // own kind of marker. Pair an until block with a since block of the same version to replace a passage on release day.
 import { released } from '../../../tools/release.mjs';
 
-const OPEN = /^<!--\s*(since|until)\s+(\d+(?:\.\d+)*)\s*-->$/;
+const OPEN = /^<!--\s*(since|until)\s+(\d+(?:\.\d+)*|next)\s*-->$/;
 const CLOSE = /^<!--\s*\/(since|until)\s*-->$/;
 const ANY = /<!--\s*\/?(since|until)\b/;
 

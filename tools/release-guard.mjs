@@ -7,7 +7,7 @@
 // With the flag at the newest release it only checks 3. Exit code 1 on any finding.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { APP_RELEASE, RELEASES, released } from './release.mjs';
+import { APP_RELEASE, RELEASES, compareVersions, released } from './release.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'site/dist');
@@ -33,7 +33,7 @@ for (const v of later) {
   const docs = join(root, 'help/src/content/docs');
   for (const f of walk(docs).filter((p) => /\.mdx?$/.test(p))) {
     const m = read(f).match(/^---\n([\s\S]*?)\n---/);
-    const since = m && m[1].match(/^since:\s*["']?([\d.]+)["']?\s*$/m)?.[1];
+    const since = m && m[1].match(/^since:\s*["']?([\d.]+|next)["']?\s*$/m)?.[1];
     if (since === v) {
       const slug = relative(docs, f).replace(/\.mdx?$/, '');
       if (existsSync(join(out, 'help', slug, 'index.html'))) problems.push(`Help page for ${v} was built: help/${slug}/`);
@@ -48,13 +48,13 @@ for (const v of later) {
     const f = join(root, 'site/src/data', `stills.${ver}.json`);
     return existsSync(f) ? new Set(Object.keys(JSON.parse(read(f)))) : new Set();
   };
-  const lowerStills = new Set(RELEASES.filter((r) => r < v).flatMap((r) => [...stillIdsAt(r)]));
+  const lowerStills = new Set(RELEASES.filter((r) => compareVersions(r, v) < 0).flatMap((r) => [...stillIdsAt(r)]));
   for (const id of stillIdsAt(v)) {
     if (lowerStills.has(id)) continue;
     const needle = `assets/stills/${id}-`;
     for (const p of textFiles) if (read(p).includes(needle)) { problems.push(`${v} still ${id} is named in ${relative(out, p)}`); break; }
   }
-  const lower = new Set(RELEASES.filter((r) => r < v).flatMap((r) => [...idsAt(r)]));
+  const lower = new Set(RELEASES.filter((r) => compareVersions(r, v) < 0).flatMap((r) => [...idsAt(r)]));
   for (const id of idsAt(v)) {
     if (lower.has(id)) continue;
     const needle = `assets/video/v2/${id}.`;
