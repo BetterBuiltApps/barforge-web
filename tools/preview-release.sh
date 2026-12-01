@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Builds the whole site (home page plus the guides) for a release and serves it locally, so you can look at it before flipping the flag.
-# Usage: tools/preview-release.sh [version]     e.g. tools/preview-release.sh 1.5   (default 1.5)
+# Usage: tools/preview-release.sh [version]     default "next": the site as the next app release will show it
 # Then open http://localhost:4173/ . Ctrl+C stops it. Nothing is deployed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export APP_RELEASE="${1:-1.5}"
+export APP_RELEASE="${1:-next}"
 echo "Building for APP_RELEASE=$APP_RELEASE ..."
 (cd site && npm ci --silent && npm run build)
 (cd help && npm ci --silent && npm run build)

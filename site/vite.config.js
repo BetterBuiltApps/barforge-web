@@ -2,17 +2,17 @@ import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { APP_RELEASE, released } from '../tools/release.mjs';
+import { APP_RELEASE, compareVersions, released } from '../tools/release.mjs';
 
 // Data files for the release being built: the newest src/data/<name>.<release>.json that is not above APP_RELEASE.
 // videos.* feeds the gallery (@videos), stills.* feeds the page sections (@stills). Both are written by the video project's
 // scripts/v2/web-export.mjs, so a release that is not reached is not imported and its paths are not in the shipped JavaScript.
 const dataFile = (name) => {
   const v = readdirSync(resolve(__dirname, 'src/data'))
-    .map((f) => f.match(new RegExp(`^${name}\\.(\\d+(?:\\.\\d+)*)\\.json$`)))
+    .map((f) => f.match(new RegExp(`^${name}\\.(\\d+(?:\\.\\d+)*|next)\\.json$`)))
     .filter((m) => m && released(m[1]))
     .map((m) => m[1])
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .sort(compareVersions)
     .pop();
   if (!v) throw new Error(`no src/data/${name}.<release>.json for APP_RELEASE ${APP_RELEASE}`);
   return resolve(__dirname, `src/data/${name}.${v}.json`);

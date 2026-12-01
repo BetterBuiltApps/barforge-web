@@ -89,10 +89,11 @@ no test to catch a bad port.
 
 ## Releases: nothing unreleased goes live early
 
-What the site and the guides say is controlled by one flag, `APP_RELEASE` (`tools/release.mjs`): `1.2` is what the App Store shipped
-until 1.6, and `1.6` is the release that follows it on both platforms (iOS never shipped 1.5; Android 1.5 was live before 1.6). Copy, guide text, videos and stills for a feature that is not in the live app must be tagged
-"since <version>" so they stay out of the build until the flag is flipped on release day. Read `RELEASING.md` for how to tag content,
-how to preview a release, and how to flip it. `tools/release-guard.mjs` fails the deploy if unreleased content is in the output.
+What the site and the guides say is controlled by one flag, `APP_RELEASE` (`tools/release.mjs`), which defaults to
+`DEFAULT_RELEASE`, the version live in the App Store. Copy, guide text, videos and stills for a feature that is not in the
+live app must be tagged **`next`** (`<!-- since next -->`, `since: "next"`, `released('next')`), never a guessed version
+number. The release is automatic: the hourly auto-release workflow sees the new App Store version, rewrites every `next`
+to it and deploys (`RELEASING.md`). `tools/release-guard.mjs` fails the deploy if unreleased content is in the output.
 
 ## Page rules that are easy to break
 
