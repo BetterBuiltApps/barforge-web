@@ -92,6 +92,8 @@ Heavy singles are the exception. When every working set is a single, you get at 
 
 You can see and change your warm-up steps in **Settings > Training > Warm-Up Ramp**. The preview there shows what you get before a few working sets and before a single.
 
+<!-- /since -->
+
 <!-- since next -->
 
 Warm-ups never step down. If you put more on a warm-up set than it asked for, the warm-up sets after it climb from that weight to your first working set, spaced evenly, so the next one is never lighter than the one you just lifted. A warm-up weight you typed yourself is left as you set it.
@@ -99,6 +101,8 @@ Warm-ups never step down. If you put more on a warm-up set than it asked for, th
 If you raise a working set and miss it, the sets after it that were planned at the same weight stay at the weight you chose instead of dropping back. Lighter back-off sets keep their own weight.
 
 <!-- /since -->
+
+<!-- since 1.6 -->
 
 :::note[Android]
 Android uses the same rule and gives the same warm-up weights.
@@ -193,6 +197,8 @@ If you turn on **Spoken rest cues** in **Settings > Accessibility**, the phone s
 
 If you prop your phone on the floor, or you simply want bigger controls, turn on the Accessibility view. Tap the **A** in the session's top corner, or go to **Settings > Accessibility**. The weight, reps and set label become very large, white on black. **Made** and **Miss** grow into huge buttons, and gray controls get a clear outline. You can still type or step the weight and set the reps.
 
+<!-- /since -->
+
 <!-- since next -->
 
 On a set that asks for an effort, such as RPE 8, the Accessibility view shows the effort to aim for under the weight, the same place as the standard view.
@@ -202,6 +208,8 @@ At large text sizes, the session's top bar shows the back arrow without its labe
 :::
 
 <!-- /since -->
+
+<!-- since 1.5 -->
 
 :::tip
 Switching the view on and off mid-session never changes your logged sets.
