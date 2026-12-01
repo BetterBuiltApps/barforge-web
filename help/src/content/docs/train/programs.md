@@ -14,6 +14,7 @@ covers:
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/MissedSessionSheet.kt
   - LiftingLab/Domain/MissedSessionPolicy.swift
   - LiftingLab/Domain/Progression/LoadProgression.swift
+  - LiftingLab/Domain/Progression/RPEChart.swift
   - LiftingLab/Domain/ProgramEngine.swift
   - LiftingLab/Domain/Crucible/Signals/CrucibleAthleteSignals.swift
   - LiftingLab/Features/Train/Session/ReadinessSheet.swift
@@ -85,6 +86,24 @@ Starting a day opens a short check-in first. The percentages stay as the program
 <!-- since 1.5 -->
 
 A lift is only backed off after a stall when you were really straining on it: a missed rep, an effort of RPE 8 or more, or a set made well under its target percentage. If a program holds a lift at 68% and you made every rep, you are not backed off for it. A rise is a small weekly step, paid in whole kilos when the usual plate step would round down to nothing, so lighter lifters can advance too. After a long break the weights you start from stay a little under your record, rather than jumping back to it. Rises and back-offs land on a weight your gym's bar and plates can build, so a pound gym moves in the plate steps it really has, not in a fractional number.
+
+<!-- /since -->
+
+<!-- since next -->
+
+### Reps count too
+
+A set you made but finished short of its reps is not treated as a full make. How the next session responds depends on the lift:
+
+- **Snatch, clean, jerk and their variants** (power, hang, block) are judged on made reps, the way percentage programs are run. A set that finished even one rep short keeps the weight where it was next time. Finish short two sessions in a row and the lift backs off.
+- **Squats, pulls, presses and accessories** read your reps and your RPE together. One set a single rep short keeps the weight. A set two or more reps short, or two or more sets short, backs the lift off. When every set made its reps and your effort was at least a point under the target (or RPE 7 or less when there was no target), the next rise can take an extra plate step, sized from what those reps at that effort say you can lift.
+- On a squat, pull or press with a target RPE, a weight is held when your effort ran more than half a point over the target. With no target, the line is RPE 8, as before.
+
+The check-in before the day names the reason, for example "A set finished 2 reps short at 140 kg last time."
+
+:::note[Android]
+Android applies the same rules and shows the same reasons.
+:::
 
 <!-- /since -->
 
