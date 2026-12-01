@@ -4,7 +4,7 @@
 // Usage: node tools/promote-release.mjs <version>        e.g. node tools/promote-release.mjs 2.0
 //
 // It rewrites, for <version>:
-//   - every since/until marker and `since: "next"` frontmatter in help/src and site/src
+//   - every since/until marker, `since: "next"` and `verified_for: "next"` frontmatter in help/src and site/src
 //   - every released('next') in site/src
 //   - "since": "next" in site/src/data/*.json
 //   - site/src/data/<name>.next.json        -> <name>.<version>.json
@@ -39,6 +39,7 @@ const walk = (dir) => (existsSync(dir)
 const rules = [
   [/(<!--\s*(?:since|until)\s+)next(\s*-->)/g, `$1${version}$2`],
   [/^(since:\s*["']?)next(["']?\s*)$/gm, `$1${version}$2`],
+  [/^(verified_for:\s*["']?)next(["']?\s*)$/gm, `$1${version}$2`],
   [/released\((["'])next\1\)/g, `released('${version}')`],
   [/("since"\s*:\s*")next(")/g, `$1${version}$2`],
 ];
