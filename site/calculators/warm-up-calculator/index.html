@@ -23,14 +23,14 @@
 <meta property="og:title" content="Weightlifting Warm-Up Calculator | Barforge" />
 <meta property="og:description" content="Free weightlifting warm-up calculator: enter your first working weight for the warm-up sets for the snatch, clean and jerk, or squat and pull." />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta property="og:image" content="https://barforgeweightlifting.com/assets/og/calc-warm-up-calculator.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Barforge Weightlifting wordmark." />
+<meta property="og:image:alt" content="Weightlifting warm-up calculator. A free calculator from Barforge Weightlifting." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Weightlifting Warm-Up Calculator | Barforge" />
 <meta name="twitter:description" content="Free weightlifting warm-up calculator: enter your first working weight for the warm-up sets for the snatch, clean and jerk, or squat and pull." />
-<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og/calc-warm-up-calculator.png" />
 <link rel="stylesheet" href="../../src/calculators/calculators.css" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Weightlifting warm-up calculator","url":"https://barforgeweightlifting.com/calculators/warm-up-calculator/","description":"Free weightlifting warm-up calculator: enter your first working weight for the warm-up sets for the snatch, clean and jerk, or squat and pull.","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"datePublished":"2026-12-01","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Better Built Apps LLC","url":"https://barforgeweightlifting.com"},"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Barforge Weightlifting","url":"https://barforgeweightlifting.com"},"mainEntityOfPage":"https://barforgeweightlifting.com/calculators/warm-up-calculator/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many warm-up sets should I do?","acceptedAnswer":{"@type":"Answer","text":"Enough to feel ready without tiring yourself. This ramp is about six sets for the snatch and five for the clean and jerk. Fewer, lighter sets suit a light day; add a rung if the first working set feels heavy."}},{"@type":"Question","name":"Do I warm up off my max or my working weight?","acceptedAnswer":{"@type":"Answer","text":"Your first working weight. A ramp is preparation for the work in front of you, so on a light day it should be light."}},{"@type":"Question","name":"How long should I rest between warm-up sets?","acceptedAnswer":{"@type":"Answer","text":"About a minute. A warm-up is rehearsal, not work, so the rests are short."}},{"@type":"Question","name":"Can I change the jumps?","acceptedAnswer":{"@type":"Answer","text":"Yes. These are defaults. Move a rung if the jump to the next one feels too big, and keep the last rung close to the work."}}]}</script>
@@ -62,6 +62,11 @@
 <div class="calc-fields"><label class="calc-field is-wide"><span>Lift</span><select name="lift"><option value="snatch" selected>Snatch</option><option value="cj">Clean and jerk</option><option value="strength">Squat or pull</option></select></label><label class="calc-field"><span>First working weight</span><input type="number" name="weight" inputmode="decimal" min="0" step="any" value="100"></label><label class="calc-field is-unit"><span>Unit</span><select name="unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></label><label class="calc-field is-wide"><span>Bar</span><select name="bar"><option value="20" selected>Men&#39;s bar, 20 kg</option><option value="15">Women&#39;s bar, 15 kg</option><option value="10">Youth bar, 10 kg</option></select></label></div>
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite"><div class="calc-stats"><div class="calc-stat"><span class="calc-stat-label">Sets in the ramp</span><span class="calc-stat-value is-accent">6</span></div><div class="calc-stat"><span class="calc-stat-label">Then</span><span class="calc-stat-value">100 kg</span></div></div><div class="calc-table-wrap"><table class="calc-table"><thead><tr><th scope="col">Step</th><th scope="col">Weight</th><th scope="col">Do</th></tr></thead><tbody><tr><th scope="row">Empty bar</th><td>20 kg</td><td>5 reps</td></tr><tr><th scope="row">50%</th><td>50 kg</td><td>2 sets of 3</td></tr><tr><th scope="row">70%</th><td>70 kg</td><td>2 reps</td></tr><tr><th scope="row">85%</th><td>85 kg</td><td>1 rep</td></tr><tr><th scope="row">92%</th><td>92 kg</td><td>1 rep</td></tr></tbody></table></div><p class="calc-sentence">For a first working set of 100 kg, warm up the snatch with the bar, then 50 kg, then 70 kg, then 85 kg, then 92 kg. Rest about 60 seconds between ramp sets.</p></div>
+<div class="calc-share" hidden>
+<button type="button" class="calc-share-btn" data-share="native" hidden>Share this result</button>
+<button type="button" class="calc-share-btn" data-share="copy">Copy link to this result</button>
+<span class="calc-share-status" role="status" aria-live="polite"></span>
+</div>
 <p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="/get/?src=calc-warm-up-calculator" data-cta="inline">Get Barforge free</a></p>
 </section>
 <p class="calc-note">These numbers are estimates for general information, not coaching or medical advice. Train within your ability, and stop if something hurts.</p>

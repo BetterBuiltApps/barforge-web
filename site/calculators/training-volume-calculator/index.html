@@ -23,14 +23,14 @@
 <meta property="og:title" content="Training Volume Calculator: Tonnage | Barforge" />
 <meta property="og:description" content="Free training volume calculator: enter sets, reps and weight for your volume load (tonnage) and total reps, with intensity if you add your max." />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta property="og:image" content="https://barforgeweightlifting.com/assets/og/calc-training-volume-calculator.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Barforge Weightlifting wordmark." />
+<meta property="og:image:alt" content="Training volume calculator. A free calculator from Barforge Weightlifting." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Training Volume Calculator: Tonnage | Barforge" />
 <meta name="twitter:description" content="Free training volume calculator: enter sets, reps and weight for your volume load (tonnage) and total reps, with intensity if you add your max." />
-<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og/calc-training-volume-calculator.png" />
 <link rel="stylesheet" href="../../src/calculators/calculators.css" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Training volume calculator","url":"https://barforgeweightlifting.com/calculators/training-volume-calculator/","description":"Free training volume calculator: enter sets, reps and weight for your volume load (tonnage) and total reps, with intensity if you add your max.","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"datePublished":"2026-12-01","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Better Built Apps LLC","url":"https://barforgeweightlifting.com"},"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Barforge Weightlifting","url":"https://barforgeweightlifting.com"},"mainEntityOfPage":"https://barforgeweightlifting.com/calculators/training-volume-calculator/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is volume load or tonnage?","acceptedAnswer":{"@type":"Answer","text":"The total weight lifted: sets × reps × weight. It is a quick measure of how much work a session or a week holds."}},{"@type":"Question","name":"Is more volume better?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. Volume has to match your recovery and your goal. For the classic lifts, intensity and technique matter as much as the total."}},{"@type":"Question","name":"Should I compare volume across different lifts?","acceptedAnswer":{"@type":"Answer","text":"Compare the same lift over time. Tonnage on different lifts is not the same work."}},{"@type":"Question","name":"How is this different from Prilepin's chart?","acceptedAnswer":{"@type":"Answer","text":"Prilepin's chart suggests how many reps to do at each intensity. Volume load tells you what the reps you did added up to."}}]}</script>
@@ -62,6 +62,11 @@
 <div class="calc-fields"><label class="calc-field"><span>Sets</span><input type="number" name="sets" inputmode="decimal" min="0" step="1" value="5"></label><label class="calc-field"><span>Reps per set</span><input type="number" name="reps" inputmode="decimal" min="0" step="1" value="3"></label><label class="calc-field"><span>Weight</span><input type="number" name="weight" inputmode="decimal" min="0" step="any" value="80"></label><label class="calc-field"><span>Your max (optional)</span><input type="number" name="max" inputmode="decimal" min="0" step="any" value="100" placeholder="Optional"></label><label class="calc-field is-unit"><span>Unit</span><select name="unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></label></div>
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite"><div class="calc-stats"><div class="calc-stat"><span class="calc-stat-label">Volume load</span><span class="calc-stat-value is-accent">1200 kg</span></div><div class="calc-stat"><span class="calc-stat-label">Total reps</span><span class="calc-stat-value">15</span></div><div class="calc-stat"><span class="calc-stat-label">Intensity</span><span class="calc-stat-value">80% of max</span></div></div><p class="calc-sentence">5 sets of 3 at 80 kg is 15 reps and a volume load of 1200 kg (5 × 3 × 80). At 80% of a 100 kg max.</p></div>
+<div class="calc-share" hidden>
+<button type="button" class="calc-share-btn" data-share="native" hidden>Share this result</button>
+<button type="button" class="calc-share-btn" data-share="copy">Copy link to this result</button>
+<span class="calc-share-status" role="status" aria-live="polite"></span>
+</div>
 <p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="/get/?src=calc-training-volume-calculator" data-cta="inline">Get Barforge free</a></p>
 </section>
 <p class="calc-note">These numbers are estimates for general information, not coaching or medical advice. Train within your ability, and stop if something hurts.</p>

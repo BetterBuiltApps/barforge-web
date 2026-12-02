@@ -626,11 +626,15 @@ const CALCULATORS = [
   },
 ];
 
+// One share card per page, made by scripts/calculators/og.mjs. Until it has been
+// run for a page, the page falls back to the site card.
+const ogImage = (slug, name) => existsSync(resolve(siteDir, `public/assets/og/calc-${slug}.png`))
+  ? { image: `og/calc-${slug}.png`, imageAlt: `${name}. A free calculator from Barforge Weightlifting.` } : {};
 const getLink = (slug) => `/get/?src=calc-${slug}`;
 
 // ---------- page parts ----------
 
-function head({ title, description, path, jsonLd, depth }) {
+function head({ title, description, path, jsonLd, depth, image = 'og.png', imageAlt = 'The Barforge Weightlifting wordmark.' }) {
   const css = `${'../'.repeat(depth)}src/calculators/calculators.css`;
   return `<!doctype html>
 <html lang="en">
@@ -657,14 +661,14 @@ function head({ title, description, path, jsonLd, depth }) {
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="${ORIGIN}/assets/og.png" />
+<meta property="og:image" content="${ORIGIN}/assets/${image}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Barforge Weightlifting wordmark." />
+<meta property="og:image:alt" content="${esc(imageAlt)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(description)}" />
-<meta name="twitter:image" content="${ORIGIN}/assets/og.png" />
+<meta name="twitter:image" content="${ORIGIN}/assets/${image}" />
 <link rel="stylesheet" href="${css}" />
 ${jsonLd.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>`;
@@ -752,7 +756,7 @@ function calculatorPage(c) {
     },
     breadcrumbs([['Home', '/'], ['Calculators', '/calculators/'], [c.name, path]]),
   ];
-  return `${head({ title: `${c.title} | Barforge`.length <= 62 ? `${c.title} | Barforge` : c.title, description: c.description, path, jsonLd, depth: 2 })}
+  return `${head({ title: `${c.title} | Barforge`.length <= 62 ? `${c.title} | Barforge` : c.title, description: c.description, path, jsonLd, depth: 2, ...ogImage(c.slug, c.name) })}
 <body data-calculator="${c.slug}">
 ${header(c.slug)}
 <main id="main" class="wrap">
@@ -767,6 +771,11 @@ ${header(c.slug)}
 ${c.form(c.example)}
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite">${results[c.calc](c.example)}</div>
+<div class="calc-share" hidden>
+<button type="button" class="calc-share-btn" data-share="native" hidden>Share this result</button>
+<button type="button" class="calc-share-btn" data-share="copy">Copy link to this result</button>
+<span class="calc-share-status" role="status" aria-live="polite"></span>
+</div>
 <p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="${getLink(c.slug)}" data-cta="inline">Get Barforge free</a></p>
 </section>
 ${c.note ? `<p class="calc-note">${esc(c.note)}</p>` : ''}
@@ -819,7 +828,7 @@ function hubPage() {
     },
     breadcrumbs([['Home', '/'], ['Calculators', path]]),
   ];
-  return `${head({ title: 'Free Weightlifting Calculators | Barforge', description: 'Free weightlifting calculators: Sinclair, Robi, total, weight class, 1RM, plates, percentages, attempts, warm-ups and ratios. kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
+  return `${head({ title: 'Free Weightlifting Calculators | Barforge', description: 'Free weightlifting calculators: Sinclair, Robi, total, weight class, 1RM, plates, percentages, attempts, warm-ups and ratios. kg or lb, no sign-up.', path, jsonLd, depth: 1, ...ogImage('hub', 'Free weightlifting calculators') })}
 <body data-calculator="hub">
 ${header(null)}
 <main id="main" class="wrap">

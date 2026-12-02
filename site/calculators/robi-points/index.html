@@ -23,14 +23,14 @@
 <meta property="og:title" content="Robi Points Calculator for Weightlifting | Barforge" />
 <meta property="og:description" content="Free Robi points calculator: pick your bodyweight category and enter your total to see your Robi points and your percent of the world record." />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta property="og:image" content="https://barforgeweightlifting.com/assets/og/calc-robi-points.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Barforge Weightlifting wordmark." />
+<meta property="og:image:alt" content="Robi points calculator. A free calculator from Barforge Weightlifting." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Robi Points Calculator for Weightlifting | Barforge" />
 <meta name="twitter:description" content="Free Robi points calculator: pick your bodyweight category and enter your total to see your Robi points and your percent of the world record." />
-<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og/calc-robi-points.png" />
 <link rel="stylesheet" href="../../src/calculators/calculators.css" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Robi points calculator","url":"https://barforgeweightlifting.com/calculators/robi-points/","description":"Free Robi points calculator: pick your bodyweight category and enter your total to see your Robi points and your percent of the world record.","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"datePublished":"2026-12-01","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Better Built Apps LLC","url":"https://barforgeweightlifting.com"},"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Barforge Weightlifting","url":"https://barforgeweightlifting.com"},"mainEntityOfPage":"https://barforgeweightlifting.com/calculators/robi-points/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are Robi points?","acceptedAnswer":{"@type":"Answer","text":"A way to score a weightlifting total against the world record in your own bodyweight category. The record scores 1000 points, and half of it scores 100."}},{"@type":"Question","name":"What is the difference between Robi and Sinclair?","acceptedAnswer":{"@type":"Answer","text":"Sinclair scales your total to a reference bodyweight using a formula. Robi compares your total with the actual record in your category. Sinclair works at any bodyweight; Robi needs a category."}},{"@type":"Question","name":"Which category do I pick?","acceptedAnswer":{"@type":"Answer","text":"The one you would compete in, by your bodyweight. If you are between categories, pick the class whose limit you weigh in at."}},{"@type":"Question","name":"Are these the official Robi points?","acceptedAnswer":{"@type":"Answer","text":"They use the same exponent as the IWF Robi points calculator, so they match it for the same total and world record. Records are the figures listed on this page; check them against the IWF if you need an official number."}},{"@type":"Question","name":"Do the records change?","acceptedAnswer":{"@type":"Answer","text":"Yes, when a record is broken or the IWF sets new weight categories. This page and the app are updated together; the date above shows which set of records this page is using."}}]}</script>
@@ -62,6 +62,11 @@
 <div class="calc-fields"><label class="calc-field is-wide"><span>Bodyweight category</span><select name="cls"><optgroup label="Men"><option value="m60">60 kg</option><option value="m65">65 kg</option><option value="m71">71 kg</option><option value="m79" selected>79 kg</option><option value="m88">88 kg</option><option value="m94">94 kg</option><option value="m110">110 kg</option><option value="m110p">+110 kg</option></optgroup><optgroup label="Women"><option value="w48">48 kg</option><option value="w53">53 kg</option><option value="w58">58 kg</option><option value="w63">63 kg</option><option value="w69">69 kg</option><option value="w77">77 kg</option><option value="w86">86 kg</option><option value="w86p">+86 kg</option></optgroup></select></label><label class="calc-field"><span>Total</span><input type="number" name="total" inputmode="decimal" min="0" step="any" value="227"></label><label class="calc-field is-unit"><span>Unit</span><select name="unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></label></div>
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite"><div class="calc-stats"><div class="calc-stat"><span class="calc-stat-label">Robi points</span><span class="calc-stat-value is-accent">206</span></div><div class="calc-stat"><span class="calc-stat-label">Of the record</span><span class="calc-stat-value">62.2%</span></div></div><p class="calc-sentence">A 227 kg total is 62.2% of the men's 79 kg world-record total (365 kg), which scores 206 Robi points. The world-record total scores 1000.</p></div>
+<div class="calc-share" hidden>
+<button type="button" class="calc-share-btn" data-share="native" hidden>Share this result</button>
+<button type="button" class="calc-share-btn" data-share="copy">Copy link to this result</button>
+<span class="calc-share-status" role="status" aria-live="polite"></span>
+</div>
 <p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="/get/?src=calc-robi-points" data-cta="inline">Get Barforge free</a></p>
 </section>
 
