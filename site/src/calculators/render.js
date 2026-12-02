@@ -6,6 +6,7 @@
 import {
   sinclairCoefficient, KG_PER_LB, oneRepMax, ONE_RM_FORMULAS, roundTo, platesPerSide, plateText,
   formatNumber, BARS, RATIOS, LIFT_NAMES, classifyRatio, snatchPercentOfCJ, percentageChart,
+  totalForSinclair, ROBI_CLASSES, robiPoints, ROBI_AS_OF, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from './math.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -103,6 +104,84 @@ export const results = {
     return `<div class="calc-stats">${stat('Snatch is', `${pct.toFixed(1)}% of C&amp;J`, true)}${stat('C&amp;J is', `${(cj / sn).toFixed(2)} × snatch`)}</div>`
       + statusLine(c, def)
       + prompt(`For ${article(cj)} ${formatNumber(cj)} clean and jerk, a snatch of about ${formatNumber(Math.ceil(lowSn))} to ${formatNumber(Math.floor(highSn))} sits in the usual range.`);
+  },
+
+  sinclairTarget(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const k = unit === 'lb' ? KG_PER_LB : 1;
+    const bw = num(s.bodyweight), target = num(s.target);
+    if (!(bw >= 20) || !(target > 0)) return prompt('Enter your bodyweight and the Sinclair total you are aiming for.');
+    if (bw * k > 300 || target > 1200) return prompt(TOO_HEAVY);
+    const coef = sinclairCoefficient(s.sex, bw * k);
+    const needKg = target / coef;
+    const need = needKg / k;
+    const whole = Math.ceil(need - 1e-9);
+    const who = s.sex === 'women' ? 'woman' : 'man';
+    return `<div class="calc-stats">${stat('Total needed', `${formatNumber(whole)} ${unit}`, true)}${stat('Coefficient', coef.toFixed(4))}</div>`
+      + prompt(`${article(bw) === 'an' ? 'An' : 'A'} ${formatNumber(bw)} ${unit} ${who} needs a total of about ${formatNumber(roundTo(need, 0.1))} ${unit} to reach a Sinclair total of ${formatNumber(target)}. Rounded up to a whole ${unit}, that is ${formatNumber(whole)} ${unit}.`);
+  },
+
+  robi(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const k = unit === 'lb' ? KG_PER_LB : 1;
+    const cls = ROBI_CLASSES.find((c) => c.id === s.cls) ?? ROBI_CLASSES[3];
+    const total = num(s.total);
+    if (!(total > 0)) return prompt('Enter your total and pick your bodyweight category.');
+    if (tooHeavy(total, unit)) return prompt(TOO_HEAVY);
+    const totalKg = total * k;
+    const pts = robiPoints(totalKg, cls.total);
+    const pct = (totalKg / cls.total) * 100;
+    const ref = cls.standard ? 'world-standard' : 'world-record';
+    const who = cls.sex === 'women' ? "women's" : "men's";
+    return `<div class="calc-stats">${stat('Robi points', String(Math.round(pts)), true)}${stat('Of the record', `${pct.toFixed(1)}%`)}</div>`
+      + prompt(`A ${formatNumber(total)} ${unit} total is ${pct.toFixed(1)}% of the ${who} ${cls.label} ${ref} total (${cls.total} kg), which scores ${Math.round(pts)} Robi points. The ${ref} total scores 1000.`);
+  },
+
+  prilepin(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const max = num(s.max), pct = num(s.percent);
+    if (!(max > 0) || !(pct > 0)) return prompt('Enter your max and the percentage you plan to train at.');
+    if (tooHeavy(max, unit)) return prompt(TOO_HEAVY);
+    const weight = roundTo((max * pct) / 100, 1);
+    const zone = prilepinZone(pct);
+    const head = `<div class="calc-stats">${stat('Working weight', `${formatNumber(weight)} ${unit}`, true)}${stat('Zone', zone ? `${zone.low}-${zone.high}%` : '-')}</div>`;
+    if (!zone) {
+      return head + prompt(pct < 55
+        ? `${formatNumber(pct)}% is below the chart. Light work like this is not capped: use it for warm-ups and technique.`
+        : `${formatNumber(pct)}% is above your max, so sets should be singles at most. Take attempts like this only on a planned max day.`);
+    }
+    const rows = prilepinSchemes(zone).map((r) => `<tr><th scope="row">${r.sets} sets of ${r.reps}</th><td>${r.total} reps</td></tr>`).join('');
+    return head
+      + prompt(`At ${formatNumber(pct)}% the zone is ${zone.low}-${zone.high}%: ${zone.reps[0]} to ${zone.reps[1]} reps per set, about ${zone.optimal} reps in total, and no more than ${zone.range[0]} to ${zone.range[1]} for the session. For a ${formatNumber(max)} ${unit} max, that is ${formatNumber(weight)} ${unit}.`)
+      + `<div class="calc-tables"><table class="calc-table"><caption>Sets that fit the zone at ${formatNumber(weight)} ${unit}</caption><tbody>${rows}</tbody></table></div>`;
+  },
+
+  attempts(s) {
+    const sn = num(s.snatch), cj = num(s.cj);
+    if (!(sn > 0) && !(cj > 0)) return prompt('Enter the snatch and the clean and jerk you expect to make at the meet, in kg.');
+    if (sn > MAX_KG || cj > MAX_KG) return prompt(TOO_HEAVY);
+    const a = attemptLadder(sn), b = attemptLadder(cj);
+    const row = (name, l) => l ? `<tr><th scope="row">${name}</th>${l.map((v) => `<td>${v} kg</td>`).join('')}</tr>` : '';
+    const total = a && b ? `<div class="calc-stats">${stat('Total if you make all six', `${a[2] + b[2]} kg`, true)}${stat('Openers', `${a[0]} + ${b[0]} kg`)}</div>` : '';
+    return total
+      + `<div class="calc-table-wrap"><table class="calc-table"><thead><tr><th scope="col">Lift</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th></tr></thead><tbody>${row('Snatch', a)}${row('Clean and jerk', b)}</tbody></table></div>`
+      + prompt(`${[a && `For a ${formatNumber(sn)} kg snatch, open at ${a[0]} kg, then ${a[1]} kg, then ${a[2]} kg`, b && `for a ${formatNumber(cj)} kg clean and jerk, open at ${b[0]} kg, then ${b[1]} kg, then ${b[2]} kg`].filter(Boolean).join('; ')}.`);
+  },
+
+  convert(s) {
+    const from = s.direction === 'lb' ? 'lb' : 'kg';
+    const w = num(s.weight);
+    if (!(w > 0)) return prompt('Enter the weight to convert.');
+    if (tooHeavy(w, from)) return prompt(TOO_HEAVY);
+    const c = convertWeight(w, from);
+    const exact = roundTo(c.exact, 0.01);
+    const loadLine = !c.load
+      ? `${formatNumber(exact)} ${c.to} is lighter than the ${c.bar} ${c.to} bar.`
+      : Math.abs(c.load.loaded - c.exact) < 0.005
+        ? `It loads exactly: ${plateText(c.load.plates)} on each side of a ${c.bar} ${c.to} bar.`
+        : `Closest you can load without going over is ${formatNumber(c.load.loaded)} ${c.to}: ${plateText(c.load.plates)} on each side of a ${c.bar} ${c.to} bar.`;
+    return `<div class="calc-stats">${stat('Converted', `${formatNumber(exact)} ${c.to}`, true)}${stat('Loadable', c.load ? `${formatNumber(c.load.loaded)} ${c.to}` : '-')}</div>`
+      + prompt(`${formatNumber(w)} ${from} is ${formatNumber(exact)} ${c.to}. ${loadLine}`);
   },
 
   ratios(s) {

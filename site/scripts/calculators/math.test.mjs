@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {
   sinclairCoefficient, sinclairTotal, oneRepMax, platesPerSide, classifyRatio, RATIOS,
   snatchPercentOfCJ, percentageChart, formatNumber, plateText,
+  robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
@@ -66,4 +67,41 @@ test('formatting', () => {
   assert.equal(formatNumber(80), '80');
   assert.equal(plateText([25, 2.5]), '25 + 2.5');
   assert.equal(plateText([]), 'no plates');
+});
+
+test('Robi matches the app: 227 of 365 is 229 points, the record is 1000', () => {
+  assert.equal(Math.round(robiPoints(227, 365)), 229);
+  assert.equal(Math.round(robiPoints(365, 365)), 1000);
+  near(robiPoints(320, 400), 500, 1e-6);
+  assert.equal(robiPoints(0, 365), 0);
+});
+
+test('Sinclair target is the inverse of the Sinclair total', () => {
+  const need = totalForSinclair('men', 81, 400);
+  near(sinclairTotal('men', 81, need), 400, 1e-9);
+  assert.equal(Math.ceil(need), 316);
+});
+
+test('Prilepin zones match the app rows', () => {
+  assert.deepEqual(prilepinZone(80).reps, [2, 4]);
+  assert.equal(prilepinZone(100).optimal, 7);
+  assert.equal(prilepinZone(85).low, 85);
+  assert.equal(prilepinZone(50), null);
+  assert.deepEqual(prilepinSchemes(prilepinZone(80)).find((r) => r.reps === 3), { reps: 3, sets: 6, total: 18 });
+});
+
+test('attempts: 95 percent opener, whole kg, each at least 1 kg higher', () => {
+  assert.deepEqual(attemptLadder(100), [95, 98, 101]);
+  assert.deepEqual(attemptLadder(125), [119, 123, 126]);
+  const small = attemptLadder(20);
+  assert.ok(small[1] > small[0] && small[2] > small[1]);
+  assert.equal(attemptLadder(0), null);
+});
+
+test('kg to lb conversion and the loadable weight never going over', () => {
+  const c = convertWeight(100, 'kg');
+  near(c.exact, 220.462, 0.001);
+  assert.equal(c.load.loaded, 220);
+  assert.ok(c.load.loaded <= c.exact);
+  near(convertWeight(225, 'lb').exact, 102.058, 0.001);
 });

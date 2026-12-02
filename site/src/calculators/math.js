@@ -193,3 +193,100 @@ export function percentageChart(max, unit = 'kg', barWeight = unit === 'kg' ? 20
     return { pct, raw, loaded: solution ? solution.loaded : raw, plates: solution ? solution.plates : null };
   });
 }
+
+// ---------- second wave ----------
+
+/** Sinclair total needed for a target score: the target divided by the coefficient, in kg. */
+export function totalForSinclair(sex, bodyweightKg, targetScore) {
+  const coef = sinclairCoefficient(sex, bodyweightKg);
+  return coef > 0 && targetScore > 0 ? targetScore / coef : NaN;
+}
+
+// Domain/RobiCalculator.swift and weightlifting/data/robi.json: points =
+// 1000 * (total / worldRecordTotal)^b, b = ln 2 / ln 1.25, so a total 20%
+// below the record scores 500. The app notes that no primary IWF document is
+// confirmed for the exponent yet (b = log2(10), about 3.32, is also quoted),
+// and the page says so.
+export const ROBI_HALF_SCORE_RATIO = 1.25;
+export const ROBI_EXPONENT = Math.log(2) / Math.log(ROBI_HALF_SCORE_RATIO);
+// SeedData/Generated/WorldRecordsData.swift: IWF senior world records, as of
+// Jul 12, 2026. `standard` marks a class whose figure is still an IWF World
+// Standard (no athlete has set it), which the app calls "world-standard".
+export const ROBI_AS_OF = 'IWF senior world records, as of 12 July 2026';
+export const ROBI_CLASSES = [
+  { id: 'm60', sex: 'men', label: '60 kg', total: 307, standard: true },
+  { id: 'm65', sex: 'men', label: '65 kg', total: 329, standard: false },
+  { id: 'm71', sex: 'men', label: '71 kg', total: 351, standard: false },
+  { id: 'm79', sex: 'men', label: '79 kg', total: 365, standard: false },
+  { id: 'm88', sex: 'men', label: '88 kg', total: 397, standard: false },
+  { id: 'm94', sex: 'men', label: '94 kg', total: 396, standard: true },
+  { id: 'm110', sex: 'men', label: '110 kg', total: 428, standard: false },
+  { id: 'm110p', sex: 'men', label: '+110 kg', total: 477, standard: true },
+  { id: 'w48', sex: 'women', label: '48 kg', total: 213, standard: false },
+  { id: 'w53', sex: 'women', label: '53 kg', total: 223, standard: true },
+  { id: 'w58', sex: 'women', label: '58 kg', total: 236, standard: false },
+  { id: 'w63', sex: 'women', label: '63 kg', total: 254, standard: false },
+  { id: 'w69', sex: 'women', label: '69 kg', total: 270, standard: false },
+  { id: 'w77', sex: 'women', label: '77 kg', total: 278, standard: false },
+  { id: 'w86', sex: 'women', label: '86 kg', total: 289, standard: true },
+  { id: 'w86p', sex: 'women', label: '+86 kg', total: 325, standard: true },
+];
+
+/** Robi points for a total against a class's record total (both in kg). */
+export function robiPoints(totalKg, recordKg) {
+  if (!(totalKg > 0) || !(recordKg > 0)) return 0;
+  return 1000 * Math.pow(totalKg / recordKg, ROBI_EXPONENT);
+}
+
+// Domain/PrilepinTable.swift: the Barforge zones. The app's own calibration of
+// Prilepin's chart, not the published chart: the middle bands sit at different
+// edges. Same rows as the app, so the site and the app agree.
+export const PRILEPIN = [
+  { low: 55, high: 65, reps: [3, 6], optimal: 24, range: [18, 30] },
+  { low: 65, high: 75, reps: [3, 6], optimal: 24, range: [18, 30] },
+  { low: 75, high: 85, reps: [2, 4], optimal: 18, range: [15, 25] },
+  { low: 85, high: 90, reps: [2, 3], optimal: 15, range: [10, 20] },
+  { low: 90, high: 100, reps: [1, 2], optimal: 7, range: [4, 10] },
+];
+
+/** The zone for an intensity in percent. Null below the chart; the last zone includes 100. */
+export function prilepinZone(percent) {
+  if (!(percent >= PRILEPIN[0].low)) return null;
+  return PRILEPIN.find((z) => percent >= z.low && percent < z.high + (z.high === 100 ? 0.001 : 0)) ?? null;
+}
+
+/** Set and rep schemes that land on a zone's optimal total: reps per set, sets, total. */
+export function prilepinSchemes(zone) {
+  const out = [];
+  for (let r = zone.reps[0]; r <= zone.reps[1]; r++) {
+    const sets = Math.max(1, Math.round(zone.optimal / r));
+    out.push({ reps: r, sets, total: r * sets });
+  }
+  return out;
+}
+
+// Meet attempts. The opener is the app's (Domain/Competition/MeetFormat.swift:
+// weightlifting openers are 0.95 of the strength anchor). The second and third
+// are a common coaching convention, not the app's: the numbers only inform.
+export const ATTEMPT_FRACTIONS = [0.95, 0.98, 1.01];
+
+/** Three attempts in kg from a best lift, whole kilograms, each at least 1 kg above the one before. */
+export function attemptLadder(bestKg) {
+  if (!(bestKg > 0)) return null;
+  const out = [];
+  for (const f of ATTEMPT_FRACTIONS) {
+    let a = Math.round(bestKg * f);
+    if (out.length && a <= out[out.length - 1]) a = out[out.length - 1] + 1;
+    out.push(a);
+  }
+  return out;
+}
+
+/** A weight converted between units, with what the plates can load of it. */
+export function convertWeight(value, from) {
+  const to = from === 'kg' ? 'lb' : 'kg';
+  const exact = from === 'kg' ? value / KG_PER_LB : value * KG_PER_LB;
+  const bar = BARS[to][0].weight;
+  const load = platesPerSide(exact, bar, to);
+  return { to, exact, bar, load };
+}
