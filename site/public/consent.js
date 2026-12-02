@@ -26,7 +26,11 @@
   // GA4 property "Lifting Lab" (separate from toonandtails-web so traffic
   // never mixes).
   var GA_ID = 'G-KQ7CEKMPMJ';
+  // Microsoft Clarity project (session replay and heatmaps). Same gate as GA:
+  // loaded only after Accept, never before a choice or after Decline.
+  var CLARITY_ID = 'zmif18yfuy';
   var gaLoaded = false;
+  var clarityLoaded = false;
 
   // The build's prerender (site/scripts/prerender.mjs) snapshots the homepage
   // in headless Chrome. Do nothing there: never bake the banner, or a
@@ -65,6 +69,16 @@
     document.head.appendChild(s);
   }
 
+  function loadClarity() {
+    if (clarityLoaded) return;
+    clarityLoaded = true;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
+  }
+
   // On decline, clear any GA cookies left from an earlier "Accept". If GA was
   // started earlier on this page, the consent update also stops it reading or
   // writing them; on later pages it is never loaded at all.
@@ -73,7 +87,7 @@
     var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
-      if (name !== '_ga' && name.indexOf('_ga_') !== 0) return;
+      if (name !== '_ga' && name.indexOf('_ga_') !== 0 && name !== '_clck' && name !== '_clsk' && name !== 'CLID' && name !== 'ANONCHK' && name !== 'MR' && name !== 'MUID' && name !== 'SM') return;
       domains.forEach(function (d) {
         document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
       });
@@ -85,8 +99,10 @@
     if (value === 'granted') {
       if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'granted' });
       else loadAnalytics();
+      loadClarity();
     } else {
       gtag('consent', 'update', { analytics_storage: 'denied' });
+      if (window.clarity) window.clarity('stop');
       clearGaCookies();
     }
     close(true);
@@ -135,9 +151,9 @@
       el.setAttribute('tabindex', '-1');
       el.innerHTML =
         '<h2 id="' + ID + '-title">Analytics cookies</h2>' +
-        '<p>May we use Google Analytics to see which pages and demo videos people view? ' +
-        'If you accept, Google receives your visit data and sets cookies. If you decline, ' +
-        'nothing from Google loads. You can change this any time from ' +
+        '<p>May we use Google Analytics and Microsoft Clarity to see which pages people view and how they use them? ' +
+        'If you accept, Google and Microsoft receive your visit data and set cookies. If you decline, ' +
+        'nothing from either loads. You can change this any time from ' +
         '&ldquo;Cookie settings&rdquo; in the footer. <a href="/privacy/#our-website">Privacy policy</a></p>' +
         '<div class="ll-consent-actions">' +
         '<button type="button" class="ll-decline">Decline</button>' +
@@ -184,7 +200,7 @@
   });
 
   // A returning visitor who accepted before: start GA straight away.
-  if (read() === 'granted') loadAnalytics();
+  if (read() === 'granted') { loadAnalytics(); loadClarity(); }
 
   function boot() {
     css();
