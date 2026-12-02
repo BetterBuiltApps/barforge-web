@@ -145,6 +145,7 @@ export function SiteFooter() {
               site/public/consent.js through a delegated listener. */}
           <button type="button" data-cookie-settings style={{
             display: 'inline-flex', alignItems: 'center', minHeight: 44, color: 'var(--text-secondary)', textDecoration: 'underline',
+            background: 'none', border: 0, padding: 0, cursor: 'pointer',
           }}>Cookie settings</button>
         </nav>
         <p style={{ margin: 0, maxWidth: '68ch', font: 'var(--type-caption)', color: 'var(--text-tertiary)' }}>

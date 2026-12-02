@@ -26,6 +26,14 @@ The deploy fails (`tools/release-guard.mjs`) if anything for a release that has 
 `tools/preview-release.sh` (default `next`), then open http://localhost:4173/. It builds both sites as the next release
 will show them and serves them locally. Nothing is deployed.
 
+## Accessibility check before release
+After building both sites (the same two builds `tools/preview-release.sh` does), run `npm run a11y --prefix site`. It serves
+`site/dist` with `help/dist` mounted at `/help`, opens every page in headless Chrome (the puppeteer already in `site/`),
+injects axe-core and prints each violation with its selector. It exits 1 on any violation. `A11Y_ONLY=/help/` limits the
+pages. It is dev-only: axe-core is a devDependency and nothing is added to the shipped output. Known open findings are
+the Starlight search button name and the duplicate "Android" aside label in the guides; fix or justify anything new
+before releasing.
+
 ## By hand, when needed
 - **Release now** (Android ships first, or the App Store lookup is slow): Actions, "Auto-release the site with the app",
   "Run workflow", type the version in the box. Same steps as the automatic run.
