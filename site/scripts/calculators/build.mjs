@@ -772,8 +772,8 @@ ${c.form(c.example)}
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite">${results[c.calc](c.example)}</div>
 <div class="calc-share" hidden>
-<button type="button" class="calc-share-btn" data-share="native" hidden>Share this result</button>
-<button type="button" class="calc-share-btn" data-share="copy">Copy link to this result</button>
+<button type="button" class="calc-share-btn" data-share="native" hidden>Share this calculator</button>
+<button type="button" class="calc-share-btn" data-share="copy">Copy link</button>
 <span class="calc-share-status" role="status" aria-live="polite"></span>
 </div>
 <p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="${getLink(c.slug)}" data-cta="inline">Get Barforge free</a></p>

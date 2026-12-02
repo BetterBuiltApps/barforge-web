@@ -158,10 +158,8 @@ calculator is deliberately not built: no verifiable official table, and none for
 no-JavaScript visitors get a real answer) and live in the browser (`main.js`). `npm run test:calculators --prefix site`
 checks the math against the app's own test values and fails if the committed pages are stale. The generator also
 writes the calculator entries in `site/public/sitemap.xml` (between the `calculators:start` and `calculators:end`
-markers), so a new calculator is in the sitemap automatically; bump a page's `updated` date when its content changes. Every calculator can be shared: `main.js` restores the inputs from the query string
-(`?sex=men&bodyweight=81&total=300`), and the "Share this result" (Web Share) and "Copy link" buttons build that link only
-when pressed, so a visitor's numbers are never written to their address bar while they type. Canonical stays the clean URL.
-Each page has its own 1200x630 share card, `site/public/assets/og/calc-<slug>.png`, drawn by
+markers), so a new calculator is in the sitemap automatically; bump a page's `updated` date when its content changes. Every calculator can be shared: "Share this calculator" (Web Share) and "Copy link" share the page's own clean URL, never the
+visitor's numbers. Each page has its own 1200x630 share card, `site/public/assets/og/calc-<slug>.png`, drawn by
 `node site/scripts/calculators/og.mjs` from the generated pages; rerun and commit it after changing a calculator's name or
 one-line description. Download buttons go to
 `/get/?src=calc-<slug>`, which passes the source to Google Play as the install referrer.
