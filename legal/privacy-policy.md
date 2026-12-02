@@ -111,13 +111,17 @@ If you use Barforge Weightlifting's coaching features, you can export a training
 
 The Barforge Weightlifting website (barforgeweightlifting.com) is separate from the iOS and Android apps. It uses Google Analytics 4, a web analytics service from Google, to understand how much traffic the site gets, which pages people visit, and how they use the site. Google Analytics uses cookies to collect information such as the pages you visit, interactions such as playing a demo video, your approximate location, and your device and browser type. Google processes that information under [its own privacy policy](https://policies.google.com/privacy). We use the reports to understand how the site is used, not to identify you, and we do not combine them with anything from the apps.
 
+The website also uses Microsoft Clarity, a behavior analytics service from Microsoft, to see how people use the pages, for example where visitors tap, scroll, or get stuck. Clarity records how you interact with the page, such as clicks, taps, scrolling, and mouse movement, and can replay a visit as an anonymized recording. It also collects your device and browser type, approximate location, and the pages you visit, and sets cookies. Text you type into forms is masked and is not recorded. Microsoft processes that information under [its own privacy statement](https://privacy.microsoft.com/privacystatement). We use it to improve the site, not to identify you.
+
 The Barforge Weightlifting apps do not use Google Analytics or any other third-party analytics, and they send nothing to the website's analytics.
 
-When you first visit the website, a banner asks whether you accept analytics. The website loads Google Analytics only after you choose Accept; from then on it sets cookies and records page views and interactions such as video plays. Until you choose, or if you choose Decline, Google Analytics is not loaded at all, so it sets no cookies and Google receives nothing from it. Your choice is saved in your browser so the banner does not ask again. You can change it at any time with the "Cookie settings" link at the bottom of the website's home, Privacy, and Terms pages. Choosing Decline after you had accepted also removes the Google Analytics cookies the website set.
+When you first visit the website, a banner asks whether you accept analytics. The website loads Google Analytics and Microsoft Clarity only after you choose Accept; from then on they set cookies and record page views and interactions such as video plays, clicks, and scrolling. Until you choose, or if you choose Decline, neither is loaded at all, so they set no cookies and Google and Microsoft receive nothing from them. Your choice is saved in your browser so the banner does not ask again. You can change it at any time with the "Cookie settings" link at the bottom of the website's home, Privacy, and Terms pages. Choosing Decline after you had accepted also removes the Google Analytics and Clarity cookies the website set.
 
 You can also block or delete cookies in your browser settings, or install [Google's opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 
 Google Analytics data is not linked to your name or any account, so we cannot look it up by person. Google keeps it for the retention period set in our Google Analytics account (2 months), after which it is deleted.
+
+Clarity data is not linked to your name or any account either. Microsoft keeps it under the retention rules of Clarity's own service terms.
 
 **If you contact us**
 
@@ -145,6 +149,7 @@ We do not sell personal data. These are the only outside companies that receive 
 *   Apple, which runs the App Store (purchases) and, on iPhone, iCloud (your own private sync). Apple acts under its own terms and privacy policy.
 *   Google, which runs Google Play (purchases on Android). Google acts under its own terms and privacy policy.
 *   Google, which provides Google Analytics on our website, only after you accept analytics.
+*   Microsoft, which provides Clarity on our website, only after you accept analytics.
 *   GitHub, which hosts our website and receives its server logs.
 *   Web3Forms, which relays contact form messages to us by email, and the spam filters CleanTalk and Akismet it uses.
 
@@ -152,7 +157,7 @@ We do not sell personal data. These are the only outside companies that receive 
 
 We are based in the United States, and so are most of the service providers listed above. Web3Forms is based in India and runs on infrastructure from Amazon Web Services, Cloudflare and Hetzner; its Data Processing Agreement, which is part of its terms, uses Standard Contractual Clauses for transfers from the EEA, the UK and Switzerland. If you are in the EU, the UK, or elsewhere, information you send us or our website is transferred to the United States.
 
-For Google Analytics, Google LLC participates in the EU-U.S. Data Privacy Framework (and its UK extension), which the European Commission recognizes as providing adequate protection. For our other service providers, transfers rely on the safeguards in each provider's terms, such as standard contractual clauses where the provider offers them.
+For Google Analytics and Microsoft Clarity, Google LLC and Microsoft Corporation participate in the EU-U.S. Data Privacy Framework (and its UK extension), which the European Commission recognizes as providing adequate protection. For our other service providers, transfers rely on the safeguards in each provider's terms, such as standard contractual clauses where the provider offers them.
 
 **Children's privacy**
 
@@ -177,6 +182,7 @@ Because we hold no copy of your training data, there is nothing on our end to de
 
 *   App data stays on your device, and on iPhone in your own iCloud account if sync is on, until you delete it. We never hold a copy.
 *   Website analytics data is kept by Google Analytics for 2 months, then deleted.
+*   Website behavior data from Clarity is kept by Microsoft under its own retention rules.
 *   Messages you send us are deleted from our inbox no later than 12 months after our last exchange. Web3Forms may keep its own copy for up to 3 years, then deletes it automatically.
 *   Website server logs are kept by GitHub under its own policies.
 
