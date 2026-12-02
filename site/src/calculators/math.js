@@ -203,12 +203,11 @@ export function totalForSinclair(sex, bodyweightKg, targetScore) {
 }
 
 // Domain/RobiCalculator.swift and weightlifting/data/robi.json: points =
-// 1000 * (total / worldRecordTotal)^b, b = ln 2 / ln 1.25, so a total 20%
-// below the record scores 500. The app notes that no primary IWF document is
-// confirmed for the exponent yet (b = log2(10), about 3.32, is also quoted),
-// and the page says so.
-export const ROBI_HALF_SCORE_RATIO = 1.25;
-export const ROBI_EXPONENT = Math.log(2) / Math.log(ROBI_HALF_SCORE_RATIO);
+// 1000 * (total / worldRecordTotal)^b, b = ln 10 / ln 2 = log2(10), so half the
+// record scores a tenth of the points. Confirmed against the IWF Robi points
+// calculator (https://iwf.sport/results/robi-points/, checked 2026-12-01).
+export const ROBI_TENTH_SCORE_RATIO = 2;
+export const ROBI_EXPONENT = Math.log(10) / Math.log(ROBI_TENTH_SCORE_RATIO);
 // SeedData/Generated/WorldRecordsData.swift: IWF senior world records, as of
 // Jul 12, 2026. `standard` marks a class whose figure is still an IWF World
 // Standard (no athlete has set it), which the app calls "world-standard".
