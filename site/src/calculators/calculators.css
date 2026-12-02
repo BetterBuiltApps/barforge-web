@@ -84,7 +84,7 @@ h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 var(--space-6); letter-spaci
   padding: 0 var(--space-5); font: var(--weight-semibold) 20px / 1 var(--font-numeric);
 }
 .calc-field input::placeholder { color: var(--text-tertiary); font-weight: var(--weight-regular); font-size: var(--text-callout); }
-.calc-hint { margin: var(--space-tight) 0 0; font: var(--type-caption); color: var(--text-secondary); }
+.calc-hint { margin: var(--space-tight) 0 var(--space-3); font: var(--type-caption); color: var(--text-secondary); }
 
 .calc-result { margin-top: var(--space-loose); }
 .calc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-normal); }
