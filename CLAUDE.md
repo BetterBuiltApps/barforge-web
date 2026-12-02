@@ -151,7 +151,7 @@ file and describes what is in the still, so re-read it after a redesign.
 Static pages, not React: `site/scripts/calculators/build.mjs` writes `site/calculators/**/index.html` (committed, and
 rewritten by `npm run build`), with the copy for every page in that one file. The math is `site/src/calculators/math.js`,
 mirrored from the app (`../barforge/shared/ios/Core/Sources/BarforgeCore`: SinclairData, OneRepMax, Plates, PlateSolver,
-RatioCatalog, RobiCalculator, WorldRecordsData, PrilepinTable, MeetFormat openers); change the app first, then math.js.
+RatioCatalog, RobiCalculator, WorldRecordsData, PrilepinTable, MeetFormat openers, RampLadder, iwf_weight_classes.json); change the app first, then math.js.
 Robi's exponent (log2(10)) is confirmed against the IWF calculator (robi.json `sourceConfirmed: true`); the Prilepin rows are the app's own
 calibration, so that page says so; refresh `ROBI_CLASSES` when the app's world records change. A masters (Meltzer-Faber)
 calculator is deliberately not built: no verifiable official table, and none for women. `render.js` draws a result both into the built HTML (so crawlers and

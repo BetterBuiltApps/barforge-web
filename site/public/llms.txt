@@ -35,6 +35,11 @@ Free weightlifting calculators on the website, using the same formulas as the ap
 - [Sinclair total needed](https://barforgeweightlifting.com/calculators/sinclair-total-needed/): the total required for a target Sinclair score, which is the target ÷ the coefficient, rounded up. Example: an 81 kg man aiming for 400 needs 316 kg.
 - [Prilepin's chart calculator](https://barforgeweightlifting.com/calculators/prilepin-chart/): working weight, reps per set, optimal total reps and sets for an intensity zone. These are the Barforge zones, the app's own calibration, not the published chart. Example: 80% of a 100 kg max is 80 kg, in the 75-85% zone: 2 to 4 reps per set, about 18 in total.
 - [kg to lb converter for weightlifting](https://barforgeweightlifting.com/calculators/kg-to-lb-weightlifting/): kg to lb and back (1 kg = 2.20462 lb) with the closest weight the plates can load without going over. Example: 100 kg is 220.46 lb, loadable as 220 lb.
+- [Weightlifting total calculator](https://barforgeweightlifting.com/calculators/weightlifting-total-calculator/): total = best snatch + best clean and jerk, with the Sinclair total if bodyweight is added. Example: 100 + 125 = 225 kg; at 81 kg bodyweight the Sinclair total is 285.6.
+- [Weightlifting weight class finder](https://barforgeweightlifting.com/calculators/weight-class-finder/): the senior IWF category for a bodyweight (in force from 1 June 2025). Men: 60, 65, 71, 79, 88, 94, 110 kg and +110 kg. Women: 48, 53, 58, 63, 69, 77, 86 kg and +86 kg. You compete in the lightest category whose limit you weigh at or under. Example: a man at 81 kg is in the 88 kg category.
+- [Barbell weight calculator](https://barforgeweightlifting.com/calculators/barbell-weight-calculator/): total on the bar = bar + 2 × plates on one side. Example: a 20 kg bar with 25 + 25 + 10 each side is 140 kg.
+- [Weightlifting warm-up calculator](https://barforgeweightlifting.com/calculators/warm-up-calculator/): the app's default warm-up ramps as percentages of the first working set. Snatch: bar x5, 50% 2x3, 70% x2, 85% x1, 92% x1. Clean and jerk: bar x5, 50% 2x3, 70% x2, 85% x1. Squat or pull: bar x5, 60% x3, 80% x1. Example: a 100 kg snatch ramps 20, 50, 70, 85, 92 kg.
+- [Training volume calculator](https://barforgeweightlifting.com/calculators/training-volume-calculator/): volume load = sets x reps x weight, with intensity if a max is given. Example: 5 sets of 3 at 80 kg is 1,200 kg.
 
 ## Privacy
 
@@ -45,7 +50,7 @@ Free weightlifting calculators on the website, using the same formulas as the ap
 ## Links
 
 - [Home](https://barforgeweightlifting.com/): the full product overview, FAQ and pricing.
-- [Free weightlifting calculators](https://barforgeweightlifting.com/calculators/): Sinclair, Robi, attempts, 1RM, plates, percentages, Prilepin, lift ratios and kg to lb.
+- [Free weightlifting calculators](https://barforgeweightlifting.com/calculators/): Sinclair, Robi, total, weight class, attempts, 1RM, plates, barbell weight, warm-ups, volume, percentages, Prilepin, lift ratios and kg to lb.
 - [How-to guides](https://barforgeweightlifting.com/help/): step-by-step help for iPhone and Android.
 - [Privacy policy](https://barforgeweightlifting.com/privacy/)
 - [Terms of service](https://barforgeweightlifting.com/terms/)

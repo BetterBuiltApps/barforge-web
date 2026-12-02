@@ -289,3 +289,61 @@ export function convertWeight(value, from) {
   const load = platesPerSide(exact, bar, to);
   return { to, exact, bar, load };
 }
+
+// ---------- third wave ----------
+
+// Domain/RampLadder.swift: the app's default warm-up ladders. Percentages are
+// of today's first working set. Rungs are rounded down to what the plates
+// can load, so a ramp never goes past the work.
+export const WARMUP_LADDERS = {
+  snatch: { name: 'Snatch', barSets: 1, barReps: 5, rest: 60, rungs: [
+    { percent: 50, reps: 3, sets: 2 }, { percent: 70, reps: 2, sets: 1 }, { percent: 85, reps: 1, sets: 1 }, { percent: 92, reps: 1, sets: 1 }] },
+  cj: { name: 'Clean and jerk', barSets: 1, barReps: 5, rest: 60, rungs: [
+    { percent: 50, reps: 3, sets: 2 }, { percent: 70, reps: 2, sets: 1 }, { percent: 85, reps: 1, sets: 1 }] },
+  strength: { name: 'Squat or pull', barSets: 1, barReps: 5, rest: 60, rungs: [
+    { percent: 60, reps: 3, sets: 1 }, { percent: 80, reps: 1, sets: 1 }] },
+};
+
+/** The ramp to a first working weight: the bar, then each rung loaded as the plates allow. */
+export function warmUpRamp(workWeight, bar, unit, family) {
+  const ladder = WARMUP_LADDERS[family] ?? WARMUP_LADDERS.snatch;
+  if (!(workWeight > bar)) return null;
+  const rows = [];
+  if (ladder.barSets > 0) rows.push({ label: 'Empty bar', weight: bar, reps: ladder.barReps, sets: ladder.barSets, percent: null });
+  for (const r of ladder.rungs) {
+    const sol = platesPerSide(workWeight * r.percent / 100, bar, unit);
+    rows.push({ label: `${r.percent}%`, weight: sol ? sol.loaded : bar, reps: r.reps, sets: r.sets, percent: r.percent });
+  }
+  return { ladder, rows };
+}
+
+// Senior IWF bodyweight categories in force from 1 June 2025, as the app
+// lists them (weightlifting/data/iwf_weight_classes.json). Youth categories differ.
+export const WEIGHT_CLASS_LIMITS = {
+  men: [60, 65, 71, 79, 88, 94, 110],
+  women: [48, 53, 58, 63, 69, 77, 86],
+};
+
+/** The category a bodyweight (kg) falls in: at or under the limit, else the plus class. */
+export function weightClassFor(sex, bodyweightKg) {
+  const limits = WEIGHT_CLASS_LIMITS[sex === 'women' ? 'women' : 'men'];
+  if (!(bodyweightKg > 0)) return null;
+  const i = limits.findIndex((l) => bodyweightKg <= l + 1e-9);
+  if (i === -1) {
+    const top = limits[limits.length - 1];
+    return { label: `+${top} kg`, limit: null, above: top, lower: top, upper: null };
+  }
+  return { label: `${limits[i]} kg`, limit: limits[i], above: i > 0 ? limits[i - 1] : null, lower: i > 0 ? limits[i - 1] : null, upper: i + 1 < limits.length ? limits[i + 1] : null };
+}
+
+/** Weight on a bar from the plates on one side. `counts` maps plate size to how many go on each side. */
+export function barbellTotal(bar, counts) {
+  const side = Object.entries(counts).reduce((sum, [plate, n]) => sum + Number(plate) * n, 0);
+  return { side, total: bar + 2 * side };
+}
+
+/** Volume load (tonnage) of sets x reps x weight, and the average intensity if a max is known. */
+export function trainingVolume(sets, reps, weight, max) {
+  const volume = sets * reps * weight;
+  return { volume, reps: sets * reps, intensity: max > 0 ? (weight / max) * 100 : null };
+}

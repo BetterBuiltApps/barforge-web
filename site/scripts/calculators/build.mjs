@@ -20,10 +20,10 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../src/config.js';
-import { results, barOptions, esc } from '../../src/calculators/render.js';
+import { results, barOptions, plateFields, esc } from '../../src/calculators/render.js';
 import {
   SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber,
-  totalForSinclair, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
+  KG_PER_LB, totalForSinclair, WARMUP_LADDERS, WEIGHT_CLASS_LIMITS, warmUpRamp, platesPerSide, plateText, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 import { APP_RELEASE, released } from '../../../tools/release.mjs';
 
@@ -449,6 +449,181 @@ const CALCULATORS = [
       ['Why can I not load the exact converted weight?', 'Plates come in fixed sizes. The calculator shows the closest weight you can build without going over, and the plates for each side.'],
     ],
   },
+  {
+    slug: 'weightlifting-total-calculator',
+    calc: 'total',
+    name: 'Weightlifting total calculator',
+    group: 'Competition',
+    line: 'Add your snatch and clean and jerk',
+    title: 'Weightlifting total calculator: snatch plus clean and jerk, with Sinclair',
+    description: 'Free weightlifting total calculator. Add your best snatch and best clean and jerk to get your total, and your Sinclair total if you add your bodyweight. kg or lb.',
+    lead: 'In weightlifting your total is your best snatch plus your best clean and jerk. Enter both lifts to get your total, and add your bodyweight to see your Sinclair total too.',
+    meta: `Sinclair uses the ${SINCLAIR.cycle} coefficients, the same as the Barforge app. Bodyweight is optional.`,
+    example: { sex: 'men', unit: 'kg', snatch: '100', cj: '125', bodyweight: '81' },
+    form: (e) => segmented('sex', 'Category (for Sinclair)', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('snatch', 'Best snatch', e.snatch)}${numberField('cj', 'Best clean and jerk', e.cj)}${numberField('bodyweight', 'Bodyweight (optional)', e.bodyweight, { step: '0.1', placeholder: 'Optional' })}${unitField(e.unit)}</div>`,
+    still: 'G1',
+    appLine: 'Barforge keeps your total on top of your PR tracker and updates it whenever you set a new snatch or clean and jerk record.',
+    how: `<p>Your total is the sum of your best successful snatch and your best successful clean and jerk in the same competition. If you miss all three attempts in either lift, there is no total.</p>
+<ol>
+<li>Total = best snatch + best clean and jerk.</li>
+<li>With bodyweight, Sinclair total = total × the Sinclair coefficient for that bodyweight.</li>
+</ol>
+<p><strong>Worked example.</strong> A 100 kg snatch and a 125 kg clean and jerk make a 225 kg total. At 81 kg bodyweight the Sinclair coefficient is 1.2691, so the Sinclair total is 225 × 1.2691 = 285.6.</p>`,
+    table: () => {
+      const rows = [150, 200, 250, 300, 350, 400].map((t) => { const sn = Math.round(t / 2.24); return `<tr><th scope="row">${t} kg</th><td>${sn} kg</td><td>${t - sn} kg</td></tr>`; }).join('');
+      return { heading: 'A typical split of a total', intro: 'How a total usually divides when the clean and jerk is about 1.24 times the snatch, the middle of the usual range. A rough guide.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Total</th><th scope="col">Snatch</th><th scope="col">Clean and jerk</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do you calculate a weightlifting total?', 'Add your best successful snatch to your best successful clean and jerk from the same competition.'],
+      ['What if I miss every attempt in one lift?', 'Then there is no total for that competition. A lifter needs at least one good snatch and one good clean and jerk.'],
+      ['Can I use training lifts?', 'Yes, for a training total. Use lifts you would be happy to take in competition, and note that a meet total is set by the day.'],
+      ['What does the Sinclair total add?', 'It scales your total for bodyweight so lifters of different sizes can be compared. See the Sinclair calculator for how it works.'],
+    ],
+  },
+  {
+    slug: 'weight-class-finder',
+    calc: 'weightClass',
+    name: 'Weightlifting weight class finder',
+    group: 'Competition',
+    line: 'Which category does your bodyweight fall in',
+    title: 'Weightlifting weight class finder: what category am I?',
+    description: 'Free weightlifting weight class finder. Enter your bodyweight to see your senior IWF category, how far under the limit you are, and the next category down. Men and women, kg or lb.',
+    lead: 'Weightlifting is competed in bodyweight categories. Enter your bodyweight and this shows which senior category you fall in, how far you are under its limit and where the category below begins.',
+    meta: 'Senior categories in force from 1 June 2025, as listed in the Barforge app. Youth and junior age-group categories can differ.',
+    example: { sex: 'men', unit: 'kg', bodyweight: '81' },
+    form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${unitField(e.unit)}</div>`,
+    still: 'J5',
+    appLine: 'Barforge lets you pick a target category for a meet and plans the weeks back from the meet date, so you can see what the weigh-in asks of you.',
+    how: `<p>A lifter competes in the lightest category whose limit they weigh at or under. A lifter heavier than the top limit competes in the plus category, which has no upper limit.</p>
+<ol>
+<li>Find the first category limit that is at or above your bodyweight.</li>
+<li>That is your category. If you are heavier than every limit, you are in the plus category.</li>
+</ol>
+<p>Weigh-in is done in kilograms, so pounds are converted first.</p>
+<p><strong>Worked example.</strong> A man at 81 kg is over the 79 kg limit and under the 88 kg limit, so he competes in the 88 kg category, 7 kg under the limit.</p>`,
+    table: () => {
+      const rows = (g) => WEIGHT_CLASS_LIMITS[g].map((l, i, a) => `<tr><th scope="row">${l} kg</th><td>${i === 0 ? 'Up to ' + l : 'Over ' + a[i - 1] + ' up to ' + l} kg</td><td>${(l / KG_PER_LB).toFixed(1)} lb</td></tr>`).join('')
+        + `<tr><th scope="row">+${WEIGHT_CLASS_LIMITS[g].at(-1)} kg</th><td>Over ${WEIGHT_CLASS_LIMITS[g].at(-1)} kg</td><td>No limit</td></tr>`;
+      const tbl = (g, t) => `<table class="calc-table is-wide"><caption>${t}</caption><thead><tr><th scope="col">Category</th><th scope="col">Bodyweight</th><th scope="col">Limit in lb</th></tr></thead><tbody>${rows(g)}</tbody></table>`;
+      return { heading: 'Senior weight categories', intro: 'The senior categories in force from 1 June 2025. Youth and junior categories can differ.', html: tbl('men', 'Men') + tbl('women', 'Women') };
+    },
+    faq: [
+      ['What are the weightlifting weight classes?', 'For men: 60, 65, 71, 79, 88, 94 and 110 kg, then +110 kg. For women: 48, 53, 58, 63, 69 and 77 kg and 86 kg, then +86 kg. These are the senior categories from 1 June 2025.'],
+      ['What if I weigh exactly the limit?', 'You qualify for that category. The limit is the most you may weigh.'],
+      ['Are youth and junior categories the same?', 'Not always. Age-group categories can differ from the senior ones. Check the rules of the meet you are entering.'],
+      ['When do I weigh in?', 'On the day of competition, shortly before your session. The meet rules give the exact time and procedure, so read them before you travel.'],
+    ],
+  },
+  {
+    slug: 'barbell-weight-calculator',
+    calc: 'barbellWeight',
+    name: 'Barbell weight calculator',
+    group: 'Lift balance and loading',
+    line: 'Add up the plates on the bar',
+    title: 'Barbell weight calculator: how much weight is on the bar?',
+    description: 'Free barbell weight calculator. Pick the bar and the plates on each side to see the total weight on the bar, with a picture of the loaded bar. kg or lb, competition plates.',
+    lead: 'Counting plates by eye is how loads get misread. Pick your bar and enter how many of each plate are on each side, and this adds it up to the total on the bar.',
+    meta: 'Competition kg plates (25 to 0.5 kg) or lb plates (45 to 2.5 lb). Enter the plates on one side only; the other side is assumed to match.',
+    example: { unit: 'kg', bar: '20', p_25: '2', p_10: '1' },
+    form: (e) => {
+      const unit = e.unit;
+      const counts = Object.fromEntries(PLATES[unit].map((p) => [p, e[`p_${String(p).replace('.', '_')}`] ?? 0]));
+      return `<div class="calc-fields">${unitField(unit)}${barField(unit, e.bar)}</div><p class="calc-hint">Plates on each side of the bar:</p><div id="plate-fields" class="calc-fields is-grid">${plateFields(unit, counts)}</div>`;
+    },
+    still: 'I4',
+    appLine: 'Barforge does the opposite for you: give it a weight and its Barbell Loader shows the bar and the plates to load, so you never add up plates by hand.',
+    how: `<p>The weight on a bar is the bar plus the plates on both sides. Because both sides carry the same plates, you add up one side, double it and add the bar.</p>
+<ol>
+<li>Add the plates on one side.</li>
+<li>Double that, for both sides.</li>
+<li>Add the weight of the bar.</li>
+</ol>
+<p><strong>Worked example.</strong> A 20 kg bar with 25 + 25 + 10 on each side: 25 + 25 + 10 = 60 per side, so 20 + 2 × 60 = 140 kg.</p>`,
+    table: () => {
+      const rows = [60, 80, 100, 120, 140, 160, 180, 200].map((t) => { const sol = platesPerSide(t, 20, 'kg'); return `<tr><th scope="row">${t} kg</th><td>${esc(plateText(sol.plates))}</td></tr>`; }).join('');
+      return { heading: 'Common loads on a 20 kg bar', intro: 'The plates on each side for common total weights, with competition kg plates.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Total</th><th scope="col">Plates each side</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How much does a barbell weigh?', 'A standard men\'s weightlifting bar is 20 kg (44 lb) and a women\'s bar is 15 kg (33 lb). A common gym bar is 45 lb. Check your bar if it matters.'],
+      ['Do collars count?', 'Competition collars weigh 2.5 kg each, 5 kg a pair. Training clips are much lighter. Add them in yourself if you want an exact total; this calculator leaves them out.'],
+      ['How do I find the plates for a target weight?', 'Use the barbell plate calculator: enter the weight you want and it lists the plates for each side.'],
+      ['Why are the sides assumed to match?', 'A balanced bar is loaded the same on both sides. The calculator doubles the side you enter.'],
+    ],
+  },
+  {
+    slug: 'warm-up-calculator',
+    calc: 'warmup',
+    name: 'Weightlifting warm-up calculator',
+    group: 'Training',
+    line: 'The ramp up to your first working set',
+    title: 'Weightlifting warm-up calculator: warm-up sets for snatch and clean and jerk',
+    description: 'Free weightlifting warm-up calculator. Enter your first working weight to get the warm-up sets up to it for the snatch, clean and jerk, or squat and pull, rounded to loadable weights.',
+    lead: 'A warm-up ramp takes you from the empty bar to your first working set in a few ascending sets. Enter the weight of your first working set and pick the lift to get the ramp, rounded to what the plates can load.',
+    meta: 'The same default ramps the Barforge app uses. Percentages are of your first working set, not of your max. Adjust to how you feel.',
+    example: { lift: 'snatch', unit: 'kg', weight: '100', bar: '20' },
+    form: (e) => `<div class="calc-fields"><label class="calc-field is-wide"><span>Lift</span><select name="lift">${Object.entries(WARMUP_LADDERS).map(([k, v]) => `<option value="${k}"${k === e.lift ? ' selected' : ''}>${v.name}</option>`).join('')}</select></label>${numberField('weight', 'First working weight', e.weight)}${unitField(e.unit)}${barField(e.unit, e.bar)}</div>`,
+    still: 'N12',
+    appLine: 'Barforge builds the warm-up ramp into each session from the weight of your first working set, with fewer, lighter sets, and moves it if you lift more than planned.',
+    how: `<p>The snatch and the clean and jerk are not taken cold. The ramp starts with the empty bar, spends a little longer at light weights rehearsing the movement, then takes smaller jumps as it nears the work.</p>
+<ul>
+<li><strong>Snatch:</strong> the bar for 5, then 50% for 2 sets of 3, 70% for 2, 85% for 1, 92% for 1.</li>
+<li><strong>Clean and jerk:</strong> the bar for 5, then 50% for 2 sets of 3, 70% for 2, 85% for 1.</li>
+<li><strong>Squat or pull:</strong> the bar for 5, then 60% for 3, 80% for 1.</li>
+</ul>
+<p>The snatch ramp ends tighter than the clean and jerk because it is the more technical lift. Each weight is rounded down to what the plates can load, so a rung never goes past its percentage. Rest about 60 seconds between ramp sets.</p>
+<p><strong>Worked example.</strong> A 100 kg snatch as the first working set: the 20 kg bar for 5, then 50 kg for 2 sets of 3, 70 kg for 2, 85 kg for 1 and 92 kg for 1.</p>`,
+    table: () => {
+      const rows = [60, 80, 100, 120, 140].map((w) => { const r = warmUpRamp(w, 20, 'kg', 'snatch').rows.filter((x) => x.percent); return `<tr><th scope="row">${w} kg</th>${[50, 70, 85, 92].map((pc) => `<td>${r.find((x) => x.percent === pc).weight} kg</td>`).join('')}</tr>`; }).join('');
+      return { heading: 'Snatch ramp for common working weights', intro: 'The loaded weights for each rung, on a 20 kg bar.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">First working set</th><th scope="col">50%</th><th scope="col">70%</th><th scope="col">85%</th><th scope="col">92%</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How many warm-up sets should I do?', 'Enough to feel ready without tiring yourself. This ramp is about six sets for the snatch and five for the clean and jerk. Fewer, lighter sets suit a light day; add a rung if the first working set feels heavy.'],
+      ['Do I warm up off my max or my working weight?', 'Your first working weight. A ramp is preparation for the work in front of you, so on a light day it should be light.'],
+      ['How long should I rest between warm-up sets?', 'About a minute. A warm-up is rehearsal, not work, so the rests are short.'],
+      ['Can I change the jumps?', 'Yes. These are defaults. Move a rung if the jump to the next one feels too big, and keep the last rung close to the work.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'training-volume-calculator',
+    calc: 'volume',
+    name: 'Training volume calculator',
+    group: 'Training',
+    line: 'Sets times reps times weight',
+    title: 'Training volume calculator: volume load (tonnage) from sets, reps and weight',
+    description: 'Free training volume calculator for lifters. Enter sets, reps and weight to get your volume load (tonnage) and total reps, with your average intensity if you add your max. kg or lb.',
+    lead: 'Volume load, often called tonnage, adds up the work in a set scheme: sets times reps times weight. Enter your sets, reps and weight to get it, and add your max to see the intensity.',
+    meta: 'Volume load is a simple measure. It says how much you lifted, not how hard it was. Compare like with like.',
+    example: { unit: 'kg', sets: '5', reps: '3', weight: '80', max: '100' },
+    form: (e) => `<div class="calc-fields">${numberField('sets', 'Sets', e.sets, { step: '1' })}${numberField('reps', 'Reps per set', e.reps, { step: '1' })}${numberField('weight', 'Weight', e.weight)}${numberField('max', 'Your max (optional)', e.max, { placeholder: 'Optional' })}${unitField(e.unit)}</div>`,
+    still: 'G7',
+    appLine: 'Barforge adds up the sets, reps and tonnage of every session for you, and keeps them in your Log Book, newest first.',
+    how: `<p>Volume load is the weight moved over a set scheme: sets × reps × weight. Add the lines together for a whole session, or add the sessions for a week.</p>
+<ol>
+<li>Reps = sets × reps per set.</li>
+<li>Volume load = reps × weight.</li>
+<li>Intensity = weight ÷ your max × 100.</li>
+</ol>
+<p>Use it to compare weeks of the same lift. It is less useful between different lifts, because the same tonnage of snatches and of squats is not the same work.</p>
+<p><strong>Worked example.</strong> 5 sets of 3 at 80 kg: 5 × 3 = 15 reps, and 15 × 80 = 1,200 kg of volume load. At a 100 kg max, that is 80% intensity.</p>`,
+    table: () => {
+      const rows = [[3, 5], [4, 4], [5, 3], [6, 2], [8, 1]].map(([sets, reps]) => `<tr><th scope="row">${sets} × ${reps}</th><td>${sets * reps}</td><td>${(sets * reps * 80).toLocaleString('en-US')} kg</td></tr>`).join('');
+      return { heading: 'How volume adds up at 80 kg', intro: 'Common set schemes at 80 kg, with their total reps and volume load.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Sets × reps</th><th scope="col">Total reps</th><th scope="col">Volume load</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What is volume load or tonnage?', 'The total weight lifted: sets × reps × weight. It is a quick measure of how much work a session or a week holds.'],
+      ['Is more volume better?', 'Not on its own. Volume has to match your recovery and your goal. For the classic lifts, intensity and technique matter as much as the total.'],
+      ['Should I compare volume across different lifts?', 'Compare the same lift over time. Tonnage on different lifts is not the same work.'],
+      ['How is this different from Prilepin\'s chart?', 'Prilepin\'s chart suggests how many reps to do at each intensity. Volume load tells you what the reps you did added up to.'],
+    ],
+    note: TRAINING_NOTE,
+  },
 ];
 
 const getLink = (slug) => `/get/?src=calc-${slug}`;
@@ -636,18 +811,18 @@ function hubPage() {
   const jsonLd = [
     {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free weightlifting calculators', url: `${ORIGIN}${path}`,
-      description: 'Free weightlifting calculators: Sinclair, Robi points, 1RM, barbell plates, percentage chart, Prilepin, meet attempts, snatch to clean and jerk ratio, strength ratios and kg to lb.',
+      description: 'Free weightlifting calculators: Sinclair, Robi points, total, weight class, meet attempts, 1RM, barbell plates and weight, percentage chart, Prilepin, warm-ups, training volume, ratios and kg to lb.',
       dateModified: UPDATED, publisher: organization, inLanguage: 'en',
       mainEntity: { '@type': 'ItemList', itemListElement: CALCULATORS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${ORIGIN}/calculators/${c.slug}/` })) },
     },
     breadcrumbs([['Home', '/'], ['Calculators', path]]),
   ];
-  return `${head({ title: 'Free weightlifting calculators: Sinclair, Robi, 1RM, plates, attempts | Barforge', description: jsonLd[0].description + ' kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
+  return `${head({ title: 'Free weightlifting calculators: Sinclair, Robi, total, class, 1RM, plates | Barforge', description: jsonLd[0].description + ' kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
 <body data-calculator="hub">
 ${header(null)}
 <main id="main" class="wrap">
 <h1 class="hub-title">Free weightlifting calculators</h1>
-<p class="lead">Sinclair and Robi scores, meet attempts, one-rep max, plate loading, percentages, Prilepin zones and lift ratios for the snatch and the clean and jerk. Free, no sign-up, in kg or lb. The Barforge app does this math for you from your own lifts.</p>
+<p class="lead">Sinclair and Robi scores, your total and weight class, meet attempts, one-rep max, plate loading, percentages, Prilepin zones, warm-ups, training volume and lift ratios for the snatch and the clean and jerk. Free, no sign-up, in kg or lb. The Barforge app does this math for you from your own lifts.</p>
 ${groups.map((g) => `<section class="hub-group" aria-labelledby="g-${g.split(' ')[0].toLowerCase()}">
 <h2 id="g-${g.split(' ')[0].toLowerCase()}">${g}</h2>
 <div class="card-grid">

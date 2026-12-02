@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {
   sinclairCoefficient, sinclairTotal, oneRepMax, platesPerSide, classifyRatio, RATIOS,
   snatchPercentOfCJ, percentageChart, formatNumber, plateText,
-  robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
+  warmUpRamp, weightClassFor, barbellTotal, trainingVolume, robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
@@ -105,4 +105,34 @@ test('kg to lb conversion and the loadable weight never going over', () => {
   assert.equal(c.load.loaded, 220);
   assert.ok(c.load.loaded <= c.exact);
   near(convertWeight(225, 'lb').exact, 102.058, 0.001);
+});
+
+test('warm-up ramp follows the app ladders and never passes the work', () => {
+  const sn = warmUpRamp(100, 20, 'kg', 'snatch').rows;
+  assert.deepEqual(sn.map((r) => r.weight), [20, 50, 70, 85, 92]);
+  assert.deepEqual(sn.map((r) => r.sets), [1, 2, 1, 1, 1]);
+  assert.deepEqual(warmUpRamp(100, 20, 'kg', 'cj').rows.map((r) => r.weight), [20, 50, 70, 85]);
+  assert.deepEqual(warmUpRamp(100, 20, 'kg', 'strength').rows.map((r) => r.weight), [20, 60, 80]);
+  assert.ok(warmUpRamp(133, 20, 'kg', 'snatch').rows.every((r) => r.weight <= 133));
+  assert.equal(warmUpRamp(20, 20, 'kg', 'snatch'), null);
+});
+
+test('weight class: at or under the limit, plus class above the top', () => {
+  assert.equal(weightClassFor('men', 79).label, '79 kg');
+  assert.equal(weightClassFor('men', 79.1).label, '88 kg');
+  assert.equal(weightClassFor('men', 81).lower, 79);
+  assert.equal(weightClassFor('men', 120).label, '+110 kg');
+  assert.equal(weightClassFor('women', 48).label, '48 kg');
+  assert.equal(weightClassFor('women', 90).label, '+86 kg');
+  assert.equal(weightClassFor('men', 0), null);
+});
+
+test('barbell total and training volume', () => {
+  assert.equal(barbellTotal(20, { 25: 2, 10: 1 }).total, 140);
+  assert.equal(barbellTotal(20, {}).total, 20);
+  assert.equal(barbellTotal(45, { 45: 2 }).total, 225);
+  const v = trainingVolume(5, 3, 80, 100);
+  assert.equal(v.volume, 1200);
+  assert.equal(v.reps, 15);
+  assert.equal(v.intensity, 80);
 });

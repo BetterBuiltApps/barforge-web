@@ -1,7 +1,7 @@
 // Makes a calculator page live. The page arrives with a worked example already
 // in its HTML (scripts/calculators/build.mjs); this redraws the answer from the
 // same render function every time an input changes.
-import { results, barOptions } from './render.js';
+import { results, barOptions, plateFields } from './render.js';
 
 const form = document.querySelector('form[data-calc]');
 const out = document.getElementById('calc-result');
@@ -9,11 +9,14 @@ const out = document.getElementById('calc-result');
 if (form && out && results[form.dataset.calc]) {
   const render = results[form.dataset.calc];
   const bar = form.elements.namedItem('bar');
+  const plates = document.getElementById('plate-fields');
 
   const state = () => Object.fromEntries(new FormData(form).entries());
   const update = (event) => {
     // The bar list follows the unit: kg bars for kg, a 45 lb bar for lb.
     if (bar && event?.target?.name === 'unit') bar.innerHTML = barOptions(form.elements.namedItem('unit').value, bar.value);
+    // The plate inputs follow the unit too: kg plates for kg, lb plates for lb.
+    if (plates && event?.target?.name === 'unit') plates.innerHTML = plateFields(form.elements.namedItem('unit').value);
     out.innerHTML = render(state());
   };
 
