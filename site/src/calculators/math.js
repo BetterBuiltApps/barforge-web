@@ -347,3 +347,36 @@ export function trainingVolume(sets, reps, weight, max) {
   const volume = sets * reps * weight;
   return { volume, reps: sets * reps, intensity: max > 0 ? (weight / max) * 100 : null };
 }
+
+// ---------- fourth wave: plain arithmetic on formulas already above ----------
+
+/** Split a target total into a snatch and a clean and jerk at the middle of the app's usual ratio range. */
+export function splitTotal(total) {
+  if (!(total > 0)) return null;
+  const def = RATIOS.find((r) => r.id === 'cj_snatch');
+  const mid = (def.min + def.max) / 2;
+  const snatch = Math.round(total / (1 + mid));
+  return { snatch, cj: total - snatch, ratio: mid, snatchLow: Math.round(total / (1 + def.max)), snatchHigh: Math.round(total / (1 + def.min)) };
+}
+
+/** A weight as a percentage of a max. */
+export function percentOfMax(weight, max) {
+  return weight > 0 && max > 0 ? (weight / max) * 100 : NaN;
+}
+
+/** Reps you can usually do at a percentage of your max: the Epley formula turned around. At least 1. */
+export function repsAtPercent(percent) {
+  if (!(percent > 0)) return NaN;
+  return Math.max(1, Math.floor(30 * (100 / percent - 1) + 1e-9));
+}
+
+/** The total at another bodyweight that scores the same Sinclair as this one. */
+export function equivalentTotal(sex, bodyweightKg, totalKg, newBodyweightKg) {
+  const a = sinclairCoefficient(sex, bodyweightKg), b = sinclairCoefficient(sex, newBodyweightKg);
+  return a > 0 && b > 0 && totalKg > 0 ? (totalKg * a) / b : NaN;
+}
+
+/** A lift as a multiple of bodyweight. */
+export function bodyweightMultiple(lift, bodyweight) {
+  return lift > 0 && bodyweight > 0 ? lift / bodyweight : NaN;
+}

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {
   sinclairCoefficient, sinclairTotal, oneRepMax, platesPerSide, classifyRatio, RATIOS,
   snatchPercentOfCJ, percentageChart, formatNumber, plateText,
-  warmUpRamp, weightClassFor, barbellTotal, trainingVolume, robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
+  splitTotal, percentOfMax, repsAtPercent, equivalentTotal, bodyweightMultiple, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
@@ -135,4 +135,28 @@ test('barbell total and training volume', () => {
   assert.equal(v.volume, 1200);
   assert.equal(v.reps, 15);
   assert.equal(v.intensity, 80);
+});
+
+test('total split uses the middle of the app ratio range', () => {
+  const r = splitTotal(300);
+  assert.equal(r.snatch + r.cj, 300);
+  assert.equal(r.snatch, 134);
+  near(r.ratio, 1.24, 1e-9);
+  assert.equal(splitTotal(0), null);
+});
+
+test('percent of max and reps at a percentage', () => {
+  near(percentOfMax(85, 100), 85, 1e-9);
+  assert.ok(Number.isNaN(percentOfMax(0, 100)));
+  assert.equal(repsAtPercent(80), 7);
+  assert.equal(repsAtPercent(90), 3);
+  assert.equal(repsAtPercent(100), 1);
+  assert.equal(repsAtPercent(120), 1);
+});
+
+test('equivalent total keeps the Sinclair score the same', () => {
+  const eq = equivalentTotal('men', 81, 300, 88);
+  near(sinclairCoefficient('men', 88) * eq, sinclairCoefficient('men', 81) * 300, 1e-9);
+  near(equivalentTotal('men', 81, 300, 81), 300, 1e-9);
+  near(bodyweightMultiple(160, 80), 2, 1e-9);
 });

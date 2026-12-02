@@ -23,7 +23,7 @@ import { SITE } from '../../src/config.js';
 import { results, barOptions, plateFields, esc } from '../../src/calculators/render.js';
 import {
   SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber,
-  KG_PER_LB, totalForSinclair, WARMUP_LADDERS, WEIGHT_CLASS_LIMITS, warmUpRamp, platesPerSide, plateText, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
+  KG_PER_LB, totalForSinclair, splitTotal, repsAtPercent, equivalentTotal, WARMUP_LADDERS, WEIGHT_CLASS_LIMITS, warmUpRamp, platesPerSide, plateText, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 import { APP_RELEASE, released } from '../../../tools/release.mjs';
 
@@ -623,6 +623,175 @@ const CALCULATORS = [
       ['How is this different from Prilepin\'s chart?', 'Prilepin\'s chart suggests how many reps to do at each intensity. Volume load tells you what the reps you did added up to.'],
     ],
     note: TRAINING_NOTE,
+  },
+  {
+    slug: 'total-goal-calculator',
+    calc: 'totalSplit',
+    name: 'Weightlifting total goal calculator',
+    group: 'Competition',
+    line: 'Split a target total into a snatch and a clean and jerk',
+    title: 'Weightlifting Total Goal Calculator: Snatch and C&J',
+    description: 'Free weightlifting total goal calculator: enter a target total to see the snatch and clean and jerk that make it, at the usual ratio between the two lifts.',
+    lead: 'A total goal is two goals: a snatch and a clean and jerk. Enter the total you are aiming for and this splits it into the two lifts, at the usual ratio between them.',
+    meta: 'Uses the middle of the usual snatch to clean and jerk range the Barforge app watches, 1.20 to 1.28. A rough guide, not a rule.',
+    example: { unit: 'kg', total: '300' },
+    form: (e) => `<div class="calc-fields">${numberField('total', 'Target total', e.total)}${unitField(e.unit)}</div>`,
+    still: 'G1',
+    appLine: 'Barforge keeps your total on top of your PR tracker, so you can watch both lifts move toward the number you set.',
+    how: `<p>The clean and jerk is usually 1.20 to 1.28 times the snatch. This calculator takes the middle of that range, 1.24, and divides the total to match.</p>
+<ol>
+<li>Snatch = total ÷ (1 + 1.24).</li>
+<li>Clean and jerk = total - snatch.</li>
+</ol>
+<p>Your own split may differ. A lifter with a strong snatch, or a weaker clean and jerk, sits at the low end of the range; the reverse sits at the high end.</p>
+<p><strong>Worked example.</strong> A 300 kg total: 300 ÷ 2.24 = 133.9, so a 134 kg snatch and a 166 kg clean and jerk. A snatch anywhere from 132 to 136 kg keeps the split in the usual range.</p>`,
+    table: () => {
+      const rows = [200, 250, 300, 350, 400].map((t) => { const r = splitTotal(t); return `<tr><th scope="row">${t} kg</th><td>${r.snatch} kg</td><td>${r.cj} kg</td><td>${r.snatchLow} to ${r.snatchHigh} kg</td></tr>`; }).join('');
+      return { heading: 'Total goals split into two lifts', intro: 'A snatch and clean and jerk for common total goals, with the usual snatch range.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Total</th><th scope="col">Snatch</th><th scope="col">Clean and jerk</th><th scope="col">Usual snatch range</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do I split a weightlifting total into snatch and clean and jerk?', 'Divide the total by 2.24 for the snatch, and subtract it from the total for the clean and jerk. That puts the clean and jerk at 1.24 times the snatch, the middle of the usual range.'],
+      ['Should my snatch be 80% of my clean and jerk?', 'About 78% to 83% is the usual range, which matches a clean and jerk of 1.20 to 1.28 times the snatch. It is a guide from community benchmarks, not a standard.'],
+      ['What if my split is different?', 'Plenty of lifters are. A weaker snatch or clean and jerk shows where to put the next months of training. The snatch to clean and jerk ratio calculator checks your own numbers.'],
+      ['Is this a plan to reach the total?', 'No. It only splits a number. Reaching it takes training, recovery and time.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'percent-of-max-calculator',
+    calc: 'percentOf',
+    name: 'Percent of max calculator',
+    group: 'Training',
+    line: 'What percent of your max is a weight',
+    title: 'Percent of Max Calculator: What % of My Max Is This?',
+    description: 'Free percent of max calculator: enter a weight and your max to see what percentage of your max it is. kg or lb, for any lift.',
+    lead: 'Programs are written in percentages, but you often know the weight, not the percentage. Enter a weight and your max to see what percent of your max it is.',
+    meta: 'The reverse of the percentage chart: weight in, percentage out. Works for any lift and any unit.',
+    example: { unit: 'kg', weight: '85', max: '100' },
+    form: (e) => `<div class="calc-fields">${numberField('weight', 'Weight on the bar', e.weight)}${numberField('max', 'Your max (1RM)', e.max)}${unitField(e.unit)}</div>`,
+    still: 'B1',
+    appLine: 'Barforge shows the weight for every set from your own maxes, so you rarely need to work a percentage out by hand.',
+    how: `<p>A percentage of your max is the weight divided by the max, times 100. If you lift 85 kg and your max is 100 kg, the weight is 85% of your max.</p>
+<ol>
+<li>Divide the weight by your max.</li>
+<li>Multiply by 100.</li>
+</ol>
+<p>Use a max you have lifted recently. An old or ground-out max makes every percentage read lighter than it feels.</p>
+<p><strong>Worked example.</strong> 85 kg with a 100 kg max: 85 ÷ 100 = 0.85, so 85%.</p>`,
+    table: () => {
+      const rows = [50, 60, 70, 75, 80, 85, 90, 95, 100].map((p) => `<tr><th scope="row">${p}%</th><td>${p} kg</td></tr>`).join('');
+      return { heading: 'Percentages of a 100 kg max', intro: 'The weight at each percentage of a 100 kg max. For another max, scale the weight in proportion.',
+        html: `<table class="calc-table"><thead><tr><th scope="col">Percent</th><th scope="col">Weight</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do I work out what percent of my max a weight is?', 'Divide the weight by your max and multiply by 100. 80 kg of a 100 kg max is 80%.'],
+      ['What if the percentage is over 100?', 'It means the weight is above your max, so it would be a new personal best.'],
+      ['Which max should I use?', 'A max you have lifted recently and well. If you only have a set of several reps, estimate your max with the 1RM calculator first.'],
+      ['How do I go the other way, from percentage to weight?', 'Use the percentage chart calculator: enter your max and it lists the weights from 50% to 105%.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'reps-at-percentage-calculator',
+    calc: 'repsAt',
+    name: 'Reps at a percentage calculator',
+    group: 'Training',
+    line: 'How many reps you can do at a percent of your max',
+    title: 'Reps at a Percentage Calculator: How Many Reps at 80%?',
+    description: 'Free reps at a percentage calculator: enter a percent of your max to see about how many reps you can do, with a table from 60% to 100% (Epley formula).',
+    lead: 'The heavier the weight, the fewer reps you can do. Enter a percentage of your max and this shows about how many reps you can usually do at it, taken close to failure.',
+    meta: 'Uses the Epley formula, the default in the Barforge app, turned around. An estimate: most accurate between 75% and 100%.',
+    example: { percent: '80' },
+    form: (e) => `<div class="calc-fields">${numberField('percent', 'Percent of your max', e.percent, { step: '1' })}</div>`,
+    still: 'G6',
+    appLine: 'Barforge logs your rep records, a double or a triple, separately from your max, so you can see what you really did at each weight.',
+    how: `<p>The Epley formula estimates a one-rep max from a set: max = weight × (1 + reps ÷ 30). Turn it around to find reps for a given percentage.</p>
+<ol>
+<li>Reps = 30 × (100 ÷ percent - 1).</li>
+<li>Round down to a whole rep. At or above about 97%, that is a single.</li>
+</ol>
+<p>The estimate assumes a set taken close to failure. It is closest between 75% and 100%; below that, a long set depends more on conditioning than strength, so treat it as rough.</p>
+<p><strong>Worked example.</strong> At 80%: 30 × (100 ÷ 80 - 1) = 30 × 0.25 = 7.5, so about 7 reps.</p>`,
+    table: () => {
+      const rows = [60, 65, 70, 75, 80, 85, 90, 95, 100].map((p) => `<tr><th scope="row">${p}%</th><td>${repsAtPercent(p)}</td></tr>`).join('');
+      return { heading: 'Reps by percentage of max', intro: 'About how many reps you can usually do, by the Epley formula. Read it the other way to pick a weight for a set.',
+        html: `<table class="calc-table"><thead><tr><th scope="col">Percent of 1RM</th><th scope="col">Reps</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How many reps can I do at 80% of my max?', 'About 7, close to failure, by the Epley formula. In training you would stop well short of that, usually at 2 to 4 reps for the classic lifts.'],
+      ['How many reps can I do at 90%?', 'About 3 close to failure. At 95% and above it is about a single.'],
+      ['Is this accurate for the snatch and clean and jerk?', 'Less so. Technique limits a heavy set of the classic lifts before strength does, so you will usually get fewer reps than the formula says.'],
+      ['Should I train to failure?', 'Rarely. The table shows the most you could do, not what to do. Programs stop sets well before failure.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'sinclair-equivalent-total',
+    calc: 'sinclairEquivalent',
+    name: 'Sinclair equivalent total calculator',
+    group: 'Competition',
+    line: 'The total that scores the same at another bodyweight',
+    title: 'Sinclair Equivalent Total: What Total at Another Weight?',
+    description: 'Free Sinclair equivalent calculator: see the total that scores the same Sinclair at another bodyweight. Men and women, kg or lb.',
+    lead: 'Thinking of moving up or down a weight class? This shows the total you would need at another bodyweight to score the same Sinclair total you score now.',
+    meta: `Uses the ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`,
+    example: { sex: 'men', unit: 'kg', bodyweight: '81', total: '300', newBodyweight: '88' },
+    form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight now', e.bodyweight, { step: '0.1' })}${numberField('total', 'Your total', e.total)}${numberField('newBodyweight', 'Bodyweight to compare', e.newBodyweight, { step: '0.1' })}${unitField(e.unit)}</div>`,
+    still: 'I8',
+    appLine: 'Barforge shows your Sinclair total from your own best lifts and bodyweight, so you can see how a change of weight moves your score.',
+    how: `<p>Your Sinclair total is your total times a bodyweight coefficient. Two totals score the same when total × coefficient is equal, so the equivalent total is your current Sinclair total divided by the coefficient at the new bodyweight.</p>
+<ol>
+<li>Sinclair total now = your total × the coefficient at your bodyweight.</li>
+<li>Equivalent total = that Sinclair total ÷ the coefficient at the new bodyweight.</li>
+</ol>
+<p>It tells you what a move would cost or save in total. It does not say whether you can reach that total at the new weight, or how a weight change will feel.</p>
+<p><strong>Worked example.</strong> An 81 kg man with a 300 kg total has a Sinclair total of 380.7. At 88 kg the coefficient is lower, so the same score needs a 313.2 kg total, 13.2 kg more.</p>`,
+    table: () => {
+      const rows = [61, 67, 73, 81, 89, 96, 102, 109].map((w) => `<tr><th scope="row">${w} kg</th><td>${(equivalentTotal('men', 81, 300, w)).toFixed(1)} kg</td></tr>`).join('');
+      return { heading: 'A 300 kg total at 81 kg, at other bodyweights', intro: 'The total at each bodyweight that scores the same Sinclair as 300 kg at 81 kg, for men.',
+        html: `<table class="calc-table"><thead><tr><th scope="col">Bodyweight</th><th scope="col">Equal total</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do I compare totals at different bodyweights?', 'Multiply each total by the Sinclair coefficient for its bodyweight. The higher result is the stronger performance for the lifter\'s size.'],
+      ['Is it better to move up a weight class?', 'This only shows the total a move would ask for. Whether it is better depends on your frame, your strength at the new weight and what the meet offers.'],
+      ['Why does the total I need go up as bodyweight goes up?', 'The Sinclair coefficient is smaller for a heavier lifter, so the same score takes a bigger total.'],
+      ['Which coefficients does it use?', `The ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`],
+    ],
+  },
+  {
+    slug: 'bodyweight-multiple-calculator',
+    calc: 'bodyweightMultiples',
+    name: 'Bodyweight multiple calculator',
+    group: 'Lift balance and loading',
+    line: 'Your lifts as multiples of bodyweight',
+    title: 'Bodyweight Multiple Calculator for Lifters',
+    description: 'Free bodyweight multiple calculator: enter your bodyweight and your snatch, clean and jerk and squats to see each as a multiple of bodyweight. kg or lb.',
+    lead: 'Relative strength is a lift divided by bodyweight. Enter your bodyweight and any of your lifts to see each as a multiple of bodyweight.',
+    meta: 'Plain division, with no standards attached. Leave a lift empty to skip it.',
+    example: { unit: 'kg', bodyweight: '81', snatch: '100', cj: '125', frontSquat: '', backSquat: '160' },
+    form: (e) => `<div class="calc-fields is-grid">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${unitField(e.unit)}</div><div class="calc-fields is-grid">${['snatch', 'cj', 'frontSquat', 'backSquat'].map((k) => numberField(k, LIFT_NAMES[k], e[k], { placeholder: 'Optional' })).join('')}</div>`,
+    still: 'D9',
+    appLine: 'Barforge keeps your lifts and bodyweight together and shows how your lifts relate to each other in your cycle report.',
+    how: `<p>A bodyweight multiple is the weight you lifted divided by your bodyweight. A 100 kg snatch at 81 kg bodyweight is 1.23 times bodyweight.</p>
+<ol>
+<li>Divide each lift by your bodyweight.</li>
+<li>Read the result as a multiple: 1.5 means one and a half times bodyweight.</li>
+</ol>
+<p>It is the simplest way to compare strength across body sizes, but it favors lighter lifters at the top end. For competition scoring, the Sinclair total adjusts for that.</p>
+<p><strong>Worked example.</strong> At 81 kg: a 100 kg snatch is 1.23 times, a 125 kg clean and jerk is 1.54 times and a 160 kg back squat is 1.98 times bodyweight.</p>`,
+    table: () => {
+      const rows = [60, 70, 80, 90, 100].map((bw) => `<tr><th scope="row">${bw} kg</th>${[1, 1.5, 2].map((m) => `<td>${Math.round(bw * m)} kg</td>`).join('')}</tr>`).join('');
+      return { heading: 'What a multiple means in weight', intro: 'The weight that is 1, 1.5 and 2 times bodyweight, at common bodyweights.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Bodyweight</th><th scope="col">1 ×</th><th scope="col">1.5 ×</th><th scope="col">2 ×</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do I work out a bodyweight multiple?', 'Divide the weight you lifted by your bodyweight. 160 kg at 80 kg bodyweight is 2.0 times bodyweight.'],
+      ['Is a higher multiple always stronger?', 'For the same bodyweight, yes. Across bodyweights, lighter lifters tend to have higher multiples, so scores like Sinclair are used for competition.'],
+      ['What is a good multiple?', 'It depends on the lift, your training age and your goals, so this page does not claim a standard. Track your own multiple over time.'],
+      ['Which unit should I use?', 'Either, as long as your bodyweight and your lifts use the same one.'],
+    ],
   },
 ];
 
