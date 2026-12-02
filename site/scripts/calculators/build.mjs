@@ -278,7 +278,7 @@ const CALCULATORS = [
     title: 'Robi points calculator: weightlifting total scored against the world record',
     description: 'Free Robi points calculator for weightlifting. Pick your bodyweight category and enter your total to see your Robi points and what percent of the world record you lifted. Men and women, kg or lb.',
     lead: 'Robi points score a weightlifting total against the world record in your bodyweight category, so the record scores 1000 points. Pick your category and enter your total to get your Robi points.',
-    meta: `Uses ${ROBI_AS_OF}. Robi has no single published exponent we can confirm, so treat the points as a close guide. Same math as the Barforge app.`,
+    meta: `Uses ${ROBI_AS_OF}. The exponent is confirmed against the IWF Robi points calculator. Same math as the Barforge app.`,
     example: { cls: 'm79', unit: 'kg', total: '227' },
     form: (e) => `<div class="calc-fields"><label class="calc-field is-wide"><span>Bodyweight category</span><select name="cls">${['men', 'women'].map((g) => `<optgroup label="${g === 'men' ? 'Men' : 'Women'}">${ROBI_CLASSES.filter((c) => c.sex === g).map((c) => `<option value="${c.id}"${c.id === e.cls ? ' selected' : ''}>${c.label}</option>`).join('')}</optgroup>`).join('')}</select></label>${numberField('total', 'Total', e.total)}${unitField(e.unit)}</div>`,
     still: 'I9',
@@ -290,21 +290,21 @@ const CALCULATORS = [
 <li>Raise that to the power b, then multiply by 1000.</li>
 </ol>
 <dl class="calc-consts">
-<div><dt>Exponent</dt><dd>b = ln 2 ÷ ln 1.25 = ${ROBI_EXPONENT.toFixed(4)}</dd></div>
-<div><dt>Meaning</dt><dd>A total 20% below the record scores 500 points</dd></div>
+<div><dt>Exponent</dt><dd>b = log2(10) = ${ROBI_EXPONENT.toFixed(4)}</dd></div>
+<div><dt>Meaning</dt><dd>Half the record scores a tenth of the points (100)</dd></div>
 </dl>
-<p>One caution: Robi is not defined by a single published exponent that we have been able to confirm. The one here is the Barforge app's. A different exponent that is also quoted, about 3.32, gives slightly different points, so use the number to compare your own totals over time rather than as an official score.</p>
-<p><strong>Worked example.</strong> A 227 kg total in the men's 79 kg category, where the record is 365 kg: 227 ÷ 365 = 0.622. Raised to the power ${ROBI_EXPONENT.toFixed(4)}, that is 0.229, so 229 Robi points.</p>`,
+<p>The exponent is the one the IWF Robi points calculator uses, checked on 1 December 2026: half the record scores exactly a tenth of the points.</p>
+<p><strong>Worked example.</strong> A 227 kg total in the men's 79 kg category, where the record is 365 kg: 227 ÷ 365 = 0.622. Raised to the power ${ROBI_EXPONENT.toFixed(4)}, that is 0.206, so 206 Robi points.</p>`,
     table: () => {
       const rows = ROBI_CLASSES.map((c) => `<tr><th scope="row">${c.sex === 'women' ? 'Women' : 'Men'} ${c.label}</th><td>${c.total} kg</td><td>${c.standard ? 'World standard' : 'World record'}</td></tr>`).join('');
       return { heading: 'World-record totals used', intro: `${ROBI_AS_OF}. A class marked world standard has no athlete on record yet, so its figure is the IWF target.`,
         html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Category</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table>` };
     },
     faq: [
-      ['What are Robi points?', 'A way to score a weightlifting total against the world record in your own bodyweight category. The record scores 1000 points, and a total 20% below it scores 500.'],
+      ['What are Robi points?', 'A way to score a weightlifting total against the world record in your own bodyweight category. The record scores 1000 points, and half of it scores 100.'],
       ['What is the difference between Robi and Sinclair?', 'Sinclair scales your total to a reference bodyweight using a formula. Robi compares your total with the actual record in your category. Sinclair works at any bodyweight; Robi needs a category.'],
       ['Which category do I pick?', 'The one you would compete in, by your bodyweight. If you are between categories, pick the class whose limit you weigh in at.'],
-      ['Are these the official Robi points?', 'Treat them as a close guide. We use the Barforge app\'s exponent because we have not been able to confirm a single published one. Your points are still right for comparing your own totals against each other.'],
+      ['Are these the official Robi points?', 'They use the same exponent as the IWF Robi points calculator, so they match it for the same total and world record. Records are the figures listed on this page; check them against the IWF if you need an official number.'],
       ['Do the records change?', 'Yes, when a record is broken or the IWF sets new weight categories. This page and the app are updated together; the date above shows which set of records this page is using.'],
     ],
   },

@@ -69,10 +69,11 @@ test('formatting', () => {
   assert.equal(plateText([]), 'no plates');
 });
 
-test('Robi matches the app: 227 of 365 is 229 points, the record is 1000', () => {
-  assert.equal(Math.round(robiPoints(227, 365)), 229);
+test('Robi matches the app and the IWF calculator: half the record is 100, the record is 1000', () => {
+  assert.equal(Math.round(robiPoints(227, 365)), 206);
   assert.equal(Math.round(robiPoints(365, 365)), 1000);
-  near(robiPoints(320, 400), 500, 1e-6);
+  near(robiPoints(320, 400), 476.5099, 1e-4);
+  near(robiPoints(200, 400), 100, 1e-6);
   assert.equal(robiPoints(0, 365), 0);
 });
 
