@@ -20,10 +20,10 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../src/config.js';
-import { results, barOptions, esc } from '../../src/calculators/render.js';
+import { results, barOptions, plateFields, esc } from '../../src/calculators/render.js';
 import {
   SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber,
-  totalForSinclair, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
+  KG_PER_LB, totalForSinclair, WARMUP_LADDERS, WEIGHT_CLASS_LIMITS, warmUpRamp, platesPerSide, plateText, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 import { APP_RELEASE, released } from '../../../tools/release.mjs';
 
@@ -70,8 +70,8 @@ const CALCULATORS = [
     name: 'Sinclair calculator',
     group: 'Competition',
     line: 'Score your total for your bodyweight',
-    title: 'Sinclair calculator: weightlifting Sinclair score and coefficient',
-    description: 'Free Sinclair calculator for weightlifting. Enter bodyweight and total to get your Sinclair score and coefficient, men or women, kg or lb. Uses the IWF 2021-2024 coefficients.',
+    title: 'Sinclair Calculator for Weightlifting',
+    description: 'Free Sinclair calculator: enter bodyweight and total for your Sinclair score and coefficient. Men and women, kg or lb. IWF 2021-2024 coefficients.',
     lead: 'A Sinclair total adjusts a weightlifting total for bodyweight, so lifters of different sizes can be compared on one scale. Enter your bodyweight and your total (best snatch plus best clean and jerk) to get your Sinclair score.',
     meta: `Uses the ${SINCLAIR.cycle} coefficients, the latest set confirmed. Same math as the Barforge app.`,
     example: { sex: 'men', unit: 'kg', bodyweight: '81', total: '300' },
@@ -110,8 +110,8 @@ const CALCULATORS = [
     name: '1RM calculator',
     group: 'Training',
     line: 'Estimate your max from a lighter set',
-    title: '1RM calculator: estimate your one-rep max from reps',
-    description: 'Free one-rep max calculator. Enter a weight and reps to estimate your 1RM with the Epley formula, compare Brzycki, Lombardi and O\'Connor, and get training percentages. kg or lb.',
+    title: '1RM Calculator: Estimate Your One-Rep Max',
+    description: 'Free 1RM calculator: enter a weight and reps to estimate your one-rep max with Epley, Brzycki, Lombardi and O\'Connor, plus training percentages.',
     lead: 'A 1RM calculator estimates the most you could lift for one rep from a heavier set of several reps. Enter the weight and the reps you did, and it gives your estimated one-rep max and the training percentages from it.',
     meta: 'Uses the Epley formula, the default in the Barforge app, with three others for comparison. Most accurate from sets of 2 to 6 reps.',
     example: { unit: 'kg', weight: '100', reps: '5' },
@@ -147,8 +147,8 @@ const CALCULATORS = [
     name: 'Barbell plate calculator',
     group: 'Lift balance and loading',
     line: 'Which plates go on each side',
-    title: 'Barbell plate calculator: what plates to load, kg or lb',
-    description: 'Free barbell plate calculator. Enter a target weight and bar to see exactly which plates go on each side, with competition kg plates or lb gym plates.',
+    title: 'Barbell Plate Calculator: Plates Per Side',
+    description: 'Free barbell plate calculator: enter a target weight to see the plates for each side, kg or lb, on a 20, 15 or 10 kg bar or a 45 lb bar.',
     lead: 'A barbell plate calculator tells you which plates to put on each side of the bar to reach a target weight. Enter the weight and your bar, and it lists the plates for one side, largest first.',
     meta: 'Uses a weightlifting competition set in kg (25 down to 0.5 kg change plates) or a standard lb set. Never loads more than the target.',
     example: { unit: 'kg', target: '100', bar: '20' },
@@ -180,8 +180,8 @@ const CALCULATORS = [
     name: 'Weightlifting percentage chart',
     group: 'Training',
     line: 'Working weights from 50 to 105 percent',
-    title: 'Weightlifting percentage chart: training weights from your max',
-    description: 'Free weightlifting percentage chart. Enter your max to get working weights from 50% to 105%, rounded to loadable weights, with the plates for each side.',
+    title: 'Weightlifting Percentage Chart Calculator',
+    description: 'Free weightlifting percentage chart: enter your max for working weights from 50% to 105%, rounded to loadable weights with the plates for each side.',
     lead: 'A weightlifting percentage chart turns your one-rep max into the working weights a program asks for, from 50% to 105%. Enter your max and it lists each weight, rounded to what the plates can load, with the plates for each side.',
     meta: 'Weights round down to what a competition plate set can load, so the bar never goes over the percentage.',
     example: { unit: 'kg', max: '100', bar: '20' },
@@ -210,8 +210,8 @@ const CALCULATORS = [
     name: 'Snatch to clean and jerk ratio',
     group: 'Lift balance and loading',
     line: 'Is your snatch holding back your total?',
-    title: 'Snatch to clean and jerk ratio calculator',
-    description: 'Free snatch to clean and jerk ratio calculator. See your snatch as a percentage of your clean and jerk, whether it sits in the usual 78% to 83% range, and which lift to work on.',
+    title: 'Snatch to Clean and Jerk Ratio Calculator',
+    description: 'Free snatch to clean and jerk ratio calculator: see your snatch as a percent of your clean and jerk and whether it is in the usual 78% to 83% range.',
     lead: 'Most weightlifters snatch about 78% to 83% of their clean and jerk. Enter both lifts to see your snatch to clean and jerk ratio, whether it sits in that range, and which lift is holding back your total.',
     meta: 'The usual range is a rough guide drawn from public community benchmarks, the same range the Barforge app uses.',
     example: { snatch: '100', cj: '125' },
@@ -244,8 +244,8 @@ const CALCULATORS = [
     name: 'Weightlifting strength ratios',
     group: 'Lift balance and loading',
     line: 'Squats and pulls against your classic lifts',
-    title: 'Weightlifting strength ratios calculator: find your weak lift',
-    description: 'Free weightlifting strength ratio calculator. Compare your snatch, clean and jerk, squats and power lifts against usual ranges to see which lift is holding you back.',
+    title: 'Weightlifting Strength Ratios Calculator',
+    description: 'Free weightlifting strength ratio calculator: compare your snatch, clean and jerk, squats and power lifts with usual ranges to find your weak lift.',
     lead: 'Weightlifting strength ratios compare lifts that go together, such as your front squat and your clean, to show which one is holding the other back. Enter the lifts you know, and each pair is checked against its usual range.',
     meta: 'Ten ratios, the same ones and the same ranges the Barforge app watches. The ranges are rough guides drawn from public community benchmarks. Leave a lift empty to skip it.',
     example: { snatch: '100', cj: '125', clean: '128', frontSquat: '145', backSquat: '165', powerSnatch: '84', powerClean: '106', snatchBalance: '', overheadSquat: '' },
@@ -275,8 +275,8 @@ const CALCULATORS = [
     name: 'Robi points calculator',
     group: 'Competition',
     line: 'Your total against the world record in your class',
-    title: 'Robi points calculator: weightlifting total scored against the world record',
-    description: 'Free Robi points calculator for weightlifting. Pick your bodyweight category and enter your total to see your Robi points and what percent of the world record you lifted. Men and women, kg or lb.',
+    title: 'Robi Points Calculator for Weightlifting',
+    description: 'Free Robi points calculator: pick your bodyweight category and enter your total to see your Robi points and your percent of the world record.',
     lead: 'Robi points score a weightlifting total against the world record in your bodyweight category, so the record scores 1000 points. Pick your category and enter your total to get your Robi points.',
     meta: `Uses ${ROBI_AS_OF}. The exponent is confirmed against the IWF Robi points calculator. Same math as the Barforge app.`,
     example: { cls: 'm79', unit: 'kg', total: '227' },
@@ -314,8 +314,8 @@ const CALCULATORS = [
     name: 'Weightlifting meet attempt calculator',
     group: 'Competition',
     line: 'Openers, second and third attempts from your best lifts',
-    title: 'Weightlifting meet attempt calculator: openers and attempt selection',
-    description: 'Free weightlifting attempt calculator. Enter the snatch and clean and jerk you expect to make to get your openers and second and third attempts, in whole kilograms, with your expected total.',
+    title: 'Weightlifting Attempt Calculator: Openers',
+    description: 'Free weightlifting attempt calculator: enter the snatch and clean and jerk you expect to make for your openers, second and third attempts and total.',
     lead: 'A good opener is a weight you can make even on a bad day. Enter the snatch and the clean and jerk you expect to make at the meet, and this gives you an opener, a second and a third attempt for each, and the total they add up to.',
     meta: 'The opener is 95% of your best, the same as the Barforge app uses. The second and third are a common coaching convention. Whole kilograms, because meets are weighed in kg.',
     example: { snatch: '100', cj: '125' },
@@ -350,8 +350,8 @@ const CALCULATORS = [
     name: 'Sinclair total needed calculator',
     group: 'Competition',
     line: 'The total you need for a Sinclair target',
-    title: 'Sinclair target calculator: what total do I need for a Sinclair score?',
-    description: 'Free reverse Sinclair calculator. Enter your bodyweight and the Sinclair total you want, and see the weightlifting total you need to reach it. Men and women, kg or lb. IWF 2021-2024 coefficients.',
+    title: 'Sinclair Target Calculator: Total Needed',
+    description: 'Free reverse Sinclair calculator: enter your bodyweight and the Sinclair total you want to see the weightlifting total you need. Men and women, kg or lb.',
     lead: 'This is the Sinclair calculator in reverse. Enter your bodyweight and the Sinclair total you are aiming for, and it tells you the weightlifting total you need to lift to get there.',
     meta: `Uses the ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator. The total is rounded up so you reach the target.`,
     example: { sex: 'men', unit: 'kg', bodyweight: '81', target: '400' },
@@ -386,8 +386,8 @@ const CALCULATORS = [
     name: "Prilepin's chart calculator",
     group: 'Training',
     line: 'Sets and reps that fit an intensity zone',
-    title: "Prilepin's chart calculator: sets, reps and weight for each intensity zone",
-    description: "Free Prilepin's chart calculator for weightlifting. Enter your max and an intensity to get the working weight, the rep range per set, the optimal total reps and sets that fit the zone.",
+    title: 'Prilepin\'s Chart Calculator: Sets and Reps',
+    description: 'Free Prilepin chart calculator: enter your max and an intensity for the working weight, reps per set, optimal total reps and sets that fit the zone.',
     lead: "Prilepin's chart gives the number of reps worth doing at each intensity, so a session builds strength without grinding. Enter your max and the percentage you are training at, and it gives the weight, the reps per set and the sets that fit.",
     meta: "These are the Barforge zones, the app's own calibration of Prilepin's chart. The middle bands differ from the published chart. Estimates, not a prescription.",
     example: { unit: 'kg', max: '100', percent: '80' },
@@ -421,8 +421,8 @@ const CALCULATORS = [
     name: 'kg to lb converter for weightlifting',
     group: 'Lift balance and loading',
     line: 'Convert, then see what the bar can load',
-    title: 'kg to lb converter for weightlifting: convert and see the loadable weight',
-    description: 'Free kg to lb and lb to kg converter for lifters. Convert a barbell weight and see the closest weight you can load with real plates, with the plates for each side.',
+    title: 'kg to lb Converter for Weightlifting',
+    description: 'Free kg to lb and lb to kg converter for lifters: convert a barbell weight and see the closest weight the plates can load, with plates per side.',
     lead: 'Converting a barbell weight is easy. Loading it is not, because plates do not come in every size. Enter a weight in kilograms or pounds and get the exact conversion plus the closest weight you can build on the bar, with the plates for each side.',
     meta: 'Uses 1 kg = 2.20462 lb. The loadable weight never goes over the converted weight. Competition kg plates and a 45 lb bar.',
     example: { direction: 'kg', weight: '100' },
@@ -448,6 +448,181 @@ const CALCULATORS = [
       ['Is a 45 lb bar the same as a 20 kg bar?', 'Nearly. A 20 kg bar is 44.09 lb, so a 45 lb bar is slightly heavier. For heavy lifts, a kilogram bar and a pound bar differ by about 1 lb.'],
       ['Why can I not load the exact converted weight?', 'Plates come in fixed sizes. The calculator shows the closest weight you can build without going over, and the plates for each side.'],
     ],
+  },
+  {
+    slug: 'weightlifting-total-calculator',
+    calc: 'total',
+    name: 'Weightlifting total calculator',
+    group: 'Competition',
+    line: 'Add your snatch and clean and jerk',
+    title: 'Weightlifting Total Calculator',
+    description: 'Free weightlifting total calculator: add your best snatch and clean and jerk for your total, and your Sinclair total if you add your bodyweight.',
+    lead: 'In weightlifting your total is your best snatch plus your best clean and jerk. Enter both lifts to get your total, and add your bodyweight to see your Sinclair total too.',
+    meta: `Sinclair uses the ${SINCLAIR.cycle} coefficients, the same as the Barforge app. Bodyweight is optional.`,
+    example: { sex: 'men', unit: 'kg', snatch: '100', cj: '125', bodyweight: '81' },
+    form: (e) => segmented('sex', 'Category (for Sinclair)', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('snatch', 'Best snatch', e.snatch)}${numberField('cj', 'Best clean and jerk', e.cj)}${numberField('bodyweight', 'Bodyweight (optional)', e.bodyweight, { step: '0.1', placeholder: 'Optional' })}${unitField(e.unit)}</div>`,
+    still: 'G1',
+    appLine: 'Barforge keeps your total on top of your PR tracker and updates it whenever you set a new snatch or clean and jerk record.',
+    how: `<p>Your total is the sum of your best successful snatch and your best successful clean and jerk in the same competition. If you miss all three attempts in either lift, there is no total.</p>
+<ol>
+<li>Total = best snatch + best clean and jerk.</li>
+<li>With bodyweight, Sinclair total = total × the Sinclair coefficient for that bodyweight.</li>
+</ol>
+<p><strong>Worked example.</strong> A 100 kg snatch and a 125 kg clean and jerk make a 225 kg total. At 81 kg bodyweight the Sinclair coefficient is 1.2691, so the Sinclair total is 225 × 1.2691 = 285.6.</p>`,
+    table: () => {
+      const rows = [150, 200, 250, 300, 350, 400].map((t) => { const sn = Math.round(t / 2.24); return `<tr><th scope="row">${t} kg</th><td>${sn} kg</td><td>${t - sn} kg</td></tr>`; }).join('');
+      return { heading: 'A typical split of a total', intro: 'How a total usually divides when the clean and jerk is about 1.24 times the snatch, the middle of the usual range. A rough guide.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Total</th><th scope="col">Snatch</th><th scope="col">Clean and jerk</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do you calculate a weightlifting total?', 'Add your best successful snatch to your best successful clean and jerk from the same competition.'],
+      ['What if I miss every attempt in one lift?', 'Then there is no total for that competition. A lifter needs at least one good snatch and one good clean and jerk.'],
+      ['Can I use training lifts?', 'Yes, for a training total. Use lifts you would be happy to take in competition, and note that a meet total is set by the day.'],
+      ['What does the Sinclair total add?', 'It scales your total for bodyweight so lifters of different sizes can be compared. See the Sinclair calculator for how it works.'],
+    ],
+  },
+  {
+    slug: 'weight-class-finder',
+    calc: 'weightClass',
+    name: 'Weightlifting weight class finder',
+    group: 'Competition',
+    line: 'Which category does your bodyweight fall in',
+    title: 'Weightlifting Weight Class Finder',
+    description: 'Free weightlifting weight class finder: enter your bodyweight for your senior IWF category, how far under the limit you are and the class below.',
+    lead: 'Weightlifting is competed in bodyweight categories. Enter your bodyweight and this shows which senior category you fall in, how far you are under its limit and where the category below begins.',
+    meta: 'Senior categories in force from 1 June 2025, as listed in the Barforge app. Youth and junior age-group categories can differ.',
+    example: { sex: 'men', unit: 'kg', bodyweight: '81' },
+    form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${unitField(e.unit)}</div>`,
+    still: 'J5',
+    appLine: 'Barforge lets you pick a target category for a meet and plans the weeks back from the meet date, so you can see what the weigh-in asks of you.',
+    how: `<p>A lifter competes in the lightest category whose limit they weigh at or under. A lifter heavier than the top limit competes in the plus category, which has no upper limit.</p>
+<ol>
+<li>Find the first category limit that is at or above your bodyweight.</li>
+<li>That is your category. If you are heavier than every limit, you are in the plus category.</li>
+</ol>
+<p>Weigh-in is done in kilograms, so pounds are converted first.</p>
+<p><strong>Worked example.</strong> A man at 81 kg is over the 79 kg limit and under the 88 kg limit, so he competes in the 88 kg category, 7 kg under the limit.</p>`,
+    table: () => {
+      const rows = (g) => WEIGHT_CLASS_LIMITS[g].map((l, i, a) => `<tr><th scope="row">${l} kg</th><td>${i === 0 ? 'Up to ' + l : 'Over ' + a[i - 1] + ' up to ' + l} kg</td><td>${(l / KG_PER_LB).toFixed(1)} lb</td></tr>`).join('')
+        + `<tr><th scope="row">+${WEIGHT_CLASS_LIMITS[g].at(-1)} kg</th><td>Over ${WEIGHT_CLASS_LIMITS[g].at(-1)} kg</td><td>No limit</td></tr>`;
+      const tbl = (g, t) => `<table class="calc-table is-wide"><caption>${t}</caption><thead><tr><th scope="col">Category</th><th scope="col">Bodyweight</th><th scope="col">Limit in lb</th></tr></thead><tbody>${rows(g)}</tbody></table>`;
+      return { heading: 'Senior weight categories', intro: 'The senior categories in force from 1 June 2025. Youth and junior categories can differ.', html: tbl('men', 'Men') + tbl('women', 'Women') };
+    },
+    faq: [
+      ['What are the weightlifting weight classes?', 'For men: 60, 65, 71, 79, 88, 94 and 110 kg, then +110 kg. For women: 48, 53, 58, 63, 69 and 77 kg and 86 kg, then +86 kg. These are the senior categories from 1 June 2025.'],
+      ['What if I weigh exactly the limit?', 'You qualify for that category. The limit is the most you may weigh.'],
+      ['Are youth and junior categories the same?', 'Not always. Age-group categories can differ from the senior ones. Check the rules of the meet you are entering.'],
+      ['When do I weigh in?', 'On the day of competition, shortly before your session. The meet rules give the exact time and procedure, so read them before you travel.'],
+    ],
+  },
+  {
+    slug: 'barbell-weight-calculator',
+    calc: 'barbellWeight',
+    name: 'Barbell weight calculator',
+    group: 'Lift balance and loading',
+    line: 'Add up the plates on the bar',
+    title: 'Barbell Weight Calculator: Total on the Bar',
+    description: 'Free barbell weight calculator: pick the bar and the plates on each side to see the total weight on the bar. kg or lb, competition plates.',
+    lead: 'Counting plates by eye is how loads get misread. Pick your bar and enter how many of each plate are on each side, and this adds it up to the total on the bar.',
+    meta: 'Competition kg plates (25 to 0.5 kg) or lb plates (45 to 2.5 lb). Enter the plates on one side only; the other side is assumed to match.',
+    example: { unit: 'kg', bar: '20', p_25: '2', p_10: '1' },
+    form: (e) => {
+      const unit = e.unit;
+      const counts = Object.fromEntries(PLATES[unit].map((p) => [p, e[`p_${String(p).replace('.', '_')}`] ?? 0]));
+      return `<div class="calc-fields">${unitField(unit)}${barField(unit, e.bar)}</div><p class="calc-hint">Plates on each side of the bar:</p><div id="plate-fields" class="calc-fields is-grid">${plateFields(unit, counts)}</div>`;
+    },
+    still: 'I4',
+    appLine: 'Barforge does the opposite for you: give it a weight and its Barbell Loader shows the bar and the plates to load, so you never add up plates by hand.',
+    how: `<p>The weight on a bar is the bar plus the plates on both sides. Because both sides carry the same plates, you add up one side, double it and add the bar.</p>
+<ol>
+<li>Add the plates on one side.</li>
+<li>Double that, for both sides.</li>
+<li>Add the weight of the bar.</li>
+</ol>
+<p><strong>Worked example.</strong> A 20 kg bar with 25 + 25 + 10 on each side: 25 + 25 + 10 = 60 per side, so 20 + 2 × 60 = 140 kg.</p>`,
+    table: () => {
+      const rows = [60, 80, 100, 120, 140, 160, 180, 200].map((t) => { const sol = platesPerSide(t, 20, 'kg'); return `<tr><th scope="row">${t} kg</th><td>${esc(plateText(sol.plates))}</td></tr>`; }).join('');
+      return { heading: 'Common loads on a 20 kg bar', intro: 'The plates on each side for common total weights, with competition kg plates.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Total</th><th scope="col">Plates each side</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How much does a barbell weigh?', 'A standard men\'s weightlifting bar is 20 kg (44 lb) and a women\'s bar is 15 kg (33 lb). A common gym bar is 45 lb. Check your bar if it matters.'],
+      ['Do collars count?', 'Competition collars weigh 2.5 kg each, 5 kg a pair. Training clips are much lighter. Add them in yourself if you want an exact total; this calculator leaves them out.'],
+      ['How do I find the plates for a target weight?', 'Use the barbell plate calculator: enter the weight you want and it lists the plates for each side.'],
+      ['Why are the sides assumed to match?', 'A balanced bar is loaded the same on both sides. The calculator doubles the side you enter.'],
+    ],
+  },
+  {
+    slug: 'warm-up-calculator',
+    calc: 'warmup',
+    name: 'Weightlifting warm-up calculator',
+    group: 'Training',
+    line: 'The ramp up to your first working set',
+    title: 'Weightlifting Warm-Up Calculator',
+    description: 'Free weightlifting warm-up calculator: enter your first working weight for the warm-up sets for the snatch, clean and jerk, or squat and pull.',
+    lead: 'A warm-up ramp takes you from the empty bar to your first working set in a few ascending sets. Enter the weight of your first working set and pick the lift to get the ramp, rounded to what the plates can load.',
+    meta: 'The same default ramps the Barforge app uses. Percentages are of your first working set, not of your max. Adjust to how you feel.',
+    example: { lift: 'snatch', unit: 'kg', weight: '100', bar: '20' },
+    form: (e) => `<div class="calc-fields"><label class="calc-field is-wide"><span>Lift</span><select name="lift">${Object.entries(WARMUP_LADDERS).map(([k, v]) => `<option value="${k}"${k === e.lift ? ' selected' : ''}>${v.name}</option>`).join('')}</select></label>${numberField('weight', 'First working weight', e.weight)}${unitField(e.unit)}${barField(e.unit, e.bar)}</div>`,
+    still: 'N12',
+    appLine: 'Barforge builds the warm-up ramp into each session from the weight of your first working set, with fewer, lighter sets, and moves it if you lift more than planned.',
+    how: `<p>The snatch and the clean and jerk are not taken cold. The ramp starts with the empty bar, spends a little longer at light weights rehearsing the movement, then takes smaller jumps as it nears the work.</p>
+<ul>
+<li><strong>Snatch:</strong> the bar for 5, then 50% for 2 sets of 3, 70% for 2, 85% for 1, 92% for 1.</li>
+<li><strong>Clean and jerk:</strong> the bar for 5, then 50% for 2 sets of 3, 70% for 2, 85% for 1.</li>
+<li><strong>Squat or pull:</strong> the bar for 5, then 60% for 3, 80% for 1.</li>
+</ul>
+<p>The snatch ramp ends tighter than the clean and jerk because it is the more technical lift. Each weight is rounded down to what the plates can load, so a rung never goes past its percentage. Rest about 60 seconds between ramp sets.</p>
+<p><strong>Worked example.</strong> A 100 kg snatch as the first working set: the 20 kg bar for 5, then 50 kg for 2 sets of 3, 70 kg for 2, 85 kg for 1 and 92 kg for 1.</p>`,
+    table: () => {
+      const rows = [60, 80, 100, 120, 140].map((w) => { const r = warmUpRamp(w, 20, 'kg', 'snatch').rows.filter((x) => x.percent); return `<tr><th scope="row">${w} kg</th>${[50, 70, 85, 92].map((pc) => `<td>${r.find((x) => x.percent === pc).weight} kg</td>`).join('')}</tr>`; }).join('');
+      return { heading: 'Snatch ramp for common working weights', intro: 'The loaded weights for each rung, on a 20 kg bar.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">First working set</th><th scope="col">50%</th><th scope="col">70%</th><th scope="col">85%</th><th scope="col">92%</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How many warm-up sets should I do?', 'Enough to feel ready without tiring yourself. This ramp is about six sets for the snatch and five for the clean and jerk. Fewer, lighter sets suit a light day; add a rung if the first working set feels heavy.'],
+      ['Do I warm up off my max or my working weight?', 'Your first working weight. A ramp is preparation for the work in front of you, so on a light day it should be light.'],
+      ['How long should I rest between warm-up sets?', 'About a minute. A warm-up is rehearsal, not work, so the rests are short.'],
+      ['Can I change the jumps?', 'Yes. These are defaults. Move a rung if the jump to the next one feels too big, and keep the last rung close to the work.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'training-volume-calculator',
+    calc: 'volume',
+    name: 'Training volume calculator',
+    group: 'Training',
+    line: 'Sets times reps times weight',
+    title: 'Training Volume Calculator: Tonnage',
+    description: 'Free training volume calculator: enter sets, reps and weight for your volume load (tonnage) and total reps, with intensity if you add your max.',
+    lead: 'Volume load, often called tonnage, adds up the work in a set scheme: sets times reps times weight. Enter your sets, reps and weight to get it, and add your max to see the intensity.',
+    meta: 'Volume load is a simple measure. It says how much you lifted, not how hard it was. Compare like with like.',
+    example: { unit: 'kg', sets: '5', reps: '3', weight: '80', max: '100' },
+    form: (e) => `<div class="calc-fields">${numberField('sets', 'Sets', e.sets, { step: '1' })}${numberField('reps', 'Reps per set', e.reps, { step: '1' })}${numberField('weight', 'Weight', e.weight)}${numberField('max', 'Your max (optional)', e.max, { placeholder: 'Optional' })}${unitField(e.unit)}</div>`,
+    still: 'G7',
+    appLine: 'Barforge adds up the sets, reps and tonnage of every session for you, and keeps them in your Log Book, newest first.',
+    how: `<p>Volume load is the weight moved over a set scheme: sets × reps × weight. Add the lines together for a whole session, or add the sessions for a week.</p>
+<ol>
+<li>Reps = sets × reps per set.</li>
+<li>Volume load = reps × weight.</li>
+<li>Intensity = weight ÷ your max × 100.</li>
+</ol>
+<p>Use it to compare weeks of the same lift. It is less useful between different lifts, because the same tonnage of snatches and of squats is not the same work.</p>
+<p><strong>Worked example.</strong> 5 sets of 3 at 80 kg: 5 × 3 = 15 reps, and 15 × 80 = 1,200 kg of volume load. At a 100 kg max, that is 80% intensity.</p>`,
+    table: () => {
+      const rows = [[3, 5], [4, 4], [5, 3], [6, 2], [8, 1]].map(([sets, reps]) => `<tr><th scope="row">${sets} × ${reps}</th><td>${sets * reps}</td><td>${(sets * reps * 80).toLocaleString('en-US')} kg</td></tr>`).join('');
+      return { heading: 'How volume adds up at 80 kg', intro: 'Common set schemes at 80 kg, with their total reps and volume load.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Sets × reps</th><th scope="col">Total reps</th><th scope="col">Volume load</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What is volume load or tonnage?', 'The total weight lifted: sets × reps × weight. It is a quick measure of how much work a session or a week holds.'],
+      ['Is more volume better?', 'Not on its own. Volume has to match your recovery and your goal. For the classic lifts, intensity and technique matter as much as the total.'],
+      ['Should I compare volume across different lifts?', 'Compare the same lift over time. Tonnage on different lifts is not the same work.'],
+      ['How is this different from Prilepin\'s chart?', 'Prilepin\'s chart suggests how many reps to do at each intensity. Volume load tells you what the reps you did added up to.'],
+    ],
+    note: TRAINING_NOTE,
   },
 ];
 
@@ -567,7 +742,9 @@ function calculatorPage(c) {
       '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url: `${ORIGIN}${path}`,
       description: c.description, applicationCategory: 'SportsApplication', operatingSystem: 'Any (web browser)',
       isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-      dateModified: UPDATED, publisher: organization, inLanguage: 'en',
+      datePublished: '2026-12-01', dateModified: UPDATED, publisher: organization, inLanguage: 'en',
+      isPartOf: { '@type': 'WebSite', name: 'Barforge Weightlifting', url: ORIGIN },
+      mainEntityOfPage: `${ORIGIN}${path}`,
     },
     {
       '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -575,7 +752,7 @@ function calculatorPage(c) {
     },
     breadcrumbs([['Home', '/'], ['Calculators', '/calculators/'], [c.name, path]]),
   ];
-  return `${head({ title: `${c.title} | Barforge`, description: c.description, path, jsonLd, depth: 2 })}
+  return `${head({ title: `${c.title} | Barforge`.length <= 62 ? `${c.title} | Barforge` : c.title, description: c.description, path, jsonLd, depth: 2 })}
 <body data-calculator="${c.slug}">
 ${header(c.slug)}
 <main id="main" class="wrap">
@@ -636,18 +813,18 @@ function hubPage() {
   const jsonLd = [
     {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free weightlifting calculators', url: `${ORIGIN}${path}`,
-      description: 'Free weightlifting calculators: Sinclair, Robi points, 1RM, barbell plates, percentage chart, Prilepin, meet attempts, snatch to clean and jerk ratio, strength ratios and kg to lb.',
+      description: 'Free weightlifting calculators: Sinclair, Robi points, total, weight class, meet attempts, 1RM, barbell plates and weight, percentage chart, Prilepin, warm-ups, training volume, ratios and kg to lb.',
       dateModified: UPDATED, publisher: organization, inLanguage: 'en',
       mainEntity: { '@type': 'ItemList', itemListElement: CALCULATORS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${ORIGIN}/calculators/${c.slug}/` })) },
     },
     breadcrumbs([['Home', '/'], ['Calculators', path]]),
   ];
-  return `${head({ title: 'Free weightlifting calculators: Sinclair, Robi, 1RM, plates, attempts | Barforge', description: jsonLd[0].description + ' kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
+  return `${head({ title: 'Free Weightlifting Calculators | Barforge', description: 'Free weightlifting calculators: Sinclair, Robi, total, weight class, 1RM, plates, percentages, attempts, warm-ups and ratios. kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
 <body data-calculator="hub">
 ${header(null)}
 <main id="main" class="wrap">
 <h1 class="hub-title">Free weightlifting calculators</h1>
-<p class="lead">Sinclair and Robi scores, meet attempts, one-rep max, plate loading, percentages, Prilepin zones and lift ratios for the snatch and the clean and jerk. Free, no sign-up, in kg or lb. The Barforge app does this math for you from your own lifts.</p>
+<p class="lead">Sinclair and Robi scores, your total and weight class, meet attempts, one-rep max, plate loading, percentages, Prilepin zones, warm-ups, training volume and lift ratios for the snatch and the clean and jerk. Free, no sign-up, in kg or lb. The Barforge app does this math for you from your own lifts.</p>
 ${groups.map((g) => `<section class="hub-group" aria-labelledby="g-${g.split(' ')[0].toLowerCase()}">
 <h2 id="g-${g.split(' ')[0].toLowerCase()}">${g}</h2>
 <div class="card-grid">

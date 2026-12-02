@@ -6,7 +6,7 @@
 import {
   sinclairCoefficient, KG_PER_LB, oneRepMax, ONE_RM_FORMULAS, roundTo, platesPerSide, plateText,
   formatNumber, BARS, RATIOS, LIFT_NAMES, classifyRatio, snatchPercentOfCJ, percentageChart,
-  totalForSinclair, ROBI_CLASSES, robiPoints, ROBI_AS_OF, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
+  totalForSinclair, PLATES, WARMUP_LADDERS, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, ROBI_CLASSES, robiPoints, ROBI_AS_OF, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from './math.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,6 +35,14 @@ function barDrawing(plates, unit) {
   const side = plates.map((p) => `<span class="${cls(p)}"></span>`).join('');
   const mirrored = plates.slice().reverse().map((p) => `<span class="${cls(p)}"></span>`).join('');
   return `<div class="bar-drawing" aria-hidden="true"><span class="bar-sleeve">${mirrored}</span><span class="bar-shaft"></span><span class="bar-sleeve">${side}</span></div>`;
+}
+
+
+const plateKey = (p) => String(p).replace('.', '_');
+/** The "plates on each side" inputs for a unit, as HTML. `counts` holds saved values by plate. */
+export function plateFields(unit, counts = {}) {
+  return PLATES[unit === 'lb' ? 'lb' : 'kg'].map((p) =>
+    `<label class="calc-field"><span>${p} ${unit === 'lb' ? 'lb' : 'kg'}</span><input type="number" name="p_${plateKey(p)}" inputmode="numeric" min="0" max="20" step="1" value="${counts[p] ?? 0}"></label>`).join('');
 }
 
 export const results = {
@@ -182,6 +190,78 @@ export const results = {
         : `Closest you can load without going over is ${formatNumber(c.load.loaded)} ${c.to}: ${plateText(c.load.plates)} on each side of a ${c.bar} ${c.to} bar.`;
     return `<div class="calc-stats">${stat('Converted', `${formatNumber(exact)} ${c.to}`, true)}${stat('Loadable', c.load ? `${formatNumber(c.load.loaded)} ${c.to}` : '-')}</div>`
       + prompt(`${formatNumber(w)} ${from} is ${formatNumber(exact)} ${c.to}. ${loadLine}`);
+  },
+
+  total(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const k = unit === 'lb' ? KG_PER_LB : 1;
+    const sn = num(s.snatch), cj = num(s.cj), bw = num(s.bodyweight);
+    if (!(sn > 0) || !(cj > 0)) return prompt('Enter your best snatch and your best clean and jerk.');
+    if (tooHeavy(sn, unit) || tooHeavy(cj, unit)) return prompt(TOO_HEAVY);
+    const total = sn + cj;
+    const withScore = bw >= 20 && bw * k <= 300;
+    const coef = withScore ? sinclairCoefficient(s.sex, bw * k) : null;
+    const score = withScore ? total * k * coef : null;
+    const stats = stat('Total', `${formatNumber(total)} ${unit}`, true) + (withScore ? stat('Sinclair total', score.toFixed(1)) : stat('Snatch is', `${snatchPercentOfCJ(sn, cj).toFixed(1)}% of C&amp;J`));
+    return `<div class="calc-stats">${stats}</div>`
+      + prompt(`A ${formatNumber(sn)} ${unit} snatch and ${article(cj)} ${formatNumber(cj)} ${unit} clean and jerk make a ${formatNumber(total)} ${unit} total.${withScore ? ` At ${formatNumber(bw)} ${unit} bodyweight, that is a Sinclair total of ${score.toFixed(1)}.` : ' Add your bodyweight to see your Sinclair total.'}`);
+  },
+
+  weightClass(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const k = unit === 'lb' ? KG_PER_LB : 1;
+    const bw = num(s.bodyweight);
+    if (!(bw >= 20)) return prompt('Enter your bodyweight.');
+    if (bw * k > 300) return prompt(TOO_HEAVY);
+    const kg = bw * k;
+    const c = weightClassFor(s.sex, kg);
+    const who = s.sex === 'women' ? "women's" : "men's";
+    const show = (v) => `${formatNumber(roundTo(v / k, 0.1))} ${unit}`;
+    const room = c.limit ? (c.limit - kg < 0.05 ? 'You are right at the limit.' : `You are ${show(c.limit - kg)} under the limit.`) : `The ${who} +${c.above} kg category has no upper limit.`;
+    const drop = c.lower ? ` The category below tops out at ${c.lower} kg (${show(kg - c.lower)} lighter than you).` : '';
+    return `<div class="calc-stats">${stat('Weight category', c.label, true)}${stat('Your bodyweight', `${formatNumber(roundTo(bw, 0.1))} ${unit}`)}</div>`
+      + prompt(`At ${formatNumber(roundTo(bw, 0.1))} ${unit}${unit === 'lb' ? ` (${formatNumber(roundTo(kg, 0.1))} kg)` : ''} you compete in the ${who} ${c.label} category. ${room}${drop}`);
+  },
+
+  barbellWeight(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const bar = num(s.bar) || BARS[unit][0].weight;
+    const counts = {};
+    for (const p of PLATES[unit]) counts[p] = Math.max(0, Math.min(20, Math.floor(num(s[`p_${plateKey(p)}`]) || 0)));
+    const t = barbellTotal(bar, counts);
+    const plates = [];
+    for (const p of PLATES[unit]) for (let i = 0; i < counts[p]; i++) plates.push(p);
+    return `<div class="calc-stats">${stat('On the bar', `${formatNumber(t.total)} ${unit}`, true)}${stat('Each side', plates.length ? plateText(plates) : 'no plates')}</div>`
+      + (plates.length ? barDrawing(plates, unit) : '')
+      + prompt(plates.length
+        ? `${formatNumber(bar)} ${unit} bar plus ${plateText(plates)} on each side is ${formatNumber(bar)} + 2 × ${formatNumber(t.side)} = ${formatNumber(t.total)} ${unit}.`
+        : `With no plates, the bar weighs ${formatNumber(bar)} ${unit}.`);
+  },
+
+  warmup(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const family = ['snatch', 'cj', 'strength'].includes(s.lift) ? s.lift : 'snatch';
+    const work = num(s.weight);
+    const bar = num(s.bar) || BARS[unit][0].weight;
+    if (!(work > 0)) return prompt('Enter the weight of your first working set.');
+    if (tooHeavy(work, unit)) return prompt(TOO_HEAVY);
+    const ramp = warmUpRamp(work, bar, unit, family);
+    if (!ramp) return prompt(`${formatNumber(work)} ${unit} is no heavier than the ${formatNumber(bar)} ${unit} bar. There is nothing to ramp up to.`);
+    const rows = ramp.rows.map((r) => `<tr><th scope="row">${r.label}</th><td>${formatNumber(r.weight)} ${unit}</td><td>${r.sets > 1 ? `${r.sets} sets of ${r.reps}` : `${r.reps} ${r.reps === 1 ? 'rep' : 'reps'}`}</td></tr>`).join('');
+    return `<div class="calc-stats">${stat('Sets in the ramp', String(ramp.rows.reduce((n, r) => n + r.sets, 0)), true)}${stat('Then', `${formatNumber(work)} ${unit}`)}</div>`
+      + `<div class="calc-table-wrap"><table class="calc-table"><thead><tr><th scope="col">Step</th><th scope="col">Weight</th><th scope="col">Do</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      + prompt(`For a first working set of ${formatNumber(work)} ${unit}, warm up the ${ramp.ladder.name.toLowerCase()} with the bar, then ${ramp.rows.slice(1).map((r) => `${formatNumber(r.weight)} ${unit}`).join(', then ')}. Rest about ${ramp.ladder.rest} seconds between ramp sets.`);
+  },
+
+  volume(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const sets = Math.round(num(s.sets)), reps = Math.round(num(s.reps)), w = num(s.weight), max = num(s.max);
+    if (!(sets >= 1) || !(reps >= 1) || !(w > 0)) return prompt('Enter the sets, the reps per set and the weight.');
+    if (sets > 200 || reps > 200 || tooHeavy(w, unit)) return prompt(TOO_HEAVY);
+    const v = trainingVolume(sets, reps, w, max);
+    const stats = stat('Volume load', `${formatNumber(v.volume)} ${unit}`, true) + stat('Total reps', String(v.reps)) + (v.intensity ? stat('Intensity', `${v.intensity.toFixed(0)}% of max`) : '');
+    return `<div class="calc-stats">${stats}</div>`
+      + prompt(`${sets} sets of ${reps} at ${formatNumber(w)} ${unit} is ${v.reps} reps and a volume load of ${formatNumber(v.volume)} ${unit} (${sets} × ${reps} × ${formatNumber(w)}).${v.intensity ? ` At ${v.intensity.toFixed(0)}% of a ${formatNumber(max)} ${unit} max.` : ''}`);
   },
 
   ratios(s) {
