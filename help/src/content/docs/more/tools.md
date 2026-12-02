@@ -57,7 +57,7 @@ The Tools tab holds quick calculators and planners. They work offline, and weigh
 - **Barbell Loader**: shows which plates to put on the bar for a target weight.
 - **kg ↔ lb**: converts between the two.
 
-The Sinclair, 1RM, plate, percentage and ratio calculators are also free on the web, without the app, at [barforgeweightlifting.com/calculators](/calculators/).
+The Sinclair, Robi, meet attempt, 1RM, plate, percentage, Prilepin, ratio and kg to lb calculators are also free on the web, without the app, at [barforgeweightlifting.com/calculators](/calculators/).
 
 **Diagnose**
 

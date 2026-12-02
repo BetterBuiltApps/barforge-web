@@ -21,7 +21,10 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../src/config.js';
 import { results, barOptions, esc } from '../../src/calculators/render.js';
-import { SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber } from '../../src/calculators/math.js';
+import {
+  SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber,
+  totalForSinclair, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
+} from '../../src/calculators/math.js';
 import { APP_RELEASE, released } from '../../../tools/release.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -266,6 +269,186 @@ const CALCULATORS = [
     ],
     note: TRAINING_NOTE,
   },
+  {
+    slug: 'robi-points',
+    calc: 'robi',
+    name: 'Robi points calculator',
+    group: 'Competition',
+    line: 'Your total against the world record in your class',
+    title: 'Robi points calculator: weightlifting total scored against the world record',
+    description: 'Free Robi points calculator for weightlifting. Pick your bodyweight category and enter your total to see your Robi points and what percent of the world record you lifted. Men and women, kg or lb.',
+    lead: 'Robi points score a weightlifting total against the world record in your bodyweight category, so the record scores 1000 points. Pick your category and enter your total to get your Robi points.',
+    meta: `Uses ${ROBI_AS_OF}. Robi has no single published exponent we can confirm, so treat the points as a close guide. Same math as the Barforge app.`,
+    example: { cls: 'm79', unit: 'kg', total: '227' },
+    form: (e) => `<div class="calc-fields"><label class="calc-field is-wide"><span>Bodyweight category</span><select name="cls">${['men', 'women'].map((g) => `<optgroup label="${g === 'men' ? 'Men' : 'Women'}">${ROBI_CLASSES.filter((c) => c.sex === g).map((c) => `<option value="${c.id}"${c.id === e.cls ? ' selected' : ''}>${c.label}</option>`).join('')}</optgroup>`).join('')}</select></label>${numberField('total', 'Total', e.total)}${unitField(e.unit)}</div>`,
+    still: 'I9',
+    appLine: 'Barforge scores your total against the world record for your class and keeps the record figures up to date, so your Robi points follow every new PR.',
+    how: `<p>Robi compares you with the best total ever made in your own category, not with a reference bodyweight like Sinclair. The record scores 1000 points, and the score falls steeply as your total drops below it.</p>
+<ol>
+<li>Find the world-record total for your bodyweight category.</li>
+<li>Divide your total by it.</li>
+<li>Raise that to the power b, then multiply by 1000.</li>
+</ol>
+<dl class="calc-consts">
+<div><dt>Exponent</dt><dd>b = ln 2 ÷ ln 1.25 = ${ROBI_EXPONENT.toFixed(4)}</dd></div>
+<div><dt>Meaning</dt><dd>A total 20% below the record scores 500 points</dd></div>
+</dl>
+<p>One caution: Robi is not defined by a single published exponent that we have been able to confirm. The one here is the Barforge app's. A different exponent that is also quoted, about 3.32, gives slightly different points, so use the number to compare your own totals over time rather than as an official score.</p>
+<p><strong>Worked example.</strong> A 227 kg total in the men's 79 kg category, where the record is 365 kg: 227 ÷ 365 = 0.622. Raised to the power ${ROBI_EXPONENT.toFixed(4)}, that is 0.229, so 229 Robi points.</p>`,
+    table: () => {
+      const rows = ROBI_CLASSES.map((c) => `<tr><th scope="row">${c.sex === 'women' ? 'Women' : 'Men'} ${c.label}</th><td>${c.total} kg</td><td>${c.standard ? 'World standard' : 'World record'}</td></tr>`).join('');
+      return { heading: 'World-record totals used', intro: `${ROBI_AS_OF}. A class marked world standard has no athlete on record yet, so its figure is the IWF target.`,
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Category</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What are Robi points?', 'A way to score a weightlifting total against the world record in your own bodyweight category. The record scores 1000 points, and a total 20% below it scores 500.'],
+      ['What is the difference between Robi and Sinclair?', 'Sinclair scales your total to a reference bodyweight using a formula. Robi compares your total with the actual record in your category. Sinclair works at any bodyweight; Robi needs a category.'],
+      ['Which category do I pick?', 'The one you would compete in, by your bodyweight. If you are between categories, pick the class whose limit you weigh in at.'],
+      ['Are these the official Robi points?', 'Treat them as a close guide. We use the Barforge app\'s exponent because we have not been able to confirm a single published one. Your points are still right for comparing your own totals against each other.'],
+      ['Do the records change?', 'Yes, when a record is broken or the IWF sets new weight categories. This page and the app are updated together; the date above shows which set of records this page is using.'],
+    ],
+  },
+  {
+    slug: 'meet-attempt-calculator',
+    calc: 'attempts',
+    name: 'Weightlifting meet attempt calculator',
+    group: 'Competition',
+    line: 'Openers, second and third attempts from your best lifts',
+    title: 'Weightlifting meet attempt calculator: openers and attempt selection',
+    description: 'Free weightlifting attempt calculator. Enter the snatch and clean and jerk you expect to make to get your openers and second and third attempts, in whole kilograms, with your expected total.',
+    lead: 'A good opener is a weight you can make even on a bad day. Enter the snatch and the clean and jerk you expect to make at the meet, and this gives you an opener, a second and a third attempt for each, and the total they add up to.',
+    meta: 'The opener is 95% of your best, the same as the Barforge app uses. The second and third are a common coaching convention. Whole kilograms, because meets are weighed in kg.',
+    example: { snatch: '100', cj: '125' },
+    form: (e) => `<div class="calc-fields">${numberField('snatch', 'Snatch, kg', e.snatch)}${numberField('cj', 'Clean and jerk, kg', e.cj)}</div><p class="calc-hint">Use the lifts you expect to make at the meet, not a gym PR on a perfect day.</p>`,
+    still: 'J1',
+    appLine: "Barforge's Meet Day sets your openers from your own lifts, then runs the room with you: warm-ups, the attempt clock and the next attempt after every make or miss. Meet Day is part of Pro.",
+    how: `<p>Three attempts per lift, and the plan is the same for each: start well inside what you can do, build confidence, then take a stretch third only if the first two went well.</p>
+<ul>
+<li><strong>Opener, 95%:</strong> a weight you could hit for a double, so a nervous day still counts.</li>
+<li><strong>Second, 98%:</strong> close to your best, taken when the opener felt easy.</li>
+<li><strong>Third, 101%:</strong> a small personal best, taken only if the second went up well.</li>
+</ul>
+<p>Weights round to whole kilograms, and each attempt is at least 1 kg above the one before, which is the rule for declaring a heavier attempt. Treat the plan as a starting point and change the second and third by how the lift before it felt.</p>
+<p><strong>Worked example.</strong> A 100 kg snatch: 95% is 95 kg, 98% is 98 kg and 101% is 101 kg. A 125 kg clean and jerk gives 119, 123 and 126 kg. If all six go in, the total is 101 + 126 = 227 kg.</p>`,
+    table: () => {
+      const rows = [60, 70, 80, 90, 100, 110, 120, 130, 140, 150].map((b) => { const l = attemptLadder(b); return `<tr><th scope="row">${b} kg</th><td>${l[0]} kg</td><td>${l[1]} kg</td><td>${l[2]} kg</td></tr>`; }).join('');
+      return { heading: 'Attempts for common bests', intro: 'The opener, second and third for a best lift, in whole kilograms. Works for either lift.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Best lift</th><th scope="col">Opener</th><th scope="col">Second</th><th scope="col">Third</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What should my opener be?', 'About 95% of what you expect to make, or a weight you could do for a double on a bad day. The opener is there to get a good lift on the board, not to prove anything.'],
+      ['How big should the jumps be?', 'Small and getting smaller. Many lifters jump a few kilograms from the opener to the second and a smaller step to the third. A third that is much bigger than the second is a risk you take only when the second moved fast.'],
+      ['What if I miss my opener or my second attempt?', 'Repeat the weight rather than jumping. A weight you missed once is often a make the second time. Change the plan to match how the bar moved.'],
+      ['Which best should I enter?', 'The lift you expect to make on meet day, from recent training, not a one-time best. If you are unsure, enter a slightly lower number and keep the openers safe.'],
+      ['Is this the same as the Barforge app?', 'The opener is. The app sets openers at 95% of your own lift, and this page uses the same figure. The second and third attempts here are a common coaching convention, not a Barforge rule.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'sinclair-total-needed',
+    calc: 'sinclairTarget',
+    name: 'Sinclair total needed calculator',
+    group: 'Competition',
+    line: 'The total you need for a Sinclair target',
+    title: 'Sinclair target calculator: what total do I need for a Sinclair score?',
+    description: 'Free reverse Sinclair calculator. Enter your bodyweight and the Sinclair total you want, and see the weightlifting total you need to reach it. Men and women, kg or lb. IWF 2021-2024 coefficients.',
+    lead: 'This is the Sinclair calculator in reverse. Enter your bodyweight and the Sinclair total you are aiming for, and it tells you the weightlifting total you need to lift to get there.',
+    meta: `Uses the ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator. The total is rounded up so you reach the target.`,
+    example: { sex: 'men', unit: 'kg', bodyweight: '81', target: '400' },
+    form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${numberField('target', 'Target Sinclair total', e.target)}${unitField(e.unit)}</div>`,
+    still: 'I8',
+    appLine: 'Barforge shows your Sinclair total from your own best lifts and bodyweight, so you can see how far you are from the score you want.',
+    how: `<p>Your Sinclair total is your total multiplied by a bodyweight coefficient. To find the total you need, divide the target by that coefficient.</p>
+<ol>
+<li>Work out the coefficient for your bodyweight, as on the Sinclair calculator.</li>
+<li>Divide your target Sinclair total by the coefficient.</li>
+<li>Round up to a whole kilogram, so the total is enough.</li>
+</ol>
+<p>The coefficient depends on bodyweight, so the total you need changes if you move up or down a class. At or above ${SINCLAIR.men.b} kg for men and ${SINCLAIR.women.b} kg for women the coefficient is 1.</p>
+<p><strong>Worked example.</strong> An 81 kg man aiming for a Sinclair total of 400: his coefficient is 1.2691, and 400 ÷ 1.2691 = 315.2, so he needs a total of 316 kg.</p>`,
+    table: () => {
+      const bw = { men: [61, 67, 73, 81, 89, 96, 102, 109], women: [49, 55, 59, 64, 71, 76, 81, 87] };
+      const targets = [300, 350, 400];
+      const tbl = (sex) => `<table class="calc-table is-wide"><caption>${sex === 'men' ? 'Men' : 'Women'}</caption><thead><tr><th scope="col">Bodyweight</th>${targets.map((t) => `<th scope="col">Sinclair ${t}</th>`).join('')}</tr></thead><tbody>${bw[sex].map((w) => `<tr><th scope="row">${w} kg</th>${targets.map((t) => `<td>${Math.ceil(totalForSinclair(sex, w, t) - 1e-9)} kg</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      return { heading: 'Totals needed for common Sinclair targets', intro: 'The total, in kilograms, for a Sinclair of 300, 350 and 400 at common bodyweights.', html: `${tbl('men')}${tbl('women')}` };
+    },
+    faq: [
+      ['What total do I need for a Sinclair of 400?', 'It depends on your bodyweight. A man at 81 kg needs about 316 kg; at 96 kg he needs about 372 kg. The table lists common bodyweights, and the calculator handles any weight.'],
+      ['Why does the total I need change with bodyweight?', 'Lighter lifters get a bigger coefficient, so they need a smaller total for the same Sinclair score.'],
+      ['Which bodyweight should I use?', 'The one you will weigh in at. If you are cutting or gaining, run it at both to see what each weight demands.'],
+      ['Which coefficients does it use?', `The ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`],
+    ],
+  },
+  {
+    slug: 'prilepin-chart',
+    calc: 'prilepin',
+    name: "Prilepin's chart calculator",
+    group: 'Training',
+    line: 'Sets and reps that fit an intensity zone',
+    title: "Prilepin's chart calculator: sets, reps and weight for each intensity zone",
+    description: "Free Prilepin's chart calculator for weightlifting. Enter your max and an intensity to get the working weight, the rep range per set, the optimal total reps and sets that fit the zone.",
+    lead: "Prilepin's chart gives the number of reps worth doing at each intensity, so a session builds strength without grinding. Enter your max and the percentage you are training at, and it gives the weight, the reps per set and the sets that fit.",
+    meta: "These are the Barforge zones, the app's own calibration of Prilepin's chart. The middle bands differ from the published chart. Estimates, not a prescription.",
+    example: { unit: 'kg', max: '100', percent: '80' },
+    form: (e) => `<div class="calc-fields">${numberField('max', 'Your max (1RM)', e.max)}${numberField('percent', 'Intensity, %', e.percent, { step: '1' })}${unitField(e.unit)}</div>`,
+    still: 'B1',
+    appLine: 'Barforge builds your sets inside these zones, so a heavy day stays heavy and a volume day stays short of grinding. It reads the weights off your own maxes.',
+    how: `<p>Prilepin's chart is a table of how many reps per set and how many total reps are productive at each percentage of your max. Heavier means fewer reps per set and fewer reps overall. Past the top of a zone, the extra reps cost more recovery than they return.</p>
+<p>This page uses the Barforge zones. They follow Prilepin's idea but are the app's own calibration, so the 75 to 85% band and its total reps are drawn at different edges than the published chart. If you follow a coach's chart, use theirs.</p>
+<ol>
+<li>Working weight = your max × the intensity.</li>
+<li>Find the zone your intensity falls in.</li>
+<li>Pick reps per set from the zone's range, and sets so the total lands near the optimal reps.</li>
+</ol>
+<p><strong>Worked example.</strong> A 100 kg max at 80% is 80 kg. That is in the 75 to 85% zone: 2 to 4 reps per set, about 18 reps in total. Six sets of 3 gives exactly 18.</p>`,
+    table: () => {
+      const rows = PRILEPIN.map((z) => `<tr><th scope="row">${z.low}-${z.high}%</th><td>${z.reps[0]}-${z.reps[1]}</td><td>${z.optimal}</td><td>${z.range[0]}-${z.range[1]}</td></tr>`).join('');
+      return { heading: 'The Barforge zones', intro: 'Reps per set, optimal total reps and the total range for each intensity zone.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Intensity</th><th scope="col">Reps per set</th><th scope="col">Optimal total</th><th scope="col">Total range</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ["What is Prilepin's chart?", 'A table from Russian weightlifting coach A. S. Prilepin that links intensity to the reps worth doing: how many per set, how many in total. It is used to set training volume.'],
+      ['Is this the published Prilepin chart?', "No. It is the Barforge app's own version, with the 75 to 85% band and its total reps drawn differently. The idea is the same. If your coach gives you the published chart, follow that."],
+      ['How many sets should I do?', 'Enough to land near the optimal total. The sets table works it out for the intensity you enter. Stay within the total range, and drop to the lower end when you are tired.'],
+      ['What about work below 55%?', 'It is not capped by the chart. Use it for warm-ups and technique, where the limit is quality, not volume.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'kg-to-lb-weightlifting',
+    calc: 'convert',
+    name: 'kg to lb converter for weightlifting',
+    group: 'Lift balance and loading',
+    line: 'Convert, then see what the bar can load',
+    title: 'kg to lb converter for weightlifting: convert and see the loadable weight',
+    description: 'Free kg to lb and lb to kg converter for lifters. Convert a barbell weight and see the closest weight you can load with real plates, with the plates for each side.',
+    lead: 'Converting a barbell weight is easy. Loading it is not, because plates do not come in every size. Enter a weight in kilograms or pounds and get the exact conversion plus the closest weight you can build on the bar, with the plates for each side.',
+    meta: 'Uses 1 kg = 2.20462 lb. The loadable weight never goes over the converted weight. Competition kg plates and a 45 lb bar.',
+    example: { direction: 'kg', weight: '100' },
+    form: (e) => segmented('direction', 'Convert from', [['kg', 'Kilograms to pounds'], ['lb', 'Pounds to kilograms']], e.direction)
+      + `<div class="calc-fields">${numberField('weight', 'Weight', e.weight, { step: '0.1' })}</div>`,
+    still: 'I4',
+    appLine: 'Barforge works in kg or lb, whichever you pick, and shows the plates to load for every set, so a program written in one unit still loads in yours.',
+    how: `<p>One kilogram is 2.20462 pounds, and one pound is 0.45359 kilograms. Multiply to convert, then check what the plates can build, since a 100 kg bar is 220.46 lb but you can only load 220 lb.</p>
+<ul>
+<li><strong>kg to lb:</strong> pounds = kilograms × 2.20462</li>
+<li><strong>lb to kg:</strong> kilograms = pounds × 0.45359</li>
+</ul>
+<p>The loadable figure is the heaviest weight the plates can make without going over, on a 20 kg bar for kilograms or a 45 lb bar for pounds.</p>
+<p><strong>Worked example.</strong> 100 kg is 220.46 lb. On a 45 lb bar the closest weight you can load without going over is 220 lb: 45 + 35 + 5 + 2.5 on each side.</p>`,
+    table: () => {
+      const rows = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200].map((kg) => { const c = convertWeight(kg, 'kg'); return `<tr><th scope="row">${kg} kg</th><td>${formatNumber(Math.round(c.exact * 100) / 100)} lb</td><td>${c.load ? formatNumber(c.load.loaded) + ' lb' : '-'}</td></tr>`; }).join('');
+      return { heading: 'Common barbell weights in kg and lb', intro: 'The exact conversion and the closest loadable weight in pounds, on a 45 lb bar.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Kilograms</th><th scope="col">Pounds</th><th scope="col">Loadable in lb</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How many pounds is 100 kg?', '100 kg is 220.46 lb. The closest you can load without going over is 220 lb.'],
+      ['How many kg is 225 lb?', '225 lb, the two-plate bench and squat benchmark, is 102.06 kg.'],
+      ['Is a 45 lb bar the same as a 20 kg bar?', 'Nearly. A 20 kg bar is 44.09 lb, so a 45 lb bar is slightly heavier. For heavy lifts, a kilogram bar and a pound bar differ by about 1 lb.'],
+      ['Why can I not load the exact converted weight?', 'Plates come in fixed sizes. The calculator shows the closest weight you can build without going over, and the plates for each side.'],
+    ],
+  },
 ];
 
 const getLink = (slug) => `/get/?src=calc-${slug}`;
@@ -453,18 +636,18 @@ function hubPage() {
   const jsonLd = [
     {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free weightlifting calculators', url: `${ORIGIN}${path}`,
-      description: 'Free weightlifting calculators: Sinclair, 1RM, barbell plates, percentage chart, snatch to clean and jerk ratio and strength ratios.',
+      description: 'Free weightlifting calculators: Sinclair, Robi points, 1RM, barbell plates, percentage chart, Prilepin, meet attempts, snatch to clean and jerk ratio, strength ratios and kg to lb.',
       dateModified: UPDATED, publisher: organization, inLanguage: 'en',
       mainEntity: { '@type': 'ItemList', itemListElement: CALCULATORS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${ORIGIN}/calculators/${c.slug}/` })) },
     },
     breadcrumbs([['Home', '/'], ['Calculators', path]]),
   ];
-  return `${head({ title: 'Free weightlifting calculators: Sinclair, 1RM, plates and ratios | Barforge', description: jsonLd[0].description + ' kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
+  return `${head({ title: 'Free weightlifting calculators: Sinclair, Robi, 1RM, plates, attempts | Barforge', description: jsonLd[0].description + ' kg or lb, no sign-up.', path, jsonLd, depth: 1 })}
 <body data-calculator="hub">
 ${header(null)}
 <main id="main" class="wrap">
 <h1 class="hub-title">Free weightlifting calculators</h1>
-<p class="lead">Sinclair, one-rep max, plate loading, percentages and lift ratios for the snatch and the clean and jerk. Free, no sign-up, in kg or lb. Every one is also built into the Barforge app, where it fills in your own numbers.</p>
+<p class="lead">Sinclair and Robi scores, meet attempts, one-rep max, plate loading, percentages, Prilepin zones and lift ratios for the snatch and the clean and jerk. Free, no sign-up, in kg or lb. The Barforge app does this math for you from your own lifts.</p>
 ${groups.map((g) => `<section class="hub-group" aria-labelledby="g-${g.split(' ')[0].toLowerCase()}">
 <h2 id="g-${g.split(' ')[0].toLowerCase()}">${g}</h2>
 <div class="card-grid">
