@@ -99,6 +99,7 @@ h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 var(--space-6); letter-spaci
 .calc-status.is-off strong { color: var(--miss-text); }
 .calc-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-6); }
 .calc-nudge { margin: var(--space-6) 0 0; padding-top: var(--space-normal); border-top: 1px solid var(--hairline); font: var(--type-subheadline); color: var(--text-secondary); }
+.calc-nudge a { text-decoration: underline; }
 .calc-note { margin: var(--space-6) 0 0; font: var(--type-caption); color: var(--text-secondary); max-width: 66ch; }
 
 /* Plates on a bar, one side mirrored. Colours are the app's plate colours. */
