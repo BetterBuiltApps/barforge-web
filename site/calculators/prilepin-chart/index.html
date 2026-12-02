@@ -23,14 +23,14 @@
 <meta property="og:title" content="Prilepin&#39;s Chart Calculator: Sets and Reps | Barforge" />
 <meta property="og:description" content="Free Prilepin chart calculator: enter your max and an intensity for the working weight, reps per set, optimal total reps and sets that fit the zone." />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta property="og:image" content="https://barforgeweightlifting.com/assets/og/calc-prilepin-chart.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Barforge Weightlifting wordmark." />
+<meta property="og:image:alt" content="Prilepin&#39;s chart calculator. A free calculator from Barforge Weightlifting." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Prilepin&#39;s Chart Calculator: Sets and Reps | Barforge" />
 <meta name="twitter:description" content="Free Prilepin chart calculator: enter your max and an intensity for the working weight, reps per set, optimal total reps and sets that fit the zone." />
-<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og/calc-prilepin-chart.png" />
 <link rel="stylesheet" href="../../src/calculators/calculators.css" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Prilepin's chart calculator","url":"https://barforgeweightlifting.com/calculators/prilepin-chart/","description":"Free Prilepin chart calculator: enter your max and an intensity for the working weight, reps per set, optimal total reps and sets that fit the zone.","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"datePublished":"2026-12-01","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Better Built Apps LLC","url":"https://barforgeweightlifting.com"},"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Barforge Weightlifting","url":"https://barforgeweightlifting.com"},"mainEntityOfPage":"https://barforgeweightlifting.com/calculators/prilepin-chart/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Prilepin's chart?","acceptedAnswer":{"@type":"Answer","text":"A table from Russian weightlifting coach A. S. Prilepin that links intensity to the reps worth doing: how many per set, how many in total. It is used to set training volume."}},{"@type":"Question","name":"Is this the published Prilepin chart?","acceptedAnswer":{"@type":"Answer","text":"No. It is the Barforge app's own version, with the 75 to 85% band and its total reps drawn differently. The idea is the same. If your coach gives you the published chart, follow that."}},{"@type":"Question","name":"How many sets should I do?","acceptedAnswer":{"@type":"Answer","text":"Enough to land near the optimal total. The sets table works it out for the intensity you enter. Stay within the total range, and drop to the lower end when you are tired."}},{"@type":"Question","name":"What about work below 55%?","acceptedAnswer":{"@type":"Answer","text":"It is not capped by the chart. Use it for warm-ups and technique, where the limit is quality, not volume."}}]}</script>
@@ -62,6 +62,11 @@
 <div class="calc-fields"><label class="calc-field"><span>Your max (1RM)</span><input type="number" name="max" inputmode="decimal" min="0" step="any" value="100"></label><label class="calc-field"><span>Intensity, %</span><input type="number" name="percent" inputmode="decimal" min="0" step="1" value="80"></label><label class="calc-field is-unit"><span>Unit</span><select name="unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></label></div>
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite"><div class="calc-stats"><div class="calc-stat"><span class="calc-stat-label">Working weight</span><span class="calc-stat-value is-accent">80 kg</span></div><div class="calc-stat"><span class="calc-stat-label">Zone</span><span class="calc-stat-value">75-85%</span></div></div><p class="calc-sentence">At 80% the zone is 75-85%: 2 to 4 reps per set, about 18 reps in total, and no more than 15 to 25 for the session. For a 100 kg max, that is 80 kg.</p><div class="calc-tables"><table class="calc-table"><caption>Sets that fit the zone at 80 kg</caption><tbody><tr><th scope="row">9 sets of 2</th><td>18 reps</td></tr><tr><th scope="row">6 sets of 3</th><td>18 reps</td></tr><tr><th scope="row">5 sets of 4</th><td>20 reps</td></tr></tbody></table></div></div>
+<div class="calc-share" hidden>
+<button type="button" class="calc-share-btn" data-share="native" hidden>Share this calculator</button>
+<button type="button" class="calc-share-btn" data-share="copy">Copy link</button>
+<span class="calc-share-status" role="status" aria-live="polite"></span>
+</div>
 <p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="/get/?src=calc-prilepin-chart" data-cta="inline">Get Barforge free</a></p>
 </section>
 <p class="calc-note">These numbers are estimates for general information, not coaching or medical advice. Train within your ability, and stop if something hurts.</p>

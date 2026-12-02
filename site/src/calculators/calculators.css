@@ -98,6 +98,16 @@ h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 var(--space-6); letter-spaci
 .calc-status.is-caution strong { color: var(--amber); }
 .calc-status.is-off strong { color: var(--miss-text); }
 .calc-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-6); }
+.calc-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-tight); margin-top: var(--space-6); }
+.calc-share[hidden], .calc-share-btn[hidden] { display: none; }
+.calc-share-btn {
+  min-height: var(--tap-target-min); padding: 0 var(--space-6); cursor: pointer;
+  background: transparent; color: var(--text-primary); border: 1px solid var(--hairline-strong, rgba(255, 255, 255, .3));
+  border-radius: var(--radius-row); font: var(--weight-semibold) var(--text-subheadline) / 1 var(--font-body, inherit);
+}
+.calc-share-btn:hover { border-color: var(--text-primary); }
+.calc-share-btn:focus-visible { outline: 2px solid var(--amber-light); outline-offset: 2px; }
+.calc-share-status { font: var(--type-caption); color: var(--make); }
 .calc-nudge { margin: var(--space-6) 0 0; padding-top: var(--space-normal); border-top: 1px solid var(--hairline); font: var(--type-subheadline); color: var(--text-secondary); }
 .calc-nudge a { text-decoration: underline; }
 .calc-note { margin: var(--space-6) 0 0; font: var(--type-caption); color: var(--text-secondary); max-width: 66ch; }

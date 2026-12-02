@@ -23,14 +23,14 @@
 <meta property="og:title" content="Weightlifting Total Calculator | Barforge" />
 <meta property="og:description" content="Free weightlifting total calculator: add your best snatch and clean and jerk for your total, and your Sinclair total if you add your bodyweight." />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta property="og:image" content="https://barforgeweightlifting.com/assets/og/calc-weightlifting-total-calculator.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Barforge Weightlifting wordmark." />
+<meta property="og:image:alt" content="Weightlifting total calculator. A free calculator from Barforge Weightlifting." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Weightlifting Total Calculator | Barforge" />
 <meta name="twitter:description" content="Free weightlifting total calculator: add your best snatch and clean and jerk for your total, and your Sinclair total if you add your bodyweight." />
-<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og.png" />
+<meta name="twitter:image" content="https://barforgeweightlifting.com/assets/og/calc-weightlifting-total-calculator.png" />
 <link rel="stylesheet" href="../../src/calculators/calculators.css" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Weightlifting total calculator","url":"https://barforgeweightlifting.com/calculators/weightlifting-total-calculator/","description":"Free weightlifting total calculator: add your best snatch and clean and jerk for your total, and your Sinclair total if you add your bodyweight.","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"datePublished":"2026-12-01","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Better Built Apps LLC","url":"https://barforgeweightlifting.com"},"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Barforge Weightlifting","url":"https://barforgeweightlifting.com"},"mainEntityOfPage":"https://barforgeweightlifting.com/calculators/weightlifting-total-calculator/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate a weightlifting total?","acceptedAnswer":{"@type":"Answer","text":"Add your best successful snatch to your best successful clean and jerk from the same competition."}},{"@type":"Question","name":"What if I miss every attempt in one lift?","acceptedAnswer":{"@type":"Answer","text":"Then there is no total for that competition. A lifter needs at least one good snatch and one good clean and jerk."}},{"@type":"Question","name":"Can I use training lifts?","acceptedAnswer":{"@type":"Answer","text":"Yes, for a training total. Use lifts you would be happy to take in competition, and note that a meet total is set by the day."}},{"@type":"Question","name":"What does the Sinclair total add?","acceptedAnswer":{"@type":"Answer","text":"It scales your total for bodyweight so lifters of different sizes can be compared. See the Sinclair calculator for how it works."}}]}</script>
@@ -62,6 +62,11 @@
 <fieldset class="calc-seg"><legend>Category (for Sinclair)</legend><label><input type="radio" name="sex" value="men" checked><span>Men</span></label><label><input type="radio" name="sex" value="women"><span>Women</span></label></fieldset><div class="calc-fields"><label class="calc-field"><span>Best snatch</span><input type="number" name="snatch" inputmode="decimal" min="0" step="any" value="100"></label><label class="calc-field"><span>Best clean and jerk</span><input type="number" name="cj" inputmode="decimal" min="0" step="any" value="125"></label><label class="calc-field"><span>Bodyweight (optional)</span><input type="number" name="bodyweight" inputmode="decimal" min="0" step="0.1" value="81" placeholder="Optional"></label><label class="calc-field is-unit"><span>Unit</span><select name="unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></label></div>
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite"><div class="calc-stats"><div class="calc-stat"><span class="calc-stat-label">Total</span><span class="calc-stat-value is-accent">225 kg</span></div><div class="calc-stat"><span class="calc-stat-label">Sinclair total</span><span class="calc-stat-value">285.6</span></div></div><p class="calc-sentence">A 100 kg snatch and a 125 kg clean and jerk make a 225 kg total. At 81 kg bodyweight, that is a Sinclair total of 285.6.</p></div>
+<div class="calc-share" hidden>
+<button type="button" class="calc-share-btn" data-share="native" hidden>Share this calculator</button>
+<button type="button" class="calc-share-btn" data-share="copy">Copy link</button>
+<span class="calc-share-status" role="status" aria-live="polite"></span>
+</div>
 <p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="/get/?src=calc-weightlifting-total-calculator" data-cta="inline">Get Barforge free</a></p>
 </section>
 

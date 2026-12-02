@@ -37,3 +37,35 @@ document.addEventListener('click', (event) => {
     window.gtag('event', 'calculator_cta', { calculator: document.body.dataset.calculator || 'hub', placement: link.dataset.cta });
   }
 });
+
+// Share the calculator, not the visitor's numbers: the link is the page's own
+// address and nothing they typed goes into it.
+const shareBox = document.querySelector('.calc-share');
+if (shareBox) {
+  const status = shareBox.querySelector('.calc-share-status');
+  const native = shareBox.querySelector('[data-share="native"]');
+  shareBox.hidden = false;
+  if (typeof navigator.share === 'function') native.hidden = false;
+
+  const link = () => `${location.origin}${location.pathname}`;
+  const blurb = () => document.querySelector('meta[name="description"]')?.content || document.title;
+  const say = (text) => { status.textContent = text; clearTimeout(say.t); say.t = setTimeout(() => { status.textContent = ''; }, 3000); };
+  const count = (how) => { if (typeof window.gtag === 'function') window.gtag('event', 'calculator_share', { calculator: document.body.dataset.calculator || 'hub', method: how }); };
+
+  shareBox.addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-share]');
+    if (!button) return;
+    if (button.dataset.share === 'native') {
+      try { await navigator.share({ title: document.title, text: blurb(), url: link() }); count('native'); } catch { /* the sheet was dismissed */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link());
+      say('Link copied.');
+    } catch {
+      // No clipboard permission: show the link so it can be copied by hand.
+      window.prompt('Copy this link', link());
+    }
+    count('copy');
+  });
+}
