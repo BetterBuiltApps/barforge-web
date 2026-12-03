@@ -28,6 +28,8 @@ export const SITE = {
     help: '/help/',
     // The free calculators (scripts/calculators/build.mjs), static pages of their own.
     calculators: '/calculators/',
+    // The bar path landing page (scripts/calculators/build.mjs), static.
+    barPath: '/bar-path-app/',
     // The device-detecting smart link (get.js): one store for a phone, both
     // badges for anyone else.
     get: '/get/',

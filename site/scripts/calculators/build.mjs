@@ -894,7 +894,7 @@ function band(slug) {
 function footer() {
   return `<footer class="site-footer">
 <div class="wrap">
-<nav aria-label="Footer"><a href="/">Home</a><a href="/calculators/">Calculators</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></nav>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/bar-path-app/">Bar path app</a><a href="/calculators/">Calculators</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></nav>
 <p>Barforge Weightlifting is not affiliated with, endorsed by, or connected to the IWF, USA Weightlifting, or any equipment manufacturer. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div>
 </footer>`;
@@ -1018,16 +1018,119 @@ ${footer()}
 `;
 }
 
+// A landing page for the app's best-known feature, written for the searches people run ("bar path app", "bar path
+// tracker"). Same chrome as the calculators; every claim here is one the homepage FAQ and the Bar Trace guide already make.
+const BAR_PATH_FAQ = [
+  ['Do I need a sensor or any extra hardware?', 'No. Bar Trace reads bar speed, path and phase timing from a phone video. There is no sensor, no clip-on unit and no pairing.'],
+  ['Is the bar path tracker free?', 'Yes, three bar-path analyses a month are free, with no account. Pro makes them unlimited and adds side-by-side compare and rep consistency.'],
+  ['Does my video get uploaded?', 'No. The analysis runs on your phone, and no clip or lift data is sent anywhere to score it.'],
+  ['How should I film the lift?', 'Side-on, with the whole bar in frame and the phone steady. Then trim the clip and tap the plate so the app knows what to follow.'],
+  ['How accurate is it?', 'It depends on the clip. When tracking is weak, the app says so and shows the evidence instead of giving you a number it cannot support.'],
+  ['Which lifts does it work for?', 'It is built for the snatch and the clean and jerk and their variations, with a grade and one thing to fix on every lift.'],
+  ['Is it on iPhone and Android?', 'Yes. Barforge Weightlifting is on the App Store and Google Play.'],
+];
+
+function barPathPage() {
+  const path = '/bar-path-app/';
+  const title = 'Bar Path Tracker App for Weightlifting | Barforge';
+  const description = 'Track your bar path from a phone video: path, bar speed and phase timing for the snatch and clean and jerk. No sensor. Analysis runs on your phone. Free to start.';
+  const s = still('F9');
+  const g = still('F3');
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage', name: 'Bar path tracker app for weightlifting', url: `${ORIGIN}${path}`,
+      description, dateModified: UPDATED, publisher: organization, inLanguage: 'en',
+      about: { '@type': 'SoftwareApplication', name: 'Barforge Weightlifting', applicationCategory: 'SportsApplication', operatingSystem: 'iOS, Android' },
+      isPartOf: { '@type': 'WebSite', name: 'Barforge Weightlifting', url: ORIGIN },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: BAR_PATH_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    breadcrumbs([['Home', '/'], ['Bar path tracker app', path]]),
+  ];
+  const link = getLink('bar-path');
+  return `${head({ title, description, path, jsonLd, depth: 1 })}
+<body data-calculator="landing">
+${header('bar-path')}
+<main id="main" class="wrap">
+<div class="hero">
+<div class="hero-main">
+<h1>Bar path tracker for weightlifting</h1>
+<p class="lead">Film a snatch or a clean and jerk on your phone and Barforge draws where the bar went, how fast it moved and how long each phase took. No sensor, no clip-on unit, no upload. It ends with a grade and the one thing to fix before your next set.</p>
+<p class="meta">Free on iPhone and Android. Three analyses a month are free, no account needed.</p>
+<div class="badges">
+<a href="${SITE.links.appStore}" data-cta="badge-ios"><img src="/assets/app-store-badge-black.svg" alt="Download on the App Store" width="144" height="48" /></a>
+<a href="${SITE.links.playStore}" data-cta="badge-android"><img src="/assets/google-play-badge.png" alt="Get it on Google Play" width="186" height="72" /></a>
+</div>
+</div>
+<aside class="app-card" aria-label="Bar Trace in the app">
+<img class="app-still" src="/${s.src}" srcset="/${s.src} 600w, /${s.large} 900w" sizes="240px" alt="${esc(s.alt)}" width="240" height="427" />
+<a class="btn btn-block" href="${link}" data-cta="side">Get Barforge, free</a>
+</aside>
+</div>
+
+<section class="prose" aria-labelledby="why">
+<h2 id="why">Why track the bar path</h2>
+<p>In the snatch and the clean and jerk the bar travels in a curve, not a straight line. Where it swings away from you, where it loops forward and how quickly it moves through each phase are the things a coach reads from video. Barforge reads them for you, so you can see the same things on your own lifts without a coach in the room.</p>
+</section>
+
+<section class="prose" aria-labelledby="how">
+<h2 id="how">How Bar Trace works</h2>
+<ol>
+<li><strong>Prop the phone side-on.</strong> Keep the whole bar in frame and the phone steady.</li>
+<li><strong>Record, or import a clip.</strong> Use the camera in the app or pick a video you already shot.</li>
+<li><strong>Trim the clip and tap the plate.</strong> That tells the app what to follow.</li>
+<li><strong>Read the result.</strong> The path is drawn on your lift, with bar speed and phase timing alongside it.</li>
+</ol>
+<p>The full walk-through is in the help center: <a href="/help/bar-trace/film-a-lift/">how to film a lift and read your bar path</a>.</p>
+</section>
+
+<section class="prose" aria-labelledby="get">
+<h2 id="get">What you get on every lift</h2>
+<ul>
+<li>The bar path drawn over your video</li>
+<li>Bar speed and phase timing</li>
+<li>A technique grade out of 100, with a letter and a ring</li>
+<li>One fault named and one cue to fix it, in plain words (<a href="/help/train/technique-doctor/">Technique Doctor</a> connects the faults over weeks)</li>
+<li>The lift with the path drawn on, ready to share as a story or a square</li>
+<li>With Pro: side-by-side compare and rep consistency</li>
+</ul>
+<img class="app-still" src="/${g.src}" srcset="/${g.src} 600w, /${g.large} 900w" sizes="240px" alt="${esc(g.alt)}" width="240" height="427" loading="lazy" />
+</section>
+
+<section class="prose" aria-labelledby="faq">
+<h2 id="faq">Questions</h2>
+${BAR_PATH_FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</section>
+
+${band('bar-path')}
+
+<section aria-labelledby="more">
+<h2 id="more">Free weightlifting calculators</h2>
+<div class="card-grid">
+${['sinclair', 'one-rep-max', 'percentage-chart', 'meet-attempt-calculator'].map((slug) => { const o = CALCULATORS.find((c) => c.slug === slug); return `<a class="link-card" href="/calculators/${o.slug}/"><strong>${esc(o.name)}</strong><span>${esc(o.line)}</span></a>`; }).join('\n')}
+<a class="link-card" href="/calculators/"><strong>All calculators</strong><span>Every free tool in one place</span></a>
+</div>
+</section>
+</main>
+${footer()}
+</body>
+</html>
+`;
+}
+
 // ---------- write or check ----------
 
-const pages = [['calculators/index.html', hubPage()], ...CALCULATORS.map((c) => [`calculators/${c.slug}/index.html`, calculatorPage(c)])];
+const pages = [['bar-path-app/index.html', barPathPage()], ['calculators/index.html', hubPage()], ...CALCULATORS.map((c) => [`calculators/${c.slug}/index.html`, calculatorPage(c)])];
 // The calculator block of public/sitemap.xml, between its markers. Generated
 // here so a calculator added to CALCULATORS is in the sitemap without anyone
 // having to remember. lastmod is a calculator's own `updated`, else UPDATED.
 const sitemapFile = resolve(siteDir, 'public/sitemap.xml');
 const sitemapEntry = (path, lastmod, priority) =>
   `  <url>\n    <loc>${ORIGIN}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
-const sitemapBlock = sitemapEntry('/calculators/', UPDATED, '0.8')
+const sitemapBlock = sitemapEntry('/bar-path-app/', UPDATED, '0.8')
+  + sitemapEntry('/calculators/', UPDATED, '0.8')
   + CALCULATORS.map((c) => sitemapEntry(`/calculators/${c.slug}/`, c.updated ?? UPDATED, '0.7')).join('');
 const sitemapNow = readFileSync(sitemapFile, 'utf8');
 const markers = /(  <!-- calculators:start[^\n]*-->\n)[\s\S]*?(  <!-- calculators:end -->)/;

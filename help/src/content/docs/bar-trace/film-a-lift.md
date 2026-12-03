@@ -63,6 +63,8 @@ Bar Trace turns a video of your lift into a line showing where the bar travelled
 
 <p id="F1-desc"><em>Video, 32 seconds, with narration and captions. Whole lift in frame, head to feet. Pick a clip from Photos and trim it. It sets the scale and what to track. Your clip stays on your device. Three analyses a month are free.</em></p>
 
+New to Bar Trace? [What the bar path tracker shows, and what is free](/bar-path-app/).
+
 ## Set up the phone
 
 The first time you tap Record or Import, the app shows a short guide. You can reopen it any time from "Where to put the phone".
