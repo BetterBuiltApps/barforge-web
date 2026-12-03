@@ -6,7 +6,7 @@
 import {
   sinclairCoefficient, KG_PER_LB, oneRepMax, ONE_RM_FORMULAS, roundTo, platesPerSide, plateText,
   formatNumber, BARS, RATIOS, LIFT_NAMES, classifyRatio, snatchPercentOfCJ, percentageChart,
-  totalForSinclair, PLATES, WARMUP_LADDERS, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, ROBI_CLASSES, robiPoints, ROBI_AS_OF, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
+  totalForSinclair, splitTotal, percentOfMax, repsAtPercent, equivalentTotal, bodyweightMultiple, PLATES, WARMUP_LADDERS, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, ROBI_CLASSES, robiPoints, ROBI_AS_OF, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from './math.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -262,6 +262,67 @@ export const results = {
     const stats = stat('Volume load', `${formatNumber(v.volume)} ${unit}`, true) + stat('Total reps', String(v.reps)) + (v.intensity ? stat('Intensity', `${v.intensity.toFixed(0)}% of max`) : '');
     return `<div class="calc-stats">${stats}</div>`
       + prompt(`${sets} sets of ${reps} at ${formatNumber(w)} ${unit} is ${v.reps} reps and a volume load of ${formatNumber(v.volume)} ${unit} (${sets} × ${reps} × ${formatNumber(w)}).${v.intensity ? ` At ${v.intensity.toFixed(0)}% of a ${formatNumber(max)} ${unit} max.` : ''}`);
+  },
+
+  totalSplit(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const total = num(s.total);
+    if (!(total > 0)) return prompt('Enter the total you are aiming for.');
+    if (tooHeavy(total, unit)) return prompt(TOO_HEAVY);
+    const r = splitTotal(total);
+    return `<div class="calc-stats">${stat('Snatch', `${formatNumber(r.snatch)} ${unit}`, true)}${stat('Clean and jerk', `${formatNumber(r.cj)} ${unit}`, true)}</div>`
+      + prompt(`${article(total) === 'an' ? 'An' : 'A'} ${formatNumber(total)} ${unit} total splits into about ${article(r.snatch)} ${formatNumber(r.snatch)} ${unit} snatch and ${article(r.cj)} ${formatNumber(r.cj)} ${unit} clean and jerk, with the clean and jerk at ${r.ratio.toFixed(2)} times the snatch. Anywhere from ${article(r.snatchLow)} ${formatNumber(r.snatchLow)} to ${formatNumber(r.snatchHigh)} ${unit} for the snatch is in the usual range.`);
+  },
+
+  percentOf(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const w = num(s.weight), max = num(s.max);
+    if (!(w > 0) || !(max > 0)) return prompt('Enter the weight and your max.');
+    if (tooHeavy(w, unit) || tooHeavy(max, unit)) return prompt(TOO_HEAVY);
+    const pct = percentOfMax(w, max);
+    const note = pct > 100 ? ' That is above your max, so it would be a new personal best.' : pct >= 90 ? ' That is a heavy single or double.' : pct >= 80 ? ' That is strength work, usually 2 to 4 reps.' : pct >= 60 ? ' That is a working weight for technique and volume.' : ' That is light work, good for warm-ups and technique.';
+    return `<div class="calc-stats">${stat('Percent of max', `${pct.toFixed(1)}%`, true)}${stat('Weight', `${formatNumber(w)} ${unit}`)}</div>`
+      + prompt(`${formatNumber(w)} ${unit} is ${pct.toFixed(1)}% of ${article(max)} ${formatNumber(max)} ${unit} max.${note}`);
+  },
+
+  repsAt(s) {
+    const pct = num(s.percent);
+    if (!(pct >= 30 && pct <= 120)) return prompt('Enter a percentage of your max, from 30 to 120.');
+    const reps = repsAtPercent(pct);
+    const rows = [60, 65, 70, 75, 80, 85, 90, 95, 100].map((p) => `<tr><th scope="row">${p}%</th><td>${repsAtPercent(p)}</td></tr>`).join('');
+    const caution = pct < 75 ? ' Below 75% the estimate is rough, because a long set depends more on endurance than strength.' : '';
+    return `<div class="calc-stats">${stat('Reps', pct > 100 ? '0' : String(reps), true)}${stat('At', `${formatNumber(pct)}% of max`)}</div>`
+      + prompt(pct > 100 ? `${formatNumber(pct)}% is above your max, so a single would be a new personal best.` : `You can usually do about ${reps} ${reps === 1 ? 'rep' : 'reps'} at ${formatNumber(pct)}% of your max, close to failure.${caution}`)
+      + `<div class="calc-tables"><table class="calc-table"><caption>Reps by percentage (Epley)</caption><tbody>${rows}</tbody></table></div>`;
+  },
+
+  sinclairEquivalent(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const k = unit === 'lb' ? KG_PER_LB : 1;
+    const bw = num(s.bodyweight), total = num(s.total), nbw = num(s.newBodyweight);
+    if (!(bw >= 20) || !(total > 0) || !(nbw >= 20)) return prompt('Enter your bodyweight, your total and the bodyweight to compare with.');
+    if (tooHeavy(total, unit) || bw * k > 300 || nbw * k > 300) return prompt(TOO_HEAVY);
+    const eq = equivalentTotal(s.sex, bw * k, total * k, nbw * k) / k;
+    const score = sinclairCoefficient(s.sex, bw * k) * total * k;
+    const diff = eq - total;
+    const dir = diff > 0 ? `${formatNumber(roundTo(diff, 0.1))} ${unit} more` : diff < 0 ? `${formatNumber(roundTo(-diff, 0.1))} ${unit} less` : 'the same';
+    return `<div class="calc-stats">${stat(`Equal total at ${formatNumber(nbw)} ${unit}`, `${formatNumber(roundTo(eq, 0.1))} ${unit}`, true)}${stat('Sinclair total', score.toFixed(1))}</div>`
+      + prompt(`A ${formatNumber(total)} ${unit} total at ${formatNumber(bw)} ${unit} scores a Sinclair total of ${score.toFixed(1)}. To score the same at ${formatNumber(nbw)} ${unit}, you would need ${formatNumber(roundTo(eq, 0.1))} ${unit}, which is ${dir} than you lift now.`);
+  },
+
+  bodyweightMultiples(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const bw = num(s.bodyweight);
+    if (!(bw >= 20)) return prompt('Enter your bodyweight, then at least one lift.');
+    const keys = ['snatch', 'cj', 'frontSquat', 'backSquat'];
+    const rows = keys.map((k) => ({ k, v: num(s[k]) })).filter((r) => r.v > 0);
+    if (!rows.length) return prompt('Enter at least one lift to compare with your bodyweight.');
+    if (rows.some((r) => tooHeavy(r.v, unit))) return prompt(TOO_HEAVY);
+    const items = rows.map((r) => `<tr><th scope="row">${LIFT_NAMES[r.k]}</th><td>${formatNumber(r.v)} ${unit}</td><td>${bodyweightMultiple(r.v, bw).toFixed(2)} × bodyweight</td></tr>`).join('');
+    const first = rows[0];
+    return `<div class="calc-stats">${stat(LIFT_NAMES[first.k], `${bodyweightMultiple(first.v, bw).toFixed(2)} ×`, true)}${stat('Bodyweight', `${formatNumber(bw)} ${unit}`)}</div>`
+      + `<div class="calc-table-wrap"><table class="calc-table is-wide"><thead><tr><th scope="col">Lift</th><th scope="col">Weight</th><th scope="col">Multiple</th></tr></thead><tbody>${items}</tbody></table></div>`
+      + prompt(`${rows.map((r) => `${article(r.v) === 'an' ? 'An' : 'A'} ${formatNumber(r.v)} ${unit} ${LIFT_NAMES[r.k].toLowerCase()} is ${bodyweightMultiple(r.v, bw).toFixed(2)} times ${article(bw)} ${formatNumber(bw)} ${unit} bodyweight`).join('. ')}.`);
   },
 
   ratios(s) {

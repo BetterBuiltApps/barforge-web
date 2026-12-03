@@ -40,6 +40,11 @@ Free weightlifting calculators on the website, using the same formulas as the ap
 - [Barbell weight calculator](https://barforgeweightlifting.com/calculators/barbell-weight-calculator/): total on the bar = bar + 2 × plates on one side. Example: a 20 kg bar with 25 + 25 + 10 each side is 140 kg.
 - [Weightlifting warm-up calculator](https://barforgeweightlifting.com/calculators/warm-up-calculator/): the app's default warm-up ramps as percentages of the first working set. Snatch: bar x5, 50% 2x3, 70% x2, 85% x1, 92% x1. Clean and jerk: bar x5, 50% 2x3, 70% x2, 85% x1. Squat or pull: bar x5, 60% x3, 80% x1. Example: a 100 kg snatch ramps 20, 50, 70, 85, 92 kg.
 - [Training volume calculator](https://barforgeweightlifting.com/calculators/training-volume-calculator/): volume load = sets x reps x weight, with intensity if a max is given. Example: 5 sets of 3 at 80 kg is 1,200 kg.
+- [Weightlifting total goal calculator](https://barforgeweightlifting.com/calculators/total-goal-calculator/): splits a target total into a snatch and a clean and jerk at 1.24 times (the middle of the usual 1.20 to 1.28 range). Snatch = total ÷ 2.24. Example: a 300 kg total is a 134 kg snatch and a 166 kg clean and jerk.
+- [Percent of max calculator](https://barforgeweightlifting.com/calculators/percent-of-max-calculator/): weight ÷ max × 100. Example: 85 kg of a 100 kg max is 85%.
+- [Reps at a percentage calculator](https://barforgeweightlifting.com/calculators/reps-at-percentage-calculator/): the Epley formula turned around, reps = 30 × (100 ÷ percent - 1), rounded down. Example: about 7 reps at 80%, 3 at 90%, 1 at 100%. An estimate, closest between 75% and 100%.
+- [Sinclair equivalent total calculator](https://barforgeweightlifting.com/calculators/sinclair-equivalent-total/): the total at another bodyweight that scores the same Sinclair, which is the current Sinclair total ÷ the new coefficient. Example: 300 kg at 81 kg (Sinclair 380.7) equals 313.2 kg at 88 kg.
+- [Bodyweight multiple calculator](https://barforgeweightlifting.com/calculators/bodyweight-multiple-calculator/): a lift ÷ bodyweight. Example: a 100 kg snatch at 81 kg bodyweight is 1.23 times bodyweight.
 
 ## Privacy
 
@@ -50,7 +55,7 @@ Free weightlifting calculators on the website, using the same formulas as the ap
 ## Links
 
 - [Home](https://barforgeweightlifting.com/): the full product overview, FAQ and pricing.
-- [Free weightlifting calculators](https://barforgeweightlifting.com/calculators/): Sinclair, Robi, total, weight class, attempts, 1RM, plates, barbell weight, warm-ups, volume, percentages, Prilepin, lift ratios and kg to lb.
+- [Free weightlifting calculators](https://barforgeweightlifting.com/calculators/): Sinclair, Robi, total, weight class, total goals, attempts, 1RM, plates, barbell weight, warm-ups, volume, percentages, percent of max, reps at a percentage, Sinclair equivalents, bodyweight multiples, Prilepin, lift ratios and kg to lb.
 - [How-to guides](https://barforgeweightlifting.com/help/): step-by-step help for iPhone and Android.
 - [Privacy policy](https://barforgeweightlifting.com/privacy/)
 - [Terms of service](https://barforgeweightlifting.com/terms/)
