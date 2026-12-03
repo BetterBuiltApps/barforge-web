@@ -42,6 +42,7 @@ export default defineConfig({
   markdown: { remarkPlugins: [remarkSince] },
   integrations: [
     starlight({
+      routeMiddleware: './src/routeData.ts',
       title: 'Barforge Weightlifting Help',
       description: 'Step-by-step guides for Barforge Weightlifting, the snatch and clean & jerk training app: logging sessions, building workouts, Bar Trace and more.',
       // Dark only is the brand. The theme picker is replaced with nothing and

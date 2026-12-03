@@ -1,6 +1,6 @@
 ---
-title: Read your training volume
-description: See your average relative intensity, how many lifts you took at 70% or more, and how your work splits between the lifts, pulls and squats.
+title: "Training volume and intensity for lifters"
+description: "See your average relative intensity, how many lifts you took at 70% or more, and how your work splits between the lifts, pulls and squats."
 covers:
   - Docs/IMPORT_AND_VOLUME.md
   - LiftingLab/Features/Me/Progress/PlayerProgressView.swift

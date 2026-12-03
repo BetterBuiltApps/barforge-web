@@ -1,6 +1,6 @@
 ---
-title: Film a lift and read your bar path
-description: Record or import a clip, mark the plate, and read the bar path Barforge Weightlifting traces for you.
+title: "Bar path tracker: film a lift and read it"
+description: "Track your bar path from a phone video. Film or import a lift, mark the plate, and read bar speed, path and phase timing. No sensor needed."
 covers:
   - Docs/FEATURES.md#Tab 2, Bar Trace
   - LiftingLab/Features/BarPath/BarPathHomeView.swift

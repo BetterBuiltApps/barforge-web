@@ -1,6 +1,6 @@
 ---
-title: Build and log a complex
-description: Chain two or more lifts on one bar, check every transition, load it off your weakest part, and log it as one set.
+title: "Weightlifting complexes: build and log one"
+description: "Chain two or more lifts on one bar, check every transition, load it off your weakest part, and log the complex as one set."
 covers:
   - Docs/COMPLEX_BUILDER.md
   - Docs/FEATURES.md#Complex builder (`Train/Complex/`)

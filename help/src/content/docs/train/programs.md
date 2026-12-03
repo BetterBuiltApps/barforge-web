@@ -1,6 +1,6 @@
 ---
-title: Pick and run a program
-description: Choose a program, follow its sessions, and handle the days you miss.
+title: "Olympic weightlifting programs: pick one"
+description: "Choose one of the built-in Olympic weightlifting programs, follow each session, and handle the days you miss without losing your place."
 covers:
   - Docs/FEATURES.md#Programs (`Train/Programs/`)
   - Docs/FEATURES.md#Missed sessions (`Train/MissedSession/`)

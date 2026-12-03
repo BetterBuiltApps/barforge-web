@@ -1,6 +1,6 @@
 ---
-title: Units and your data
-description: Choose kilograms or pounds and learn where your data lives.
+title: "Kilograms or pounds, and where your data lives"
+description: "Switch the weightlifting app between kilograms and pounds, and learn where your training data and video clips are stored on your phone."
 covers:
   - Docs/FEATURES.md#Tab 4, Locker
   - LiftingLab/Features/Me/SettingsView.swift

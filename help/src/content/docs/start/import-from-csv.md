@@ -1,6 +1,6 @@
 ---
-title: Import your training history from a CSV
-description: Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm.
+title: "Import a CSV, Hevy or Strong workout history"
+description: "Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm."
 covers:
   - LiftingLab/Features/Me/DataPrivacySettingsView.swift
   - LiftingLab/Features/Me/HistoryImportView.swift

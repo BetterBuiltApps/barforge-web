@@ -1,6 +1,6 @@
 ---
-title: What's new in Barforge Weightlifting
-description: Release notes for each version of Barforge Weightlifting that has shipped.
+title: "What's new: release notes"
+description: "Release notes for each version of the Barforge Weightlifting app that has shipped: new features, improvements and fixes."
 covers:
   - Docs/WHATS_NEW.md
   - Docs/RELEASE_1.6_CHECKLIST.md

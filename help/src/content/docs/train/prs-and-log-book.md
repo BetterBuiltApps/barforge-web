@@ -1,6 +1,6 @@
 ---
-title: Track PRs and review your Log Book
-description: See whether you are getting stronger, how records are saved, how to review past sessions, and how to import bar-speed data.
+title: "Weightlifting PR tracker and Log Book"
+description: "See whether you are getting stronger, how personal records are saved, how to review past sessions, and how to import bar-speed data."
 covers:
   - Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
   - Docs/FEATURES.md#Log Book (`Train/History/`)

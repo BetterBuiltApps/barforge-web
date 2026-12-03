@@ -1,6 +1,6 @@
 ---
-title: Use the Tools tab
-description: What each tool does, and how to load a bar and estimate a one-rep max.
+title: "Weightlifting calculators and plate loader"
+description: "Load a barbell plate by plate and estimate a one-rep max in the Tools tab, plus what every weightlifting calculator in the app does."
 covers:
   - Docs/FEATURES.md#Tab 3, Tools
   - LiftingLab/Features/Tools/ToolsHubView.swift

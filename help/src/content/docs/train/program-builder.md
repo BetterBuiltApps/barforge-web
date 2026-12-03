@@ -1,6 +1,6 @@
 ---
-title: Write your own program
-description: Build a multi-week program in Program Builder, set each day's lifts and loads, then run it, print it or send it.
+title: "Write your own weightlifting program"
+description: "Build a multi-week weightlifting program in Program Builder, set each day's lifts and loads, then run it, print it or send it."
 covers:
   - Docs/FEATURES.md#Program Builder (`Features/Coach/`)
   - LiftingLab/Features/Coach/CoachProgramsView.swift
