@@ -1,6 +1,6 @@
 ---
-title: Your profile, progress and settings
-description: Where to find your profile, XP and badges, settings, Apple Health and subscription in the Locker tab.
+title: "Profile, XP, badges and settings: the Locker"
+description: "Where to find your profile, XP and badges, settings, Apple Health or Health Connect, and your subscription in the Locker tab."
 covers:
   - Docs/FEATURES.md#Tab 4, Locker
   - LiftingLab/Features/Me/SettingsView.swift

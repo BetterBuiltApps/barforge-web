@@ -1,6 +1,6 @@
 ---
-title: Log a session
-description: Start a workout from the Train tab, log each set with Made or Miss, use the rest timer, and finish.
+title: "Log a weightlifting session"
+description: "Start a workout from the Train tab, log each set as Made or Miss, use the rest timer, and finish. Works for the snatch, clean & jerk and accessories."
 covers:
   - Docs/FEATURES.md#Dashboard
   - Docs/FEATURES.md#Active session

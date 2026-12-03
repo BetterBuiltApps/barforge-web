@@ -1,6 +1,6 @@
 ---
-title: Build a workout around how you feel
-description: Create a one-off workout from a quick check-in, then swap exercises, edit blocks and sets, and start it.
+title: "Build a custom weightlifting workout"
+description: "Create a one-off workout from a quick check-in, then swap exercises, edit blocks and sets, and start it. Built around how you feel today."
 covers:
   - Docs/FEATURES.md#Workout builder (`Train/Builder/`)
   - Docs/FEATURES.md#The Build tab (`App/RootTabView.swift`, `App/CreateWorkoutSheet.swift`)

@@ -1,6 +1,6 @@
 ---
-title: See what is moving your lifts
-description: Find out which things in your own log go with your strength, what each verdict word means, and what to try for two weeks.
+title: "Strength Drivers: what moves your lifts"
+description: "Find out which habits in your own training log go with your strongest weeks, what each verdict word means, and what to try for two weeks."
 covers:
   - Docs/FEATURES.md#Dashboard (`Train/Dashboard/DashboardView.swift`)
   - Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)

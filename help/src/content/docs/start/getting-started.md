@@ -1,6 +1,6 @@
 ---
-title: Get started with Barforge Weightlifting
-description: A first look at the app's tabs and what to expect the first time you open it.
+title: "Get started with the weightlifting app"
+description: "Set up Barforge Weightlifting, the Olympic weightlifting app for the snatch and clean & jerk: the tabs, your first session and what is free."
 covers:
   - Docs/FEATURES.md#Onboarding
   - Docs/FEATURES.md#The Build tab

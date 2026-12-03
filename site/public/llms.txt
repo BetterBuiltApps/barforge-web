@@ -66,3 +66,17 @@ Free weightlifting calculators on the website, using the same formulas as the ap
 
 - Barforge Weightlifting is not affiliated with the IWF, USA Weightlifting or any sporting federation. The sport it serves is competitive weightlifting: the snatch and the clean & jerk.
 - Prices above are the US price list and can change; the store listings are authoritative.
+
+## Help center
+
+Step-by-step guides for the app, at https://barforgeweightlifting.com/help/ (searchable).
+
+- [Get started](https://barforgeweightlifting.com/help/start/getting-started/): the tabs, your first session and what is free.
+- [Log a weightlifting session](https://barforgeweightlifting.com/help/train/log-a-session/): sets, Made and Miss, rest timer.
+- [Olympic weightlifting programs](https://barforgeweightlifting.com/help/train/programs/): pick and run a built-in program.
+- [Write your own program](https://barforgeweightlifting.com/help/train/program-builder/) and [build a custom workout](https://barforgeweightlifting.com/help/train/build-a-workout/).
+- [Weightlifting complexes](https://barforgeweightlifting.com/help/train/complexes/): build and log one.
+- [Bar path tracker: film a lift](https://barforgeweightlifting.com/help/bar-trace/film-a-lift/): bar speed, path and phase timing from a phone video.
+- [Fix snatch and clean & jerk faults](https://barforgeweightlifting.com/help/train/technique-doctor/): Technique Doctor.
+- [PR tracker and Log Book](https://barforgeweightlifting.com/help/train/prs-and-log-book/), [training volume](https://barforgeweightlifting.com/help/train/training-volume/) and [Strength Drivers](https://barforgeweightlifting.com/help/train/strength-drivers/).
+- [Import a CSV, Hevy or Strong history](https://barforgeweightlifting.com/help/start/import-from-csv/).

@@ -1,6 +1,6 @@
 ---
-title: Import your training history
-description: Bring a log from a spreadsheet, another app or the template into your Log Book, review it, and undo it if it is wrong.
+title: "Import your weightlifting log from another app"
+description: "Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong."
 covers:
   - LiftingLab/Features/Me/DataPrivacySettingsView.swift
   - LiftingLab/Features/Me/HistoryImportView.swift

@@ -1,6 +1,6 @@
 ---
-title: Find and fix a technique fault
-description: Read what your own filmed lifts and tagged misses keep showing, see which fault to work on first, and browse the drills for every fault.
+title: "Fix snatch and clean & jerk faults"
+description: "Read what your own filmed lifts and tagged misses keep showing, see which snatch or clean & jerk fault to work on first, and browse drills."
 covers:
   - Docs/FEATURES.md#Exercise library & coaching (`Train/ExerciseLibrary/`, `Train/Coaching/`)
   - LiftingLab/Features/Train/Coaching/TechniqueDoctorView.swift

@@ -1,6 +1,6 @@
 ---
-title: Train around an injury with Body
-description: Log an injury, pick a stage, and the app keeps loading movements out of your sessions and brings them back as you recover. Free.
+title: "Train around an injury with Body"
+description: "Log an injury, pick a stage, and the app keeps loading movements out of your weightlifting sessions and brings them back as you recover. Free."
 covers:
   - shared/ios/App/Features/Me/Body/InjuryListView.swift
   - shared/ios/App/Features/Me/Body/InjuryEditorView.swift
