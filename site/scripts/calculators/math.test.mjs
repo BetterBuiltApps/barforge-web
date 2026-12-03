@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {
   sinclairCoefficient, sinclairTotal, oneRepMax, platesPerSide, classifyRatio, RATIOS,
   snatchPercentOfCJ, percentageChart, formatNumber, plateText,
-  splitTotal, percentOfMax, repsAtPercent, equivalentTotal, bodyweightMultiple, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
+  splitTotal, percentOfMax, repsAtPercent, equivalentTotal, bodyweightMultiple, weightForReps, trainingMax, averageIntensity, sinclairAtClasses, backOffSets, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
@@ -159,4 +159,22 @@ test('equivalent total keeps the Sinclair score the same', () => {
   near(sinclairCoefficient('men', 88) * eq, sinclairCoefficient('men', 81) * 300, 1e-9);
   near(equivalentTotal('men', 81, 300, 81), 300, 1e-9);
   near(bodyweightMultiple(160, 80), 2, 1e-9);
+});
+
+test('rep max, training max, average intensity, class scores and back-off sets', () => {
+  near(weightForReps(150, 5), 128.5714, 1e-3);
+  assert.equal(weightForReps(150, 1), 150);
+  // Epley turned around: the weight for r reps gives the same max back.
+  near(oneRepMax(weightForReps(150, 8), 8), 150, 1e-9);
+  near(trainingMax(150, 90), 135, 1e-9);
+  const t = averageIntensity([{ weight: 100, reps: 6 }, { weight: 110, reps: 4 }, { weight: 120, reps: 2 }, { weight: 0, reps: 3 }], 150);
+  assert.equal(t.reps, 12);
+  assert.equal(t.volume, 1280);
+  near(t.intensity, 71.111, 1e-2);
+  assert.equal(averageIntensity([], 150), null);
+  const rows = sinclairAtClasses('men', 300);
+  assert.equal(rows.length, 7);
+  near(rows[0].score, sinclairCoefficient('men', 60) * 300, 1e-9);
+  assert.deepEqual(backOffSets(120, 5, 4, 1).map((s) => s.weight), [114, 108, 102, 96]);
+  assert.equal(backOffSets(100, 50, 5, 1).length, 1);
 });
