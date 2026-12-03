@@ -45,6 +45,11 @@ Free weightlifting calculators on the website, using the same formulas as the ap
 - [Reps at a percentage calculator](https://barforgeweightlifting.com/calculators/reps-at-percentage-calculator/): the Epley formula turned around, reps = 30 × (100 ÷ percent - 1), rounded down. Example: about 7 reps at 80%, 3 at 90%, 1 at 100%. An estimate, closest between 75% and 100%.
 - [Sinclair equivalent total calculator](https://barforgeweightlifting.com/calculators/sinclair-equivalent-total/): the total at another bodyweight that scores the same Sinclair, which is the current Sinclair total ÷ the new coefficient. Example: 300 kg at 81 kg (Sinclair 380.7) equals 313.2 kg at 88 kg.
 - [Bodyweight multiple calculator](https://barforgeweightlifting.com/calculators/bodyweight-multiple-calculator/): a lift ÷ bodyweight. Example: a 100 kg snatch at 81 kg bodyweight is 1.23 times bodyweight.
+- [Rep max calculator](https://barforgeweightlifting.com/calculators/rep-max-calculator/): the weight for 1 to 10 reps from a one-rep max, the Epley formula turned around: weight = max ÷ (1 + reps ÷ 30). Example: from a 150 kg max, 5 reps is about 128.5 kg. An estimate, closest at 2 to 6 reps.
+- [Training max calculator](https://barforgeweightlifting.com/calculators/training-max-calculator/): a training max is a chosen percentage of a max, often 85 to 95 percent, set by the program. Example: 90% of a 150 kg max is 135 kg.
+- [Average intensity calculator](https://barforgeweightlifting.com/calculators/average-intensity-calculator/): volume load ÷ total reps gives the average weight per rep, ÷ max gives average intensity. Example: 6 at 100 kg, 4 at 110 and 2 at 120 is 12 reps, 1,280 kg, average 106.7 kg, 71% of a 150 kg max.
+- [Sinclair by weight class calculator](https://barforgeweightlifting.com/calculators/sinclair-by-weight-class/): a total times the Sinclair coefficient at each senior category limit. Example: a 300 kg total (men) scores 461.5 at 60 kg, 364.7 at 88 kg and 331.7 at 110 kg.
+- [Back-off sets calculator](https://barforgeweightlifting.com/calculators/back-off-sets-calculator/): each back-off set is a fixed percentage lighter than the top set, rounded to 1 kg or 5 lb. Example: a 120 kg top set with a 5% drop gives 114, 108, 102, 96 kg.
 
 ## Privacy
 

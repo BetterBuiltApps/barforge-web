@@ -6,7 +6,7 @@
 import {
   sinclairCoefficient, KG_PER_LB, oneRepMax, ONE_RM_FORMULAS, roundTo, platesPerSide, plateText,
   formatNumber, BARS, RATIOS, LIFT_NAMES, classifyRatio, snatchPercentOfCJ, percentageChart,
-  totalForSinclair, splitTotal, percentOfMax, repsAtPercent, equivalentTotal, bodyweightMultiple, PLATES, WARMUP_LADDERS, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, ROBI_CLASSES, robiPoints, ROBI_AS_OF, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
+  totalForSinclair, splitTotal, percentOfMax, repsAtPercent, equivalentTotal, bodyweightMultiple, weightForReps, trainingMax, averageIntensity, sinclairAtClasses, backOffSets, PLATES, WARMUP_LADDERS, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, ROBI_CLASSES, robiPoints, ROBI_AS_OF, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from './math.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -323,6 +323,75 @@ export const results = {
     return `<div class="calc-stats">${stat(LIFT_NAMES[first.k], `${bodyweightMultiple(first.v, bw).toFixed(2)} ×`, true)}${stat('Bodyweight', `${formatNumber(bw)} ${unit}`)}</div>`
       + `<div class="calc-table-wrap"><table class="calc-table is-wide"><thead><tr><th scope="col">Lift</th><th scope="col">Weight</th><th scope="col">Multiple</th></tr></thead><tbody>${items}</tbody></table></div>`
       + prompt(`${rows.map((r) => `${article(r.v) === 'an' ? 'An' : 'A'} ${formatNumber(r.v)} ${unit} ${LIFT_NAMES[r.k].toLowerCase()} is ${bodyweightMultiple(r.v, bw).toFixed(2)} times ${article(bw)} ${formatNumber(bw)} ${unit} bodyweight`).join('. ')}.`);
+  },
+
+  repMax(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const max = num(s.max);
+    if (!(max > 0)) return prompt('Enter your one-rep max.');
+    if (tooHeavy(max, unit)) return prompt(TOO_HEAVY);
+    const step = unit === 'lb' ? 1 : 0.5;
+    const rows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((r) => {
+      const w = roundTo(weightForReps(max, r), step);
+      return `<tr><th scope="row">${r}</th><td>${formatNumber(w)} ${unit}</td><td>${((w / max) * 100).toFixed(0)}%</td></tr>`;
+    }).join('');
+    const five = roundTo(weightForReps(max, 5), step);
+    return `<div class="calc-stats">${stat('5-rep max', `${formatNumber(five)} ${unit}`, true)}${stat('1-rep max', `${formatNumber(max)} ${unit}`)}</div>`
+      + prompt(`From ${article(max)} ${formatNumber(max)} ${unit} max, you could usually lift about ${formatNumber(five)} ${unit} for 5 reps, close to failure. It is an estimate from the Epley formula, so use the table as a guide.`)
+      + `<div class="calc-table-wrap"><table class="calc-table"><caption>Rep maxes from ${formatNumber(max)} ${unit}</caption><thead><tr><th scope="col">Reps</th><th scope="col">Weight</th><th scope="col">% of max</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  },
+
+  trainingMax(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const max = num(s.max), pct = num(s.percent);
+    if (!(max > 0)) return prompt('Enter your max.');
+    if (!(pct >= 50 && pct <= 100)) return prompt('Enter a percentage from 50 to 100. Many programs use 85 to 95.');
+    if (tooHeavy(max, unit)) return prompt(TOO_HEAVY);
+    const tm = roundTo(trainingMax(max, pct), unit === 'lb' ? 1 : 0.5);
+    return `<div class="calc-stats">${stat('Training max', `${formatNumber(tm)} ${unit}`, true)}${stat('Of your max', `${formatNumber(pct)}%`)}</div>`
+      + prompt(`${formatNumber(pct)}% of ${article(max)} ${formatNumber(max)} ${unit} max is a training max of ${formatNumber(tm)} ${unit}. Work out your percentages from that number instead of your true max.`);
+  },
+
+  averageIntensity(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const max = num(s.max);
+    const rows = [1, 2, 3, 4, 5].map((i) => ({ weight: num(s[`w${i}`]), reps: Math.round(num(s[`r${i}`])) }));
+    if (rows.some((r) => tooHeavy(r.weight, unit) || r.reps > 500)) return prompt(TOO_HEAVY);
+    const t = averageIntensity(rows, max);
+    if (!t) return prompt('Enter at least one weight and the reps you did at it.');
+    const stats = stat('Average weight', `${formatNumber(roundTo(t.average, 0.1))} ${unit}`, true) + (t.intensity ? stat('Average intensity', `${t.intensity.toFixed(0)}% of max`) : stat('Total reps', String(t.reps)));
+    return `<div class="calc-stats">${stats}</div>`
+      + prompt(`Across ${t.reps} reps, the average weight is ${formatNumber(roundTo(t.average, 0.1))} ${unit}, a volume load of ${formatNumber(t.volume)} ${unit}.${t.intensity ? ` That is an average intensity of ${t.intensity.toFixed(0)}% of ${article(max)} ${formatNumber(max)} ${unit} max.` : ' Add your max to see the average intensity.'}`);
+  },
+
+  sinclairClasses(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const k = unit === 'lb' ? KG_PER_LB : 1;
+    const total = num(s.total);
+    if (!(total > 0)) return prompt('Enter your total.');
+    if (tooHeavy(total, unit)) return prompt(TOO_HEAVY);
+    const rows = sinclairAtClasses(s.sex, total * k);
+    const best = rows.reduce((a, b) => (b.score > a.score ? b : a));
+    const who = s.sex === 'women' ? "women's" : "men's";
+    const body = rows.map((r) => `<tr><th scope="row">${r.limit} kg</th><td>${r.score.toFixed(1)}</td></tr>`).join('');
+    return `<div class="calc-stats">${stat('Highest', `${best.score.toFixed(1)} at ${best.limit} kg`, true)}${stat('Total', `${formatNumber(total)} ${unit}`)}</div>`
+      + prompt(`${article(total) === 'an' ? 'An' : 'A'} ${formatNumber(total)} ${unit} total, if lifted at each ${who} category limit, scores from ${rows[rows.length - 1].score.toFixed(1)} at ${rows[rows.length - 1].limit} kg up to ${best.score.toFixed(1)} at ${best.limit} kg. It shows what the same total is worth at each size, not whether you could lift it there.`)
+      + `<div class="calc-table-wrap"><table class="calc-table"><caption>Sinclair total at each limit</caption><thead><tr><th scope="col">Bodyweight</th><th scope="col">Sinclair total</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  },
+
+  backOff(s) {
+    const unit = s.unit === 'lb' ? 'lb' : 'kg';
+    const top = num(s.top), drop = num(s.drop), count = Math.round(num(s.count));
+    if (!(top > 0)) return prompt('Enter the weight of your top set.');
+    if (!(drop >= 1 && drop <= 20)) return prompt('Enter a drop from 1% to 20% per set.');
+    if (!(count >= 1 && count <= 8)) return prompt('Enter 1 to 8 back-off sets.');
+    if (tooHeavy(top, unit)) return prompt(TOO_HEAVY);
+    const sets = backOffSets(top, drop, count, unit === 'lb' ? 5 : 1);
+    if (!sets.length) return prompt('Those drops run below zero. Use a smaller drop or fewer sets.');
+    const rows = sets.map((r, i) => `<tr><th scope="row">${i + 1}</th><td>${formatNumber(r.weight)} ${unit}</td><td>${formatNumber(r.pct)}%</td></tr>`).join('');
+    return `<div class="calc-stats">${stat('First back-off', `${formatNumber(sets[0].weight)} ${unit}`, true)}${stat('Last back-off', `${formatNumber(sets[sets.length - 1].weight)} ${unit}`)}</div>`
+      + prompt(`After ${article(top)} ${formatNumber(top)} ${unit} top set, drop ${formatNumber(drop)}% each set: ${sets.map((r) => `${formatNumber(r.weight)}`).join(', ')} ${unit}. Weights are rounded to the nearest ${unit === 'lb' ? '5 lb' : '1 kg'}.`)
+      + `<div class="calc-table-wrap"><table class="calc-table"><caption>Back-off sets</caption><thead><tr><th scope="col">Set</th><th scope="col">Weight</th><th scope="col">Of top set</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   },
 
   ratios(s) {

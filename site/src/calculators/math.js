@@ -380,3 +380,45 @@ export function equivalentTotal(sex, bodyweightKg, totalKg, newBodyweightKg) {
 export function bodyweightMultiple(lift, bodyweight) {
   return lift > 0 && bodyweight > 0 ? lift / bodyweight : NaN;
 }
+
+// ---------- fifth wave: plain arithmetic on formulas already above ----------
+
+/** The weight you can usually lift for a number of reps from a max: the Epley formula turned around. */
+export function weightForReps(max, reps) {
+  if (!(max > 0) || !(reps >= 1)) return NaN;
+  return reps === 1 ? max : max / (1 + reps / 30);
+}
+
+/** A training max: a chosen percentage of a max. */
+export function trainingMax(max, percent) {
+  return max > 0 && percent > 0 ? (max * percent) / 100 : NaN;
+}
+
+/** Totals for several weight and rep pairs: reps, volume load, average weight per rep, and average intensity if a max is known. */
+export function averageIntensity(rows, max) {
+  const valid = rows.filter((r) => r.weight > 0 && r.reps >= 1);
+  const reps = valid.reduce((n, r) => n + r.reps, 0);
+  if (!reps) return null;
+  const volume = valid.reduce((n, r) => n + r.weight * r.reps, 0);
+  const average = volume / reps;
+  return { reps, volume, average, intensity: max > 0 ? (average / max) * 100 : null };
+}
+
+/** The Sinclair total a total would score at each senior category limit, for one sex. */
+export function sinclairAtClasses(sex, totalKg) {
+  if (!(totalKg > 0)) return [];
+  const limits = WEIGHT_CLASS_LIMITS[sex === 'women' ? 'women' : 'men'];
+  return limits.map((limit) => ({ limit, score: sinclairCoefficient(sex, limit) * totalKg }));
+}
+
+/** Back-off sets: each one a fixed percentage lighter than the one before, from a top set, rounded to a loadable step. */
+export function backOffSets(top, dropPercent, count, step = 1) {
+  if (!(top > 0) || !(dropPercent > 0) || !(count >= 1)) return [];
+  const sets = [];
+  for (let i = 1; i <= count; i++) {
+    const pct = 100 - dropPercent * i;
+    if (pct <= 0) break;
+    sets.push({ pct, weight: roundTo((top * pct) / 100, step) });
+  }
+  return sets;
+}

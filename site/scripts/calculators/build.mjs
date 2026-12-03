@@ -23,7 +23,7 @@ import { SITE } from '../../src/config.js';
 import { results, barOptions, plateFields, esc } from '../../src/calculators/render.js';
 import {
   SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber,
-  KG_PER_LB, totalForSinclair, splitTotal, repsAtPercent, equivalentTotal, WARMUP_LADDERS, WEIGHT_CLASS_LIMITS, warmUpRamp, platesPerSide, plateText, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
+  KG_PER_LB, totalForSinclair, splitTotal, repsAtPercent, equivalentTotal, weightForReps, trainingMax, backOffSets, roundTo, WARMUP_LADDERS, WEIGHT_CLASS_LIMITS, warmUpRamp, platesPerSide, plateText, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
 import { APP_RELEASE, released } from '../../../tools/release.mjs';
 
@@ -792,6 +792,181 @@ const CALCULATORS = [
       ['What is a good multiple?', 'It depends on the lift, your training age and your goals, so this page does not claim a standard. Track your own multiple over time.'],
       ['Which unit should I use?', 'Either, as long as your bodyweight and your lifts use the same one.'],
     ],
+  },
+  {
+    slug: 'rep-max-calculator',
+    calc: 'repMax',
+    name: 'Rep max calculator',
+    group: 'Training',
+    line: 'The weight you can lift for 1 to 10 reps',
+    title: 'Rep Max Calculator: Weight for 1 to 10 Reps',
+    description: 'Free rep max calculator: enter your one-rep max to see the weight you can usually lift for 1 to 10 reps. kg or lb, using the Epley formula.',
+    lead: 'A rep max is the most weight you can lift for a set number of reps. Enter your one-rep max to see the weight for 1 to 10 reps.',
+    meta: 'Uses the Epley formula turned around, the same one as the 1RM calculator. An estimate, closest at 2 to 6 reps.',
+    example: { unit: 'kg', max: '150' },
+    form: (e) => `<div class="calc-fields">${numberField('max', 'One-rep max', e.max)}${unitField(e.unit)}</div>`,
+    still: 'G6',
+    appLine: 'Barforge logs your rep records and works your estimated max from every set, so your rep maxes stay current.',
+    how: `<p>The one-rep max formula says a max equals the weight times (1 + reps ÷ 30). Turned around, the weight for a number of reps is your max divided by (1 + reps ÷ 30).</p>
+<ol>
+<li>Pick the number of reps.</li>
+<li>Divide your max by 1 plus reps over 30.</li>
+<li>One rep is your max itself.</li>
+</ol>
+<p>Formulas like this are rough. They are closest for 2 to 6 reps, and drift for long sets.</p>
+<p><strong>Worked example.</strong> From a 150 kg max, 5 reps is 150 ÷ (1 + 5 ÷ 30) = 128.6 kg, so about 128.5 kg on the bar. Ten reps is 112.5 kg.</p>`,
+    table: () => {
+      const rows = [100, 150, 200].map((m) => `<tr><th scope="row">${m} kg</th>${[1, 3, 5, 8].map((r) => `<td>${formatNumber(roundTo(weightForReps(m, r), 0.5))} kg</td>`).join('')}</tr>`).join('');
+      return { heading: 'Rep maxes from common maxes', intro: 'The weight for 1, 3, 5 and 8 reps from three maxes, rounded to 0.5 kg.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">One-rep max</th><th scope="col">1 rep</th><th scope="col">3 reps</th><th scope="col">5 reps</th><th scope="col">8 reps</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do I work out my 5-rep max?', 'Divide your one-rep max by 1.167 (that is 1 + 5 ÷ 30). A 150 kg max gives about 128.5 kg for five reps.'],
+      ['Is this accurate?', 'It is an estimate. Formulas are closest for 2 to 6 reps and less reliable for long sets, and your own numbers will differ.'],
+      ['How is this different from the 1RM calculator?', 'The 1RM calculator goes from a set to a max. This goes the other way, from a max to the weight for a number of reps.'],
+      ['Should I train at my rep max?', 'Not usually. A rep max is the most you could do, and most programs stop sets before that point.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'training-max-calculator',
+    calc: 'trainingMax',
+    name: 'Training max calculator',
+    group: 'Training',
+    line: 'A training max as a percentage of your max',
+    title: 'Training Max Calculator: Percent of Your 1RM',
+    description: 'Free training max calculator: enter your max and a percentage to get a training max for your program. Common choices are 85 to 95 percent. kg or lb.',
+    lead: 'A training max is a number a little under your true max, used as the base for a program. Enter your max and the percentage your program asks for.',
+    meta: 'Your program sets the percentage. Many use 85 to 95, but there is no standard.',
+    example: { unit: 'kg', max: '150', percent: '90' },
+    form: (e) => `<div class="calc-fields">${numberField('max', 'Your max', e.max)}${numberField('percent', 'Percent', e.percent)}${unitField(e.unit)}</div>`,
+    still: 'B1',
+    appLine: 'Barforge works your session weights from your numbers and shows each set on one card, so you do not redo the math at the bar.',
+    how: `<p>A training max is your max times a percentage. Programs that use one build every percentage on it, so a bad day or a stale max does not skew the whole block.</p>
+<ol>
+<li>Pick the percentage your program calls for.</li>
+<li>Multiply your max by it and round to a weight you can load.</li>
+</ol>
+<p>The percentage is the program's choice. This calculator does not say which is right for you.</p>
+<p><strong>Worked example.</strong> 90% of a 150 kg max is 135 kg. The program's 80% day is then 80% of 135, which is 108 kg.</p>`,
+    table: () => {
+      const rows = [100, 125, 150, 175, 200].map((m) => `<tr><th scope="row">${m} kg</th>${[85, 90, 95].map((p) => `<td>${formatNumber(roundTo(trainingMax(m, p), 0.5))} kg</td>`).join('')}</tr>`).join('');
+      return { heading: 'Training maxes at common percentages', intro: 'A training max at 85, 90 and 95 percent, rounded to 0.5 kg.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Your max</th><th scope="col">85%</th><th scope="col">90%</th><th scope="col">95%</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What is a training max?', 'A number a bit under your true max, used as the base for the percentages in a program.'],
+      ['What percentage should I use?', 'Your program says. Many use 85 to 95 percent of a max. A lower number leaves more room.'],
+      ['Is a training max the same as a one-rep max?', 'No. It is deliberately lower, so the weights stay manageable.'],
+      ['When should I update it?', 'When your program says to, or after a new max. Updating often can undo the point of using one.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'average-intensity-calculator',
+    calc: 'averageIntensity',
+    name: 'Average intensity calculator',
+    group: 'Training',
+    line: 'Average weight and intensity across your sets',
+    title: 'Average Intensity Calculator for Lifting Sessions',
+    description: 'Free average intensity calculator: enter the weights and reps you lifted to get the average weight per rep, volume load and average intensity.',
+    lead: 'Average intensity is the average weight per rep, as a percentage of your max. Enter the weights you lifted and the reps at each, and your max.',
+    meta: 'Weights each rep equally, so a heavy single counts the same as a rep in a lighter set.',
+    example: { unit: 'kg', max: '150', w1: '100', r1: '6', w2: '110', r2: '4', w3: '120', r3: '2', w4: '', r4: '', w5: '', r5: '' },
+    form: (e) => `<div class="calc-fields is-grid">${numberField('max', 'Your max (optional)', e.max, { placeholder: 'Optional' })}${unitField(e.unit)}</div>`
+      + [1, 2, 3, 4, 5].map((i) => `<div class="calc-fields is-grid">${numberField(`w${i}`, `Weight ${i}`, e[`w${i}`], { placeholder: i < 3 ? '' : 'Optional' })}${numberField(`r${i}`, `Reps at weight ${i}`, e[`r${i}`], { placeholder: i < 3 ? '' : 'Optional', step: '1' })}</div>`).join(''),
+    still: 'G7',
+    appLine: 'Barforge logs every set in your Log Book, so volume and intensity are one tap away, without a spreadsheet.',
+    how: `<p>Average intensity is the volume load divided by the total reps, which gives the average weight per rep. Divide that by your max for a percentage.</p>
+<ol>
+<li>Multiply each weight by its reps and add them for the volume load.</li>
+<li>Divide by the total reps for the average weight.</li>
+<li>Divide by your max, times 100, for the average intensity.</li>
+</ol>
+<p>It describes a session. It does not say whether the session was a good one.</p>
+<p><strong>Worked example.</strong> 6 reps at 100 kg, 4 at 110 and 2 at 120 is 12 reps and 1,280 kg of volume. The average is 106.7 kg, which is 71% of a 150 kg max.</p>`,
+    table: () => {
+      const rows = [60, 70, 80, 90].map((p) => `<tr><th scope="row">${p}%</th><td>${formatNumber(roundTo(150 * p / 100, 0.5))} kg</td></tr>`).join('');
+      return { heading: 'What an average intensity means in weight', intro: 'The average weight per rep at four intensities, for a 150 kg max.',
+        html: `<table class="calc-table"><thead><tr><th scope="col">Average intensity</th><th scope="col">Weight per rep</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['How do I calculate average intensity?', 'Add up weight times reps for every set, divide by the total reps, then divide by your max and multiply by 100.'],
+      ['What is volume load?', 'Sets times reps times weight, added across the session. The training volume calculator does it for one set scheme.'],
+      ['What is a good average intensity?', 'It depends on the phase and the program, so this page does not claim a target. Track your own.'],
+      ['Do warm-ups count?', 'That is your choice. Leave them out to see your working sets, or add them to see the whole session.'],
+    ],
+    note: TRAINING_NOTE,
+  },
+  {
+    slug: 'sinclair-by-weight-class',
+    calc: 'sinclairClasses',
+    name: 'Sinclair by weight class calculator',
+    group: 'Competition',
+    line: 'Your total scored at each category limit',
+    title: 'Sinclair by Weight Class: Score at Each Limit',
+    description: 'Free calculator: see the Sinclair total the same weightlifting total scores at each senior weight category limit. Men and women, kg or lb.',
+    lead: 'The same total scores differently at different bodyweights. Enter a total to see its Sinclair total at every senior category limit.',
+    meta: `Uses the ${SINCLAIR.cycle} coefficients and the senior categories from 1 June 2025, as in the Barforge app.`,
+    example: { sex: 'men', unit: 'kg', total: '300' },
+    form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
+      + `<div class="calc-fields">${numberField('total', 'Your total', e.total)}${unitField(e.unit)}</div>`,
+    still: 'I8',
+    appLine: 'Barforge scores your total for your own bodyweight and keeps it on your PR tracker, so you see how your score moves.',
+    how: `<p>A Sinclair total is a total times the coefficient for a bodyweight. The coefficient is smaller as bodyweight rises, so the same total scores less at a heavier limit.</p>
+<ol>
+<li>Take the bodyweight limit of each senior category.</li>
+<li>Look up the Sinclair coefficient for that bodyweight.</li>
+<li>Multiply your total by it.</li>
+</ol>
+<p>It is a comparison of scores. It does not say whether you could lift the total at that weight, or make it.</p>
+<p><strong>Worked example.</strong> A 300 kg total scores 461.5 at 60 kg and 331.7 at 110 kg. At 88 kg it scores 364.7.</p>`,
+    table: () => {
+      const rows = WEIGHT_CLASS_LIMITS.men.map((l) => `<tr><th scope="row">${l} kg</th><td>${(sinclairCoefficient('men', l) * 300).toFixed(1)}</td></tr>`).join('');
+      return { heading: 'A 300 kg total at each men\'s limit', intro: 'The Sinclair total a 300 kg total scores at each senior men\'s category limit.',
+        html: `<table class="calc-table"><thead><tr><th scope="col">Bodyweight</th><th scope="col">Sinclair total</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['Which weight class scores best for my total?', 'The lightest one scores most for the same total, but you would have to lift it there. This only shows the score, not what is possible.'],
+      ['Why does the score drop at heavier limits?', 'The coefficient is smaller for a heavier lifter, so the same total is worth less.'],
+      ['Which coefficients does it use?', `The ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`],
+      ['Does it include the plus category?', 'No. The plus category has no limit, so there is no single bodyweight to score at. Use the Sinclair calculator with your own bodyweight.'],
+    ],
+  },
+  {
+    slug: 'back-off-sets-calculator',
+    calc: 'backOff',
+    name: 'Back-off sets calculator',
+    group: 'Training',
+    line: 'The weights for each set after a top set',
+    title: 'Back-Off Sets Calculator: Weights After a Top Set',
+    description: 'Free back-off sets calculator: enter your top set and a percent drop per set to get the weight of each back-off set. Rounded to loadable weights.',
+    lead: 'Back-off sets follow a heavy top set with lighter work. Enter your top set, the drop per set and how many sets, and get the weight for each.',
+    meta: 'Each set is a fixed percentage lighter than your top set. The drop is the program\'s call.',
+    example: { unit: 'kg', top: '120', drop: '5', count: '4' },
+    form: (e) => `<div class="calc-fields">${numberField('top', 'Top set weight', e.top)}${numberField('drop', 'Drop per set, %', e.drop, { step: '0.5' })}${numberField('count', 'Back-off sets', e.count, { step: '1' })}${unitField(e.unit)}</div>`,
+    still: 'B1',
+    appLine: 'Barforge shows one set at a time, so you load the next weight without a chart on your phone.',
+    how: `<p>Each back-off set is a percentage of the top set. With a 5% drop, set one is 95%, set two is 90%, and so on.</p>
+<ol>
+<li>Subtract the drop from 100% once for each set.</li>
+<li>Multiply the top set by that percentage.</li>
+<li>Round to a weight you can load.</li>
+</ol>
+<p>How big the drop is and how many sets to do is up to your program. This does not recommend one.</p>
+<p><strong>Worked example.</strong> After a 120 kg top set with a 5% drop: 114, 108, 102 and 96 kg.</p>`,
+    table: () => {
+      const rows = [5, 10, 15, 20].map((d) => `<tr><th scope="row">${d}%</th>${backOffSets(100, d, 3, 1).map((x) => `<td>${x.weight} kg</td>`).join('')}</tr>`).join('');
+      return { heading: 'Back-off weights from a 100 kg top set', intro: 'The first three back-off sets at four drops.',
+        html: `<table class="calc-table is-wide"><thead><tr><th scope="col">Drop</th><th scope="col">Set 1</th><th scope="col">Set 2</th><th scope="col">Set 3</th></tr></thead><tbody>${rows}</tbody></table>` };
+    },
+    faq: [
+      ['What are back-off sets?', 'Lighter sets done after a heavy top set, to add volume at lower weights.'],
+      ['How much should I drop?', 'Your program says. Common drops are 5 to 10 percent per set, but there is no standard.'],
+      ['Do I drop from the top set or the last set?', 'This calculator drops from the top set each time, so every set is a fixed step lighter than the one before.'],
+      ['How is the weight rounded?', 'To the nearest 1 kg, or 5 lb.'],
+    ],
+    note: TRAINING_NOTE,
   },
 ];
 
