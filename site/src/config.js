@@ -38,7 +38,7 @@ export const SITE = {
     // to our real profiles once they exist: the footer icons, the Organization
     // sameAs in StructuredData.jsx and public/llms.txt all depend on them.
     instagram: 'https://www.instagram.com/barforgeapp/',
-    tiktok: '',
+    tiktok: 'https://www.tiktok.com/@barforgeapp',
     facebook: 'https://www.facebook.com/profile.php?id=61596798436233',
     youtube: 'https://www.youtube.com/@BarforgeWeightlifting',
     // No `support` mailto any more. It sent people out to a mail client, which
