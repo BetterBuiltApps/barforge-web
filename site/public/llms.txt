@@ -73,7 +73,7 @@ Step-by-step guides for the app, at https://barforgeweightlifting.com/help/ (sea
 
 - [Get started](https://barforgeweightlifting.com/help/start/getting-started/): the tabs, your first session and what is free.
 - [Log a weightlifting session](https://barforgeweightlifting.com/help/train/log-a-session/): sets, Made and Miss, rest timer.
-- [Olympic weightlifting programs](https://barforgeweightlifting.com/help/train/programs/): pick and run a built-in program.
+- [Weightlifting programs](https://barforgeweightlifting.com/help/train/programs/): pick and run a built-in program.
 - [Write your own program](https://barforgeweightlifting.com/help/train/program-builder/) and [build a custom workout](https://barforgeweightlifting.com/help/train/build-a-workout/).
 - [Weightlifting complexes](https://barforgeweightlifting.com/help/train/complexes/): build and log one.
 - [Bar path tracker: film a lift](https://barforgeweightlifting.com/help/bar-trace/film-a-lift/): bar speed, path and phase timing from a phone video.
