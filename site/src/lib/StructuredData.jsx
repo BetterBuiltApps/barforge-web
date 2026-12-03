@@ -95,8 +95,8 @@ export function StructuredData() {
     url: 'https://barforgeweightlifting.com/',
     logo: 'https://barforgeweightlifting.com/assets/mark.svg',
     // Only our own, claimed profiles. Omitted while none are set in config.js.
-    ...([SITE.links.instagram, SITE.links.tiktok].filter(Boolean).length
-      ? { sameAs: [SITE.links.instagram, SITE.links.tiktok].filter(Boolean) }
+    ...([SITE.links.instagram, SITE.links.tiktok, SITE.links.facebook, SITE.links.youtube].filter(Boolean).length
+      ? { sameAs: [SITE.links.instagram, SITE.links.tiktok, SITE.links.facebook, SITE.links.youtube].filter(Boolean) }
       : {}),
     address: {
       '@type': 'PostalAddress',

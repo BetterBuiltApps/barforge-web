@@ -124,7 +124,9 @@ export function SiteFooter() {
             licence), credited below. */}
         <nav aria-label="Social" style={{ display: 'flex', gap: 16, justifyContent: 'center' }}>
           {[['Instagram', SITE.links.instagram, 'assets/social/instagram.png'],
-            ['TikTok', SITE.links.tiktok, 'assets/social/tiktok.png']]
+            ['TikTok', SITE.links.tiktok, 'assets/social/tiktok.png'],
+            ['Facebook', SITE.links.facebook, 'assets/social/facebook.svg'],
+            ['YouTube', SITE.links.youtube, 'assets/social/youtube.svg']]
             .filter(([, href]) => href)
             .map(([label, href, src]) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer"
