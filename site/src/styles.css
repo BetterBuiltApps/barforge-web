@@ -792,11 +792,6 @@ a:hover { color: var(--amber); }
 /* Name and email share a row, message spans both. A single column put a 15
    character name in a 630px box, which reads as a form that does not know what
    it is asking for, and made the whole thing taller than the heading beside it. */
-/* The founder note beside the contact form: a quiet card, first person. */
-.founder-note { border-left: 2px solid var(--amber); padding: 4px 0 4px 18px; max-width: 420px; }
-.founder-note-title { margin: 0 0 8px; font: var(--type-headline); color: var(--text-primary); }
-.founder-note-body { margin: 0; font: var(--type-subheadline); color: var(--text-secondary); }
-@media (max-width: 640px) { .founder-note { margin-inline: auto; } }
 
 .contact-form {
   display: grid;
