@@ -66,15 +66,6 @@ export function Contact() {
               max={420}
               body="Got a question the FAQ didn't answer? Ask it here. Bug reports, feature requests and privacy requests (start the message with “Privacy request”) land in the same inbox, and a real person reads every message: me."
             />
-            {/* The founder note: first person on purpose, the one place on the page that is. Everything else speaks to the lifter. */}
-            <div className="founder-note">
-              <h3 className="founder-note-title">Why I built this</h3>
-              <p className="founder-note-body">
-                I'm a weightlifter and a software engineer. The training apps I tried could count sets, but none could show me
-                where the bar went on a missed snatch without extra hardware, ease a session after a bad night, or tell me when to
-                take my next warm-up when the flight ran long. So I built the one I wanted, and I train with it.
-              </p>
-            </div>
           </div>
 
           <form className="contact-form" onSubmit={onSubmit}>
