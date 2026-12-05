@@ -7,28 +7,23 @@
 // here to keep in sync by hand.
 import { SITE } from './config.js';
 import { detectDevice } from './lib/device.js';
+import { parseSrc, playUrl, appStoreUrl } from './lib/campaign.js';
 
 const device = detectDevice();
 
-// Where the visitor came from, e.g. ?src=calc-sinclair from a calculator page.
-// Google Play keeps it as the install referrer, so Play Console can show which
-// page brought installs. The App Store has no equivalent without a campaign
-// provider token, so the iOS link is left as it is.
-const src = new URLSearchParams(location.search).get('src');
-const withReferrer = (url) => {
-  if (!src || !/^[a-z0-9-]{1,64}$/.test(src)) return url;
-  const u = new URL(url);
-  u.searchParams.set('referrer', `utm_source=barforgeweightlifting.com&utm_medium=web&utm_campaign=${src}`);
-  return u.toString();
-};
-const playStoreUrl = SITE.android.playStoreUrl && withReferrer(SITE.android.playStoreUrl);
+// Where the visitor came from, e.g. ?src=tiktok from a bio link, ?src=yt-v2 from one video's description, or ?src=calc-sinclair from a
+// calculator page. lib/campaign.js turns the tag into store-native attribution: the Google Play install referrer, and an App Store
+// campaign link once SITE.appStoreProviderToken is set. Nothing is recorded on this page, so no consent banner is involved.
+const src = parseSrc(location.search);
+const appStoreLink = appStoreUrl(SITE.links.appStore, src, SITE.appStoreProviderToken);
+const playStoreUrl = SITE.android.playStoreUrl && playUrl(SITE.android.playStoreUrl, src);
 
 function redirect(url) {
   location.replace(url);
 }
 
 if (device === 'ios') {
-  redirect(SITE.links.appStore);
+  redirect(appStoreLink);
 } else if (device === 'android' && SITE.android.released && SITE.android.playStoreUrl) {
   redirect(playStoreUrl);
 } else {
@@ -38,7 +33,7 @@ if (device === 'ios') {
   // doesn't exist yet.
   const root = document.getElementById('get-root');
   root.hidden = false;
-  root.querySelector('.get-ios a').href = SITE.links.appStore;
+  root.querySelector('.get-ios a').href = appStoreLink;
 
   const android = root.querySelector('.get-android');
   if (SITE.android.released && SITE.android.playStoreUrl) {
