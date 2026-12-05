@@ -48,6 +48,7 @@ Store and Google Play. The hourly auto-release only sees the App Store, so a hol
      to that version, commits to `main` and starts the deploy. (With the hold gone, the hourly run would do the same by itself once
      the App Store shows the version, so do steps 2 and 3 only after both stores are live.)
   4. Check the live site and `/help/`, and remove the `release-hold.json` mention at the top of this file.
+- `tools/preview-release.sh` sets `RELEASE_PREVIEW=1` so a local preview of `next` passes the guard while held. Nothing else sets it.
 - **Never** set the repository variable `APP_RELEASE=next` or run the deploy by hand while the hold is on: the guard fails it.
 
 ## Look before release day

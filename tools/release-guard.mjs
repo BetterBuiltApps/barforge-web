@@ -23,7 +23,7 @@ const read = (p) => readFileSync(p, 'utf8');
 // 0. The release hold (release-hold.json): while it is on, only what is live may be built. A build for a newer release
 // (APP_RELEASE=next, or a repository variable set early) fails here. Older releases (a rollback) are fine.
 const hold = readHold();
-if (hold.hold && compareVersions(APP_RELEASE, DEFAULT_RELEASE) > 0) {
+if (hold.hold && !process.env.RELEASE_PREVIEW && compareVersions(APP_RELEASE, DEFAULT_RELEASE) > 0) {
   problems.push(`the release hold is on but APP_RELEASE=${APP_RELEASE} is newer than the live ${DEFAULT_RELEASE}: ${hold.reason}`);
 }
 

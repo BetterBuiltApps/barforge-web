@@ -51,7 +51,7 @@ A look gives the app the feel of the platform. It changes the accent colour and 
 2. Under **Appearance**, tap **Look**.
 3. Pick one. Picking a look also switches the theme to the one it was made for.
 
-| Look | Feel | Theme | |
+| Look | Feel | Theme | Price |
 |---|---|---|---|
 | **Platform** | Oak boards and black rubber | Dark | Free |
 | **Chalk** | Bright and clean | Light | Free |

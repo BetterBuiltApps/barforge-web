@@ -50,6 +50,8 @@ You do not need to test a 1RM to see progress. The **Strength** tile on the Trai
 The trend comes from your best sets of 1 to 5 reps in the snatch, clean and jerk, front squat, back squat and strict press. The app estimates the single each of those sets suggests and follows the best one for each lift, week by week. Warm-ups, misses, complexes and dumbbell work are left out. Each lift is compared with its own first week in that period, and the trend is the average across your lifts. A lift counts at its best from the last four weeks, so one light or deload week does not read as lost strength. A lift joins the trend once you have trained it in two different weeks, and it is left out if you have not trained it in the last four weeks. If your first week in the period was unusually light for a lift, its gain will look bigger than it is. The result is an estimate, and it is never saved as a record.
 
 It needs a few weeks of training before it shows a number. Until then, and whenever you have not trained any of those lifts in the last four weeks, the tile says **Log a few more sets to see your trend.**
+<!-- /since -->
+
 
 <!-- since next -->
 
@@ -58,6 +60,8 @@ The trend, your training max and the estimated 1RM in exercise history all read 
 In a lift's exercise history, a day's **Est. 1RM** is the best estimate from that day's qualifying sets, and the **Est. 1RM** chart plots it. A day with no qualifying set, such as a day of sets of 8, shows no estimate at all, rather than a number that means little.
 
 <!-- /since -->
+<!-- since 1.5 -->
+
 
 At the top of the PR Tracker, the **Strength** chart shows the same trend larger. Choose **12 weeks**, **6 months** or **All** under it.
 
@@ -129,8 +133,6 @@ The Log Book is a newest-first timeline grouped by month. It holds your sessions
 Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
 :::
 
-<!-- since 1.5 -->
-
 <!-- since next -->
 
 ### Share a finished workout
@@ -148,6 +150,8 @@ Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**:
 :::
 
 <!-- /since -->
+<!-- since 1.5 -->
+
 
 Use the menu at the top to export your history, or your PRs, stats and history, as CSV files.
 
