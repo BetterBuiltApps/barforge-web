@@ -14,6 +14,13 @@
 import { cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { DEFAULT_RELEASE, NEXT, compareVersions } from './release.mjs';
+import { readHold } from './release-hold.mjs';
+
+const hold = readHold();
+if (hold.hold) {
+  console.error(`promote-release: REFUSED, the release hold is on.\n  ${hold.reason}\n  Lift it first (RELEASING.md, "Release hold").`);
+  process.exit(4);
+}
 
 const version = (process.argv[2] ?? '').trim();
 if (!/^\d+(\.\d+)*$/.test(version)) {

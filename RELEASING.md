@@ -1,5 +1,10 @@
 # Releasing the website and the guides with an app release
 
+> **RELEASE HOLD (since 2026-12-05).** `release-hold.json` is committed with `"hold": true`. While it exists, the site and the guides
+> publish nothing from the next release (1.7): the hourly auto-release does nothing, `tools/promote-release.mjs` refuses to run, and
+> `tools/release-guard.mjs` fails a deploy that contains unreleased content. Content tagged `next` can be merged and deploys nothing
+> new. See "Release hold" below for how to lift it.
+
 **It is automatic.** Content for the next app release is tagged `next`, never a version number. Every hour the
 workflow **Auto-release the site with the app** (`.github/workflows/auto-release.yml`) asks the App Store which
 version of Barforge Weightlifting is live (`tools/live-version.mjs`, the public lookup, no key). When that version is
@@ -21,6 +26,29 @@ release is called 1.7 or 2.0. Nothing needs to be remembered on release day.
 | `APP_RELEASE=1.5` (any listed version) | that older release, for a rollback |
 
 The deploy fails (`tools/release-guard.mjs`) if anything for a release that has not been reached is still in the output.
+
+## Release hold
+David's rule (2026-12-05): the website must show nothing from a new app version until that version is live in **both** the App
+Store and Google Play. The hourly auto-release only sees the App Store, so a hold file stops it.
+
+- **What the hold is:** `release-hold.json` at the repo root, `{"hold": true, "reason": "..."}`. A missing file, or `"hold": false`,
+  means no hold. A file that cannot be parsed counts as a hold.
+- **What it does:** `tools/live-version.mjs` reports `promote=false` (so the hourly workflow exits cleanly and its summary says it is
+  held, with no App Store lookup), `tools/promote-release.mjs` exits with code 4, and `tools/release-guard.mjs` fails a deploy built
+  for a release above `DEFAULT_RELEASE` and any `sitemap.xml` or `llms.txt` that names a page which only exists from the next release.
+  Ordinary merges to `main` still deploy, but they build the live release (1.6 while held), so `next` content stays out.
+- **Where the 1.7 text lives:** guide pages and passages tagged `since next`, site copy behind `released('next')`, and static-file
+  additions in `site/release/next/` (`llms.txt.append`, `sitemap.xml.append`, appended by `tools/release-assets.mjs` only when the
+  flag reaches that release). Never reorder `site/src/data/pro-list-order.json` by hand.
+- **How to lift it (David, or Claude on David's say-so):**
+  1. Confirm in the two store consoles that the new version is live: App Store (visible on the public listing) and Google Play
+     (production track, "Available" on the Play listing). The version number must be the same on the site's side.
+  2. In a PR, delete `release-hold.json` (or set `"hold": false`) and merge it. Nothing changes on the site yet.
+  3. Actions, "Auto-release the site with the app", "Run workflow", type the version (for example `1.7`). It promotes every `next`
+     to that version, commits to `main` and starts the deploy. (With the hold gone, the hourly run would do the same by itself once
+     the App Store shows the version, so do steps 2 and 3 only after both stores are live.)
+  4. Check the live site and `/help/`, and remove the `release-hold.json` mention at the top of this file.
+- **Never** set the repository variable `APP_RELEASE=next` or run the deploy by hand while the hold is on: the guard fails it.
 
 ## Look before release day
 `tools/preview-release.sh` (default `next`), then open http://localhost:4173/. It builds both sites as the next release
