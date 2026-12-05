@@ -4,6 +4,17 @@
 // shared/contracts/identifiers.json), so it is safe to keep here. LIVE_VERSION overrides the lookup (manual runs, tests).
 import { appendFileSync } from 'node:fs';
 import { DEFAULT_RELEASE, compareVersions } from './release.mjs';
+import { readHold } from './release-hold.mjs';
+
+// The release hold (release-hold.json) switches promotion off completely: report promote=false and exit cleanly.
+const hold = readHold();
+if (hold.hold) {
+  const heldOut = `live=held\ncurrent=${DEFAULT_RELEASE}\npromote=false\nheld=true\n`;
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, heldOut);
+  process.stdout.write(heldOut);
+  console.error(`live-version: release hold is on, no lookup and no promotion. ${hold.reason}`);
+  process.exit(0);
+}
 
 const BUNDLE_ID = 'com.betterbuiltapps.LiftingLab';
 

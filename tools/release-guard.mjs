@@ -7,7 +7,8 @@
 // With the flag at the newest release it only checks 3. Exit code 1 on any finding.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { APP_RELEASE, RELEASES, compareVersions, released } from './release.mjs';
+import { APP_RELEASE, DEFAULT_RELEASE, RELEASES, compareVersions, released } from './release.mjs';
+import { readHold } from './release-hold.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'site/dist');
@@ -18,6 +19,13 @@ const walk = (dir) => (existsSync(dir)
   : []);
 const textFiles = walk(out).filter((p) => /\.(html|js|json|vtt|xml|txt)$/.test(p));
 const read = (p) => readFileSync(p, 'utf8');
+
+// 0. The release hold (release-hold.json): while it is on, only what is live may be built. A build for a newer release
+// (APP_RELEASE=next, or a repository variable set early) fails here. Older releases (a rollback) are fine.
+const hold = readHold();
+if (hold.hold && !process.env.RELEASE_PREVIEW && compareVersions(APP_RELEASE, DEFAULT_RELEASE) > 0) {
+  problems.push(`the release hold is on but APP_RELEASE=${APP_RELEASE} is newer than the live ${DEFAULT_RELEASE}: ${hold.reason}`);
+}
 
 const later = RELEASES.filter((v) => !released(v));
 for (const v of later) {
@@ -37,6 +45,10 @@ for (const v of later) {
     if (since === v) {
       const slug = relative(docs, f).replace(/\.mdx?$/, '');
       if (existsSync(join(out, 'help', slug, 'index.html'))) problems.push(`Help page for ${v} was built: help/${slug}/`);
+      // Static files (sitemap.xml, llms.txt, the guides' sitemaps) must not name a page that does not exist yet.
+      for (const p of textFiles.filter((t) => /(sitemap[^/]*\.xml|llms\.txt)$/.test(t))) {
+        if (read(p).includes(`/help/${slug}/`)) { problems.push(`${relative(out, p)} names the ${v} page help/${slug}/`); }
+      }
     }
   }
   // 4. gallery files that only exist from v

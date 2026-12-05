@@ -9,6 +9,7 @@ echo "Building for APP_RELEASE=$APP_RELEASE ..."
 (cd site && npm ci --silent && npm run build)
 (cd help && npm ci --silent && npm run build)
 rm -rf site/dist/help && mkdir -p site/dist/help && cp -R help/dist/. site/dist/help/
-node tools/release-guard.mjs
+# A preview of next is allowed while the release hold is on; CI never sets this, so a deploy still fails.
+RELEASE_PREVIEW=1 node tools/release-guard.mjs
 echo "Preview: http://localhost:4173/  (guides at /help/)"
 cd site && npx vite preview --port 4173 --strictPort

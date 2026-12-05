@@ -1,35 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import remarkSince from './src/plugins/remark-since.mjs';
-import { released } from '../tools/release.mjs';
-
-// The app's discovery catalog (shared/contracts/discovery.json, field `help`) names a guide slug for every feature. Where an
-// existing guide already covers the feature, the catalog slug redirects to it, so the guides keep their own slugs. Only
-// from 1.7, the release that ships Explore.
-const CATALOG_REDIRECTS = {
-  '/train/build-my-workout': '/train/build-a-workout/',
-  '/train/cycle-report': '/train/programs/',
-  '/train/rest-timer': '/train/log-a-session/',
-  '/train/readiness': '/train/programs/',
-  '/train/log-book': '/train/prs-and-log-book/',
-  '/bar-trace/grade-and-what-to-fix': '/bar-trace/film-a-lift/',
-  '/bar-trace/share-the-lift': '/bar-trace/film-a-lift/',
-  '/bar-trace/compare': '/bar-trace/film-a-lift/',
-  '/bar-trace/progress-over-time': '/bar-trace/film-a-lift/',
-  '/bar-trace/delayed-replay': '/bar-trace/film-a-lift/',
-  '/bar-trace/filming': '/bar-trace/film-a-lift/',
-  '/bar-trace/technique-doctor': '/train/technique-doctor/',
-  '/compete/meet-planner': '/more/tools/',
-  '/compete/meet-day': '/more/tools/',
-  '/compete/sinclair-and-robi': '/more/tools/',
-  '/more/strength-ratios': '/more/tools/',
-  '/more/reset-your-numbers': '/more/locker/',
-  '/more/health': '/more/locker/',
-  '/more/settings': '/more/locker/',
-  '/more/widgets': '/more/add-the-widget/',
-  '/more/import-history': '/start/import-your-history/',
-  '/more/clip-storage': '/start/units-and-data/',
-};
 
 // Served at barforgeweightlifting.com/help/. The deploy workflow copies dist/ into
 // site/dist/help, so the base has to match that path exactly.
@@ -37,7 +8,6 @@ export default defineConfig({
   site: 'https://barforgeweightlifting.com',
   base: '/help',
   trailingSlash: 'always',
-  redirects: released('1.7') ? CATALOG_REDIRECTS : {},
   // Release gating: text between since markers is dropped until APP_RELEASE reaches that version (tools/release.mjs).
   markdown: { remarkPlugins: [remarkSince] },
   integrations: [
@@ -68,6 +38,7 @@ export default defineConfig({
         { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
         { label: 'Training', items: [{ autogenerate: { directory: 'train' } }] },
         { label: 'Bar Trace', items: [{ autogenerate: { directory: 'bar-trace' } }] },
+        { label: 'Compete', items: [{ autogenerate: { directory: 'compete' } }] },
         { label: 'Tools and Locker', items: [{ autogenerate: { directory: 'more' } }] },
         { label: 'Release notes', items: [{ autogenerate: { directory: 'releases' } }] },
       ],

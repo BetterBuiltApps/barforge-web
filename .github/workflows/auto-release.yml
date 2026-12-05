@@ -57,7 +57,9 @@ jobs:
         run: gh workflow run deploy.yml --ref main -R "${{ github.repository }}"
       - name: Summary
         run: |
-          if [ "${{ steps.check.outputs.promote }}" = "true" ]; then
+          if [ "${{ steps.check.outputs.held }}" = "true" ]; then
+            echo "Release hold is on (release-hold.json): nothing promoted, nothing deployed. See RELEASING.md, Release hold." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ steps.check.outputs.promote }}" = "true" ]; then
             echo "Released the site for ${{ steps.check.outputs.live }} (was ${{ steps.check.outputs.current }}); deploy started." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "App Store ${{ steps.check.outputs.live }}, site ${{ steps.check.outputs.current }}: nothing to release." >> "$GITHUB_STEP_SUMMARY"

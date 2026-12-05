@@ -50,6 +50,18 @@ You do not need to test a 1RM to see progress. The **Strength** tile on the Trai
 The trend comes from your best sets of 1 to 5 reps in the snatch, clean and jerk, front squat, back squat and strict press. The app estimates the single each of those sets suggests and follows the best one for each lift, week by week. Warm-ups, misses, complexes and dumbbell work are left out. Each lift is compared with its own first week in that period, and the trend is the average across your lifts. A lift counts at its best from the last four weeks, so one light or deload week does not read as lost strength. A lift joins the trend once you have trained it in two different weeks, and it is left out if you have not trained it in the last four weeks. If your first week in the period was unusually light for a lift, its gain will look bigger than it is. The result is an estimate, and it is never saved as a record.
 
 It needs a few weeks of training before it shows a number. Until then, and whenever you have not trained any of those lifts in the last four weeks, the tile says **Log a few more sets to see your trend.**
+<!-- /since -->
+
+
+<!-- since next -->
+
+The trend, your training max and the estimated 1RM in exercise history all read your sets the same way, and they use the effort you log. A set of 1 to 5 reps counts, and so does a set of 6 reps when you rated it RPE 8 or more. A hard set of 6 reps or fewer rated RPE 8 or more counts for what your effort says you had left in the tank, so 100 kg for 5 at RPE 8 reads as about 120 kg, not the 117 kg that reps alone suggest. A set of 1 to 5 reps without a hard rating is read by its reps. A set of 6 reps rated below RPE 8 or not rated, a set of 7 or more reps, a miss and a warm-up never count. You can log effort in half points (7.5, 8.5 and 9.5) as well as whole ones. See [Log a weightlifting session](/help/train/log-a-session/).
+
+In a lift's exercise history, a day's **Est. 1RM** is the best estimate from that day's qualifying sets, and the **Est. 1RM** chart plots it. A day with no qualifying set, such as a day of sets of 8, shows no estimate at all, rather than a number that means little.
+
+<!-- /since -->
+<!-- since 1.5 -->
+
 
 At the top of the PR Tracker, the **Strength** chart shows the same trend larger. Choose **12 weeks**, **6 months** or **All** under it.
 
@@ -94,6 +106,20 @@ Below it you may see **Effort at the same weight**, which shows whether the same
 
 <!-- /since -->
 
+<!-- since next -->
+
+## Your year of training and your top lifts
+
+Your year of training is on the **Gains** screen, not the PR Tracker. Open **Locker** and tap the level strip (or tap the **Gains** tile on the Train tab). Under **Share your top lifts** and your streak, the **Consistency** card shows the last 12 months as a calendar, one small square for each day and one column for each week. A day you trained is shaded, darker the more working sets you did that day, and an untrained day stays plain. Above it a line counts your training days and how many of the last 53 weeks you were active in, for example "Active in 31 of 53 weeks". Warm-ups do not count, and the squares are a picture, so nothing opens when you tap one. For a day's detail, use the Log Book.
+
+To share your best lifts, tap **Share your top lifts** at the top of Gains. It makes a square card titled **TOP LIFTS** with your current record for each of the snatch, clean and jerk, front squat, back squat and strict press that you have one for, your **Total** when you have both classic lifts, and, when your bodyweight is on file, your Sinclair score with the bodyweight it was scored at. It carries the date and the Barforge name, with no photo and no name of yours. The share sheet opens to send it. With no record yet, the row reads **Log a 1RM to share your top lifts.**
+
+:::note[Android]
+Android has the same **Consistency** card and the same **Share your top lifts** row on Gains.
+:::
+
+<!-- /since -->
+
 ## The Log Book
 
 The Log Book is a newest-first timeline grouped by month. It holds your sessions and your written reflections.
@@ -107,7 +133,25 @@ The Log Book is a newest-first timeline grouped by month. It holds your sessions
 Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
 :::
 
+<!-- since next -->
+
+### Share a finished workout
+
+When you finish a session, tap **Share Workout** on the finish screen. Later you can do the same from the Log Book: press and hold the workout's row and choose **Print, Export, or Share...**, or open the workout and tap the share button at the top right. Choose:
+
+- **Send as Text** to send a plain message with the workout title and date, each exercise with its sets, your stats, any new PRs and your note, ending with a "via" line naming the app.
+- **Save as PDF** to save or send a printed-style page of the same workout.
+- **Print Workout**, when your device can print.
+
+When there is a coach hand-off for the session, **Send to Your Coach (.liftinglabsession)** is offered too.
+
+:::note[Android]
+Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**: from the finish screen's **Share Workout** sheet, from the menu on a Log Book row (press and hold), or from the share button on the workout.
+:::
+
+<!-- /since -->
 <!-- since 1.5 -->
+
 
 Use the menu at the top to export your history, or your PRs, stats and history, as CSV files.
 

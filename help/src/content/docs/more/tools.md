@@ -18,6 +18,10 @@ covers:
   - LiftingLab/Features/Tools/HandCareView.swift
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/HandCareScreen.kt
   - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/TrainingPercentScreen.kt
+  - weightlifting/ios/App/Features/Tools/RobiView.swift
+  - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/tools/RobiScreen.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/RobiCalculator.swift
+  - weightlifting/data/iwf_weight_classes.json
 verified_for: "1.6"
 ---
 
@@ -82,6 +86,29 @@ The Meet Planner on Android is **Pro** as well, and has the same **Taper** secti
 - **Robi Points**: your total against the world record for your category.
 
 Pro tools show a lock until you subscribe<!-- since 1.5 -->, and a locked screen has a See Pro button that opens the subscription<!-- /since -->.
+
+<!-- since next -->
+
+## Weight classes and Robi points
+
+Weight classes, and the world records Robi points are scored against, follow the IWF's bodyweight categories of 1 August 2026:
+
+- **Men:** 60, 65, 70, 75, 85, 95, 110 and +110 kg.
+- **Women:** 49, 53, 57, 61, 69, 77, 86 and +86 kg.
+
+These are the classes in the **Weight class** pickers on your profile and in the Robi Points tool, and in the Meet Planner's **Target class**.
+
+**A class you saved before.** If your profile or a planned meet names a class the IWF retired (men 71, 79, 88 and 94 kg, women 48, 58 and 63 kg), it stays exactly as you saved it, marked "retired 1 Aug 2026" in the picker. Nothing is changed for you. Pick a current class to replace it. In the Meet Planner, a retired target class shows a note that pacing still uses its limit.
+
+**Robi Points** use the new world records, and the score now matches the IWF's own calculator: your total as a share of the record, raised to the power log2(10). The world-record total is 1000 points, 80% of it is 476.5 and half of it is 100. A line under the points says which class and which record it used.
+
+- Robi scores you against the class on your profile.
+- If that class is one the IWF retired, Robi scores against the class your bodyweight puts you in and says so under the picker, until you pick a class there or update your profile. With no bodyweight on your profile it falls back to the lightest class, so set a bodyweight or pick a class.
+- Where no athlete has set a record in a class yet, the line says "world standard" instead of "world record". A standard is a published target, not a lift anyone has made.
+
+The **Sinclair** screen names the coefficient set it uses: "2021-2024 IWF coefficients, the latest set confirmed". That is the newest set the app has confirmed.
+
+<!-- /since -->
 
 ## Load the bar
 

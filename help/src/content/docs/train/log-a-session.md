@@ -99,7 +99,7 @@ You can see and change your warm-up steps in **Settings > Training > Warm-Up Ram
 
 Warm-ups never step down. If you put more on a warm-up set than it asked for, the warm-up sets after it climb from that weight to your first working set, spaced evenly, so the next one is never lighter than the one you just lifted. A warm-up weight you typed yourself is left as you set it.
 
-Warm up at or past your first working weight and the app takes it as a strong day: your working sets move up, by up to 10%, and the warm-ups ahead keep climbing but stay below them. Fix a mistyped warm-up and they go back.
+Make a warm-up at or past your first working weight and the app takes it as a strong day: your working sets move up, by up to 10% of the weight they were planned at, and the warm-ups still ahead keep climbing but stay below them. Fix a mistyped warm-up and the working sets go back.
 
 If you raise a working set and miss it, the sets after it that were planned at the same weight stay at the weight you chose instead of dropping back. Lighter back-off sets keep their own weight.
 
@@ -136,7 +136,7 @@ To log a set:
 
 <!-- since next -->
 
-On a squat, pull, press or accessory, the reps you log can move the sets still to come. Finish a set short of its reps and the next sets come down to a weight you should make for their reps at the planned effort. Beat the target by two or more reps at RPE 8 or less and they go up, by no more than 5%. The new weights land on your plates, and the line under the weight says why, for example "Down from 100 kg: your last set was 6 of 8 reps at RPE 10". A weight you typed yourself is never changed. The snatch, clean, jerk and their variants never change on their own during a session.
+On a squat, pull, press or accessory, the reps you log can move the sets still to come. Finish a set short of its reps and the next sets come down to a weight you should make for their reps at the planned effort. Beat the target by two or more reps at RPE 8 or less and they go up, by no more than 5%. The new weights land on your plates, and the line under the weight says why, for example "Down from 100 kg: your last set was 6 of 8 reps at RPE 10". A weight you typed yourself is never changed. A short set you did not rate counts as all out, and a set only counts as beating its target when you rated it. The snatch, clean, jerk and their variants never change on their own during a session.
 
 When the app offers one more set after an easy last set, the weight it suggests on a squat, pull or press is worked out the same way, and is never lighter than your last set.
 
@@ -146,7 +146,7 @@ Some sets ask how hard it felt. Pick the answer that fits, from easy to all out.
 
 <!-- since 1.5 -->
 
-When you tap **Made**, one question comes up first: **How hard was that set?** Pick one of the five answers, from easy to all out, or tap **Skip** to log the set without a rating. Nothing is logged, the rest timer does not start and the card does not move on until you answer or skip, and the question cannot be swiped away. A set that already has a rating, such as one you log again after stepping back, is logged straight away.
+When you tap **Made**, one question comes up first: **How hard was that set?** Pick <!-- until next -->one of the five answers, from easy to all out<!-- /until --><!-- since next -->one of the answers, from 6 (easy) to 10 (all out)<!-- /since -->, or tap **Skip** to log the set without a rating. Nothing is logged, the rest timer does not start and the card does not move on until you answer or skip, and the question cannot be swiped away. A set that already has a rating, such as one you log again after stepping back, is logged straight away.
 
 :::note[Android]
 Android asks the same question the same way when you tap Made. On the exercise list, the dots for a long warm-up ramp are easier to see and wrap onto a second line instead of running off the card. A warm-up set you have not done yet is a dashed circle and a working set you have not done yet is a solid circle, with a thin line between the two groups.
@@ -157,6 +157,16 @@ Android asks the same question the same way when you tap Made. On the exercise l
 <!-- since 1.6 -->
 
 That question is the only place to rate a set, on iPhone and Android. There is no effort row on the set screen, so a set you skip stays unrated, a rating cannot be changed once given, and a missed set is not rated.
+
+<!-- /since -->
+
+<!-- since next -->
+
+You can rate in half points. The answers are 6, 7, 7.5, 8, 8.5, 9, 9.5 and 10, and each has a few words under the number, from "3 left" at 7 to "maybe 1 more" at 9.5 and "all out" at 10. Half points start at 7.5 because effort that far from failure is hard to judge. A line under the answers says what your rating does: above 8 keeps this weight next time instead of adding to it, and 10 also stops the rest of today's sets going heavier. Your logged effort also feeds your training max, your strength trend and the estimated 1RM in exercise history. See [Are you getting stronger?](/help/train/prs-and-log-book/#are-you-getting-stronger).
+
+:::note[Android]
+Android shows the same eight answers and the same line under them.
+:::
 
 <!-- /since -->
 
@@ -180,13 +190,41 @@ In a workout you built yourself, tap the circled dots beside the exercise name a
 
 <!-- /since -->
 
+<!-- since next -->
+
+## Add a set
+
+You can add a set to any exercise while the session is running, in a program day or a workout you built. The new set copies the exercise's last working set (its weight and reps) and goes at the end. There are three ways to add one:
+
+1. Tap **Add set** under the set card.
+2. Tap the circled dots beside the exercise name and choose **Add set**.
+3. When an exercise is finished, tap **Add another set** on its **Complete** card.
+
+Added one by mistake? **Remove added set** shows beside **Add set** while the set you added is the last one of the exercise and you have not logged it. It never removes a set you planned or one you have already lifted.
+
+### The easy-set offer
+
+After you log the last set of an exercise, the app may ask **That looked easy. One more set?** (on a lift with a weight it names the weight, for example "One more set at 72 kg?") with **Add set** and **I'm done**. It asks only when every working set was made with every rep, none was rated all out, and the last set was rated clearly easier than asked: at least a point and a half under the effort the set called for, or 7 or easier when it called for none. A last set you did not rate gets no offer. It asks once per exercise, only for a set with a weight, and holds the **Complete** card back until you answer. **I'm done** closes the exercise as usual.
+
+:::note[Android]
+Android has the same three ways to add a set, **Remove added set**, and the same offer with **Add set** and **I'm done**.
+:::
+
+<!-- /since -->
+
 ## Rest timer
 
 Once you log a set, the rest timer starts. By default it counts up so you can see how long you have rested. In **Settings > Training** you can turn on the countdown timer, which signals when rest is up even if your phone is locked. It keeps running if you leave the session and come back<!-- since 1.5 -->, and adding an exercise from the session list does not restart it<!-- /since -->.
 
 <!-- since next -->
 
-The rest timer sits below **Made** and **Miss**, so the buttons stay where your thumb is. It also shows what is on the bar next, such as **Next: 72 kg × 2**, so you can load the bar while you rest. With the countdown on, the phone buzzes when rest is over.
+The rest timer sits below **Made** and **Miss**, so the buttons stay where your thumb is. It also shows what is on the bar next, such as **Next: 72 kg × 2**, the weight and reps of the set coming up, so you can load the bar while you rest. A set with no weight, such as a plank hold or a run, shows no rest timer and no **Next** line. With the countdown on, the phone buzzes when rest is over.
+
+Warm-up sets rest for your warm-up ladder's time, 60 seconds unless you changed it, and never for the longer working rest. A rest written on a warm-up that is shorter than that is kept. Change the ladder's time in **Settings > Training > Warm-Up Ramp**, under **Rest** (**Between warm-up sets**, from 15 seconds to 5 minutes).
+
+:::note[Android]
+Android puts the rest timer below **Made** and **Miss** too, shows the same **Next** line and gives warm-ups the same ladder rest.
+:::
 
 <!-- /since -->
 
