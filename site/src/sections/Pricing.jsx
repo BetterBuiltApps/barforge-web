@@ -16,7 +16,7 @@ import PRO_LIST_ORDER from '../data/pro-list-order.json';
    app's Pro card always match. Edit the words here; never reorder by hand. */
 const V16 = released('1.6');
 // Analyze with AI and Gym Branding ship in 1.7 (barforge shared/contracts/whats-new.json).
-const V17 = released('1.7');
+const V17 = released('next');
 
 const PRO_V16_ITEMS = [ /* pro-list:start */
   { features: ['unlimitedBarPath', 'compareLifts'], text: 'Unlimited bar-path analyses, with side-by-side compare and rep consistency' },

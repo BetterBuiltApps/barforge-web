@@ -199,13 +199,13 @@ Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phon
 
 ## Pick a grading level
 
-<!-- until 1.7 -->
+<!-- until next -->
 
 The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
 
 <!-- /until -->
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
 
@@ -215,7 +215,7 @@ The technique grade is marked at a grading level: **Learning**, **Standard**, **
 - **Standard** grades catch depth against the lift you tagged.
 - **Advanced** allows the narrowest margins.
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 - **Masters** is for masters lifters: wider margins than Standard, and a catch a few centimeters above parallel costs no points (3 cm, a centimeter more from 50, 60 and 70, up to 6 cm).
 
@@ -225,7 +225,7 @@ The same clip never scores lower at a gentler level, so moving from Advanced to 
 
 The grades on the Bar Trace tab follow the level too: change it, go back to the list, and every clip is graded at the new level, not the one it was first graded at.
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 ### Grading that fits your body
 
@@ -243,7 +243,7 @@ The same levels, mobility settings and Adjusted for line are on Android, in Sett
 <!-- /since -->
 
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 ## Masters grading and mobility
 
@@ -256,7 +256,7 @@ Injuries you log in [Body](/help/more/body/) can widen the depth allowance too, 
 
 <!-- /since -->
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 ## Sort, filter and archive your clips
 
@@ -270,7 +270,7 @@ On the Bar Trace tab, **Sort** your clips by newest, oldest, best grade or heavi
 - **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
 - **Re-analyze** and **Delete** are in the menu on the result screen.
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 ### Sort, filter and archive your clips
 

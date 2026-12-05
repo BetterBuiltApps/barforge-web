@@ -33,13 +33,13 @@ Open your profile to set your name, coach's name, date of birth, bodyweight, wei
 Other sections in the Locker:
 
 - **My Gyms**: your home, club and competition gyms, each with its own bar and plates. Workouts and tools use your default gym.
-<!-- since 1.7 -->
+<!-- since next -->
 
 - **Explore features**: the first row. It lists what the app can do, with search and filters, and counts how many you have tried (see [Explore features and tips](/help/more/explore-features/)).
 
 <!-- /since -->
 
-- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.7 --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
+- **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since next --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
 
 ## Progress, XP and badges
 
@@ -53,7 +53,7 @@ Open Settings from the Locker. The main rows are:
 - **Reset Your Numbers**: coming back from illness or injury? Enter what you can lift now and workouts load from that. Your records stay untouched.
 - **Apple Health** (Health Connect on Android): four switches for adapting rest, suggesting readiness, saving workouts and syncing bodyweight.
 - **Film Room**: the grading level for technique grades. It changes the technique grade only.
-<!-- since 1.7 -->
+<!-- since next -->
   Masters is the default for masters lifters, and **Mobility** (squat depth and overhead) lets the grade allow for a body that can't reach a full catch yet. See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
 <!-- /since -->
 <!-- since 1.6 -->
@@ -91,7 +91,7 @@ Help now lives in Settings. **Quick Start** works offline. **How-to Guides** ope
 
 <!-- /since -->
 
-<!-- since 1.7 -->
+<!-- since next -->
 
 Two more rows sit in the same section:
 
