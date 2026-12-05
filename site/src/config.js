@@ -14,8 +14,9 @@ export const SITE = {
     pro: { name: 'Pro', monthly: '$12.99/mo', yearly: '$99.99/yr' },
   },
   // App Store Connect provider token (the `pt` of a campaign link: App Store Connect, the app, App Analytics, Sources, Campaigns, create a
-  // campaign link and copy `pt=` from it). Empty until the owner supplies it; /get then leaves the App Store URL as it is.
-  appStoreProviderToken: '',
+  // campaign link and copy `pt=` from it). It identifies the account, is not a secret (it appears in every campaign link), and is set from the
+  // links generated 2026-12-05 (campaigns tiktok, instagram, youtube, facebook). Empty would leave the App Store URL as it is.
+  appStoreProviderToken: '129187464',
   links: {
     appStore: 'https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003',
     // Real pages now, built from legal/*.md by tools/legal/build.py and served
