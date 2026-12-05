@@ -30,12 +30,25 @@ const dataFile = (name) => {
   return resolve(__dirname, `src/data/${name}.${v}.json`);
 };
 
+// Release gating that survives into the shipped JavaScript. `released('next')` in src/ is replaced with a literal true or false for
+// the release being built, so the minifier drops the unreleased branch and its copy is not in the bundle (a runtime check would
+// ship the text and only hide it). Only calls with a literal version are replaced; src/lib/release.js is left alone.
+const foldReleased = () => ({
+  name: 'fold-released',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!/\/src\/.*\.(jsx?|tsx?)$/.test(id) || id.endsWith('/lib/release.js')) return null;
+    if (!/\breleased\(\s*(['"])[\w.]+\1\s*\)/.test(code)) return null;
+    return { code: code.replace(/\breleased\(\s*(['"])([\w.]+)\1\s*\)/g, (_, _q, v) => String(released(v))), map: null };
+  },
+});
+
 // Served at the custom domain barforgeweightlifting.com (see public/CNAME), so assets
 // resolve from the root. Switch back to '/barforge-web/' if the
 // custom domain is ever removed and this falls back to the github.io URL.
 export default defineConfig({
   base: '/',
-  plugins: [react()],
+  plugins: [foldReleased(), react()],
   // Release flag (tools/release.mjs), read by src/lib/release.js.
   define: { __APP_RELEASE__: JSON.stringify(APP_RELEASE) },
   resolve: { alias: { '@videos': dataFile('videos'), '@stills': dataFile('stills') } },

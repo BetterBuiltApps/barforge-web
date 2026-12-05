@@ -15,6 +15,10 @@ const FACTS = [
   ...(released('1.5')
     ? [['Technique', 'Bar Trace caught "Bar Swung Away" twice on film. Technique Doctor named it, and today\'s session swaps in Segment Clean to fix it.']]
     : []),
+  // Rest advice ships in the next release (store text: "Training on your own? Train now tells you whether you are rested for a heavy session").
+  ...(released('next')
+    ? [['Rest', 'Your last sessions and your age say you are rested enough for a heavy session today. A guideline, not a rule.']]
+    : []),
 ];
 
 /* Three more things the engine does, from the feature-value study's top ten (barforge docs/product/feature-value-2026-11.md:
@@ -41,7 +45,30 @@ const CARDS = [
   },
 ];
 
+/* Next release: three more text cards, so the grid stays three across (3 + 3). Each links to its guide. All free. */
+const NEXT_CARDS = [
+  {
+    tier: 'Free',
+    title: 'The effort you log counts.',
+    body: 'A hard set of six reps or fewer at RPE 8 or more now counts for what the effort says was left, so your training max and strength trend stop underselling you. Log half points too: 7.5, 8.5 and 9.5.',
+    href: '/help/train/log-a-session/',
+  },
+  {
+    tier: 'Free',
+    title: 'Rested for a heavy day?',
+    body: 'Training on your own? Train tells you whether you are rested for a heavy session, from your last sessions and your age, and from Health data if you use it. It is a guideline, not a rule.',
+    href: '/help/train/build-a-workout/',
+  },
+  {
+    tier: 'Free',
+    title: 'Every feature, one tap away.',
+    body: 'Explore lists everything the app does by job, with a search and an info button that opens the how-to guide for each one.',
+    href: '/help/more/explore-features/',
+  },
+];
+
 export function Engine() {
+  const cards = released('next') ? [...CARDS, ...NEXT_CARDS] : CARDS;
   return (
     <section id="engine" style={{ padding: 'clamp(60px,7vw,110px) 0' }}>
       <div style={siteWrap}>
@@ -68,7 +95,7 @@ export function Engine() {
         </Reveal>
         <Reveal>
           <div className="engine-cards engine-lower">
-            {CARDS.map((c) => (
+            {cards.map((c) => (
               <Card key={c.title} padding={22} style={{ background: 'var(--bg)', display: 'grid', gap: 10, alignContent: 'start' }}>
                 <p className={`engine-card-tier${c.tier === 'Pro' ? ' engine-card-tier--pro' : ''}`}>{c.tier}</p>
                 <h3 className="engine-card-title">{c.title}</h3>

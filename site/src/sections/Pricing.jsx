@@ -15,7 +15,8 @@ import PRO_LIST_ORDER from '../data/pro-list-order.json';
    ProFeature raw values it sells (features) and sorts by the first of them in that file, so the Pricing list and the
    app's Pro card always match. Edit the words here; never reorder by hand. */
 const V16 = released('1.6');
-// Analyze with AI and Gym Branding ship in 1.7 (barforge shared/contracts/whats-new.json).
+// Analyze with AI and Gym Branding ship in the next release (barforge shared/contracts/whats-new.json), so they are tagged
+// next, never a version number (RELEASING.md).
 const V17 = released('next');
 
 const PRO_V16_ITEMS = [ /* pro-list:start */
@@ -59,6 +60,11 @@ export function Pricing() {
         'Import your history from a spreadsheet, CSV, Hevy or Strong',
         'Home Screen widgets for your next session and best lifts',
         'Body: log an injury, and your sessions work around it stage by stage',
+      ] : []),
+      ...(V17 ? [
+        'Your year of training as a calendar, and a shareable card of your top lifts',
+        'Share a finished workout as text or PDF',
+        'Explore: every feature by job, with a how-to guide for each',
       ] : []),
       'Levels, streaks, badges, and Apple Health or Health Connect sync',
     ] },
