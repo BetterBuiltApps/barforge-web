@@ -109,6 +109,18 @@ Circle a full-size 450 mm plate, the kind of bumper plate marked 20 kg or 45 lb.
 
 <!-- /since -->
 
+<!-- since next -->
+
+### How the scale is read from the plate
+
+Bar Trace now snaps your circle onto the plate's rim and measures the plate across its longest side. A circle you drew a little small, or a plate filmed at an angle, no longer shrinks the plate in the app's eyes, so the bar no longer looks faster than it was. You still draw the circle the same way. Clips you already analysed keep their numbers until you re-analyze them.
+
+### Smoother bar path
+
+The bar path is also smoothed with a filter that does not shift it in time (a zero-lag low-pass filter at 6 Hz) instead of a moving average. Peak speeds and the dip at a sticking point read more faithfully, so a new clip can read a little faster than an older one on a fast lift. Clips you already analysed keep their numbers until you re-analyze them or change their lift window.
+
+<!-- /since -->
+
 :::tip
 If the trace fails, the app takes you back to the circle. Most failures are a circle that sat slightly off the plate, so nudge it and try again.
 :::
@@ -179,7 +191,7 @@ The share screen starts with bar speed, path score and the velocity graph switch
 
 <!-- since next -->
 
-The share screen starts with bar speed and the grade switched off, even if you left them on last time. You can switch them on yourself.
+The share screen remembers your choices, except that on a clip where tracking was weak it starts with bar speed and the grade switched off, even if you left them on last time. You can switch them on yourself.
 
 <!-- /since -->
 

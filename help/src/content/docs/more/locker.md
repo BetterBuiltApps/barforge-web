@@ -63,7 +63,7 @@ Open Settings from the Locker. The main rows are:
 <!-- /since -->
 
 - **Sounds**, and **Units** for kilograms or pounds.
-- **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself<!-- /since -->, and the Privacy Policy and Terms are under **About**.
+- **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself<!-- /since -->, and the Privacy Policy and Terms are under **About**.<!-- since next --> **Erase all my data** is in Data & Privacy too, under **Your data**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).<!-- /since -->
 
 ## Accessibility
 
@@ -98,7 +98,7 @@ Two more rows sit in the same section:
 - **Tips and feature ideas** is on by default. Turn it off to hide the feature card on Train and the tips. What's New then opens only when you open it from Settings.
 - **Reset tips** brings back tips and cards you have closed or used. On iPhone they return from the next launch. On Android they return at once.
 
-See [Explore features and tips](/help/more/explore-features/).
+There is also a **What's New** row that reopens the newest update screen. See [Explore features and tips](/help/more/explore-features/), [The daily idea card and moment tips](/help/more/tips-and-ideas/) and [The What's New screen](/help/more/whats-new-screen/).
 
 <!-- /since -->
 

@@ -83,6 +83,14 @@ Starting a day opens a short check-in first. The percentages stay as the program
 
 <!-- /since -->
 
+<!-- since next -->
+
+The number a program's percentages come from, your training max, now reads the effort you log. A hard set of 6 reps or fewer at RPE 8 or more counts for what the effort says you had left: 100 kg for 5 at RPE 8 reads as about 120 kg, where the same set with no effort logged reads as about 117 kg. Sets with a lighter or missing RPE are read by reps alone, as before, and an estimate can lift the training max at most 5% above your record. See [Are you getting stronger?](/help/train/prs-and-log-book/#are-you-getting-stronger).
+
+If you train on your own, the same check-in starts with a line saying whether you are rested for a heavy session. See [Are you rested for a heavy session?](/help/train/rested-for-heavy/).
+
+<!-- /since -->
+
 <!-- since 1.5 -->
 
 A lift is only backed off after a stall when you were really straining on it: a missed rep, an effort of RPE 8 or more, or a set made well under its target percentage. If a program holds a lift at 68% and you made every rep, you are not backed off for it. A rise is a small weekly step, paid in whole kilos when the usual plate step would round down to nothing, so lighter lifters can advance too. After a long break the weights you start from stay a little under your record, rather than jumping back to it. Rises and back-offs land on a weight your gym's bar and plates can build, so a pound gym moves in the plate steps it really has, not in a fractional number.

@@ -38,6 +38,7 @@ export default defineConfig({
         { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
         { label: 'Training', items: [{ autogenerate: { directory: 'train' } }] },
         { label: 'Bar Trace', items: [{ autogenerate: { directory: 'bar-trace' } }] },
+        { label: 'Compete', items: [{ autogenerate: { directory: 'compete' } }] },
         { label: 'Tools and Locker', items: [{ autogenerate: { directory: 'more' } }] },
         { label: 'Release notes', items: [{ autogenerate: { directory: 'releases' } }] },
       ],
