@@ -81,7 +81,19 @@ The exercise list says how it works until you log your first set: **Tap a lift t
 
 ## The set card
 
-The session shows one set at a time. You see the exercise, the weight in large type, the target reps, and a picture of the bar with the plates on each side. The classic lifts, squats, pulls and presses open with warm-up sets first, starting with the empty bar. These are labelled as warm-ups and are not counted as training.<!-- since 1.5 --> When the same lift comes back later in the session, such as back-off sets after a heavy top set, it has no second warm-up: you are already warm from the first.<!-- /since -->
+<!-- until next -->
+
+The session shows one set at a time. You see the exercise, the weight in large type, the target reps, and a picture of the bar with the plates on each side. The classic lifts, squats, pulls and presses open with warm-up sets first, starting with the empty bar. These are labelled as warm-ups and are not counted as training. When the same lift comes back later in the session, such as back-off sets after a heavy top set, it has no second warm-up: you are already warm from the first.
+
+<!-- /until -->
+
+<!-- since next -->
+
+The session shows one set at a time. For a working set you see the exercise, the weight in large type, the target reps, and a picture of the bar with the plates on each side. The classic lifts, squats, pulls and presses open with warm-up sets first, starting with the empty bar. When the same lift comes back later in the session, such as back-off sets after a heavy top set, it has no second warm-up: you are already warm from the first.
+
+A warm-up set takes much less room than a working set. It is one compact row: a small heading such as **Warm-up 1 of 3 · Not counted**, then the weight and reps, for example **Empty bar · 20 kg × 5**, with **Done** beside it. Tap **Done** when you have lifted it. Below the row, a short line shows what comes next, for example "Next: 35 kg × 3, then 50 kg × 2, then working 70 kg", so you can load ahead. To change a warm-up's weight or reps, tap the row to open the full weight control. **Skip warm-ups** under the row marks the rest of this lift's warm-ups as skipped and takes you to the first working set. Warm-ups are not counted as training. With the accessibility view on, warm-ups keep the large layout.
+
+<!-- /since -->
 
 <!-- since 1.6 -->
 
@@ -174,9 +186,17 @@ A complex (several lifts on one bar) is one set with its lifts listed in order. 
 
 A set that asks you to go by feel, with no weight written, can open on what you lifted last time. The line under the weight says where the number came from. It names the reps that weight was made for, for example "From 100 kg for 1 last time, adjusted for 3 this set", because a weight you made for a single is not a weight to carry unchanged into a triple. If it has been more than four weeks since you did that lift, the weight opens a little lower, by about 2% for each further week and never below 85% of what you made, so you are not reopened on the weight you left. The line still says what you actually lifted. Type your own number and the line goes away.
 
+<!-- /since -->
+
 ## Swap an exercise mid-session
 
-In a workout you built yourself, tap the circled dots beside the exercise name and choose **Swap exercise** for as long as one of its working sets is still ahead. Sets you have already logged stay under the lift you did them as, and the sets still to come, and any warm-up sets you have not done, move to the new lift. If the new weight is lighter than the old one, a line under the weight says which lift it is now for. Program days cannot be swapped.
+In a workout you built yourself, tap the circled dots<!-- until next --> beside the exercise name<!-- /until --><!-- since next --> at the right end of the button group at the top of the screen<!-- /since --> and choose **Swap exercise** for as long as one of its working sets is still ahead. Sets you have already logged stay under the lift you did them as, and the sets still to come, and any warm-up sets you have not done, move to the new lift. If the new weight is lighter than the old one, a line under the weight says which lift it is now for. Program days cannot be swapped.
+
+<!-- since next -->
+
+## Add or remove a set mid-session
+
+The same button holds **Add set**, which adds one more working set like your last one, and **Remove set**, which takes away the set you are on as long as you have not logged it yet and at least one other working set is left. Sets you have already logged cannot be removed this way.
 
 <!-- /since -->
 
