@@ -881,3 +881,6 @@ a:hover { color: var(--amber); }
   color: var(--text-secondary);
 }
 .contact-privacy a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Analyze with AI section (AskAI.jsx): three step cards stacked beside the pitch. */
+.askai-steps { display: grid; gap: 14px; }

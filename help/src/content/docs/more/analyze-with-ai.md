@@ -15,10 +15,9 @@ The file is made on your phone. It only leaves when you share it yourself, and t
 
 ## Open it
 
-1. Open **Locker**, then **Settings**, then **Data & Privacy**.
-2. Tap **Analyze with AI**.
+1. Open **Locker** and tap **Analyze with AI**, the row under Explore features.
 
-You can also reach it from **Explore features** in the Locker. Without Pro, the screen shows a notice that leads to the Pro screen, and the share button stays off.
+The same screen is also under **Settings**, **Data & Privacy**, next to Export Data (CSV). A tip on **Progress** and on **What is moving your lifts** points to it once you have finished ten sessions, and you can reach it from **Explore features** too. Without Pro, the screen shows a notice that leads to the Pro screen, and the share button stays off.
 
 ## Choose what goes in
 

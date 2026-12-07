@@ -7,6 +7,7 @@ import { SiteNav } from './sections/Chrome';
 import { Hero } from './sections/Hero';
 import { Arc } from './sections/Arc';
 import { Engine } from './sections/Engine';
+import { AskAI } from './sections/AskAI';
 import { Watch } from './sections/Watch';
 import { Record } from './sections/Record';
 import { ProofStrip, DownloadRow } from './sections/Conversion';
@@ -36,6 +37,7 @@ function App() {
         <Watch />
         <Arc />
         <Engine />
+        <AskAI />
         <Record />
         <DownloadRow />
         <Pricing />

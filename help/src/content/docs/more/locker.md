@@ -38,10 +38,22 @@ Other sections in the Locker:
 - **Explore features**: the first row. It lists what the app can do, with search and filters, and counts how many you have tried (see [Explore features and tips](/help/more/explore-features/)).
 
 <!-- /since -->
+<!-- since 1.7 -->
+
+- **Analyze with AI**: the row under Explore features. It writes your log as one file for ChatGPT, Claude or Gemini, made on your phone and shared only when you choose. It is part of Pro (see [Analyze with AI](/help/more/analyze-with-ai/)).
+- **Training heatmap**: opens Progress, where a year of training days is shown as a grid.
+
+<!-- /since -->
 
 - **Body**: log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since next --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
 
 ## Progress, XP and badges
+
+<!-- since 1.7 -->
+
+Progress also holds a **training heatmap**: a year of training days as a grid, one square a day, with a darker square for a bigger day. A day counts when you attempted at least one set, and the shades are scaled to your own biggest days. It is free.
+
+<!-- /since -->
 
 Tap the level strip to see your level, an XP breakdown, your streak and your badges. Each badge shows how close you are, and you can share a progress card as an image.<!-- since 1.5 --> Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see [Read your training volume](/help/train/training-volume/)). The Train dashboard also has a Gains tile for the last four weeks, and tapping it opens this screen.<!-- /since -->
 

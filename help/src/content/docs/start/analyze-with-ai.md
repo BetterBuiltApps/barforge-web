@@ -17,7 +17,7 @@ since: "next"
 
 ## Make the file
 
-1. Go to **Settings**, tap **Data & Privacy**, then **Analyze with AI**.
+1. Open **Locker** and tap **Analyze with AI**. (It is also under **Settings**, then **Data & Privacy**.)
 2. Pick a range: **Last 12 weeks**, **Last year** or **All time**. Your sessions, bodyweight, reflections and bar-path results come from that window. Your records, your current program and Strength Drivers are always the latest.
 3. Choose what else to include (both are off each time you open the screen):
    - **Injuries and pain**: your injuries, their notes and your pain check-ins. While it is off, the file has no injury or pain data at all.
