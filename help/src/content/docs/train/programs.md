@@ -120,7 +120,7 @@ Android applies the same rules and shows the same reasons.
 **When recovery is well down.** If Suggest readiness is on in Health settings and today's HRV, resting heart rate and sleep are clearly below your usual, the Check In sheet shows "Held to Tired today" with the numbers behind it. Fresh and Normal then start the session at Tired, which eases fixed weights by 5%. Turn off "Apply this" on the card to train at the level you pick. It only uses readings from today, and it never raises your weights.
 
 :::note[Android]
-Android reads only sleep from Health Connect. It does not read HRV or resting heart rate.
+Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. The readiness suggestion needs at least two of these measures, so the "Held to Tired today" card does not appear on Android.
 :::
 
 <!-- /since -->
