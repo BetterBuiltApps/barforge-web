@@ -13,6 +13,47 @@ Notes for each version appear here as it ships, newest first.
 
 <!-- Add a section per released version from Docs/WHATS_NEW.md, only after the build is live on the App Store. -->
 
+<!-- since next -->
+
+## Barforge Weightlifting 1.8
+
+Version 1.8 is out on Android. The iPhone version is in Apple's review and arrives once it is approved.
+
+### Set screen
+
+- Made and Miss stay at your thumb; the rest timer sits below them and shows what is on the bar next, like "Next: 72 kg × 2".
+- Warm-up sets rest for your warm-up ladder's time, and warm-ups never step down.
+- Warm up at or past your first working weight and your working sets move up to stay above it, by up to 10%.
+- Add a set mid-workout from the set card, the exercise menu or the Complete card. Last set felt easy? The app offers one more.
+
+### Train and Gains
+
+- Training on your own? Train now tells you whether you are rested for a heavy session. It is a guideline, not a rule.
+- Gains shows your year of training as a calendar, and you can share a card of your top lifts, total and Sinclair.
+- Training max and strength trend use the effort you log. Log half points: 7.5, 8.5 and 9.5.
+- Analyze with AI (Pro): write your whole log as one file for ChatGPT, Claude or Gemini. It is made on your phone and only leaves when you share it.
+
+### Competition
+
+- Weight classes and world records follow the IWF's new categories of 1 August 2026. Robi points use the new records and now match the IWF calculator.
+
+### Bar Trace and sharing
+
+- Share Video is simpler: the bar path is always in phase colours, your grade is a big letter, and your choices are remembered.
+- Bar Trace reads the plate's size from its rim for a truer path.
+- Share a finished workout as text or PDF.
+
+### Easier to find
+
+- Explore features is the first row in the Locker, with search and an info button that opens each how-to guide.
+- A short What's New sheet and, at most once a day, a tip about something you have not tried. Switch tips off in Settings, Help.
+
+### Your data
+
+- Settings, Data & Privacy now has Erase all my data.
+
+<!-- /since -->
+
 <!-- since 1.6 -->
 
 ## Barforge Weightlifting 1.6

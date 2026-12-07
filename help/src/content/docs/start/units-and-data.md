@@ -14,6 +14,10 @@ covers:
   - LiftingLab/App/DeviceBodyweightStore.swift
   - lifting-lab-android/app/src/main/res/xml/data_extraction_rules.xml
   - lifting-lab-android/app/src/main/res/xml/backup_rules.xml
+  - shared/ios/App/Features/Me/EraseAllDataView.swift
+  - shared/ios/App/App/DataEraseService.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/EraseAllDataSheet.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/data/DataErasure.kt
 verified_for: "1.6"
 ---
 
@@ -109,6 +113,56 @@ On Android, open **Locker**, then **Settings**, and tap **Export PRs, stats & hi
 
 :::note
 Data & Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in [Import your training history from a CSV](/help/start/import-from-csv/)<!-- since 1.6 --> and [Import your training history](/help/start/import-your-history/)<!-- /since -->, the Terms & Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app's numbers.
+:::
+
+<!-- /since -->
+
+<!-- since next -->
+
+## Erase all my data
+
+If you want to start over, or you are handing the phone on, Barforge Weightlifting can wipe everything it holds. There is no undo, so export a copy first if you might want one.
+
+1. Open **Locker**, then **Settings**, then **Data & Privacy**.
+2. Under **Your data**, tap **Erase all my data**. A sheet opens.
+3. Read **What is erased** and **What is not**. To keep a copy, tap **Export your data first** (iPhone) or use the export in Settings (Android, see above), then come back.
+4. Type **ERASE** in the box. The red **Erase all my data** button stays off until the word matches exactly.
+5. Tap **Erase all my data**, then confirm with **Yes, erase everything**. **No, keep my data** backs out.
+
+While it runs the sheet says "Erasing...". When it is done the app returns to first-run setup, as if newly installed.
+
+### What is erased
+
+- Your training history: sessions, sets and notes.
+- Programs, meets, injuries and personal records.
+- Bar Trace clips inside the app. On iPhone that includes the copies in your iCloud.
+- Calendar events the app added.
+- Your settings and preferences, including your tips and what you have tried.
+- On iPhone, the same data on your other devices signed in to the same iCloud account.
+
+### What is not erased
+
+- **Apple Health** (Health Connect on Android): anything the app already wrote there stays. Remove it in that app.
+- **Clips saved to your Photos library** (your gallery on Android) stay where they are.
+- **Files you exported** stay wherever you saved them.
+- **Your subscription.** Erasing does not cancel Pro. Manage it in iOS Settings (Google Play on Android). On Android the app keeps its record that you have Pro, so it is still there after an erase.
+
+### iCloud on iPhone
+
+The app removes your data from iCloud as part of the erase. Afterwards it may show a notice if something was left behind:
+
+- Your iCloud copy is removed the next time the phone syncs.
+- The phone was not syncing, so the iCloud copy was not reached.
+- The copy could not be deleted just now.
+
+In each case the notice tells you how to remove it yourself: open iOS Settings, tap your name, then **iCloud**, **Manage Account Storage**, choose Barforge Weightlifting and tap **Delete Data**. If any calendar events could not be removed, the notice says how many and asks you to delete them in the Calendar app.
+
+### If it fails
+
+If the app could not clear its data, it says "Your training data was not erased" and nothing was deleted, though the rest timer, reminders and calendar events may already have been cleared. Restart the app and try again. If the app could not open its saved data at all, it says nothing was erased and that what you see is a temporary store. Restart, and contact support before erasing if it stays that way.
+
+:::note[Android]
+Android has no iCloud, so the confirmation says all of your data goes from this device. Anything the erase could not clean up is listed after it, for example calendar events to delete in your calendar app.
 :::
 
 <!-- /since -->

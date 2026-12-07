@@ -40,6 +40,12 @@ The workout builder is for days when you are not following a program. You answer
 3. Fill in the check-in: your energy, which muscles are sore, which blocks you want to train, and optionally how much time you have. Sore muscles are filled in from your recent training, so just adjust them.
 4. Tap **Load It Up**.
 
+<!-- since next -->
+
+If you train on your own, the top of the check-in also tells you whether you are rested for a heavy session, or that light work fits today. It is a guideline from your last sessions, your age and Health data if you use it. See [Are you rested for a heavy session?](/help/train/rested-for-heavy/).
+
+<!-- /since -->
+
 If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean & Jerk and Squats, you get exactly those and nothing bolted on.<!-- since 1.5 --> A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it.<!-- /since --> Your choice is remembered for next time.
 
 <!-- since 1.5 -->

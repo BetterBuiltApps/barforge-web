@@ -4,8 +4,8 @@ description: Change the accent and surfaces of the whole app to a look you like.
 covers:
   - shared/ios/App/Features/Me/ThemeLookView.swift
   - shared/contracts/store.json
-verified_for: "1.7"
-since: "1.7"
+verified_for: "next"
+since: "next"
 ---
 
 A Look changes the accent colour and the surfaces across the whole app.
