@@ -140,7 +140,7 @@ export function SiteFooter() {
             ))}
         </nav>
         <nav aria-label="Legal" style={{ display: 'flex', gap: 22, flexWrap: 'wrap', justifyContent: 'center' }}>
-          {[['Bar path app', SITE.links.barPath], ['Calculators', SITE.links.calculators], ['Help', SITE.links.help], ['Privacy', SITE.links.privacy], ['Terms', SITE.links.terms]]
+          {[['Calculators', SITE.links.calculators], ['Help', SITE.links.help], ['Privacy', SITE.links.privacy], ['Terms', SITE.links.terms]]
             .filter(([, href]) => href)
             .map(([label, href]) => <a key={label} href={href} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>{label}</a>)}
           {/* Reopens the analytics consent banner. The click is handled by

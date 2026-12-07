@@ -69,7 +69,6 @@ export default defineConfig({
         privacy: resolve(__dirname, 'privacy/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
         get: resolve(__dirname, 'get/index.html'),
-        'bar-path-app': resolve(__dirname, 'bar-path-app/index.html'),
         ...calculatorPages(),
       },
     },
