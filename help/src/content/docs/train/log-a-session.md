@@ -103,7 +103,7 @@ Every warm-up is lighter than your first working set. When your working sets cli
 
 Heavy singles are the exception. When every working set is a single, you get at least the empty bar and the two heaviest warm-up steps, even for one working set. A squat single also gets a step at 85%, so a 180 kg single warms up with the bar, 126 and 153.
 
-You can see and change your warm-up steps in **Settings > Training > Warm-Up Ramp**. The preview there shows what you get before a few working sets and before a single.
+You can see and change your warm-up steps in **Settings > Training**, then **Warm-up ramp** (iPhone) or **Edit Your Ramp** (Android). The preview there shows what you get before a few working sets and before a single.
 
 <!-- /since -->
 
@@ -237,7 +237,7 @@ Once you log a set, the rest timer starts. By default it counts up so you can se
 
 The rest timer sits below **Made** and **Miss**, so the buttons stay where your thumb is. It also shows what is on the bar next, such as **Next: 72 kg × 2**, the weight and reps of the set coming up, so you can load the bar while you rest. A set with no weight, such as a plank hold or a run, shows no rest timer and no **Next** line. With the countdown on, the phone buzzes when rest is over.
 
-Warm-up sets rest for your warm-up ladder's time, 60 seconds unless you changed it, and never for the longer working rest. A rest written on a warm-up that is shorter than that is kept. Change the ladder's time in **Settings > Training > Warm-Up Ramp**, under **Rest** (**Between warm-up sets**, from 15 seconds to 5 minutes).
+Warm-up sets rest for your warm-up ladder's time, 60 seconds unless you changed it, and never for the longer working rest. A rest written on a warm-up that is shorter than that is kept. Change the ladder's time in **Settings > Training**, then **Warm-up ramp** (iPhone) or **Edit Your Ramp** (Android), under **Rest** (**Between warm-up sets**, from 15 seconds to 5 minutes).
 
 :::note[Android]
 Android puts the rest timer below **Made** and **Miss** too, shows the same **Next** line and gives warm-ups the same ladder rest.
