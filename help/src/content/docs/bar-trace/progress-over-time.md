@@ -12,8 +12,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarPathTrendCard.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ProgressReader.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/ProgressComparison.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Bar Trace follows your grade and bar path across your own clips in two places, and both are free.

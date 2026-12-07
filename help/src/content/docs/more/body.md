@@ -50,7 +50,7 @@ If an area flares up, start a **Flare-up** for a number of days from the injury 
 
 Tap **Mark resolved** and the injury stops changing your training.
 
-<!-- since next -->
+<!-- since 1.8 -->
 ## Grading and mobility in Bar Trace
 
 Bar Trace can take your injuries and your mobility into account when it grades a lift. See [Film a lift and read your bar path](/help/bar-trace/film-a-lift/) for the Masters level and the mobility settings.

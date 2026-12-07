@@ -13,8 +13,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/RestAdviceFeed.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderCheckIn.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/ReadinessSheet.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 When you train on your own, nobody tells you whether today is a day to go heavy. The **Train** tab does. From your recent sessions, your age and, if you use it, your Health data, it says either that you are ready for a hard session or that light work fits today and heavy work is better in about so many hours. It is a guideline, not a rule, and it never changes a weight.

@@ -7,8 +7,8 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthBaseline.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/strengthreset/StrengthResetScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Every percentage in a program or a built workout is a percentage of your records. After illness, injury or time off, those records are too heavy. Reset Your Numbers lets you say what you can lift now. It is free.

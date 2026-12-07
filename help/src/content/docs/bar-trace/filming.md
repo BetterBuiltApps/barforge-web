@@ -10,8 +10,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CameraCaptureScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/CameraPlacement.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Where the phone stands decides how good the grade and the bar path are. The guide is a top view diagram and four steps, and it is free.

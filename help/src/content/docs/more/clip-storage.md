@@ -7,8 +7,8 @@ covers:
   - shared/ios/App/Features/BarPath/BarPathPlayerView.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/ClipSyncPolicy.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/DataPrivacyScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Your lift history syncs through iCloud, but clips are large video files, so syncing them is a separate choice. It is free and off by default.

@@ -10,8 +10,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/compare/BarPathCompareScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/compare/CompareGate.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Compare puts two of your analysed clips of one lift next to each other, so you can see whether last month's snatch and today's really differ. It is a **Pro** feature.

@@ -83,7 +83,7 @@ Starting a day opens a short check-in first. The percentages stay as the program
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 The number a program's percentages come from, your training max, now reads the effort you log. A hard set of 6 reps or fewer at RPE 8 or more counts for what the effort says you had left: 100 kg for 5 at RPE 8 reads as about 120 kg, where the same set with no effort logged reads as about 117 kg. Sets with a lighter or missing RPE are read by reps alone, as before, and an estimate can lift the training max at most 5% above your record. See [Are you getting stronger?](/help/train/prs-and-log-book/#are-you-getting-stronger).
 
@@ -97,7 +97,7 @@ A lift is only backed off after a stall when you were really straining on it: a 
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ### Reps count too
 

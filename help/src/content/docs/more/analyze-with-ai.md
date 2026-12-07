@@ -5,8 +5,8 @@ covers:
   - shared/ios/App/Features/Me/AnalyzeWithAIView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/AnalyzeWithAIScreen.kt
   - shared/contracts/ai-export.schema.json
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Analyze with AI turns your log into one file you can attach in ChatGPT, Claude or Gemini, then ask questions about your own training. It is a **Pro** feature. The CSV export beside it stays free.

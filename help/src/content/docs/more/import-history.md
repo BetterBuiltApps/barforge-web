@@ -7,8 +7,8 @@ covers:
   - shared/ios/App/Features/Me/HistoryImporter.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImportScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Import brings workouts from a file or another app into your Log Book, so your records and trends start full. It is free, and nothing leaves your phone.

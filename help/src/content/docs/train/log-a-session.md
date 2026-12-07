@@ -73,7 +73,7 @@ A program day you started late and carried past midnight stays open, so the app 
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 The exercise list says how it works until you log your first set: **Tap a lift to start. Hold to remove.** Tap any card to log its sets, in whatever order suits the gym, and press and hold a card to remove that exercise. Each card ends in an arrow to show it opens. Before your first set a short tip explains the lift cards, and another explains the **Off**, **Light**, **Normal** and **Heavy** chips over a block. Tips never show while you are logging a set or resting.
 
@@ -81,13 +81,13 @@ The exercise list says how it works until you log your first set: **Tap a lift t
 
 ## The set card
 
-<!-- until next -->
+<!-- until 1.8 -->
 
 The session shows one set at a time. You see the exercise, the weight in large type, the target reps, and a picture of the bar with the plates on each side. The classic lifts, squats, pulls and presses open with warm-up sets first, starting with the empty bar. These are labelled as warm-ups and are not counted as training. When the same lift comes back later in the session, such as back-off sets after a heavy top set, it has no second warm-up: you are already warm from the first.
 
 <!-- /until -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 The session shows one set at a time. For a working set you see the exercise, the weight in large type, the target reps, and a picture of the bar with the plates on each side. The classic lifts, squats, pulls and presses open with warm-up sets first, starting with the empty bar. When the same lift comes back later in the session, such as back-off sets after a heavy top set, it has no second warm-up: you are already warm from the first.
 
@@ -107,7 +107,7 @@ You can see and change your warm-up steps in **Settings > Training > Warm-Up Ram
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 Warm-ups never step down. If you put more on a warm-up set than it asked for, the warm-up sets after it climb from that weight to your first working set, spaced evenly, so the next one is never lighter than the one you just lifted. A warm-up weight you typed yourself is left as you set it.
 
@@ -146,7 +146,7 @@ To log a set:
 3. Tap **Made** or **Miss**.
 4. If you miss, you can tag what went wrong. The app then suggests causes, drills and cues for that fault.<!-- since 1.5 --> Tagged misses also count in [Technique Doctor](/help/train/technique-doctor/).<!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 On a squat, pull, press or accessory, the reps you log can move the sets still to come. Finish a set short of its reps and the next sets come down to a weight you should make for their reps at the planned effort. Beat the target by two or more reps at RPE 8 or less and they go up, by no more than 5%. The new weights land on your plates, and the line under the weight says why, for example "Down from 100 kg: your last set was 6 of 8 reps at RPE 10". A weight you typed yourself is never changed. A short set you did not rate counts as all out, and a set only counts as beating its target when you rated it. The snatch, clean, jerk and their variants never change on their own during a session.
 
@@ -158,7 +158,7 @@ Some sets ask how hard it felt. Pick the answer that fits, from easy to all out.
 
 <!-- since 1.5 -->
 
-When you tap **Made**, one question comes up first: **How hard was that set?** Pick <!-- until next -->one of the five answers, from easy to all out<!-- /until --><!-- since next -->one of the answers, from 6 (easy) to 10 (all out)<!-- /since -->, or tap **Skip** to log the set without a rating. Nothing is logged, the rest timer does not start and the card does not move on until you answer or skip, and the question cannot be swiped away. A set that already has a rating, such as one you log again after stepping back, is logged straight away.
+When you tap **Made**, one question comes up first: **How hard was that set?** Pick <!-- until 1.8 -->one of the five answers, from easy to all out<!-- /until --><!-- since 1.8 -->one of the answers, from 6 (easy) to 10 (all out)<!-- /since -->, or tap **Skip** to log the set without a rating. Nothing is logged, the rest timer does not start and the card does not move on until you answer or skip, and the question cannot be swiped away. A set that already has a rating, such as one you log again after stepping back, is logged straight away.
 
 :::note[Android]
 Android asks the same question the same way when you tap Made. On the exercise list, the dots for a long warm-up ramp are easier to see and wrap onto a second line instead of running off the card. A warm-up set you have not done yet is a dashed circle and a working set you have not done yet is a solid circle, with a thin line between the two groups.
@@ -172,7 +172,7 @@ That question is the only place to rate a set, on iPhone and Android. There is n
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 You can rate in half points. The answers are 6, 7, 7.5, 8, 8.5, 9, 9.5 and 10, and each has a few words under the number, from "3 left" at 7 to "maybe 1 more" at 9.5 and "all out" at 10. Half points start at 7.5 because effort that far from failure is hard to judge. A line under the answers says what your rating does: above 8 keeps this weight next time instead of adding to it, and 10 also stops the rest of today's sets going heavier. Your logged effort also feeds your training max, your strength trend and the estimated 1RM in exercise history. See [Are you getting stronger?](/help/train/prs-and-log-book/#are-you-getting-stronger).
 
@@ -200,9 +200,9 @@ A set that asks you to go by feel, with no weight written, can open on what you 
 
 ## Swap an exercise mid-session
 
-In a workout you built yourself, tap the circled dots<!-- until next --> beside the exercise name<!-- /until --><!-- since next --> at the right end of the button group at the top of the screen<!-- /since --> and choose **Swap exercise** for as long as one of its working sets is still ahead. Sets you have already logged stay under the lift you did them as, and the sets still to come, and any warm-up sets you have not done, move to the new lift. If the new weight is lighter than the old one, a line under the weight says which lift it is now for. Program days cannot be swapped.
+In a workout you built yourself, tap the circled dots<!-- until 1.8 --> beside the exercise name<!-- /until --><!-- since 1.8 --> at the right end of the button group at the top of the screen<!-- /since --> and choose **Swap exercise** for as long as one of its working sets is still ahead. Sets you have already logged stay under the lift you did them as, and the sets still to come, and any warm-up sets you have not done, move to the new lift. If the new weight is lighter than the old one, a line under the weight says which lift it is now for. Program days cannot be swapped.
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ## Add or remove a set mid-session
 
@@ -210,7 +210,7 @@ The same button holds **Add set**, which adds one more working set like your las
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ## Add a set
 
@@ -236,7 +236,7 @@ Android has the same three ways to add a set, **Remove added set**, and the same
 
 Once you log a set, the rest timer starts. By default it counts up so you can see how long you have rested. In **Settings > Training** you can turn on the countdown timer, which signals when rest is up even if your phone is locked. It keeps running if you leave the session and come back<!-- since 1.5 -->, and adding an exercise from the session list does not restart it<!-- /since -->.
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 The rest timer sits below **Made** and **Miss**, so the buttons stay where your thumb is. It also shows what is on the bar next, such as **Next: 72 kg × 2**, the weight and reps of the set coming up, so you can load the bar while you rest. A set with no weight, such as a plank hold or a run, shows no rest timer and no **Next** line. With the countdown on, the phone buzzes when rest is over.
 
@@ -268,7 +268,7 @@ If you prop your phone on the floor, or you simply want bigger controls, turn on
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 On a set that asks for an effort, such as RPE 8, the Accessibility view shows the effort to aim for under the weight, the same place as the standard view.
 

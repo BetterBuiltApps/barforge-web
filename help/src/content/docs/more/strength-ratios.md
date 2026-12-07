@@ -8,8 +8,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/StrengthRatiosScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/ToolsHubScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/RatioProfileChart.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Strength ratios compare your lifts with each other, such as clean and jerk against snatch, to find the one holding you back. It is free.

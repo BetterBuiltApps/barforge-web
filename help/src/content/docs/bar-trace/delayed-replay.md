@@ -8,8 +8,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/DelayedReplayScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/DelayedFrameBuffer.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Delayed Replay is a mirror with a delay. The phone films you and shows the picture a few seconds late, so you can lift and then turn round and watch the rep you just did. It is free, it never records or saves a thing, and it does not use one of your monthly analyses.

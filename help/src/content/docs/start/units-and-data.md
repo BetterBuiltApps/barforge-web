@@ -117,7 +117,7 @@ Data & Privacy also holds Import Training History (CSV), which brings in session
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ## Erase all my data
 

@@ -16,8 +16,8 @@
 
 export const NEXT = 'next';
 // Released versions, oldest first, then NEXT. promote-release.mjs inserts each new version before NEXT.
-export const RELEASES = ['1.2', '1.5', '1.6', NEXT];
-export const DEFAULT_RELEASE = '1.6';
+export const RELEASES = ['1.2', '1.5', '1.6', '1.8', NEXT];
+export const DEFAULT_RELEASE = '1.8';
 
 // NEXT sorts above every version, so its content is only in a build made for NEXT itself.
 const parse = (v) => (String(v).trim() === NEXT ? [Infinity] : String(v).trim().split('.').map((n) => parseInt(n, 10) || 0));

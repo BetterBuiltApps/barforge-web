@@ -61,21 +61,21 @@ Per kilo is a simple way to compare your strength with your own weight. It does 
 Before it can tell you anything, the app needs:
 
 - **About 12 weeks of training** with the tracked lifts (snatch, clean and jerk, front squat, back squat and strict press). A lift counts once you have trained it in at least four different weeks in that time.
-<!-- until next -->
+<!-- until 1.8 -->
 - **About eight weeks of entries** for each thing it checks. Until then, the factor says what to log, for example:
   - **Bodyweight:** "Log your weight weekly to see if it matters."
   - **Sleep and eating ratings:** "Rate sleep and food when you start a session."
   - **Fatigue:** "Add a weekly reflection."
   - **Effort:** "Log RPE on your working sets."
 <!-- /until -->
-<!-- since next -->
+<!-- since 1.8 -->
 - **About eight weeks of entries** for each thing it checks.
 <!-- /since -->
 - **Apple Health** for sleep, resting heart rate and HRV. Turn on **Suggest readiness** under Settings, then Apple Health. If it is off, the app says: "Connect Apple Health to see if sleep and recovery matter for you." The app reads up to a year of this history, and it reads it only when that switch is on.
 
 Until there is enough data, the tile says how many more weeks it needs.
 
-<!-- since next -->
+<!-- since 1.8 -->
 ### What would sharpen this
 
 Pro shows a **What would sharpen this** card on the What's moving your lifts screen. Each line names one thing the app is waiting for, and counts it, so you know exactly what is missing instead of being told to wait:
@@ -97,7 +97,7 @@ A line appears only when that thing fell behind the weeks you trained. If someth
 <!-- /since -->
 
 :::note[Android]
-On Android the sleep, resting heart rate and HRV come from Health Connect instead of Apple Health, and the message reads "Connect Health Connect to see if sleep and recovery matter for you." Tap **Connect Health Connect** under <!-- until next -->**To learn more**<!-- /until --><!-- since next -->**What would sharpen this**<!-- /since --> on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. Health Connect hands over only the last 30 days unless you also allow older data, so if you have not, the screen offers **Read older Health Connect data**. Until it has enough history, sleep, resting heart rate and HRV stay on <!-- until next -->"keep logging"<!-- /until --><!-- since next -->a Health Connect line in that card, which counts the days it has<!-- /since -->.
+On Android the sleep, resting heart rate and HRV come from Health Connect instead of Apple Health, and the message reads "Connect Health Connect to see if sleep and recovery matter for you." Tap **Connect Health Connect** under <!-- until 1.8 -->**To learn more**<!-- /until --><!-- since 1.8 -->**What would sharpen this**<!-- /since --> on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. Health Connect hands over only the last 30 days unless you also allow older data, so if you have not, the screen offers **Read older Health Connect data**. Until it has enough history, sleep, resting heart rate and HRV stay on <!-- until 1.8 -->"keep logging"<!-- /until --><!-- since 1.8 -->a Health Connect line in that card, which counts the days it has<!-- /since -->.
 :::
 
 ### When Apple Health cannot be read
@@ -108,7 +108,7 @@ A failed read is never shown as you having no sleep or heart data. The What's mo
 - **The read worked but found nothing.** "Apple Health returned no sleep, HRV or resting heart rate." iPhone does not tell the app whether that is because nothing is recorded or because reading it is not allowed, so the line says both and points you to the Health app to check access.
 - **Health is not on this device.** The line says sleep and recovery are left out.
 
-While any of these applies, sleep, HRV and resting heart rate drop out of the <!-- until next -->"keep logging" list<!-- /until --><!-- since next -->**What would sharpen this** card<!-- /since -->, because logging more would not help.
+While any of these applies, sleep, HRV and resting heart rate drop out of the <!-- until 1.8 -->"keep logging" list<!-- /until --><!-- since 1.8 -->**What would sharpen this** card<!-- /since -->, because logging more would not help.
 
 :::note[Android]
 On Android the same lines name Health Connect, for example "Health Connect couldn't be read just now", with the same 15 minute wait and the same "Your training log isn't affected." Health Connect does say whether reading is allowed, so Android splits the empty case in two: "None is recorded yet", or reading "isn't allowed", with a pointer to allow access in Health Connect.

@@ -11,8 +11,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/journal/JournalTrendsScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/ReadinessSheet.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/ReadinessOutcomes.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Readiness outcomes answer one question: when you say you feel flat, do you really miss more? It sets your check-in answers beside the work sets you made. It is free.

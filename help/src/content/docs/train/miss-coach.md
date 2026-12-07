@@ -4,8 +4,8 @@ description: Tag why a lift failed and get the cue for that fault, then see the 
 covers:
   - docs/product/discoverability-spec.md
   - shared/contracts/discovery.json
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Missed lifts tell you something. Miss Coach asks why a lift failed and answers with the cue for that fault.

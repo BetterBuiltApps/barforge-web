@@ -53,7 +53,7 @@ It needs a few weeks of training before it shows a number. Until then, and whene
 <!-- /since -->
 
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 The trend, your training max and the estimated 1RM in exercise history all read your sets the same way, and they use the effort you log. A set of 1 to 5 reps counts, and so does a set of 6 reps when you rated it RPE 8 or more. A hard set of 6 reps or fewer rated RPE 8 or more counts for what your effort says you had left in the tank, so 100 kg for 5 at RPE 8 reads as about 120 kg, not the 117 kg that reps alone suggest. A set of 1 to 5 reps without a hard rating is read by its reps. A set of 6 reps rated below RPE 8 or not rated, a set of 7 or more reps, a miss and a warm-up never count. You can log effort in half points (7.5, 8.5 and 9.5) as well as whole ones. See [Log a weightlifting session](/help/train/log-a-session/).
 
@@ -106,7 +106,7 @@ Below it you may see **Effort at the same weight**, which shows whether the same
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ## Your year of training and your top lifts
 
@@ -133,7 +133,7 @@ The Log Book is a newest-first timeline grouped by month. It holds your sessions
 Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
 :::
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ### Share a finished workout
 

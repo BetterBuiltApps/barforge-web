@@ -9,8 +9,8 @@ covers:
   - shared/ios/App/Features/Me/MeHubView.swift
   - shared/ios/App/Features/Me/SettingsView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/discovery/
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Barforge Weightlifting does more than its tabs show at first glance. Three things help you find the rest: the Explore list, a feature card on the Train screen, and short tips that appear when something would help you right now. All three stay on your phone, and you can switch them off in one place.

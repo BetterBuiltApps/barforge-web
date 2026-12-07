@@ -11,8 +11,8 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/Discovery/DiscoveryPolicy.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/discovery/FeatureCard.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 The app has more in it than the tabs show. Two quiet helpers point at the parts you have not tried: a card on the Train tab, and short tips that appear on a screen when they would help. Both are matched to what you have actually done, both are free to ignore, and one switch turns them off. For the full list of features, see [Explore features and tips](/help/more/explore-features/).

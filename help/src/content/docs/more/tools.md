@@ -87,7 +87,7 @@ The Meet Planner on Android is **Pro** as well, and has the same **Taper** secti
 
 Pro tools show a lock until you subscribe<!-- since 1.5 -->, and a locked screen has a See Pro button that opens the subscription<!-- /since -->.
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ## Weight classes and Robi points
 

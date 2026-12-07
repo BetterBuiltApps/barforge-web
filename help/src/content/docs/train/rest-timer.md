@@ -19,8 +19,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingSettingsScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/HealthConnectSettingsScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 The rest timer starts by itself when you log a set, so you can load the bar and watch the clock. Everything on this page is free.

@@ -10,8 +10,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/ProfileScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/ReadinessSheet.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 The app can read your heart rate, sleep and weigh-ins from Health and save your workouts there. Everything is off until you turn it on, and all of it is free.

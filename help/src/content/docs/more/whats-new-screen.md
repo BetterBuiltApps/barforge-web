@@ -9,8 +9,8 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/Discovery/WhatsNewPicker.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/discovery/WhatsNewSheet.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 After an update, Barforge Weightlifting shows a short screen with up to three things that are new, so you do not have to read release notes to find them. This page covers when it shows, what is on it and how to find new features later.

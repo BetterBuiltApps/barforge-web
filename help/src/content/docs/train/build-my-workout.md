@@ -11,8 +11,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderCheckIn.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/WorkoutBuilderScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/discovery/DiscoveryNavigation.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Build My Workout makes today's session when you are not following the plan, or have no plan. You say how you feel, the app drafts a session, and you change anything before you start. It is free.

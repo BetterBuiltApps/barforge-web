@@ -14,8 +14,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/BarPathScore.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/AnalysisAllowance.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Every analysed lift gets a letter grade and, under it, the one fault worth fixing first. This page explains both. To film and analyse a clip, see [Film a lift](/help/bar-trace/film-a-lift/).

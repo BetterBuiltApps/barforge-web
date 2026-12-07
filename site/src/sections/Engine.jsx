@@ -16,7 +16,7 @@ const FACTS = [
     ? [['Technique', 'Bar Trace caught "Bar Swung Away" twice on film. Technique Doctor named it, and today\'s session swaps in Segment Clean to fix it.']]
     : []),
   // Rest advice ships in the next release (store text: "Training on your own? Train now tells you whether you are rested for a heavy session").
-  ...(released('next')
+  ...(released('1.8')
     ? [['Rest', 'Your last sessions and your age say you are rested enough for a heavy session today. A guideline, not a rule.']]
     : []),
 ];
@@ -68,7 +68,7 @@ const NEXT_CARDS = [
 ];
 
 export function Engine() {
-  const cards = released('next') ? [...CARDS, ...NEXT_CARDS] : CARDS;
+  const cards = released('1.8') ? [...CARDS, ...NEXT_CARDS] : CARDS;
   return (
     <section id="engine" style={{ padding: 'clamp(60px,7vw,110px) 0' }}>
       <div style={siteWrap}>

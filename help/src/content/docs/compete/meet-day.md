@@ -21,8 +21,8 @@ covers:
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/competition/MeetPlanner.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/competition/IWFRules.kt
   - weightlifting/android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/sport/weightlifting/WeightliftingMeetFormat.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Meet Day is the competition-day assistant: a warm-up card paced by the attempts ahead of you, an attempt board, an attempt clock and a live total. Weights are in kg, as at the meet. Setting up a new meet is **Pro**. A meet already running is never locked, and your finished meets stay listed.

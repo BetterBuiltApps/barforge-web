@@ -8,8 +8,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/CycleReportScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/MyProgramsScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/CycleReport.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 The Cycle Report looks back over a program you finished or ended and compares the start with the end. It is a **Pro** feature.

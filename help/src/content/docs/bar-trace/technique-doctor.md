@@ -11,8 +11,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/TechniqueFindingsCard.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/TrainDashboardScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/coaching/TechniqueReview.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 One Bar Trace result shows the faults of one rep. Technique Doctor reads many of your filmed lifts at once and tells you which fault keeps coming back. This page is how to get there from Bar Trace. For everything the screen does, see [Fix snatch and clean & jerk faults](/help/train/technique-doctor/).

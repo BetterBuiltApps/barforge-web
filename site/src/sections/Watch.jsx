@@ -47,7 +47,7 @@ export function Watch() {
           />
           <p className="watch-foot">
             Pro marks a feature that Pro unlocks. Barforge Weightlifting is free to download, with no account needed.{' '}
-            {released('next') ? 'In the app, Explore lists every feature and opens its how-to guide. ' : ''}
+            {released('1.8') ? 'In the app, Explore lists every feature and opens its how-to guide. ' : ''}
             <a href="/help/">Step by step guides</a>
           </p>
         </Reveal>

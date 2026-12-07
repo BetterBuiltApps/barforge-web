@@ -17,7 +17,7 @@ import PRO_LIST_ORDER from '../data/pro-list-order.json';
 const V16 = released('1.6');
 // Analyze with AI and Gym Branding ship in the next release (barforge shared/contracts/whats-new.json), so they are tagged
 // next, never a version number (RELEASING.md).
-const V17 = released('next');
+const V17 = released('1.8');
 
 const PRO_V16_ITEMS = [ /* pro-list:start */
   { features: ['unlimitedBarPath', 'compareLifts'], text: 'Unlimited bar-path analyses, with side-by-side compare and rep consistency' },

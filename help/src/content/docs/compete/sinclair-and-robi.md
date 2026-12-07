@@ -16,8 +16,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/ToolsHubScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/SinclairCalculator.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/RobiCalculator.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Sinclair and Robi points let you compare totals across bodyweights. Both are free calculators under **Compete** in the **Tools** tab, one tile each: **Sinclair** and **Robi Points**.

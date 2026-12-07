@@ -40,7 +40,7 @@ The workout builder is for days when you are not following a program. You answer
 3. Fill in the check-in: your energy, which muscles are sore, which blocks you want to train, and optionally how much time you have. Sore muscles are filled in from your recent training, so just adjust them.
 4. Tap **Load It Up**.
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 If you train on your own, the top of the check-in also tells you whether you are rested for a heavy session, or that light work fits today. It is a guideline from your last sessions, your age and Health data if you use it. See [Are you rested for a heavy session?](/help/train/rested-for-heavy/).
 

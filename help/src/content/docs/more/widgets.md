@@ -9,8 +9,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/LiftingLabSummaryWidget.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/A4Widgets.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/MeetCountdownWidget.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Widgets show what you check most without opening the app. They are free, except that the meet countdown needs **Pro**.

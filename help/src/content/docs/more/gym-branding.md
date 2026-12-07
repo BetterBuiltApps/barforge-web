@@ -4,8 +4,8 @@ description: Put your gym's logo, colour, name and motto on the app and on the c
 covers:
   - shared/ios/App/Features/Me/GymBrandingView.swift
   - shared/contracts/store.json
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Gym Branding makes the app and your shared clips look like your gym. It is a **Pro** feature.

@@ -12,8 +12,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/CalendarSettingsScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/data/calendarsync/CalendarSyncService.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/ProgramCalendarFile.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Calendar sync puts the sessions of the program you are running into your calendar, so your training sits next to the rest of your week. It is free, and it is off until you turn it on.

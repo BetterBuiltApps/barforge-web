@@ -13,7 +13,7 @@ Notes for each version appear here as it ships, newest first.
 
 <!-- Add a section per released version from Docs/WHATS_NEW.md, only after the build is live on the App Store. -->
 
-<!-- since next -->
+<!-- since 1.8 -->
 
 ## Barforge Weightlifting 1.8
 

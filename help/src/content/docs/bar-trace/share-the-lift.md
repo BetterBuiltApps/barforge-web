@@ -12,8 +12,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/ShareClipScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/ShareClipComposer.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/ShareChoices.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Share Video turns an analysed lift into a short video: your footage with the bar path drawn on it in phase colours, your stats, and the grade as a big letter. The watermark is part of the picture, so it travels wherever you post it.

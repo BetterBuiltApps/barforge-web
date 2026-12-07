@@ -11,8 +11,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/LogBookDataMenu.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/SessionDetailScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/FinishShareSheet.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 The Log Book holds every workout you have done, newest first, grouped by month, with the reflections you have written. It is free.

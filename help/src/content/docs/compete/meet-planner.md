@@ -16,8 +16,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/meet/MeetPlannerSections.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/competition/MeetCountdown.kt
   - weightlifting/android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/sport/weightlifting/WeightliftingMeetFormat.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.8"
+since: "1.8"
 ---
 
 Meet Planner works backwards from your competition date. It is a **Pro** feature. Without Pro the tile in Tools shows a lock and the screen offers Pro. Your openers and the day itself are in [Meet Day](/help/compete/meet-day/).
