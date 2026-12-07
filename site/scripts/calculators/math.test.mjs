@@ -5,9 +5,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   sinclairCoefficient, sinclairTotal, oneRepMax, platesPerSide, classifyRatio, RATIOS,
-  snatchPercentOfCJ, percentageChart, formatNumber, plateText,
+  snatchPercentOfCJ, percentageChart, formatNumber, plateText, ROBI_CLASSES, WEIGHT_CLASS_LIMITS,
   splitTotal, percentOfMax, repsAtPercent, equivalentTotal, bodyweightMultiple, weightForReps, trainingMax, averageIntensity, sinclairAtClasses, backOffSets, warmUpRamp, weightClassFor, barbellTotal, trainingVolume, robiPoints, totalForSinclair, prilepinZone, prilepinSchemes, attemptLadder, convertWeight,
 } from '../../src/calculators/math.js';
+import { results } from '../../src/calculators/render.js';
 
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
 
@@ -70,7 +71,7 @@ test('formatting', () => {
 });
 
 test('Robi matches the app and the IWF calculator: half the record is 100, the record is 1000', () => {
-  assert.equal(Math.round(robiPoints(227, 365)), 206);
+  assert.equal(Math.round(robiPoints(227, 390)), 166);
   assert.equal(Math.round(robiPoints(365, 365)), 1000);
   near(robiPoints(320, 400), 476.5099, 1e-4);
   near(robiPoints(200, 400), 100, 1e-6);
@@ -113,16 +114,30 @@ test('warm-up ramp follows the app ladders and never passes the work', () => {
   assert.deepEqual(sn.map((r) => r.sets), [1, 2, 1, 1, 1]);
   assert.deepEqual(warmUpRamp(100, 20, 'kg', 'cj').rows.map((r) => r.weight), [20, 50, 70, 85]);
   assert.deepEqual(warmUpRamp(100, 20, 'kg', 'strength').rows.map((r) => r.weight), [20, 60, 80]);
+  // Squats skip the ladder (the app's squatRampSets).
+  assert.deepEqual(warmUpRamp(100, 20, 'kg', 'squat').rows.map((r) => r.weight), [20, 70]);
+  assert.deepEqual(warmUpRamp(100, 20, 'kg', 'squatSingles').rows.map((r) => r.weight), [20, 70, 85]);
+  assert.deepEqual(warmUpRamp(40, 20, 'kg', 'squat').rows.map((r) => r.weight), [20]);
+  // A rung that does not climb above the bar is dropped.
+  assert.deepEqual(warmUpRamp(30, 20, 'kg', 'snatch').rows.map((r) => r.percent), [null, 70, 85, 92]);
   assert.ok(warmUpRamp(133, 20, 'kg', 'snatch').rows.every((r) => r.weight <= 133));
   assert.equal(warmUpRamp(20, 20, 'kg', 'snatch'), null);
 });
 
+test('every warm-up lift on the page renders its own ramp', () => {
+  const text = (lift) => results.warmup({ lift, unit: 'kg', weight: '100', bar: '20' });
+  assert.match(text('squat'), /warm up the squat with the bar, then 70 kg\./);
+  assert.match(text('squatSingles'), /then 70 kg, then 85 kg\./);
+  assert.match(text('strength'), /warm up the pull with the bar, then 60 kg, then 80 kg\./);
+});
+
 test('weight class: at or under the limit, plus class above the top', () => {
-  assert.equal(weightClassFor('men', 79).label, '79 kg');
-  assert.equal(weightClassFor('men', 79.1).label, '88 kg');
-  assert.equal(weightClassFor('men', 81).lower, 79);
+  assert.equal(weightClassFor('men', 75).label, '75 kg');
+  assert.equal(weightClassFor('men', 75.1).label, '85 kg');
+  assert.equal(weightClassFor('men', 81).lower, 75);
+  assert.equal(weightClassFor('women', 59).label, '61 kg');
   assert.equal(weightClassFor('men', 120).label, '+110 kg');
-  assert.equal(weightClassFor('women', 48).label, '48 kg');
+  assert.equal(weightClassFor('women', 49).label, '49 kg');
   assert.equal(weightClassFor('women', 90).label, '+86 kg');
   assert.equal(weightClassFor('men', 0), null);
 });
@@ -143,9 +158,25 @@ test('total split uses the middle of the app ratio range', () => {
   assert.equal(r.snatch, 134);
   near(r.ratio, 1.24, 1e-9);
   assert.equal(splitTotal(0), null);
+  // Both ends of the usual range are inside it, for every whole total.
+  const def = RATIOS.find((x) => x.id === 'cj_snatch');
+  for (let t = 100; t <= 450; t++) {
+    const { snatch, snatchLow, snatchHigh } = splitTotal(t);
+    for (const s of [snatchLow, snatch, snatchHigh]) assert.equal(classifyRatio(def, Math.round(((t - s) / s) * 1e9) / 1e9).status, 'ideal', `${t}: ${s}`);
+  }
+});
+
+test('the record data and category limits agree', () => {
+  for (const sex of ['men', 'women']) {
+    const labels = ROBI_CLASSES.filter((c) => c.sex === sex).map((c) => c.label);
+    const limits = WEIGHT_CLASS_LIMITS[sex];
+    assert.deepEqual(labels, [...limits.map((l) => `${l} kg`), `+${limits.at(-1)} kg`]);
+  }
 });
 
 test('percent of max and reps at a percentage', () => {
+  assert.equal(repsAtPercent(93.75), 2);
+  assert.equal(repsAtPercent(94), 1);
   near(percentOfMax(85, 100), 85, 1e-9);
   assert.ok(Number.isNaN(percentOfMax(0, 100)));
   assert.equal(repsAtPercent(80), 7);

@@ -209,25 +209,25 @@ export function totalForSinclair(sex, bodyweightKg, targetScore) {
 export const ROBI_TENTH_SCORE_RATIO = 2;
 export const ROBI_EXPONENT = Math.log(10) / Math.log(ROBI_TENTH_SCORE_RATIO);
 // SeedData/Generated/WorldRecordsData.swift: IWF senior world records, as of
-// Jul 12, 2026. `standard` marks a class whose figure is still an IWF World
+// Dec 2, 2026. `standard` marks a class whose figure is still an IWF World
 // Standard (no athlete has set it), which the app calls "world-standard".
-export const ROBI_AS_OF = 'IWF senior world records, as of 12 July 2026';
+export const ROBI_AS_OF = 'IWF senior world records, as of 2 December 2026';
 export const ROBI_CLASSES = [
   { id: 'm60', sex: 'men', label: '60 kg', total: 307, standard: true },
-  { id: 'm65', sex: 'men', label: '65 kg', total: 329, standard: false },
-  { id: 'm71', sex: 'men', label: '71 kg', total: 351, standard: false },
-  { id: 'm79', sex: 'men', label: '79 kg', total: 365, standard: false },
-  { id: 'm88', sex: 'men', label: '88 kg', total: 397, standard: false },
-  { id: 'm94', sex: 'men', label: '94 kg', total: 396, standard: true },
-  { id: 'm110', sex: 'men', label: '110 kg', total: 428, standard: false },
+  { id: 'm65', sex: 'men', label: '65 kg', total: 331, standard: false },
+  { id: 'm70', sex: 'men', label: '70 kg', total: 355, standard: false },
+  { id: 'm75', sex: 'men', label: '75 kg', total: 366, standard: false },
+  { id: 'm85', sex: 'men', label: '85 kg', total: 390, standard: false },
+  { id: 'm95', sex: 'men', label: '95 kg', total: 415, standard: false },
+  { id: 'm110', sex: 'men', label: '110 kg', total: 432, standard: false },
   { id: 'm110p', sex: 'men', label: '+110 kg', total: 477, standard: true },
-  { id: 'w48', sex: 'women', label: '48 kg', total: 213, standard: false },
+  { id: 'w49', sex: 'women', label: '49 kg', total: 215, standard: false },
   { id: 'w53', sex: 'women', label: '53 kg', total: 223, standard: true },
-  { id: 'w58', sex: 'women', label: '58 kg', total: 236, standard: false },
-  { id: 'w63', sex: 'women', label: '63 kg', total: 254, standard: false },
-  { id: 'w69', sex: 'women', label: '69 kg', total: 270, standard: false },
+  { id: 'w57', sex: 'women', label: '57 kg', total: 238, standard: false },
+  { id: 'w61', sex: 'women', label: '61 kg', total: 254, standard: false },
+  { id: 'w69', sex: 'women', label: '69 kg', total: 275, standard: false },
   { id: 'w77', sex: 'women', label: '77 kg', total: 278, standard: false },
-  { id: 'w86', sex: 'women', label: '86 kg', total: 289, standard: true },
+  { id: 'w86', sex: 'women', label: '86 kg', total: 291, standard: false },
   { id: 'w86p', sex: 'women', label: '+86 kg', total: 325, standard: true },
 ];
 
@@ -292,15 +292,22 @@ export function convertWeight(value, from) {
 
 // ---------- third wave ----------
 
-// Domain/RampLadder.swift: the app's default warm-up ladders. Percentages are
-// of today's first working set. Rungs are rounded down to what the plates
-// can load, so a ramp never goes past the work.
+// Domain/RampLadder.swift (the default ladders) and Domain/WarmUpEngine.swift
+// (squatRampSets: squats skip the ladder). Percentages are of today's first
+// working set. Unlike the app, which rounds to the gym's nearest step and trims
+// by the day's working sets, rungs here are rounded down to what the plates can
+// load. As in the app, a rung that does not climb is dropped.
 export const WARMUP_LADDERS = {
   snatch: { name: 'Snatch', barSets: 1, barReps: 5, rest: 60, rungs: [
     { percent: 50, reps: 3, sets: 2 }, { percent: 70, reps: 2, sets: 1 }, { percent: 85, reps: 1, sets: 1 }, { percent: 92, reps: 1, sets: 1 }] },
   cj: { name: 'Clean and jerk', barSets: 1, barReps: 5, rest: 60, rungs: [
     { percent: 50, reps: 3, sets: 2 }, { percent: 70, reps: 2, sets: 1 }, { percent: 85, reps: 1, sets: 1 }] },
-  strength: { name: 'Squat or pull', barSets: 1, barReps: 5, rest: 60, rungs: [
+  // minBarMultiple: squatSecondSetBarMultiple, no loaded set at or under twice the bar.
+  squat: { name: 'Squat', barSets: 1, barReps: 5, rest: 60, minBarMultiple: 2, rungs: [
+    { percent: 70, reps: 2, sets: 1 }] },
+  squatSingles: { name: 'Squat singles', barSets: 1, barReps: 5, rest: 60, minBarMultiple: 2, rungs: [
+    { percent: 70, reps: 2, sets: 1 }, { percent: 85, reps: 1, sets: 1 }] },
+  strength: { name: 'Pull', barSets: 1, barReps: 5, rest: 60, rungs: [
     { percent: 60, reps: 3, sets: 1 }, { percent: 80, reps: 1, sets: 1 }] },
 };
 
@@ -310,18 +317,22 @@ export function warmUpRamp(workWeight, bar, unit, family) {
   if (!(workWeight > bar)) return null;
   const rows = [];
   if (ladder.barSets > 0) rows.push({ label: 'Empty bar', weight: bar, reps: ladder.barReps, sets: ladder.barSets, percent: null });
-  for (const r of ladder.rungs) {
+  const rungs = workWeight > bar * (ladder.minBarMultiple ?? 1) ? ladder.rungs : [];
+  let last = bar;
+  for (const r of rungs) {
     const sol = platesPerSide(workWeight * r.percent / 100, bar, unit);
-    rows.push({ label: `${r.percent}%`, weight: sol ? sol.loaded : bar, reps: r.reps, sets: r.sets, percent: r.percent });
+    if (!sol || !(sol.loaded > last) || !(sol.loaded < workWeight)) continue;
+    last = sol.loaded;
+    rows.push({ label: `${r.percent}%`, weight: sol.loaded, reps: r.reps, sets: r.sets, percent: r.percent });
   }
   return { ladder, rows };
 }
 
-// Senior IWF bodyweight categories in force from 1 June 2025, as the app
+// Senior IWF bodyweight categories in force from 1 August 2026, as the app
 // lists them (weightlifting/data/iwf_weight_classes.json). Youth categories differ.
 export const WEIGHT_CLASS_LIMITS = {
-  men: [60, 65, 71, 79, 88, 94, 110],
-  women: [48, 53, 58, 63, 69, 77, 86],
+  men: [60, 65, 70, 75, 85, 95, 110],
+  women: [49, 53, 57, 61, 69, 77, 86],
 };
 
 /** The category a bodyweight (kg) falls in: at or under the limit, else the plus class. */
@@ -356,7 +367,9 @@ export function splitTotal(total) {
   const def = RATIOS.find((r) => r.id === 'cj_snatch');
   const mid = (def.min + def.max) / 2;
   const snatch = Math.round(total / (1 + mid));
-  return { snatch, cj: total - snatch, ratio: mid, snatchLow: Math.round(total / (1 + def.max)), snatchHigh: Math.round(total / (1 + def.min)) };
+  // Rounded inward, so both ends are inside the range. The 1e-9 absorbs float
+  // error on totals that divide exactly.
+  return { snatch, cj: total - snatch, ratio: mid, snatchLow: Math.ceil(total / (1 + def.max) - 1e-9), snatchHigh: Math.floor(total / (1 + def.min) + 1e-9) };
 }
 
 /** A weight as a percentage of a max. */
