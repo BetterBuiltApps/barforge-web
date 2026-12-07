@@ -29,7 +29,7 @@ You can also open it from **Explore features** in the Locker tab. If a workout i
 
 ## What it uses
 
-The check-in asks about energy, soreness, time and blocks. It does not ask how you slept. Sore muscles are filled in from your recent training, so you only adjust them, and a sore muscle is kept out of the draft. A recent injury you logged adds a pain check to the form. Tired days get lighter work.
+The check-in asks about energy, soreness, time and blocks. It does not ask how you slept. Sore muscles are filled in from your recent training, so you only adjust them, and a sore muscle is kept out of the draft unless you tick its block, which is then built with less work. A recent injury you logged adds a pain check to the form. Tired days get lighter work.
 
 The **How this session was built** note on the draft says why each block is there and what the time limit cut.
 

@@ -34,7 +34,7 @@ Everything saves as you type. Opening the screen alone plans nothing.
 ## What it lays out
 
 - **Countdown:** days and weeks to go.
-- **Training blocks:** the programs to run, in order, with their dates. For an A meet that is Strength Phase 1, then Specification, then Competition Peak. A B meet runs the last two. A C meet has no blocks. Tap a block to open the program. A date too close for a full block says to keep your current training and taper.
+- **Training blocks:** the programs to run, in order, with their dates. For an A meet that is Strength Phase 1, then Specification Phase, then Competition Peak. A B meet runs the last two. A C meet has no blocks. Tap a block to open the program. A date too close for a full block says to keep your current training and taper.
 - **Taper:** for the last 14 days, workouts the app generates ease off: about 80% of usual volume until a week out, about 60% in the last week with no heavier loads than you have recently planned, and the lightest volume for the final two days. On meet day they give recovery work only. Programs have their own taper built in.
 - **Rehearse meet day:** two habits with a start date that depends on priority, training with collars on (28, 21 or 14 days out for A, B or C) and warming up with the jumps the warm-up room will use (21, 14 or 7 days).
 - **Making your class:** with a target class, your latest bodyweight is set against the limit and a sentence says whether your pace is on track. A chart appears once bodyweight is logged on two days. Add your bodyweight in your profile first. The open class has no limit, so there is nothing to make.

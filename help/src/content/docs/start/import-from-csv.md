@@ -23,7 +23,7 @@ If you kept your training in a spreadsheet or another app, you can bring it into
 
 ## Open the importer
 
-Go to **Settings**, then **Data & Privacy**, then tap **Import Training History (CSV)** and tap **Choose CSV File**. While the app reads a large file, the screen says **Reading the file**.
+Go to **Settings**, then **Data & Privacy**, then tap **Import Training History (CSV)** and tap **Choose File**.
 
 ## What the file needs
 
@@ -49,7 +49,7 @@ For a spreadsheet, **Date**, **Exercise**, **Reps** and **Weight** are needed, a
 
 Before anything is saved you see a review: the counts, the skipped rows with the reason for each, the exercise names that did not match, and any warnings. Nothing is saved until you tap **Import**. To stop, leave without tapping it.
 
-Imported sessions carry the note **Imported from a CSV file.** so you can tell them apart in your Log Book. You can delete them one at a time there, but there is no single undo for a whole import. Imports do not create personal records, so add any PRs yourself from the Locker. If the save fails, nothing from that import is kept, and you can try again.
+Imported sessions carry the note **Imported from a CSV file.** so you can tell them apart in your Log Book. The done screen has **Undo This Import** while it is open; after that, delete sessions one at a time in the Log Book. It also asks **Set your PRs from this history?**, with every row off until you switch it on. If the save fails, nothing from that import is kept, and you can try again.
 
 :::note[Android]
 The **Import Training History (CSV)** row is in the **Data** section of **Settings**, next to Export, not under Data & Privacy. After you tap it and choose a file, you pick it with the system document picker.

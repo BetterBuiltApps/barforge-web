@@ -29,7 +29,7 @@ The first time you open the app, a short setup walks you through a few screens. 
 1. **Units.** Choose kilograms or pounds. Kilograms are the competition standard. Pounds work everywhere too. See [Units and your data](/help/start/units-and-data/) for how this works.
 2. **Your Numbers.** Pick your bar (men's 20 kg or women's 15 kg), your experience level, and optionally your bodyweight. This sets your starting bar, your warm-up sets, and how programs scale. Bodyweight is also used for your Sinclair score, a number that lets lifters of different sizes be compared.<!-- since 1.5 --> If you chose pounds, the men's choice is the 45 lb bar and the women's choice is the 15 kg bar. The bar choice also sets men's or women's scoring for your Sinclair and weight classes.<!-- /since -->
 3. **Current bests (optional).** Enter your current best lifts if you know them. Programs use these to work out percentages. Skip any you are unsure of. You can add records later, or set them in a session.
-4. **<!-- until 1.8 -->Locked and Loaded.<!-- /until --><!-- since 1.8 -->You're set up.<!-- /since -->** The last screen <!-- since 1.8 -->suggests three things to try this week (see below) and <!-- /since -->lists the tabs and asks for one confirmation: tick the box that says you are 16 or older, or that a parent or guardian is agreeing on your behalf. <!-- until 1.8 -->The Start training button stays off until you do.<!-- /until --><!-- since 1.8 -->Both buttons stay off until you do, and a line says "Tick the box above to start."<!-- /since --> Weightlifting carries a risk of injury, so this screen also shows a short safety note, with the Terms and Privacy Policy one tap away.
+4. **<!-- until 1.8 -->Locked and Loaded.<!-- /until --><!-- since 1.8 -->You're set up.<!-- /since -->** The last screen <!-- since 1.8 -->suggests three things to try this week (see below) and <!-- /since --><!-- until 1.8 -->lists the tabs and <!-- /until -->asks for one confirmation: tick the box that says you are 16 or older, or that a parent or guardian is agreeing on your behalf. <!-- until 1.8 -->The Start training button stays off until you do.<!-- /until --><!-- since 1.8 -->Both buttons stay off until you do, and a line says "Tick the box above to start."<!-- /since --> Weightlifting carries a risk of injury, so this screen also shows a short safety note, with the Terms and Privacy Policy one tap away.
 
 If you tap Skip on an earlier screen, you keep anything you already entered and jump to the last screen. You still need to tick the box there.
 
@@ -49,7 +49,7 @@ The app does not ask for any permissions up front. Camera, notifications and sim
 
 On a new install, the last setup screen is called "You're set up." and lists three free things worth trying in your first week. The list is the same on iPhone and Android:
 
-- **Build around how you feel.** Say how you slept and what is sore, and Build My Workout makes today's session and says why. See [Build a workout](/help/train/build-a-workout/).
+- **Build around how you feel.** Say how much energy you have and what is sore, and Build My Workout makes today's session and says why. See [Build a workout](/help/train/build-a-workout/).
 - **Film a lift, get a grade.** Bar Trace draws the bar path and names one thing to fix. Three a month are free. See [Film a lift](/help/bar-trace/film-a-lift/).
 - **Train around a sore spot.** Log a sore knee or shoulder in Body and every workout trains around it. See [Train around an injury with Body](/help/more/body/).
 

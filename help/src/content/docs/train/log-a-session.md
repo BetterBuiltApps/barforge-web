@@ -206,21 +206,18 @@ In a workout you built yourself, tap the circled dots<!-- until 1.8 --> beside t
 
 ## Add or remove a set mid-session
 
-The same button holds **Add set**, which adds one more working set like your last one, and **Remove set**, which takes away the set you are on as long as you have not logged it yet and at least one other working set is left. Sets you have already logged cannot be removed this way.
-
-<!-- /since -->
-
-<!-- since 1.8 -->
-
-## Add a set
-
 You can add a set to any exercise while the session is running, in a program day or a workout you built. The new set copies the exercise's last working set (its weight and reps) and goes at the end. There are three ways to add one:
 
 1. Tap **Add set** under the set card.
-2. Tap the circled dots beside the exercise name and choose **Add set**.
+2. Tap the circled dots at the right end of the button group at the top of the screen and choose **Add set**.
 3. When an exercise is finished, tap **Add another set** on its **Complete** card.
 
-Added one by mistake? **Remove added set** shows beside **Add set** while the set you added is the last one of the exercise and you have not logged it. It never removes a set you planned or one you have already lifted.
+There are two ways to take a set away:
+
+- **Remove set**, in the same circled dots menu, takes away the set you are on as long as you have not logged it yet and at least one other working set is left.
+- **Remove added set** shows under the set card, beside **Add set**, while the set you added is the last one of the exercise and you have not logged it. It never removes a set you planned.
+
+Neither removes a set you have already logged.
 
 ### The easy-set offer
 

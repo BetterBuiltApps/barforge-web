@@ -257,26 +257,13 @@ The same levels, mobility settings and Adjusted for line are on Android, in Sett
 
 ## Masters grading and mobility
 
-Standard grading stays as it is. Two additions let the grade fit your body:
-
-- **Masters** is a grading level for masters lifters, with wider tolerances and a more forgiving catch depth. If you have never picked a level and your date of birth puts you in a masters age group, it is chosen for you. A level you pick yourself always wins.
-- **Mobility** is two settings in **Settings** under Film Room, next to the grading level: squat depth (Full, Limited or Very limited) and overhead (Full or Limited). If you set Very limited, catch depth is coached but not graded.
-
-Injuries you log in [Body](/help/more/body/) can widen the depth allowance too, depending on the area and its stage. The score card ends with an **Adjusted for** line that lists what was applied, so you can always see why a grade moved. The ideal depth is still parallel.
-
-<!-- /since -->
-
-<!-- since 1.8 -->
-
-## Sort, filter and archive your clips
-
-On the Bar Trace tab, **Sort** your clips by newest, oldest, best grade or heaviest, and filter by lift. To clear the list without losing anything, **Archive** a clip from its menu. Archived clips stay in your trends and history and keep their video, they just leave the list and the compare picker. Open **Archived** at the bottom of the list to bring one back. You can also archive every clip older than 90 days in one step, after a confirmation.
+The Masters level is covered under [Pick a grading level](#pick-a-grading-level), and the mobility settings and injury allowances under [Grading that fits your body](#grading-that-fits-your-body).
 
 <!-- /since -->
 
 ## Share, compare and manage
 
-- **Share** makes a vertical clip with the trace and stats on it.<!-- since 1.5 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since --><!-- since 1.8 --> The trace is drawn in phase colours whenever the app found the lift's phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled "Path grade" ("Strength grade" for a squat, bench or deadlift graded on bar speed), and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.<!-- /since -->
+- **Share** makes a vertical clip with the trace and stats on it.<!-- until 1.8 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge.<!-- /until --><!-- since 1.8 --> A NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it.<!-- /since --><!-- since 1.5 --> If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since --><!-- since 1.8 --> The trace is drawn in phase colours whenever the app found the lift's phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled "Path grade" ("Strength grade" for a squat, bench or deadlift graded on bar speed), and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.<!-- /since -->
 - **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
 - **Re-analyze** and **Delete** are in the menu on the result screen.
 
