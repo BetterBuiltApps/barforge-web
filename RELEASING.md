@@ -1,9 +1,7 @@
 # Releasing the website and the guides with an app release
 
-> **RELEASE HOLD (since 2026-12-05).** `release-hold.json` is committed with `"hold": true`. While it exists, the site and the guides
-> publish nothing from the next release (1.7): the hourly auto-release does nothing, `tools/promote-release.mjs` refuses to run, and
-> `tools/release-guard.mjs` fails a deploy that contains unreleased content. Content tagged `next` can be merged and deploys nothing
-> new. See "Release hold" below for how to lift it.
+> No release hold is in place. For 1.8 David lifted it on 2026-12-06 when Google Play was live and the App Store was still
+> reviewing. The rule below still applies to later releases unless David says otherwise.
 
 **It is automatic.** Content for the next app release is tagged `next`, never a version number. Every hour the
 workflow **Auto-release the site with the app** (`.github/workflows/auto-release.yml`) asks the App Store which
