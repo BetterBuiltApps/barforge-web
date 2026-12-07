@@ -17,12 +17,12 @@ Barforge Weightlifting does more than its tabs show at first glance. Three thing
 
 ## Explore features
 
-Open the **Locker** tab. **Explore features** is the first row, above My Gyms. Its second line reads "{n} things it can do, {m} tried", so you can see how much you have used.
+Open the **Locker** tab. **Explore features** is the first row. Its second line reads "{n} things it can do · {m} tried", so you can see how much you have used.
 
 On the Explore screen:
 
 - **Search** looks through the names and one-line descriptions. Try a word like grade, injury or meet.
-- **Filters:** **All**, **Not tried** and **Pro**. When you have used everything in a filter, the screen says so.
+- **Filters:** **All**, **New**, **Not tried** and **Pro**. When you have used everything in a filter, the screen says so.
 - **Sections** group the features by what they are for, such as training, Bar Trace and settings.
 - **Tap a row** to open the feature itself. A Pro feature opens too: if you do not have Pro you see the feature's own screen and then what Pro adds, never a surprise lock.
 - **Tap the info button** at the end of a row to read the guide for that feature. A check mark means you have tried it.

@@ -23,4 +23,4 @@ Open **Locker**, then **Settings**, then **Gym Branding**.
 
 ## Free and Pro
 
-Looks, the light theme and two free looks stay free (see [Pick a Look](/help/more/looks/)). The gym logo, custom accent and tint, and the gym details are Pro.
+The light theme and two Looks stay free (see [Pick a Look](/help/more/looks/)). The gym logo, custom accent and tint, and the gym details are Pro.

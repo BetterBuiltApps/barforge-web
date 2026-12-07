@@ -25,7 +25,7 @@ When you train on your own, nobody tells you whether today is a day to go heavy.
 2. **The check-in before you build a workout.** The same line sits at the top of the check-in that opens after **Build My Workout**. See [Build a workout](/help/train/build-a-workout/).
 3. **The check-in before a program day.** The same line sits at the top of the **Check In** sheet that opens when you start a program day. See [Training programs](/help/train/programs/).
 
-It is free. It only shows for an athlete training on their own: if you turned on coach mode, or your profile names a coach, your coach plans the spacing and the app stays quiet. It also stays hidden until you have logged a session in the last 7 days.
+It is free. It only shows when your profile names no coach. If it names one, your coach plans the spacing and the app stays quiet. It also stays hidden until you have logged a session in the last 7 days.
 
 ## What it looks at
 

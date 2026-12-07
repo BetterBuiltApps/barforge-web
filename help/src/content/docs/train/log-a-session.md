@@ -103,7 +103,7 @@ Every warm-up is lighter than your first working set. When your working sets cli
 
 Heavy singles are the exception. When every working set is a single, you get at least the empty bar and the two heaviest warm-up steps, even for one working set. A squat single also gets a step at 85%, so a 180 kg single warms up with the bar, 126 and 153.
 
-You can see and change your warm-up steps in **Settings > Training > Warm-Up Ramp**. The preview there shows what you get before a few working sets and before a single.
+You can see and change your warm-up steps in **Settings > Training**, then **Warm-up ramp** (iPhone) or **Edit Your Ramp** (Android). The preview there shows what you get before a few working sets and before a single.
 
 <!-- /since -->
 
@@ -206,21 +206,18 @@ In a workout you built yourself, tap the circled dots<!-- until 1.8 --> beside t
 
 ## Add or remove a set mid-session
 
-The same button holds **Add set**, which adds one more working set like your last one, and **Remove set**, which takes away the set you are on as long as you have not logged it yet and at least one other working set is left. Sets you have already logged cannot be removed this way.
-
-<!-- /since -->
-
-<!-- since 1.8 -->
-
-## Add a set
-
 You can add a set to any exercise while the session is running, in a program day or a workout you built. The new set copies the exercise's last working set (its weight and reps) and goes at the end. There are three ways to add one:
 
 1. Tap **Add set** under the set card.
-2. Tap the circled dots beside the exercise name and choose **Add set**.
+2. Tap the circled dots at the right end of the button group at the top of the screen and choose **Add set**.
 3. When an exercise is finished, tap **Add another set** on its **Complete** card.
 
-Added one by mistake? **Remove added set** shows beside **Add set** while the set you added is the last one of the exercise and you have not logged it. It never removes a set you planned or one you have already lifted.
+There are two ways to take a set away:
+
+- **Remove set**, in the same circled dots menu, takes away the set you are on as long as you have not logged it yet and at least one other working set is left.
+- **Remove added set** shows under the set card, beside **Add set**, while the set you added is the last one of the exercise and you have not logged it. It never removes a set you planned.
+
+Neither removes a set you have already logged.
 
 ### The easy-set offer
 
@@ -240,7 +237,7 @@ Once you log a set, the rest timer starts. By default it counts up so you can se
 
 The rest timer sits below **Made** and **Miss**, so the buttons stay where your thumb is. It also shows what is on the bar next, such as **Next: 72 kg × 2**, the weight and reps of the set coming up, so you can load the bar while you rest. A set with no weight, such as a plank hold or a run, shows no rest timer and no **Next** line. With the countdown on, the phone buzzes when rest is over.
 
-Warm-up sets rest for your warm-up ladder's time, 60 seconds unless you changed it, and never for the longer working rest. A rest written on a warm-up that is shorter than that is kept. Change the ladder's time in **Settings > Training > Warm-Up Ramp**, under **Rest** (**Between warm-up sets**, from 15 seconds to 5 minutes).
+Warm-up sets rest for your warm-up ladder's time, 60 seconds unless you changed it, and never for the longer working rest. A rest written on a warm-up that is shorter than that is kept. Change the ladder's time in **Settings > Training**, then **Warm-up ramp** (iPhone) or **Edit Your Ramp** (Android), under **Rest** (**Between warm-up sets**, from 15 seconds to 5 minutes).
 
 :::note[Android]
 Android puts the rest timer below **Made** and **Miss** too, shows the same **Next** line and gives warm-ups the same ladder rest.
