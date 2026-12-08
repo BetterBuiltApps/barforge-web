@@ -2,22 +2,20 @@
 title: "What's new: release notes"
 description: "Release notes for each version of the Barforge Weightlifting app that has shipped: new features, improvements and fixes."
 covers:
-  - Docs/WHATS_NEW.md
-  - Docs/RELEASE_1.6_CHECKLIST.md
-  - lifting-lab-android/Docs/WHATS_NEW.md
-  - lifting-lab-android/store/release-notes-1.6-13.md
-verified_for: "1.6"
+  - weightlifting/store/ios/WHATS_NEW.md
+  - weightlifting/store/android/WHATS_NEW.md
+verified_for: "1.8"
 ---
 
 Notes for each version appear here as it ships, newest first.
 
-<!-- Add a section per released version from Docs/WHATS_NEW.md, only after the build is live on the App Store. -->
+<!-- Add a section per released version from weightlifting/store/ios/WHATS_NEW.md, only after the build is live on the App Store. -->
 
 <!-- since 1.8 -->
 
 ## Barforge Weightlifting 1.8
 
-Version 1.8 is out on Android. The iPhone version is in Apple's review and arrives once it is approved.
+Version 1.8 is out on iPhone and Android.
 
 ### Set screen
 
