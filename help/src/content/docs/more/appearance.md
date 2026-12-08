@@ -71,7 +71,7 @@ With **Pro**, **Settings > Appearance > Gym Branding** makes the app your gym's:
 - **Logo:** pick an image from your photos. It shows top left on the Train screen and on your workout, and in the top corner of your share videos. The Barforge Weightlifting logo stays where it is.
 - **Accent:** pick one of the swatches or any colour. The app checks it against the light and dark backgrounds. If it would be hard to read, the app adjusts it and tells you, and it shows you how it will look in each theme. If a colour looks too much like made or missed, the app warns you.
 - **Background:** neutral, or a light shade of warm, cool or your accent.
-- **Your gym:** the gym's name, a short motto, the year it was founded and a team or club name. The name and year show under your name on the Train screen.
+- **Your gym:** the gym's name, a short motto, the year it was founded and a team or club name. The name, year and motto show under your name on the Train screen.
 
 A gym accent takes over from a look. Made and missed, the bar trace and your grades keep their colours.
 

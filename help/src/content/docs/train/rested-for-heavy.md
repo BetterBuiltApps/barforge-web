@@ -39,5 +39,5 @@ It is free. It only shows when your profile names no coach. If it names one, you
 Light sessions never ask you to wait.
 
 :::note[Android]
-On Android the card and the line in the check-ins read the same, with the same guideline hours. Health data comes from Health Connect.
+On Android the card and the line in the check-ins read the same, with the same guideline hours. Health data does not lengthen the wait on Android: the app reads only sleep from Health Connect, which is not enough on its own to read a day as Tired or Smoked.
 :::
