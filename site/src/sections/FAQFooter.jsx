@@ -151,7 +151,7 @@ export function SiteFooter() {
           }}>Cookie settings</button>
         </nav>
         <p style={{ margin: 0, maxWidth: '68ch', font: 'var(--type-caption)', color: 'var(--text-tertiary)' }}>
-          Built for competitive weightlifting. Sinclair coefficients are the official 2021 to 2024 IWF values.
+          Built for competitive weightlifting. Scores use the 2025-2028 Sinclair coefficients (Alberta Weightlifting Association tables).
           Barforge Weightlifting is not affiliated with, endorsed by, or connected to the IWF, USA Weightlifting, or any
           equipment manufacturer.
           {/* App Store is referenced in copy throughout the page (the hero
