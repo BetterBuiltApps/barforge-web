@@ -240,6 +240,7 @@ const CALCULATORS = [
   },
   {
     slug: 'strength-ratios',
+    updated: '2026-12-07',
     calc: 'ratios',
     name: 'Weightlifting strength ratios',
     group: 'Lift balance and loading',
@@ -255,7 +256,7 @@ const CALCULATORS = [
     appLine: 'Barforge reads these ratios from your own PRs, shows them in your cycle report, and builds sessions that work on the lift that is behind.',
     how: `<p>Each ratio is one lift divided by the other. Squats and pulls build the strength; the snatch and the clean and jerk turn it into a lift. When a ratio sits outside its usual range, it points to whether strength or technique is the limiter.</p>
 <p>Inside the range the two lifts are in balance. Just outside it is a lean worth watching. Further out is the clearest sign of where your next gains are.</p>
-<p><strong>Worked example.</strong> A 145 kg front squat and a 128 kg clean: 145 ÷ 128 = 1.13, at the bottom of the usual 1.13 to 1.21 range, so more front squat strength would support the clean.</p>`,
+<p><strong>Worked example.</strong> A 145 kg front squat and a 128 kg clean: 145 ÷ 128 = 1.13, at the bottom of the usual 1.13 to 1.21 range, so it is balanced, with little to spare.</p>`,
     table: () => {
       const rows = RATIOS.map((r) => `<tr><th scope="row">${esc(r.name)}</th><td>${r.min.toFixed(2)} to ${r.max.toFixed(2)}</td></tr>`).join('');
       return { heading: 'Usual ranges', intro: 'Each ratio is the first lift divided by the second. Rough guides, not standards.',
@@ -271,6 +272,7 @@ const CALCULATORS = [
   },
   {
     slug: 'robi-points',
+    updated: '2026-12-07',
     calc: 'robi',
     name: 'Robi points calculator',
     group: 'Competition',
@@ -279,7 +281,7 @@ const CALCULATORS = [
     description: 'Free Robi points calculator: pick your bodyweight category and enter your total to see your Robi points and your percent of the world record.',
     lead: 'Robi points score a weightlifting total against the world record in your bodyweight category, so the record scores 1000 points. Pick your category and enter your total to get your Robi points.',
     meta: `Uses ${ROBI_AS_OF}. The exponent is confirmed against the IWF Robi points calculator. Same math as the Barforge app.`,
-    example: { cls: 'm79', unit: 'kg', total: '227' },
+    example: { cls: 'm85', unit: 'kg', total: '227' },
     form: (e) => `<div class="calc-fields"><label class="calc-field is-wide"><span>Bodyweight category</span><select name="cls">${['men', 'women'].map((g) => `<optgroup label="${g === 'men' ? 'Men' : 'Women'}">${ROBI_CLASSES.filter((c) => c.sex === g).map((c) => `<option value="${c.id}"${c.id === e.cls ? ' selected' : ''}>${c.label}</option>`).join('')}</optgroup>`).join('')}</select></label>${numberField('total', 'Total', e.total)}${unitField(e.unit)}</div>`,
     still: 'I9',
     appLine: 'Barforge scores your total against the world record for your class and keeps the record figures up to date, so your Robi points follow every new PR.',
@@ -294,7 +296,7 @@ const CALCULATORS = [
 <div><dt>Meaning</dt><dd>Half the record scores a tenth of the points (100)</dd></div>
 </dl>
 <p>The exponent is the one the IWF Robi points calculator uses, checked on 1 December 2026: half the record scores exactly a tenth of the points.</p>
-<p><strong>Worked example.</strong> A 227 kg total in the men's 79 kg category, where the record is 365 kg: 227 ÷ 365 = 0.622. Raised to the power ${ROBI_EXPONENT.toFixed(4)}, that is 0.206, so 206 Robi points.</p>`,
+<p><strong>Worked example.</strong> A 227 kg total in the men's 85 kg category, where the record is 390 kg: 227 ÷ 390 = 0.582. Raised to the power ${ROBI_EXPONENT.toFixed(4)}, that is 0.166, so 166 Robi points.</p>`,
     table: () => {
       const rows = ROBI_CLASSES.map((c) => `<tr><th scope="row">${c.sex === 'women' ? 'Women' : 'Men'} ${c.label}</th><td>${c.total} kg</td><td>${c.standard ? 'World standard' : 'World record'}</td></tr>`).join('');
       return { heading: 'World-record totals used', intro: `${ROBI_AS_OF}. A class marked world standard has no athlete on record yet, so its figure is the IWF target.`,
@@ -305,7 +307,7 @@ const CALCULATORS = [
       ['What is the difference between Robi and Sinclair?', 'Sinclair scales your total to a reference bodyweight using a formula. Robi compares your total with the actual record in your category. Sinclair works at any bodyweight; Robi needs a category.'],
       ['Which category do I pick?', 'The one you would compete in, by your bodyweight. If you are between categories, pick the class whose limit you weigh in at.'],
       ['Are these the official Robi points?', 'They use the same exponent as the IWF Robi points calculator, so they match it for the same total and world record. Records are the figures listed on this page; check them against the IWF if you need an official number.'],
-      ['Do the records change?', 'Yes, when a record is broken or the IWF sets new weight categories. This page and the app are updated together; the date above shows which set of records this page is using.'],
+      ['Do the records change?', 'Yes, when a record is broken or the IWF sets new weight categories. This page takes its figures from the same record data as the app; the date above shows which set of records this page is using.'],
     ],
   },
   {
@@ -346,6 +348,7 @@ const CALCULATORS = [
   },
   {
     slug: 'sinclair-total-needed',
+    updated: '2026-12-07',
     calc: 'sinclairTarget',
     name: 'Sinclair total needed calculator',
     group: 'Competition',
@@ -374,7 +377,7 @@ const CALCULATORS = [
       return { heading: 'Totals needed for common Sinclair targets', intro: 'The total, in kilograms, for a Sinclair of 300, 350 and 400 at common bodyweights.', html: `${tbl('men')}${tbl('women')}` };
     },
     faq: [
-      ['What total do I need for a Sinclair of 400?', 'It depends on your bodyweight. A man at 81 kg needs about 316 kg; at 96 kg he needs about 372 kg. The table lists common bodyweights, and the calculator handles any weight.'],
+      ['What total do I need for a Sinclair of 400?', 'It depends on your bodyweight. A man at 81 kg needs about 316 kg; at 96 kg he needs about 343 kg. The table lists common bodyweights, and the calculator handles any weight.'],
       ['Why does the total I need change with bodyweight?', 'Lighter lifters get a bigger coefficient, so they need a smaller total for the same Sinclair score.'],
       ['Which bodyweight should I use?', 'The one you will weigh in at. If you are cutting or gaining, run it at both to see what each weight demands.'],
       ['Which coefficients does it use?', `The ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`],
@@ -484,6 +487,7 @@ const CALCULATORS = [
   },
   {
     slug: 'weight-class-finder',
+    updated: '2026-12-07',
     calc: 'weightClass',
     name: 'Weightlifting weight class finder',
     group: 'Competition',
@@ -491,7 +495,7 @@ const CALCULATORS = [
     title: 'Weightlifting Weight Class Finder',
     description: 'Free weightlifting weight class finder: enter your bodyweight for your senior IWF category, how far under the limit you are and the class below.',
     lead: 'Weightlifting is competed in bodyweight categories. Enter your bodyweight and this shows which senior category you fall in, how far you are under its limit and where the category below begins.',
-    meta: 'Senior categories in force from 1 June 2025, as listed in the Barforge app. Youth and junior age-group categories can differ.',
+    meta: 'Senior categories in force from 1 August 2026, as listed in the Barforge app. Youth and junior age-group categories can differ.',
     example: { sex: 'men', unit: 'kg', bodyweight: '81' },
     form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
       + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${unitField(e.unit)}</div>`,
@@ -503,15 +507,15 @@ const CALCULATORS = [
 <li>That is your category. If you are heavier than every limit, you are in the plus category.</li>
 </ol>
 <p>Weigh-in is done in kilograms, so pounds are converted first.</p>
-<p><strong>Worked example.</strong> A man at 81 kg is over the 79 kg limit and under the 88 kg limit, so he competes in the 88 kg category, 7 kg under the limit.</p>`,
+<p><strong>Worked example.</strong> A man at 81 kg is over the 75 kg limit and under the 85 kg limit, so he competes in the 85 kg category, 4 kg under the limit.</p>`,
     table: () => {
       const rows = (g) => WEIGHT_CLASS_LIMITS[g].map((l, i, a) => `<tr><th scope="row">${l} kg</th><td>${i === 0 ? 'Up to ' + l : 'Over ' + a[i - 1] + ' up to ' + l} kg</td><td>${(l / KG_PER_LB).toFixed(1)} lb</td></tr>`).join('')
         + `<tr><th scope="row">+${WEIGHT_CLASS_LIMITS[g].at(-1)} kg</th><td>Over ${WEIGHT_CLASS_LIMITS[g].at(-1)} kg</td><td>No limit</td></tr>`;
       const tbl = (g, t) => `<table class="calc-table is-wide"><caption>${t}</caption><thead><tr><th scope="col">Category</th><th scope="col">Bodyweight</th><th scope="col">Limit in lb</th></tr></thead><tbody>${rows(g)}</tbody></table>`;
-      return { heading: 'Senior weight categories', intro: 'The senior categories in force from 1 June 2025. Youth and junior categories can differ.', html: tbl('men', 'Men') + tbl('women', 'Women') };
+      return { heading: 'Senior weight categories', intro: 'The senior categories in force from 1 August 2026. Youth and junior categories can differ.', html: tbl('men', 'Men') + tbl('women', 'Women') };
     },
     faq: [
-      ['What are the weightlifting weight classes?', 'For men: 60, 65, 71, 79, 88, 94 and 110 kg, then +110 kg. For women: 48, 53, 58, 63, 69 and 77 kg and 86 kg, then +86 kg. These are the senior categories from 1 June 2025.'],
+      ['What are the weightlifting weight classes?', 'For men: 60, 65, 70, 75, 85, 95 and 110 kg, then +110 kg. For women: 49, 53, 57, 61, 69, 77 and 86 kg, then +86 kg. These are the senior categories from 1 August 2026.'],
       ['What if I weigh exactly the limit?', 'You qualify for that category. The limit is the most you may weigh.'],
       ['Are youth and junior categories the same?', 'Not always. Age-group categories can differ from the senior ones. Check the rules of the meet you are entering.'],
       ['When do I weigh in?', 'On the day of competition, shortly before your session. The meet rules give the exact time and procedure, so read them before you travel.'],
@@ -556,14 +560,15 @@ const CALCULATORS = [
   },
   {
     slug: 'warm-up-calculator',
+    updated: '2026-12-07',
     calc: 'warmup',
     name: 'Weightlifting warm-up calculator',
     group: 'Training',
     line: 'The ramp up to your first working set',
     title: 'Weightlifting Warm-Up Calculator',
-    description: 'Free weightlifting warm-up calculator: enter your first working weight for the warm-up sets for the snatch, clean and jerk, or squat and pull.',
+    description: 'Free weightlifting warm-up calculator: enter your first working weight for the warm-up sets for the snatch, clean and jerk, squat or pull.',
     lead: 'A warm-up ramp takes you from the empty bar to your first working set in a few ascending sets. Enter the weight of your first working set and pick the lift to get the ramp, rounded to what the plates can load.',
-    meta: 'The same default ramps the Barforge app uses. Percentages are of your first working set, not of your max. Adjust to how you feel.',
+    meta: 'Based on the default ramps the Barforge app puts into a session. The app can differ: it rounds to your gym\'s plates and may use fewer sets. Percentages are of your first working set, not of your max.',
     example: { lift: 'snatch', unit: 'kg', weight: '100', bar: '20' },
     form: (e) => `<div class="calc-fields"><label class="calc-field is-wide"><span>Lift</span><select name="lift">${Object.entries(WARMUP_LADDERS).map(([k, v]) => `<option value="${k}"${k === e.lift ? ' selected' : ''}>${v.name}</option>`).join('')}</select></label>${numberField('weight', 'First working weight', e.weight)}${unitField(e.unit)}${barField(e.unit, e.bar)}</div>`,
     still: 'N12',
@@ -572,9 +577,10 @@ const CALCULATORS = [
 <ul>
 <li><strong>Snatch:</strong> the bar for 5, then 50% for 2 sets of 3, 70% for 2, 85% for 1, 92% for 1.</li>
 <li><strong>Clean and jerk:</strong> the bar for 5, then 50% for 2 sets of 3, 70% for 2, 85% for 1.</li>
-<li><strong>Squat or pull:</strong> the bar for 5, then 60% for 3, 80% for 1.</li>
+<li><strong>Squat:</strong> the bar for 5, then 70% for 2. For working singles, add 85% for 1. At or under twice the bar weight, the bar alone.</li>
+<li><strong>Pull:</strong> the bar for 5, then 60% for 3, 80% for 1.</li>
 </ul>
-<p>The snatch ramp ends tighter than the clean and jerk because it is the more technical lift. Each weight is rounded down to what the plates can load, so a rung never goes past its percentage. Rest about 60 seconds between ramp sets.</p>
+<p>The snatch ramp ends tighter than the clean and jerk because it is the more technical lift. Each weight is rounded down to what the plates can load, so a rung never goes past its percentage. A rung that would be no heavier than the set before it is left out. Rest about 60 seconds between ramp sets.</p>
 <p><strong>Worked example.</strong> A 100 kg snatch as the first working set: the 20 kg bar for 5, then 50 kg for 2 sets of 3, 70 kg for 2, 85 kg for 1 and 92 kg for 1.</p>`,
     table: () => {
       const rows = [60, 80, 100, 120, 140].map((w) => { const r = warmUpRamp(w, 20, 'kg', 'snatch').rows.filter((x) => x.percent); return `<tr><th scope="row">${w} kg</th>${[50, 70, 85, 92].map((pc) => `<td>${r.find((x) => x.percent === pc).weight} kg</td>`).join('')}</tr>`; }).join('');
@@ -626,6 +632,7 @@ const CALCULATORS = [
   },
   {
     slug: 'total-goal-calculator',
+    updated: '2026-12-07',
     calc: 'totalSplit',
     name: 'Weightlifting total goal calculator',
     group: 'Competition',
@@ -694,6 +701,7 @@ const CALCULATORS = [
   },
   {
     slug: 'reps-at-percentage-calculator',
+    updated: '2026-12-07',
     calc: 'repsAt',
     name: 'Reps at a percentage calculator',
     group: 'Training',
@@ -709,7 +717,7 @@ const CALCULATORS = [
     how: `<p>The Epley formula estimates a one-rep max from a set: max = weight × (1 + reps ÷ 30). Turn it around to find reps for a given percentage.</p>
 <ol>
 <li>Reps = 30 × (100 ÷ percent - 1).</li>
-<li>Round down to a whole rep. At or above about 97%, that is a single.</li>
+<li>Round down to a whole rep. Above 93.75%, that is a single.</li>
 </ol>
 <p>The estimate assumes a set taken close to failure. It is closest between 75% and 100%; below that, a long set depends more on conditioning than strength, so treat it as rough.</p>
 <p><strong>Worked example.</strong> At 80%: 30 × (100 ÷ 80 - 1) = 30 × 0.25 = 7.5, so about 7 reps.</p>`,
@@ -900,6 +908,7 @@ const CALCULATORS = [
   },
   {
     slug: 'sinclair-by-weight-class',
+    updated: '2026-12-07',
     calc: 'sinclairClasses',
     name: 'Sinclair by weight class calculator',
     group: 'Competition',
@@ -907,7 +916,7 @@ const CALCULATORS = [
     title: 'Sinclair by Weight Class: Score at Each Limit',
     description: 'Free calculator: see the Sinclair total the same weightlifting total scores at each senior weight category limit. Men and women, kg or lb.',
     lead: 'The same total scores differently at different bodyweights. Enter a total to see its Sinclair total at every senior category limit.',
-    meta: `Uses the ${SINCLAIR.cycle} coefficients and the senior categories from 1 June 2025, as in the Barforge app.`,
+    meta: `Uses the ${SINCLAIR.cycle} coefficients and the senior categories from 1 August 2026, as in the Barforge app.`,
     example: { sex: 'men', unit: 'kg', total: '300' },
     form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
       + `<div class="calc-fields">${numberField('total', 'Your total', e.total)}${unitField(e.unit)}</div>`,
@@ -920,7 +929,7 @@ const CALCULATORS = [
 <li>Multiply your total by it.</li>
 </ol>
 <p>It is a comparison of scores. It does not say whether you could lift the total at that weight, or make it.</p>
-<p><strong>Worked example.</strong> A 300 kg total scores 461.5 at 60 kg and 331.7 at 110 kg. At 88 kg it scores 364.7.</p>`,
+<p><strong>Worked example.</strong> A 300 kg total scores 461.5 at 60 kg and 331.7 at 110 kg. At 85 kg it scores 371.1.</p>`,
     table: () => {
       const rows = WEIGHT_CLASS_LIMITS.men.map((l) => `<tr><th scope="row">${l} kg</th><td>${(sinclairCoefficient('men', l) * 300).toFixed(1)}</td></tr>`).join('');
       return { heading: 'A 300 kg total at each men\'s limit', intro: 'The Sinclair total a 300 kg total scores at each senior men\'s category limit.',
@@ -1090,7 +1099,7 @@ function calculatorPage(c) {
       '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url: `${ORIGIN}${path}`,
       description: c.description, applicationCategory: 'SportsApplication', operatingSystem: 'Any (web browser)',
       isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-      datePublished: '2026-12-01', dateModified: UPDATED, publisher: organization, inLanguage: 'en',
+      datePublished: '2026-12-01', dateModified: c.updated ?? UPDATED, publisher: organization, inLanguage: 'en',
       isPartOf: { '@type': 'WebSite', name: 'Barforge Weightlifting', url: ORIGIN },
       mainEntityOfPage: `${ORIGIN}${path}`,
     },

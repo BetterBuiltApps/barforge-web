@@ -132,7 +132,7 @@ export const results = {
   robi(s) {
     const unit = s.unit === 'lb' ? 'lb' : 'kg';
     const k = unit === 'lb' ? KG_PER_LB : 1;
-    const cls = ROBI_CLASSES.find((c) => c.id === s.cls) ?? ROBI_CLASSES[3];
+    const cls = ROBI_CLASSES.find((c) => c.id === s.cls) ?? ROBI_CLASSES.find((c) => c.id === 'm85');
     const total = num(s.total);
     if (!(total > 0)) return prompt('Enter your total and pick your bodyweight category.');
     if (tooHeavy(total, unit)) return prompt(TOO_HEAVY);
@@ -240,7 +240,7 @@ export const results = {
 
   warmup(s) {
     const unit = s.unit === 'lb' ? 'lb' : 'kg';
-    const family = ['snatch', 'cj', 'strength'].includes(s.lift) ? s.lift : 'snatch';
+    const family = Object.hasOwn(WARMUP_LADDERS, s.lift) ? s.lift : 'snatch';
     const work = num(s.weight);
     const bar = num(s.bar) || BARS[unit][0].weight;
     if (!(work > 0)) return prompt('Enter the weight of your first working set.');
@@ -250,7 +250,7 @@ export const results = {
     const rows = ramp.rows.map((r) => `<tr><th scope="row">${r.label}</th><td>${formatNumber(r.weight)} ${unit}</td><td>${r.sets > 1 ? `${r.sets} sets of ${r.reps}` : `${r.reps} ${r.reps === 1 ? 'rep' : 'reps'}`}</td></tr>`).join('');
     return `<div class="calc-stats">${stat('Sets in the ramp', String(ramp.rows.reduce((n, r) => n + r.sets, 0)), true)}${stat('Then', `${formatNumber(work)} ${unit}`)}</div>`
       + `<div class="calc-table-wrap"><table class="calc-table"><thead><tr><th scope="col">Step</th><th scope="col">Weight</th><th scope="col">Do</th></tr></thead><tbody>${rows}</tbody></table></div>`
-      + prompt(`For a first working set of ${formatNumber(work)} ${unit}, warm up the ${ramp.ladder.name.toLowerCase()} with the bar, then ${ramp.rows.slice(1).map((r) => `${formatNumber(r.weight)} ${unit}`).join(', then ')}. Rest about ${ramp.ladder.rest} seconds between ramp sets.`);
+      + prompt(`For a first working set of ${formatNumber(work)} ${unit}, warm up the ${ramp.ladder.name.toLowerCase()} with the bar${ramp.rows.slice(1).map((r) => `, then ${formatNumber(r.weight)} ${unit}`).join('')}. Rest about ${ramp.ladder.rest} seconds between ramp sets.`);
   },
 
   volume(s) {
@@ -271,7 +271,7 @@ export const results = {
     if (tooHeavy(total, unit)) return prompt(TOO_HEAVY);
     const r = splitTotal(total);
     return `<div class="calc-stats">${stat('Snatch', `${formatNumber(r.snatch)} ${unit}`, true)}${stat('Clean and jerk', `${formatNumber(r.cj)} ${unit}`, true)}</div>`
-      + prompt(`${article(total) === 'an' ? 'An' : 'A'} ${formatNumber(total)} ${unit} total splits into about ${article(r.snatch)} ${formatNumber(r.snatch)} ${unit} snatch and ${article(r.cj)} ${formatNumber(r.cj)} ${unit} clean and jerk, with the clean and jerk at ${r.ratio.toFixed(2)} times the snatch. Anywhere from ${article(r.snatchLow)} ${formatNumber(r.snatchLow)} to ${formatNumber(r.snatchHigh)} ${unit} for the snatch is in the usual range.`);
+      + prompt(`${article(total) === 'an' ? 'An' : 'A'} ${formatNumber(total)} ${unit} total splits into about ${article(r.snatch)} ${formatNumber(r.snatch)} ${unit} snatch and ${article(r.cj)} ${formatNumber(r.cj)} ${unit} clean and jerk, with the clean and jerk at ${r.ratio.toFixed(2)} times the snatch.${r.snatchLow < r.snatchHigh ? ` Anywhere from ${article(r.snatchLow)} ${formatNumber(r.snatchLow)} to ${formatNumber(r.snatchHigh)} ${unit} for the snatch is in the usual range.` : ''}`);
   },
 
   percentOf(s) {
