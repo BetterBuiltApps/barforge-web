@@ -2,7 +2,7 @@
 
 A single-page React 18 site on Vite 6, deployed to GitHub Pages at **barforgeweightlifting.com**.
 It markets the Barforge Weightlifting app, whose iOS and Android source live in the sibling monorepo
-(`../barforge`, under `apps/weightlifting-ios` and `apps/weightlifting-android`).
+(`../barforge`: shared code in `shared/ios` and `shared/android`, Weightlifting-only code in `weightlifting/`).
 
 ## What actually ships
 
@@ -31,14 +31,14 @@ the most likely wasted hour in this repo.
 byte-identical duplicate at `site/src/tokens/` that nothing kept in sync; it was
 deleted.
 
-The real source of truth is the **iOS app**: `../barforge/apps/weightlifting-ios/BarforgeWeightlifting/Theme/Theme.swift`.
+The real source of truth is the **iOS app**: `../barforge/shared/ios/App/Theme/Theme.swift`.
 `tokens/colors.css` mirrors it, and each value carries a `/* BPColor.x */`
 comment naming its Swift origin. Names deliberately differ in places
 (`BPColor.background` is `--bg`, `phasePurple` is `--phase-transition`), so that
 comment, not the variable name, is the mapping.
 
 **Change order is fixed:** `Theme.swift` → `tokens/*.css`. Never the reverse.
-`../barforge/apps/weightlifting-ios/Scripts/check-design-tokens.sh --report` verifies the two agree;
+`../barforge/shared/ios/Scripts/check-design-tokens.sh --report` verifies the two agree;
 it runs as a `Stop` hook in the app repo and exits 0 here (this repo can't see
 the Swift).
 
@@ -92,8 +92,9 @@ no test to catch a bad port.
 What the site and the guides say is controlled by one flag, `APP_RELEASE` (`tools/release.mjs`), which defaults to
 `DEFAULT_RELEASE`, the version live in the App Store. Copy, guide text, videos and stills for a feature that is not in the
 live app must be tagged **`next`** (`<!-- since next -->`, `since: "next"`, `released('next')`), never a guessed version
-number. The release is automatic: the hourly auto-release workflow sees the new App Store version, rewrites every `next`
-to it and deploys (`RELEASING.md`). `tools/release-guard.mjs` fails the deploy if unreleased content is in the output.
+number. Nothing publishes by itself: once the version is live in **both** stores, the release workflow is run by hand
+with that version, rewrites every `next` to it and deploys (`RELEASING.md`). `tools/release-guard.mjs` fails the deploy
+if unreleased content is in the output.
 
 ## Page rules that are easy to break
 
@@ -122,7 +123,7 @@ comment, so avoid writing flag names like `--export-type` there.
 (`brand/barforge/logo/full/svg/barforge-weightlifting-color-on-dark.svg` in the asset library), with its embedded
 Content Credentials metadata stripped (artwork untouched). `mark.svg`, `favicon.ico`, `apple-touch-icon.png` and
 `assets/icon-192.png` / `icon-512.png` are the app icon (charcoal B on amber, source in the monorepo at
-`apps/weightlifting-ios/Branding/app-icon/`). `og.svg` / `og.png` is the wordmark centred on charcoal. Never redraw,
+`weightlifting/branding/app-icon/`). `og.svg` / `og.png` is the wordmark centred on charcoal. Never redraw,
 retype or recolor the wordmark. `tools/wordmark/` generated the old flask logo and is obsolete.
 
 ## The how-to guides (`help/`)

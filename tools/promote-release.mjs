@@ -1,5 +1,5 @@
 // Turns the content waiting for the next app release ("next") into a real release. Run by
-// .github/workflows/auto-release.yml when the App Store shows a new version; by hand only to repair a release.
+// .github/workflows/auto-release.yml once the version is live in both stores; by hand only to repair a release.
 //
 // Usage: node tools/promote-release.mjs <version>        e.g. node tools/promote-release.mjs 2.0
 //
