@@ -27,7 +27,7 @@ These guides cover Barforge Weightlifting on iPhone and on Android. Where the tw
 The first time you open the app, a short setup walks you through a few screens. Almost everything is optional, and you can change any answer later in Settings.
 
 1. **Units.** Choose kilograms or pounds. Kilograms are the competition standard. Pounds work everywhere too. See [Units and your data](/help/start/units-and-data/) for how this works.
-2. **Your Numbers.** Pick your bar (men's 20 kg or women's 15 kg), your experience level, and optionally your bodyweight. This sets your starting bar, your warm-up sets, and how programs scale. Bodyweight is also used for your Sinclair score, a number that lets lifters of different sizes be compared.<!-- since 1.5 --> If you chose pounds, the men's choice is the 45 lb bar and the women's choice is the 15 kg bar. The bar choice also sets men's or women's scoring for your Sinclair and weight classes.<!-- /since -->
+2. **Your Numbers.** Pick your bar (men's 20 kg or women's 15 kg), your experience level, and optionally your bodyweight. This sets your starting bar, your warm-up sets, and how programs scale.<!-- since next --> Experience starts on Beginner until you choose.<!-- /since --> Bodyweight is also used for your Sinclair score, a number that lets lifters of different sizes be compared.<!-- since 1.5 --> If you chose pounds, the men's choice is the 45 lb bar and the women's choice is the 15 kg bar. The bar choice also sets men's or women's scoring for your Sinclair and weight classes.<!-- /since -->
 3. **Current bests (optional).** Enter your current best lifts if you know them. Programs use these to work out percentages. Skip any you are unsure of. You can add records later, or set them in a session.
 4. **<!-- until 1.8 -->Locked and Loaded.<!-- /until --><!-- since 1.8 -->You're set up.<!-- /since -->** The last screen <!-- since 1.8 -->suggests three things to try this week (see below) and <!-- /since --><!-- until 1.8 -->lists the tabs and <!-- /until -->asks for one confirmation: tick the box that says you are 16 or older, or that a parent or guardian is agreeing on your behalf. <!-- until 1.8 -->The Start training button stays off until you do.<!-- /until --><!-- since 1.8 -->Both buttons stay off until you do, and a line says "Tick the box above to start."<!-- /since --> Weightlifting carries a risk of injury, so this screen also shows a short safety note, with the Terms and Privacy Policy one tap away.
 
@@ -59,6 +59,14 @@ After you tick the box you have two buttons:
 - **Go to Train** finishes setup and leaves you on the Train tab.
 
 You only see this screen on a new install. Anything you skip is still in **Explore features** in the Locker (see [Explore features and tips](/help/more/explore-features/)).
+
+<!-- /since -->
+
+<!-- since next -->
+
+## Pick a program
+
+If you have never started a program, the Train tab has a **Pick a Program** button. Tap it to see the programs and start one. To train today without a program, tap **Build** instead.
 
 <!-- /since -->
 
