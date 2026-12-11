@@ -18,6 +18,8 @@ covers:
   - shared/ios/App/App/DataEraseService.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/EraseAllDataSheet.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/data/DataErasure.kt
+  - shared/ios/App/Features/Me/DiagnosticsView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/DiagnosticsScreen.kt
 verified_for: "1.6"
 ---
 
@@ -113,6 +115,28 @@ On Android, open **Locker**, then **Settings**, and tap **Export PRs, stats & hi
 
 :::note
 Data & Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in [Import your training history from a CSV](/help/start/import-from-csv/)<!-- since 1.6 --> and [Import your training history](/help/start/import-your-history/)<!-- /since -->, the Terms & Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app's numbers.
+:::
+
+<!-- /since -->
+
+<!-- since next -->
+
+## Send diagnostics when something goes wrong
+
+If something in the app is not working, you can send us a short record of recent errors. It helps us find the cause.
+
+1. Open **Locker**, then **Settings**, then **Data & Privacy**.
+2. Under **Help**, tap **Share diagnostics**.
+3. Read the text under **What will be shared**. That is exactly what gets sent.
+4. Tap **Share diagnostics** and choose how to send it, for example by email. You can also copy it into the form at **Contact Support** in Settings.
+5. Tell us what you were doing when the problem happened.
+
+The record lists the app version, your phone's model and system version, and up to 500 recent events, such as a save that failed or a video that could not be analyzed, each with a time and an error code. It has no lifts, videos, names or notes.
+
+It stays on your phone unless you share it. Nothing is sent automatically, and **Erase all my data** clears it.
+
+:::note[Android]
+The steps are the same on Android.
 :::
 
 <!-- /since -->
