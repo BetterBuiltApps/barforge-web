@@ -70,6 +70,28 @@ If you miss the same weight three times, the app stops asking for it and brings 
 If you have never entered a max for a lift, the app remembers the best your training has shown, so the weights do not drift down while you make your sets. On the **Strength** tile, a drop of 10% or more reads **well down**.
 
 <!-- /since -->
+
+<!-- since next -->
+
+## When the app suggests testing your max
+
+Your program weights are worked out from your max. If you only ever do the sets you are given, that max stops rising, and so do your weights. When that happens, a card on the Train tab asks, for example, **Time to test your Back Squat?**
+
+It appears when all of these are true for a lift:
+
+- You have made every set, with all the reps, for the last 4 weeks, over at least 3 training days.
+- You were already training the lift before those 4 weeks.
+- The weights have not gone up in that time.
+- You have not entered or reset a max for it, or lifted a heavy single, in that time.
+
+Next session, work up to a heavy single. If you already know your max, tap **Enter a Max** and type it in.
+
+- **Not Now** hides the card for that lift for 8 weeks.
+- **Don't Ask Again** turns these cards off for every lift. Tap **Undo** right away if you did not mean to.
+
+The card is for self-coached athletes. If you have a coach, it does not appear.
+
+<!-- /since -->
 <!-- since 1.5 -->
 
 
