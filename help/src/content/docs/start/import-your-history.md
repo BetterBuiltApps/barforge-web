@@ -63,7 +63,7 @@ The done screen has **Undo This Import** while it is open; it removes exactly wh
 added. After you leave, delete imported sessions one at a time in the Log Book.
 
 It also offers **Set your PRs from this history?**: the heaviest made single per lift that
-beats your current PR. Every row starts off; switch on only the ones that are real.
+beats your current PR. <!-- until next -->Every row starts off; switch on only the ones that are real.<!-- /until --><!-- since next -->Lifts with no PR yet start switched on. A lift that already has one starts off. Check the list before you save, and switch off anything that is not real.<!-- /since -->
 
 ## What is not read
 

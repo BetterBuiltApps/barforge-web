@@ -146,6 +146,14 @@ To log a set:
 3. Tap **Made** or **Miss**.
 4. If you miss, you can tag what went wrong. The app then suggests causes, drills and cues for that fault.<!-- since 1.5 --> Tagged misses also count in [Technique Doctor](/help/train/technique-doctor/).<!-- /since -->
 
+<!-- since next -->
+
+### A set with no weight yet
+
+A set written as a percentage needs a max to work from. If you have none for that lift, the set says **No max for** the lift **yet** and opens at zero. Use **+** to enter the weight you are lifting. **Made** stays off until there is a weight on the bar. Set a PR for the lift and later sessions fill the weight in for you.
+
+<!-- /since -->
+
 <!-- since 1.8 -->
 
 On a squat, pull, press or accessory, the reps you log can move the sets still to come. Finish a set short of its reps and the next sets come down to a weight you should make for their reps at the planned effort. Beat the target by two or more reps at RPE 8 or less and they go up, by no more than 5%. The new weights land on your plates, and the line under the weight says why, for example "Down from 100 kg: your last set was 6 of 8 reps at RPE 10". A weight you typed yourself is never changed. A short set you did not rate counts as all out, and a set only counts as beating its target when you rated it. The snatch, clean, jerk and their variants never change on their own during a session.

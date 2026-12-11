@@ -60,6 +60,16 @@ The trend, your training max and the estimated 1RM in exercise history all read 
 In a lift's exercise history, a day's **Est. 1RM** is the best estimate from that day's qualifying sets, and the **Est. 1RM** chart plots it. A day with no qualifying set, such as a day of sets of 8, shows no estimate at all, rather than a number that means little.
 
 <!-- /since -->
+
+<!-- since next -->
+
+## Missed weights and lifts with no max
+
+If you miss the same weight three times, the app stops asking for it and brings the load down. It asks for that weight again once you have made 95% of it.
+
+If you have never entered a max for a lift, the app remembers the best your training has shown, so the weights do not drift down while you make your sets. On the **Strength** tile, a drop of 10% or more reads **well down**.
+
+<!-- /since -->
 <!-- since 1.5 -->
 
 
