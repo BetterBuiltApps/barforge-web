@@ -196,3 +196,10 @@ seven hex literals, and every one is deliberate: two scrollbar thumbs, two
 literal black phone bezel, and white text on the make and miss buttons. No
 brand colour is drifting from `tokens/`. Do not treat the file as a gate, and
 do not "fix" `site/src` to satisfy it.
+
+## Finishing work
+
+A draft PR means unfinished and is left alone. When the work is committed, pushed, builds and nothing is missing, run
+`gh pr ready`: the `/integrate` pass then merges it without asking, and **merging to `main` publishes the live site**.
+So add the label `hold` to anything that must wait (for an app release, for David's look). Name your chat in the PR body
+(`Chat: <title>`). Never push straight to `main`.
