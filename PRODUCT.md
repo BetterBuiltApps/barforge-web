@@ -98,7 +98,7 @@ warm at the wrong time is a real failure.
 - Stills and walkthrough videos of the shipping app, from the video project
   (`site/src/data/stills.<release>.json`, `videos.<release>.json`). These are
   the strongest proof the page has.
-- Sinclair coefficients are the official 2021 to 2024 IWF values.
+- Scores use the 2025-2028 Sinclair coefficients (Alberta Weightlifting Association tables). Do not claim IWF publication.
 - Pricing: Free $0; Pro $12.99/mo or $99.99/yr (one plan, both stores;
   `SITE.pricing` in `site/src/config.js`).
 - **Absent, and not to be invented:** no testimonials, no named users, no

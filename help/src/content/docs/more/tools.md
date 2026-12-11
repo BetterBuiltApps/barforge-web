@@ -106,7 +106,7 @@ These are the classes in the **Weight class** pickers on your profile and in the
 - If that class is one the IWF retired, Robi scores against the class your bodyweight puts you in and says so under the picker, until you pick a class there or update your profile. With no bodyweight on your profile it falls back to the lightest class, so set a bodyweight or pick a class.
 - Where no athlete has set a record in a class yet, the line says "world standard" instead of "world record". A standard is a published target, not a lift anyone has made.
 
-The **Sinclair** screen names the coefficient set it uses: "2021-2024 IWF coefficients, the latest set confirmed". That is the newest set the app has confirmed.
+The **Sinclair** screen names the coefficient set it uses: the 2025-2028 Sinclair coefficients (Alberta Weightlifting Association tables).
 
 <!-- /since -->
 

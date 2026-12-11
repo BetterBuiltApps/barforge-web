@@ -66,14 +66,15 @@ const barField = (unit, value) =>
 const CALCULATORS = [
   {
     slug: 'sinclair',
+    updated: '2026-12-07',
     calc: 'sinclair',
     name: 'Sinclair calculator',
     group: 'Competition',
     line: 'Score your total for your bodyweight',
     title: 'Sinclair Calculator for Weightlifting',
-    description: 'Free Sinclair calculator: enter bodyweight and total for your Sinclair score and coefficient. Men and women, kg or lb. IWF 2021-2024 coefficients.',
+    description: `Free Sinclair calculator: enter bodyweight and total for your Sinclair score and coefficient. Men and women, kg or lb. ${SINCLAIR.label}.`,
     lead: 'A Sinclair total adjusts a weightlifting total for bodyweight, so lifters of different sizes can be compared on one scale. Enter your bodyweight and your total (best snatch plus best clean and jerk) to get your Sinclair score.',
-    meta: `Uses the ${SINCLAIR.cycle} coefficients, the latest set confirmed. Same math as the Barforge app.`,
+    meta: `Uses the ${SINCLAIR.label}. Same math as the Barforge app.`,
     example: { sex: 'men', unit: 'kg', bodyweight: '81', total: '300' },
     form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
       + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${numberField('total', 'Total', e.total)}${unitField(e.unit)}</div>`,
@@ -89,7 +90,7 @@ const CALCULATORS = [
 <div><dt>Men</dt><dd>A = ${SINCLAIR.men.a}, b = ${SINCLAIR.men.b} kg</dd></div>
 <div><dt>Women</dt><dd>A = ${SINCLAIR.women.a}, b = ${SINCLAIR.women.b} kg</dd></div>
 </dl>
-<p><strong>Worked example.</strong> An 81 kg man with a 300 kg total: log10(81 ÷ 193.609) is -0.3784. Squared, that is 0.1432, and times A it is 0.1035. Ten to that power is a coefficient of 1.2691, so his Sinclair total is 300 × 1.2691 = 380.7.</p>`,
+<p><strong>Worked example.</strong> An 81 kg man with a 300 kg total: log10(81 ÷ 201.159) is -0.3951. Squared, that is 0.1561, and times A it is 0.1094. Ten to that power is a coefficient of 1.2864, so his Sinclair total is 300 × 1.2864 = 385.9.</p>`,
     table: () => {
       const rows = [];
       for (let w = 45; w <= 125; w += 5) rows.push(`<tr><th scope="row">${w} kg</th><td>${sinclairCoefficient('men', w).toFixed(4)}</td><td>${sinclairCoefficient('women', w).toFixed(4)}</td></tr>`);
@@ -100,7 +101,7 @@ const CALCULATORS = [
       ['What is a good Sinclair score?', 'It depends on your level and how long you have trained. The most useful comparison is your own Sinclair over time: it rises when your total grows faster than your bodyweight.'],
       ['Why does my Sinclair go down when I gain weight?', 'A heavier bodyweight gets a smaller coefficient. If your total does not rise enough to make up for it, your Sinclair total drops.'],
       ['Is Sinclair the same as Robi points?', 'No. Sinclair scales your total to a reference bodyweight. Robi points compare your total with the world record in your bodyweight category. Barforge calculates both.'],
-      ['Which Sinclair coefficients does this calculator use?', `The ${SINCLAIR.cycle} coefficients, the latest set we have confirmed. When a newer set is confirmed, this page and the app change together.`],
+      ['Which Sinclair coefficients does this calculator use?', `The ${SINCLAIR.label}. When a newer set is confirmed, this page and the app change together.`],
       ['Can I use pounds?', 'Yes. Pick lb and enter your numbers in pounds. The Sinclair total is always given in kilograms, because the coefficients are defined in kilograms.'],
     ],
   },
@@ -356,7 +357,7 @@ const CALCULATORS = [
     title: 'Sinclair Target Calculator: Total Needed',
     description: 'Free reverse Sinclair calculator: enter your bodyweight and the Sinclair total you want to see the weightlifting total you need. Men and women, kg or lb.',
     lead: 'This is the Sinclair calculator in reverse. Enter your bodyweight and the Sinclair total you are aiming for, and it tells you the weightlifting total you need to lift to get there.',
-    meta: `Uses the ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator. The total is rounded up so you reach the target.`,
+    meta: `Uses the ${SINCLAIR.label}, the same as the Sinclair calculator. The total is rounded up so you reach the target.`,
     example: { sex: 'men', unit: 'kg', bodyweight: '81', target: '400' },
     form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
       + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight', e.bodyweight, { step: '0.1' })}${numberField('target', 'Target Sinclair total', e.target)}${unitField(e.unit)}</div>`,
@@ -369,7 +370,7 @@ const CALCULATORS = [
 <li>Round up to a whole kilogram, so the total is enough.</li>
 </ol>
 <p>The coefficient depends on bodyweight, so the total you need changes if you move up or down a class. At or above ${SINCLAIR.men.b} kg for men and ${SINCLAIR.women.b} kg for women the coefficient is 1.</p>
-<p><strong>Worked example.</strong> An 81 kg man aiming for a Sinclair total of 400: his coefficient is 1.2691, and 400 ÷ 1.2691 = 315.2, so he needs a total of 316 kg.</p>`,
+<p><strong>Worked example.</strong> An 81 kg man aiming for a Sinclair total of 400: his coefficient is 1.2864, and 400 ÷ 1.2864 = 310.9, so he needs a total of 311 kg.</p>`,
     table: () => {
       const bw = { men: [61, 67, 73, 81, 89, 96, 102, 109], women: [49, 55, 59, 64, 71, 76, 81, 87] };
       const targets = [300, 350, 400];
@@ -377,10 +378,10 @@ const CALCULATORS = [
       return { heading: 'Totals needed for common Sinclair targets', intro: 'The total, in kilograms, for a Sinclair of 300, 350 and 400 at common bodyweights.', html: `${tbl('men')}${tbl('women')}` };
     },
     faq: [
-      ['What total do I need for a Sinclair of 400?', 'It depends on your bodyweight. A man at 81 kg needs about 316 kg; at 96 kg he needs about 343 kg. The table lists common bodyweights, and the calculator handles any weight.'],
+      ['What total do I need for a Sinclair of 400?', 'It depends on your bodyweight. A man at 81 kg needs about 311 kg; at 96 kg he needs about 339 kg. The table lists common bodyweights, and the calculator handles any weight.'],
       ['Why does the total I need change with bodyweight?', 'Lighter lifters get a bigger coefficient, so they need a smaller total for the same Sinclair score.'],
       ['Which bodyweight should I use?', 'The one you will weigh in at. If you are cutting or gaining, run it at both to see what each weight demands.'],
-      ['Which coefficients does it use?', `The ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`],
+      ['Which coefficients does it use?', `The ${SINCLAIR.label}, the same as the Sinclair calculator and the Barforge app.`],
     ],
   },
   {
@@ -454,6 +455,7 @@ const CALCULATORS = [
   },
   {
     slug: 'weightlifting-total-calculator',
+    updated: '2026-12-07',
     calc: 'total',
     name: 'Weightlifting total calculator',
     group: 'Competition',
@@ -461,7 +463,7 @@ const CALCULATORS = [
     title: 'Weightlifting Total Calculator',
     description: 'Free weightlifting total calculator: add your best snatch and clean and jerk for your total, and your Sinclair total if you add your bodyweight.',
     lead: 'In weightlifting your total is your best snatch plus your best clean and jerk. Enter both lifts to get your total, and add your bodyweight to see your Sinclair total too.',
-    meta: `Sinclair uses the ${SINCLAIR.cycle} coefficients, the same as the Barforge app. Bodyweight is optional.`,
+    meta: `Sinclair uses the ${SINCLAIR.label}, the same as the Barforge app. Bodyweight is optional.`,
     example: { sex: 'men', unit: 'kg', snatch: '100', cj: '125', bodyweight: '81' },
     form: (e) => segmented('sex', 'Category (for Sinclair)', [['men', 'Men'], ['women', 'Women']], e.sex)
       + `<div class="calc-fields">${numberField('snatch', 'Best snatch', e.snatch)}${numberField('cj', 'Best clean and jerk', e.cj)}${numberField('bodyweight', 'Bodyweight (optional)', e.bodyweight, { step: '0.1', placeholder: 'Optional' })}${unitField(e.unit)}</div>`,
@@ -472,7 +474,7 @@ const CALCULATORS = [
 <li>Total = best snatch + best clean and jerk.</li>
 <li>With bodyweight, Sinclair total = total × the Sinclair coefficient for that bodyweight.</li>
 </ol>
-<p><strong>Worked example.</strong> A 100 kg snatch and a 125 kg clean and jerk make a 225 kg total. At 81 kg bodyweight the Sinclair coefficient is 1.2691, so the Sinclair total is 225 × 1.2691 = 285.6.</p>`,
+<p><strong>Worked example.</strong> A 100 kg snatch and a 125 kg clean and jerk make a 225 kg total. At 81 kg bodyweight the Sinclair coefficient is 1.2864, so the Sinclair total is 225 × 1.2864 = 289.4.</p>`,
     table: () => {
       const rows = [150, 200, 250, 300, 350, 400].map((t) => { const sn = Math.round(t / 2.24); return `<tr><th scope="row">${t} kg</th><td>${sn} kg</td><td>${t - sn} kg</td></tr>`; }).join('');
       return { heading: 'A typical split of a total', intro: 'How a total usually divides when the clean and jerk is about 1.24 times the snatch, the middle of the usual range. A rough guide.',
@@ -736,6 +738,7 @@ const CALCULATORS = [
   },
   {
     slug: 'sinclair-equivalent-total',
+    updated: '2026-12-07',
     calc: 'sinclairEquivalent',
     name: 'Sinclair equivalent total calculator',
     group: 'Competition',
@@ -743,7 +746,7 @@ const CALCULATORS = [
     title: 'Sinclair Equivalent Total: What Total at Another Weight?',
     description: 'Free Sinclair equivalent calculator: see the total that scores the same Sinclair at another bodyweight. Men and women, kg or lb.',
     lead: 'Thinking of moving up or down a weight class? This shows the total you would need at another bodyweight to score the same Sinclair total you score now.',
-    meta: `Uses the ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`,
+    meta: `Uses the ${SINCLAIR.label}, the same as the Sinclair calculator and the Barforge app.`,
     example: { sex: 'men', unit: 'kg', bodyweight: '81', total: '300', newBodyweight: '88' },
     form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
       + `<div class="calc-fields">${numberField('bodyweight', 'Bodyweight now', e.bodyweight, { step: '0.1' })}${numberField('total', 'Your total', e.total)}${numberField('newBodyweight', 'Bodyweight to compare', e.newBodyweight, { step: '0.1' })}${unitField(e.unit)}</div>`,
@@ -755,7 +758,7 @@ const CALCULATORS = [
 <li>Equivalent total = that Sinclair total ÷ the coefficient at the new bodyweight.</li>
 </ol>
 <p>It tells you what a move would cost or save in total. It does not say whether you can reach that total at the new weight, or how a weight change will feel.</p>
-<p><strong>Worked example.</strong> An 81 kg man with a 300 kg total has a Sinclair total of 380.7. At 88 kg the coefficient is lower, so the same score needs a 313.2 kg total, 13.2 kg more.</p>`,
+<p><strong>Worked example.</strong> An 81 kg man with a 300 kg total has a Sinclair total of 385.9. At 88 kg the coefficient is lower, so the same score needs a 313.4 kg total, 13.4 kg more.</p>`,
     table: () => {
       const rows = [61, 67, 73, 81, 89, 96, 102, 109].map((w) => `<tr><th scope="row">${w} kg</th><td>${(equivalentTotal('men', 81, 300, w)).toFixed(1)} kg</td></tr>`).join('');
       return { heading: 'A 300 kg total at 81 kg, at other bodyweights', intro: 'The total at each bodyweight that scores the same Sinclair as 300 kg at 81 kg, for men.',
@@ -765,7 +768,7 @@ const CALCULATORS = [
       ['How do I compare totals at different bodyweights?', 'Multiply each total by the Sinclair coefficient for its bodyweight. The higher result is the stronger performance for the lifter\'s size.'],
       ['Is it better to move up a weight class?', 'This only shows the total a move would ask for. Whether it is better depends on your frame, your strength at the new weight and what the meet offers.'],
       ['Why does the total I need go up as bodyweight goes up?', 'The Sinclair coefficient is smaller for a heavier lifter, so the same score takes a bigger total.'],
-      ['Which coefficients does it use?', `The ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`],
+      ['Which coefficients does it use?', `The ${SINCLAIR.label}, the same as the Sinclair calculator and the Barforge app.`],
     ],
   },
   {
@@ -916,7 +919,7 @@ const CALCULATORS = [
     title: 'Sinclair by Weight Class: Score at Each Limit',
     description: 'Free calculator: see the Sinclair total the same weightlifting total scores at each senior weight category limit. Men and women, kg or lb.',
     lead: 'The same total scores differently at different bodyweights. Enter a total to see its Sinclair total at every senior category limit.',
-    meta: `Uses the ${SINCLAIR.cycle} coefficients and the senior categories from 1 August 2026, as in the Barforge app.`,
+    meta: `Uses the ${SINCLAIR.label} and the senior categories from 1 August 2026, as in the Barforge app.`,
     example: { sex: 'men', unit: 'kg', total: '300' },
     form: (e) => segmented('sex', 'Category', [['men', 'Men'], ['women', 'Women']], e.sex)
       + `<div class="calc-fields">${numberField('total', 'Your total', e.total)}${unitField(e.unit)}</div>`,
@@ -929,7 +932,7 @@ const CALCULATORS = [
 <li>Multiply your total by it.</li>
 </ol>
 <p>It is a comparison of scores. It does not say whether you could lift the total at that weight, or make it.</p>
-<p><strong>Worked example.</strong> A 300 kg total scores 461.5 at 60 kg and 331.7 at 110 kg. At 85 kg it scores 371.1.</p>`,
+<p><strong>Worked example.</strong> A 300 kg total scores 468.3 at 60 kg and 335.2 at 110 kg. At 85 kg it scores 376.0.</p>`,
     table: () => {
       const rows = WEIGHT_CLASS_LIMITS.men.map((l) => `<tr><th scope="row">${l} kg</th><td>${(sinclairCoefficient('men', l) * 300).toFixed(1)}</td></tr>`).join('');
       return { heading: 'A 300 kg total at each men\'s limit', intro: 'The Sinclair total a 300 kg total scores at each senior men\'s category limit.',
@@ -938,7 +941,7 @@ const CALCULATORS = [
     faq: [
       ['Which weight class scores best for my total?', 'The lightest one scores most for the same total, but you would have to lift it there. This only shows the score, not what is possible.'],
       ['Why does the score drop at heavier limits?', 'The coefficient is smaller for a heavier lifter, so the same total is worth less.'],
-      ['Which coefficients does it use?', `The ${SINCLAIR.cycle} coefficients, the same as the Sinclair calculator and the Barforge app.`],
+      ['Which coefficients does it use?', `The ${SINCLAIR.label}, the same as the Sinclair calculator and the Barforge app.`],
       ['Does it include the plus category?', 'No. The plus category has no limit, so there is no single bodyweight to score at. Use the Sinclair calculator with your own bodyweight.'],
     ],
   },
