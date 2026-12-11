@@ -1,6 +1,6 @@
 // The release hold. While release-hold.json exists with "hold": true, nothing tagged "next" may be promoted or published:
 //   - tools/promote-release.mjs refuses to run
-//   - tools/live-version.mjs reports promote=false, so the hourly auto-release exits cleanly without committing
+//   - tools/live-version.mjs reports promote=false, so the release workflow exits cleanly without committing
 //   - tools/release-guard.mjs fails the deploy if the build is for a release above DEFAULT_RELEASE, or if a static file
 //     (sitemap.xml, llms.txt) names a page that only exists from the next release
 // To lift it, see RELEASING.md, "Release hold".

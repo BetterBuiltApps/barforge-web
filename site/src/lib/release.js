@@ -1,7 +1,7 @@
 /* The release flag, as the page sees it. The value is baked in at build time from tools/release.mjs (APP_RELEASE:
    1.6 = what is live on both stores, the default). Content tagged "since <v>" is only rendered once the flag reaches <v>,
    and its files are only copied into the build then (site/release/<v>, tools/release-assets.mjs).
-   The release itself is automatic (auto-release workflow), see RELEASING.md at the repo root. */
+   The release workflow is run by hand once a version is live in both stores, see RELEASING.md at the repo root. */
 export const APP_RELEASE = __APP_RELEASE__;
 
 // "next" (content waiting for the next release, tools/release.mjs) sorts above every version.

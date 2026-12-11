@@ -92,8 +92,9 @@ no test to catch a bad port.
 What the site and the guides say is controlled by one flag, `APP_RELEASE` (`tools/release.mjs`), which defaults to
 `DEFAULT_RELEASE`, the version live in the App Store. Copy, guide text, videos and stills for a feature that is not in the
 live app must be tagged **`next`** (`<!-- since next -->`, `since: "next"`, `released('next')`), never a guessed version
-number. The release is automatic: the hourly auto-release workflow sees the new App Store version, rewrites every `next`
-to it and deploys (`RELEASING.md`). `tools/release-guard.mjs` fails the deploy if unreleased content is in the output.
+number. Nothing publishes by itself: once the version is live in **both** stores, the release workflow is run by hand
+with that version, rewrites every `next` to it and deploys (`RELEASING.md`). `tools/release-guard.mjs` fails the deploy
+if unreleased content is in the output.
 
 ## Page rules that are easy to break
 
