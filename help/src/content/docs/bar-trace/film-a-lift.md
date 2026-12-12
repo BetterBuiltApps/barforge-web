@@ -3,51 +3,47 @@ title: "Bar path tracker: film a lift and read it"
 description: "Track your bar path from a phone video. Film or import a lift, mark the plate, and read bar speed, path and phase timing. No sensor needed."
 covers:
   - Docs/FEATURES.md#Tab 2, Bar Trace
-  - LiftingLab/Features/BarPath/BarPathHomeView.swift
-  - LiftingLab/Features/BarPath/BarPathClipList.swift
-  - LiftingLab/Features/BarPath/BarPathArchivedView.swift
-  - LiftingLab/Domain/BarPath/ClipLibrary.swift
-  - LiftingLab/Features/BarPath/AnalysisAllowanceGate.swift
-  - LiftingLab/Features/BarPath/DelayedReplayView.swift
-  - LiftingLab/Features/BarPath/Share/ShareClipView.swift
-  - LiftingLab/Features/BarPath/CameraPlacementGuide.swift
-  - LiftingLab/Features/BarPath/ClipTrimView.swift
-  - LiftingLab/Features/BarPath/PlateSeedView.swift
-  - LiftingLab/Features/BarPath/CaptureResultView.swift
-  - LiftingLab/Features/BarPath/BarPathPlayerView.swift
-  - LiftingLab/Domain/BarPath/LiftJudging.swift
-  - LiftingLab/Domain/BarPath/BarPathScore.swift
-  - LiftingLab/Domain/BarPath/GradingStandard.swift
-  - LiftingLab/Features/BarPath/ScoreRingCard.swift
-  - LiftingLab/Features/BarPath/TechniqueFindingsCard.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CameraPlacementGuide.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CameraCaptureScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/ClipTrimScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/PlateSeedScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CaptureResultScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/DelayedReplayScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/BarPathPlayerScreen.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/LiftJudging.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/BarPathScore.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/TechniqueFindingsCard.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/ShareClipScreen.kt
-  - LiftingLab/Features/BarPath/BarPathCompareView.swift
-  - LiftingLab/Domain/BarPath/MetricBaseline.swift
-  - LiftingLab/Domain/BarPath/JointAngles.swift
-  - LiftingLab/Features/BarPath/CameraCaptureView.swift
-  - LiftingLab/Features/BarPath/PlateSeedView.swift
-  - LiftingLab/Features/BarPath/BarPathCompareView.swift
-  - LiftingLab/Features/BarPath/BarPathTrendCard.swift
-  - LiftingLab/Features/BarPath/PhotoLibrarySaver.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/PlateSeedScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CameraCaptureScreen.kt
-  - LiftingLab/Features/BarPath/BarTraceProgressCard.swift
-  - LiftingLab/Features/BarPath/ConsistencyCard.swift
-  - LiftingLab/Domain/BarPath/ProgressComparison.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/PlayerCards.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ConsistencyCard.kt
-verified_for: "1.6"
+  - shared/ios/App/Features/BarPath/BarPathHomeView.swift
+  - shared/ios/App/Features/BarPath/BarPathClipList.swift
+  - shared/ios/App/Features/BarPath/BarPathArchivedView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/ClipLibrary.swift
+  - shared/ios/App/Features/BarPath/AnalysisAllowanceGate.swift
+  - shared/ios/App/Features/BarPath/DelayedReplayView.swift
+  - shared/ios/App/Features/BarPath/Share/ShareClipView.swift
+  - shared/ios/App/Features/BarPath/CameraPlacementGuide.swift
+  - shared/ios/App/Features/BarPath/ClipTrimView.swift
+  - shared/ios/App/Features/BarPath/PlateSeedView.swift
+  - shared/ios/App/Features/BarPath/CaptureResultView.swift
+  - shared/ios/App/Features/BarPath/BarPathPlayerView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/LiftJudging.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/BarPathScore.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/GradingStandard.swift
+  - shared/ios/App/Features/BarPath/ScoreRingCard.swift
+  - shared/ios/App/Features/BarPath/TechniqueFindingsCard.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CameraPlacementGuide.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CameraCaptureScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/ClipTrimScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/PlateSeedScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/CaptureResultScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/DelayedReplayScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/BarPathPlayerScreen.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/LiftJudging.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/BarPathScore.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/TechniqueFindingsCard.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/ShareClipScreen.kt
+  - shared/ios/App/Features/BarPath/BarPathCompareView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/MetricBaseline.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/JointAngles.swift
+  - shared/ios/App/Features/BarPath/CameraCaptureView.swift
+  - shared/ios/App/Features/BarPath/BarPathTrendCard.swift
+  - shared/ios/App/Features/BarPath/PhotoLibrarySaver.swift
+  - shared/ios/App/Features/BarPath/BarTraceProgressCard.swift
+  - shared/ios/App/Features/BarPath/ConsistencyCard.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/ProgressComparison.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/PlayerCards.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ConsistencyCard.kt
+verified_for: "1.8"
 ---
 
 Bar Trace turns a video of your lift into a line showing where the bar travelled, plus a grade and the things worth fixing. You can film inside the app or bring in a clip you already have.
@@ -241,13 +237,13 @@ The grades on the Bar Trace tab follow the level too: change it, go back to the 
 
 Some bodies can't reach a full squat catch yet, or shouldn't while something heals. The grade allows for it, and always says so.
 
-- **Mobility**: in **Settings** under Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
+- **Mobility**: in **Settings** under **Mobility**, just below Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
 - **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce (or a long-term one is flaring), and allows 4 cm once it is in Rebuild. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
 
 Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
 
 :::note[Android]
-The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room.
+The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room and Mobility.
 :::
 
 <!-- /since -->

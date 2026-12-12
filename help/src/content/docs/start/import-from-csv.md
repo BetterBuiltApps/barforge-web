@@ -2,14 +2,14 @@
 title: "Import a CSV, Hevy or Strong workout history"
 description: "Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm."
 covers:
-  - LiftingLab/Features/Me/DataPrivacySettingsView.swift
-  - LiftingLab/Features/Me/HistoryImportView.swift
-  - LiftingLab/Features/Me/HistoryImporter.swift
-  - LiftingLab/Domain/Import/HistoryImport.swift
-  - LiftingLab/Domain/Import/ExerciseNameAliases.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImportScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-verified_for: "1.5"
+  - shared/ios/App/Features/Me/DataPrivacySettingsView.swift
+  - shared/ios/App/Features/Me/HistoryImportView.swift
+  - shared/ios/App/Features/Me/HistoryImporter.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/HistoryImport.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/ExerciseNameAliases.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImportScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
+verified_for: "1.8"
 since: "1.5"
 ---
 
@@ -49,7 +49,7 @@ For a spreadsheet, **Date**, **Exercise**, **Reps** and **Weight** are needed, a
 
 Before anything is saved you see a review: the counts, the skipped rows with the reason for each, the exercise names that did not match, and any warnings. Nothing is saved until you tap **Import**. To stop, leave without tapping it.
 
-Imported sessions carry the note **Imported from a CSV file.** so you can tell them apart in your Log Book. The done screen has **Undo This Import** while it is open; after that, delete sessions one at a time in the Log Book. If the import finds a made single that beats your PR, or one for a lift with no PR yet, that screen also asks **Set your PRs from this history?**, with every row off until you switch it on. If the save fails, nothing from that import is kept, and you can try again.
+Imported sessions carry the note **Imported from a CSV file.** so you can tell them apart in your Log Book. The done screen has **Undo This Import** while it is open; after that, delete sessions one at a time in the Log Book. If the import finds a made single that beats your PR, or one for a lift with no PR yet, that screen also asks **Set your PRs from this history?**. <!-- until next -->Every row is off until you switch it on.<!-- /until --><!-- since next -->Lifts with no PR yet start switched on, and a lift that already has a PR starts off. Check the list before you save and switch off anything that is not real.<!-- /since --> If the save fails, nothing from that import is kept, and you can try again.
 
 :::note[Android]
 The **Import Training History (CSV)** row is in the **Data** section of **Settings**, next to Export, not under Data & Privacy. After you tap it and choose a file, you pick it with the system document picker.

@@ -3,19 +3,19 @@ title: "Write your own weightlifting program"
 description: "Build a multi-week weightlifting program in Program Builder, set each day's lifts and loads, then run it, print it or send it."
 covers:
   - Docs/FEATURES.md#Program Builder (`Features/Coach/`)
-  - LiftingLab/Features/Coach/CoachProgramsView.swift
-  - LiftingLab/Features/Coach/ProgramEditorView.swift
-  - LiftingLab/Features/Coach/DayEditorView.swift
-  - LiftingLab/Domain/Builder/BuilderQuantityEditor.swift
-  - LiftingLab/Features/Train/Programs/MyProgramsView.swift
-  - LiftingLab/Features/Train/Sharing/WorkoutSharing.swift
-  - LiftingLab/Domain/Sharing/WorkoutShareCodec.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/coach/CoachProgramsScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/coach/ProgramEditorScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/MyProgramsScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/ImportCoordinator.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/sharing/WorkoutShareCodec.kt
-verified_for: "1.5"
+  - shared/ios/App/Features/Coach/CoachProgramsView.swift
+  - shared/ios/App/Features/Coach/ProgramEditorView.swift
+  - shared/ios/App/Features/Coach/DayEditorView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/BuilderQuantityEditor.swift
+  - shared/ios/App/Features/Train/Programs/MyProgramsView.swift
+  - shared/ios/App/Features/Train/Sharing/WorkoutSharing.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Sharing/WorkoutShareCodec.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/coach/CoachProgramsScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/coach/ProgramEditorScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/MyProgramsScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/ImportCoordinator.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/sharing/WorkoutShareCodec.kt
+verified_for: "1.8"
 ---
 
 Program Builder is for writing your own multi-week plan, week by week and day by day, instead of picking one from the library. Writing a program is **Pro**. Without Pro you keep, edit, print, send and run anything you have already written or been sent.
@@ -67,7 +67,7 @@ On Android, an exercise row also offers **Make it a complex**, and a day offers 
 
 ## Run it, print it or send it
 
-Your programs appear under **Custom and Imported** on the Programs screen, where you open one and tap **Start This Program** like any other. Your own programs are never locked behind Pro to run.
+Your programs appear under **Custom & Imported** on the Programs screen, where you open one and tap **Start This Program** like any other. Your own programs are never locked behind Pro to run.
 
 The **Export** menu on a program offers **Print Program**, **Save as PDF** and **Send to Another Athlete (.liftinglab)**, a file anyone with Barforge Weightlifting can open. To add a program someone sent you, tap **Add a Program You Were Sent** at the foot of the Programs screen and choose the file.
 
