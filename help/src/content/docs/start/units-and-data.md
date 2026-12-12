@@ -3,24 +3,24 @@ title: "Kilograms or pounds, and where your data lives"
 description: "Switch the weightlifting app between kilograms and pounds, and learn where your training data and video clips are stored on your phone."
 covers:
   - Docs/FEATURES.md#Tab 4, Locker
-  - LiftingLab/Features/Me/SettingsView.swift
-  - LiftingLab/Features/Me/DataPrivacySettingsView.swift
-  - LiftingLab/Features/Me/DataExportView.swift
-  - LiftingLab/Domain/Sharing/TrainingCSV.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/DataPrivacyScreen.kt
-  - LiftingLab/App/AppData.swift
-  - LiftingLab/App/CloudSyncConfig.swift
-  - LiftingLab/App/DeviceBodyweightStore.swift
-  - lifting-lab-android/app/src/main/res/xml/data_extraction_rules.xml
-  - lifting-lab-android/app/src/main/res/xml/backup_rules.xml
+  - shared/ios/App/Features/Me/SettingsView.swift
+  - shared/ios/App/Features/Me/DataPrivacySettingsView.swift
+  - shared/ios/App/Features/Me/DataExportView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Sharing/TrainingCSV.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/DataPrivacyScreen.kt
+  - shared/ios/App/App/LaunchBootstrap.swift
+  - shared/ios/App/App/CloudSyncConfig.swift
+  - shared/ios/App/App/DeviceBodyweightStore.swift
+  - shared/android/app/src/main/res/xml/data_extraction_rules.xml
+  - shared/android/app/src/main/res/xml/backup_rules.xml
   - shared/ios/App/Features/Me/EraseAllDataView.swift
   - shared/ios/App/App/DataEraseService.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/EraseAllDataSheet.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/data/DataErasure.kt
   - shared/ios/App/Features/Me/DiagnosticsView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/DiagnosticsScreen.kt
-verified_for: "1.6"
+verified_for: "1.8"
 ---
 
 <video controls playsinline preload="none" poster="/help/videos/v2/K10-poster.webp" width="300" aria-describedby="K10-desc">

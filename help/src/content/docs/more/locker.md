@@ -3,14 +3,14 @@ title: "Profile, XP, badges and settings: the Locker"
 description: "Where to find your profile, XP and badges, settings, Apple Health or Health Connect, and your subscription in the Locker tab."
 covers:
   - Docs/FEATURES.md#Tab 4, Locker
-  - LiftingLab/Features/Me/SettingsView.swift
-  - LiftingLab/Features/Me/Progress/PlayerProgressView.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/PlayerProgressScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/LockerHomeScreen.kt
-  - LiftingLab/Features/Me/TrainingSettingsView.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingSettingsScreen.kt
-verified_for: "1.6"
+  - shared/ios/App/Features/Me/SettingsView.swift
+  - shared/ios/App/Features/Me/Progress/PlayerProgressView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/PlayerProgressScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/LockerHomeScreen.kt
+  - shared/ios/App/Features/Me/TrainingSettingsView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingSettingsScreen.kt
+verified_for: "1.8"
 ---
 
 The Locker tab is about you: who you are as a lifter, how you are progressing, and how the app behaves.
@@ -66,9 +66,10 @@ Open Settings from the Locker. The main rows are:
 - **Training**: rest timer, bar choice, your warm-up ramp, and how custom workouts pick exercises.<!-- since 1.6 --> It also holds **Drift heads-up before heavy singles**, the note a set card shows before a heavy single when today's filmed reps show the bar drifting forward. The note is Pro, and the switch is on until you turn it off.<!-- /since -->
 - **Reset Your Numbers**: coming back from illness or injury? Enter what you can lift now and workouts load from that. Your records stay untouched.
 - **Apple Health** (Health Connect on Android): four switches for adapting rest, suggesting readiness, saving workouts and syncing bodyweight.
+- **Calendar**: sync your upcoming sessions and planned meets to your calendar (see [Put your sessions in your calendar](/help/train/calendar-sync/)).
 - **Film Room**: the grading level for technique grades. It changes the technique grade only.
 <!-- since 1.8 -->
-  Masters is the default for masters lifters, and **Mobility** (squat depth and overhead) lets the grade allow for a body that can't reach a full catch yet. See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
+  Masters is the default for masters lifters. Under it, **Mobility** (squat depth and overhead) lets the grade allow for a body that can't reach a full catch yet. See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
 <!-- /since -->
 <!-- since 1.6 -->
 
@@ -77,6 +78,7 @@ Open Settings from the Locker. The main rows are:
 <!-- /since -->
 
 - **Sounds**, and **Units** for kilograms or pounds.
+- **Appearance**: light or dark theme, a look, and Gym Branding (see [Light, dark and your gym's look](/help/more/appearance/)).
 - **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself<!-- /since -->, and the Privacy Policy and Terms are under **About**.<!-- since 1.8 --> **Erase all my data** is in Data & Privacy too, under **Your data**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).<!-- /since -->
 
 ## Accessibility

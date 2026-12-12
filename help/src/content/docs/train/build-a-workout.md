@@ -4,24 +4,27 @@ description: "Create a one-off workout from a quick check-in, then swap exercise
 covers:
   - Docs/FEATURES.md#Workout builder (`Train/Builder/`)
   - Docs/FEATURES.md#The Build tab (`App/RootTabView.swift`, `App/CreateWorkoutSheet.swift`)
-  - LiftingLab/Features/Train/Builder/WorkoutBuilderView.swift
-  - LiftingLab/Features/Train/Builder/CheckInSheet.swift
-  - LiftingLab/Features/Train/Builder/ExercisePickerSheet.swift
-  - LiftingLab/Features/Train/Builder/CrucibleCard.swift
-  - LiftingLab/Domain/Complex/ComplexSelection.swift
-  - LiftingLab/Domain/Builder/WorkoutGenerator.swift
-  - LiftingLab/Domain/Builder/WorkoutDraft.swift
-  - LiftingLab/Domain/Builder/BlockNeed.swift
-  - LiftingLab/Domain/Builder/PyramidScheme.swift
-  - LiftingLab/Domain/Builder/RepAwareIntensity.swift
-  - LiftingLab/Domain/Crucible/Signals/CrucibleAthleteSignals.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/WorkoutBuilderScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/ExercisePickerSheet.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/CreateWorkoutSheet.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/WorkoutGenerator.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/WorkoutDraft.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/RepAwareIntensity.kt
-verified_for: "1.5"
+  - shared/ios/App/Features/Train/Builder/WorkoutBuilderView.swift
+  - shared/ios/App/Features/Train/Builder/CheckInSheet.swift
+  - shared/ios/App/Features/Train/Builder/ExercisePickerSheet.swift
+  - shared/ios/App/Features/Train/Builder/CrucibleCard.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Complex/ComplexSelection.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/WorkoutGenerator.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/WorkoutDraft.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/BlockNeed.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/PyramidScheme.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/RepAwareIntensity.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/GymLimits.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Builder/LabNotes.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Crucible/Signals/CrucibleAthleteSignals.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/WorkoutBuilderScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/ExercisePickerSheet.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/CreateWorkoutSheet.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/WorkoutGenerator.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/WorkoutDraft.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/RepAwareIntensity.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/GymLimits.kt
+verified_for: "1.8"
 ---
 
 The workout builder is for days when you are not following a program. You answer a few questions about how you feel, the app drafts a session, and you change anything you like before you start.
@@ -47,6 +50,12 @@ If you train on your own, the top of the check-in also tells you whether you are
 <!-- /since -->
 
 If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean & Jerk and Squats, you get exactly those and nothing bolted on.<!-- since 1.5 --> A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it.<!-- /since --> Your choice is remembered for next time.
+
+<!-- since next -->
+
+If your gym cannot fully build a block you tick, the check-in says so under the blocks as you tick it, for example "No Bench: squats will be substituted." or "will be left out". It is a heads-up and never stops you. A block you tick is also built on meet day, kept very light, instead of being swapped for a recovery session. If your gym or an injury setting rules a ticked block out, a note above the blocks in the draft says so.
+
+<!-- /since -->
 
 <!-- since 1.5 -->
 
@@ -112,6 +121,16 @@ Cards on this screen explain the draft: what the app adjusted from your history,
 
 Under a weak point, tap a movement listed under In this session to open that exercise. The note describes what the app did when it built the draft, so it stays the same when you edit the draft yourself.
 
+<!-- /since -->
+
+<!-- since next -->
+
+If the draft has nothing to lift, for example because your sore muscles or your gym rule everything out, the note says "No lifting today" and why, instead of leaving a lone run unexplained. A recovery session at energy 1 only mentions light technique work when the draft really contains a snatch or clean and jerk.
+
+<!-- /since -->
+
+<!-- since 1.5 -->
+
 The estimated time includes the warm-up sets the session adds in front of each loaded lift, when warm-up ramps are on in Settings. If you gave a time limit, the app fits the session to it in this order: core comes out first (unless you ticked Core, which always stays), then the cardio it added is shortened or dropped, then accessories and working sets come down, so your main lifts are cut last. If even the shortest version runs over, the note says how long it will take rather than claiming it fits.
 
 If your sessions usually run longer than the estimate, the app fits the draft to the time your sessions really take, or to the time you gave in the check-in. A line that is greyed out is something the app noticed that changed nothing today, for example when the draft already fits your time.
@@ -122,7 +141,8 @@ Distances, such as a run, are shown in kilometres or miles to match your kg or l
 
 ## Change exercises
 
-- **Swap:** tap Swap on an exercise<!-- since 1.5 -->. The closest matches from the same kind of lift appear first<!-- /since -->, and the list is limited to the equipment you have.<!-- since 1.5 --> The new exercise keeps the sets, and keeps the reps when they are counted the same way. A plank swapped for sit-ups gets the sit-ups' own rep count, and a rowing machine swapped for a run keeps the same number of minutes. Its weight is set for today the way the app would set it, so swapping in a full clean on a technique day does not jump to a near-maximum.<!-- /since -->
+- **Swap:** tap Swap on an exercise<!-- since 1.5 -->. The closest matches from the same kind of lift appear first<!-- /since -->, and the list is limited to the equipment you have<!-- since next -->, with movements that need gear you lack listed apart under Missing equipment. You can pick one anyway, or tap Add ... to my gym under it to add the gear<!-- /since -->.<!-- since 1.5 --> The new exercise keeps the sets, and keeps the reps when they are counted the same way. A plank swapped for sit-ups gets the sit-ups' own rep count, and a rowing machine swapped for a run keeps the same number of minutes. Its weight is set for today the way the app would set it, so swapping in a full clean on a technique day does not jump to a near-maximum.<!-- /since --><!-- since next -->
+  If the exercise a block would normally use was replaced because your gym lacks the gear, the row says what it stands in for and what is missing, with an Add ... to my gym button that adds the gear to your gym and swaps the original back in. On iPhone a swapped exercise is also marked "(swapped)" on the closed block.<!-- /since -->
 - **Add exercise:** use Add exercise at the foot of a block.<!-- since 1.5 --> Its weight follows the same rule as a swap.<!-- /since -->
 
 <!-- since 1.5 -->
