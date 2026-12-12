@@ -14,6 +14,8 @@ verified_for: "1.6"
 
 ## Log an injury
 
+<!-- until next -->
+
 1. Open the **Locker** tab and tap **Body**.
 2. Tap **Add** (the plus). Choose **Where**: the area, and the side (Left, Right or Both).
 3. Choose **What kind**:
@@ -21,6 +23,25 @@ verified_for: "1.6"
    - **Chronic**: a standing limit. Set it once and every session works around it, with no daily questions.
 4. Check **What sets it off**. It is pre-selected for the area, so change anything that does not fit.
 5. Optionally rate **How it feels right now** from 0 to 10 and add a private note. Tap **Save**.
+
+<!-- /until -->
+
+<!-- since next -->
+
+1. Open the **Locker** tab and tap **Body**.
+2. Tap **Add** (the plus). Choose **Where**: the area, and the side (Left, Right or Both).
+3. Choose **What kind**:
+   - **Acute**: expected to heal. It starts protective and steps back up as your check-ins improve.
+   - **Chronic**: a standing limit. Set it once and every session works around it. Checking in is optional.
+4. Under **When did it start?** pick **This week**, **Weeks**, **Months** or **Years**. A long-term entry starts on Years.
+5. Optionally rate **How it feels right now** from 0 to 10. Tap **Fine-tune what sets it off** only if you want to change the movements it affects: they are pre-selected for the area.
+6. Read the line above **Save**. It says how many exercises will be swapped or skipped. Add a private note if you like, then tap **Save**.
+
+## Change an entry
+
+Open an entry and tap **Edit**. You can change the area, side, kind, what sets it off, the note and how long it has been going on. Your check-ins and stage are kept. Each entry in the list also says how many movements it limits.
+
+<!-- /since -->
 
 ## The three stages
 
@@ -41,6 +62,12 @@ If your settings would remove every exercise on a day, the app tells you and let
 ## Check in
 
 Tap **Log check-in** on an injury and rate how it feels now. The screen shows your last readings as a trend. Steady low readings move a rebuild forward. A reading that is high gets a plain message that pain at that level is worth having checked by a professional before you train through it.
+
+<!-- since next -->
+
+Long-term limits ask too. When you open the Check In before a workout, each long-term limit shows **Fine** and **Aggravated**, or a 0 to 10 slider under **Rate 0 to 10**. Tap one, or skip it: nothing is recorded for a row you leave alone.
+
+<!-- /since -->
 
 ## Flare-ups
 
