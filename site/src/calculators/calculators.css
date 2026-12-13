@@ -108,8 +108,8 @@ h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 var(--space-6); letter-spaci
 .calc-share-btn:hover { border-color: var(--text-primary); }
 .calc-share-btn:focus-visible { outline: 2px solid var(--amber-light); outline-offset: 2px; }
 .calc-share-status { font: var(--type-caption); color: var(--make); }
-.calc-nudge { margin: var(--space-6) 0 0; padding-top: var(--space-normal); border-top: 1px solid var(--hairline); font: var(--type-subheadline); color: var(--text-secondary); }
-.calc-nudge a { text-decoration: underline; }
+.calc-nudge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-normal); margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--hairline); }
+.calc-nudge p { margin: 0; flex: 1 1 240px; font: var(--type-subheadline); color: var(--text-secondary); }
 .calc-note { margin: var(--space-6) 0 0; font: var(--type-caption); color: var(--text-secondary); max-width: 66ch; }
 
 /* Plates on a bar, one side mirrored. Colours are the app's plate colours. */
@@ -224,6 +224,7 @@ section[aria-labelledby="more"], .hub-group { margin-top: 56px; }
   .nav { gap: var(--space-6); }
   .nav-links { display: none; }
   .nav .btn-small { margin-left: auto; }
+  .calc-nudge .btn { width: 100%; }
   .nav-logo img { height: 28px; }
   .lead { font-size: var(--text-body); }
   .calc-card { padding: var(--space-6); }
