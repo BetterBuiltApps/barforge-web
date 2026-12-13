@@ -2,17 +2,17 @@
 title: "Weightlifting complexes: build and log one"
 description: "Chain two or more lifts on one bar, check every transition, load it off your weakest part, and log the complex as one set."
 covers:
-  - Docs/COMPLEX_BUILDER.md
+  - weightlifting/docs/COMPLEX_BUILDER.md
   - Docs/FEATURES.md#Complex builder (`Train/Complex/`)
-  - LiftingLab/Features/Train/Complex/ComplexBuilderView.swift
-  - LiftingLab/Features/Train/Complex/ComplexLibraryView.swift
-  - LiftingLab/Features/Train/Complex/ComplexCopy.swift
-  - LiftingLab/Domain/Complex/ComplexValidator.swift
-  - LiftingLab/Domain/Complex/ComplexLoading.swift
-  - LiftingLab/Features/Train/Complex/ComplexDemoView.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/complex/ComplexBuilderScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/complex/ExerciseComplexesCard.kt
-verified_for: "1.5"
+  - weightlifting/ios/App/Features/Train/Complex/ComplexBuilderView.swift
+  - weightlifting/ios/App/Features/Train/Complex/ComplexLibraryView.swift
+  - weightlifting/ios/App/Features/Train/Complex/ComplexCopy.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Complex/ComplexValidator.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Complex/ComplexLoading.swift
+  - weightlifting/ios/App/Features/Train/Complex/ComplexDemoView.swift
+  - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/complex/ComplexBuilderScreen.kt
+  - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/complex/ExerciseComplexesCard.kt
+verified_for: "1.8"
 since: "1.5"
 ---
 
@@ -71,6 +71,12 @@ To see how the complex goes, tap the picture button at the top of the session, o
 2. If you miss, the app asks **Where did it go?** Tap the lift where it went wrong. You can then tag what happened on that lift, as with any miss.
 
 Complexes cannot be filmed yet, because Bar Trace reads one lift per clip.
+
+<!-- since next -->
+
+A complex's weight is never filled in from the history of a single lift in it, because the hardest part of the complex limits it.
+
+<!-- /since -->
 
 ## Records
 

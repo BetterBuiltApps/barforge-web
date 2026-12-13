@@ -2,16 +2,16 @@
 title: "Add the weightlifting widget to your Home Screen"
 description: "Put your next session, this week's tonnage, your best lifts, your latest PR and the days to your meet on your iPhone or Android home screen."
 covers:
-  - LiftingLabWidgets/LiftingLabSummaryWidget.swift
-  - LiftingLabWidgets/A4Widgets.swift
-  - LiftingLabWidgets/WidgetContentViews.swift
-  - LiftingLabWidgets/WidgetSnapshotMirror.swift
-  - LiftingLab/App/WidgetSnapshotWriter.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/LiftingLabSummaryWidget.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/A4Widgets.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/WidgetRefresher.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/WidgetSnapshotLoader.kt
-verified_for: "1.6"
+  - shared/ios/Widgets/LiftingLabSummaryWidget.swift
+  - shared/ios/Widgets/A4Widgets.swift
+  - shared/ios/Widgets/WidgetContentViews.swift
+  - shared/ios/Widgets/WidgetSnapshotMirror.swift
+  - shared/ios/App/App/WidgetSnapshotWriter.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/LiftingLabSummaryWidget.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/A4Widgets.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/WidgetRefresher.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/WidgetSnapshotLoader.kt
+verified_for: "1.8"
 since: "1.5"
 ---
 

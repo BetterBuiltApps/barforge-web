@@ -3,13 +3,13 @@ title: "Fix snatch and clean & jerk faults"
 description: "Read what your own filmed lifts and tagged misses keep showing, see which snatch or clean & jerk fault to work on first, and browse drills."
 covers:
   - Docs/FEATURES.md#Exercise library & coaching (`Train/ExerciseLibrary/`, `Train/Coaching/`)
-  - LiftingLab/Features/Train/Coaching/TechniqueDoctorView.swift
-  - LiftingLab/Features/Train/Coaching/RecurringFaultPresentation.swift
-  - LiftingLab/Domain/Coaching/TechniqueReview.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/TechniqueDoctorScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/LiftErrorDetailScreen.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/coaching/TechniqueReview.kt
-verified_for: "1.5"
+  - weightlifting/ios/App/Features/Train/Coaching/TechniqueDoctorView.swift
+  - shared/ios/App/Features/Train/Coaching/RecurringFaultPresentation.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Coaching/TechniqueReview.swift
+  - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/TechniqueDoctorScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/LiftErrorDetailScreen.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/coaching/TechniqueReview.kt
+verified_for: "1.8"
 since: "1.5"
 ---
 

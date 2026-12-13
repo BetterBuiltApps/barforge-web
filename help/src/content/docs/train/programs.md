@@ -4,24 +4,24 @@ description: "Choose one of the built-in weightlifting programs, follow each ses
 covers:
   - Docs/FEATURES.md#Programs (`Train/Programs/`)
   - Docs/FEATURES.md#Missed sessions (`Train/MissedSession/`)
-  - LiftingLab/Features/Train/Programs/ProgramDetailView.swift
-  - LiftingLab/Features/Train/Programs/MyProgramsView.swift
-  - LiftingLab/SeedData/ProgramTemplates/ClassicSystems.swift
-  - LiftingLab/Features/Train/Programs/CycleReportView.swift
-  - LiftingLab/Features/Train/MissedSession/MissedSessionView.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/ProgramDetailScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/CycleReportScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/MissedSessionSheet.kt
-  - LiftingLab/Domain/MissedSessionPolicy.swift
-  - LiftingLab/Domain/Progression/LoadProgression.swift
-  - LiftingLab/Domain/Progression/RPEChart.swift
-  - LiftingLab/Domain/ProgramEngine.swift
-  - LiftingLab/Domain/Crucible/Signals/CrucibleAthleteSignals.swift
-  - LiftingLab/Features/Train/Session/ReadinessSheet.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/MyProgramsScreen.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/MissedSessionPolicy.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/LoadProgression.kt
-verified_for: "1.5"
+  - shared/ios/App/Features/Train/Programs/ProgramDetailView.swift
+  - shared/ios/App/Features/Train/Programs/MyProgramsView.swift
+  - shared/ios/Core/Sources/BarforgeCore/SeedData/ProgramTemplates/ProgramTemplates.swift
+  - shared/ios/App/Features/Train/Programs/CycleReportView.swift
+  - shared/ios/App/Features/Train/MissedSession/MissedSessionView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/ProgramDetailScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/CycleReportScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/MissedSessionSheet.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/MissedSessionPolicy.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/LoadProgression.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/RPEChart.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/ProgramEngine.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Crucible/Signals/CrucibleAthleteSignals.swift
+  - shared/ios/App/Features/Train/Session/ReadinessSheet.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/MyProgramsScreen.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/MissedSessionPolicy.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/LoadProgression.kt
+verified_for: "1.8"
 ---
 
 A program is a multi-week plan with every session laid out for you. Use one when you want structure instead of deciding each day.

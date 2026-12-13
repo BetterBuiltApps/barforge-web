@@ -3,26 +3,26 @@ title: "Weightlifting calculators and plate loader"
 description: "Load a barbell plate by plate and estimate a one-rep max in the Tools tab, plus what every weightlifting calculator in the app does."
 covers:
   - Docs/FEATURES.md#Tab 3, Tools
-  - LiftingLab/Features/Tools/ToolsHubView.swift
-  - LiftingLab/Features/Tools/BarbellLoaderView.swift
-  - LiftingLab/Features/Tools/OneRMView.swift
-  - LiftingLab/Features/Tools/ToolRoute.swift
-  - LiftingLab/Features/Train/ExerciseLibrary/ExerciseLibraryView.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/ToolsHubScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/BarbellLoaderScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/OneRMScreen.kt
-  - LiftingLab/Features/Compete/MeetDayView.swift
-  - LiftingLab/Features/Compete/MeetPlannerView.swift
-  - LiftingLab/Domain/Competition/MeetCountdown.swift
-  - LiftingLab/Domain/RecentWin.swift
-  - LiftingLab/Features/Tools/HandCareView.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/HandCareScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/TrainingPercentScreen.kt
+  - shared/ios/App/Features/Tools/ToolsHubView.swift
+  - shared/ios/App/Features/Tools/BarbellLoaderView.swift
+  - shared/ios/App/Features/Tools/OneRMView.swift
+  - shared/ios/App/Features/Tools/ToolRoute.swift
+  - shared/ios/App/Features/Train/ExerciseLibrary/ExerciseLibraryView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/ToolsHubScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/BarbellLoaderScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/OneRMScreen.kt
+  - shared/ios/App/Features/Compete/MeetDayView.swift
+  - shared/ios/App/Features/Compete/MeetPlannerView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Competition/MeetCountdown.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/RecentWin.swift
+  - shared/ios/App/Features/Tools/HandCareView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/HandCareScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/TrainingPercentScreen.kt
   - weightlifting/ios/App/Features/Tools/RobiView.swift
   - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/tools/RobiScreen.kt
   - shared/ios/Core/Sources/BarforgeCore/Domain/RobiCalculator.swift
   - weightlifting/data/iwf_weight_classes.json
-verified_for: "1.6"
+verified_for: "1.8"
 ---
 
 The Tools tab holds quick calculators and planners. They work offline, and weights show in the unit you chose in Settings.
@@ -74,7 +74,7 @@ The Sinclair, Robi, total, total goal, weight class, meet attempt, 1RM, plate, b
 
 <!-- since 1.5 -->
 
-- **Meet Planner** (Pro): counts down to your meets and works your training blocks backward from them. Opening it does not plan a meet: nothing is saved until you change the name, date, priority or target class. In the days before a meet, workouts you build drop their volume, use lighter loads in the last two days, and give only recovery work on meet day. The easing starts 14 days out: about 80% of the usual volume until a week out, then about 60% with no heavier loads than you have recently planned, then the lightest volume the builder allows at light loads for the last two days. Programs already include their own taper, so it applies to workouts the app builds for you. Once a meet's date has passed, the next meet you listed under **Later meets** takes over: workouts you build taper toward it and the widget counts down to it. The planner itself keeps the passed meet at the top until you clear it. Siri's countdown on iPhone moves on to the later meet too.
+- **Meet Planner** (Pro): counts down to your meets and works your training blocks backward from them. Opening it does not plan a meet: nothing is saved until you change the name, date, priority or target class. In the days before a meet, workouts you build drop their volume, use lighter loads in the last two days, and <!-- until next -->give only recovery work<!-- /until --><!-- since next -->stay very light<!-- /since --> on meet day. The easing starts 14 days out: about 80% of the usual volume until a week out, then about 60% with no heavier loads than you have recently planned, then the lightest volume the builder allows at light loads for the last two days. Programs already include their own taper, so it applies to workouts the app builds for you. Once a meet's date has passed, the next meet you listed under **Later meets** takes over: workouts you build taper toward it and the widget counts down to it. The planner itself keeps the passed meet at the top until you clear it. Siri's countdown on iPhone moves on to the later meet too.
 
 :::note[Android]
 The Meet Planner on Android is **Pro** as well, and has the same **Taper** section, with the same 14 days and the same three steps.
@@ -114,7 +114,7 @@ The **Sinclair** screen names the coefficient set it uses: "2021-2024 IWF coeffi
 
 1. Open **Barbell Loader**.
 2. Type your target weight, or use the stepper.
-3. Choose your bar from the **Bar** menu.
+3. Choose your bar from the **Bar** row of buttons under the target.
 4. Read the plate drawing and the per-side list.
 
 The loader uses the plates in your default gym. To change them, go to Locker, then My Gyms. If the target is lighter than the bar, you will see a message saying so.

@@ -5,23 +5,23 @@ covers:
   - Docs/FEATURES.md#Dashboard
   - Docs/FEATURES.md#Active session
   - Docs/FEATURES.md#Pre-session
-  - LiftingLab/Features/Train/Session/ActiveSessionView.swift
-  - LiftingLab/Features/Train/Complex/ComplexSequenceRow.swift
-  - LiftingLab/Features/Train/Complex/ComplexDemoView.swift
-  - LiftingLab/Domain/WarmUpEngine.swift
-  - LiftingLab/Domain/Progression/RepTargetCarry.swift
-  - LiftingLab/Domain/WarmUpFloor.swift
-  - LiftingLab/Features/Train/Session/SessionExerciseHub.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/TrainDashboardScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/ActiveSessionScreen.kt
-  - LiftingLab/Features/Train/Session/SetQuantityControl.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SetQuantityControl.kt
-  - LiftingLab/App/LaunchReconciler.swift
-  - LiftingLab/Features/Train/Session/ActiveSessionModel.swift
-  - LiftingLab/Features/Train/Session/MissRiskHeadsUpBanner.swift
-  - LiftingLab/Domain/Coaching/MissRiskCopy.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SessionSetFocusCard.kt
-verified_for: "1.6"
+  - shared/ios/App/Features/Train/Session/ActiveSessionView.swift
+  - shared/ios/App/Features/Train/Complex/ComplexSequenceRow.swift
+  - weightlifting/ios/App/Features/Train/Complex/ComplexDemoView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/WarmUpEngine.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/RepTargetCarry.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/WarmUpFloor.swift
+  - shared/ios/App/Features/Train/Session/SessionExerciseHub.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/TrainDashboardScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/ActiveSessionScreen.kt
+  - shared/ios/App/Features/Train/Session/SetQuantityControl.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SetQuantityControl.kt
+  - shared/ios/App/App/LaunchReconciler.swift
+  - shared/ios/App/Features/Train/Session/ActiveSessionModel.swift
+  - shared/ios/App/Features/Train/Session/MissRiskHeadsUpBanner.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Coaching/MissRiskCopy.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SessionSetFocusCard.kt
+verified_for: "1.8"
 ---
 
 <video controls playsinline preload="none" poster="/help/videos/v2/B2-poster.webp" width="300" aria-describedby="B2-desc">
@@ -206,9 +206,21 @@ A set that asks you to go by feel, with no weight written, can open on what you 
 
 <!-- /since -->
 
+<!-- since next -->
+
+When a set asks for an effort easier than the set the app is going by, such as a deload week at RPE 6 after a set at RPE 9, the weight opens lower, and the line says so, for example "From 100 kg for 3 at RPE 9 last time, eased for RPE 6 today". Sets that go by feel also open on a weight that fits today's reps, so a set of three after a heavy double does not open above the double. A dumbbell set opens from your own dumbbell weights for that lift (per hand), never from barbell history, and a complex does not borrow a weight from its single lifts.
+
+<!-- /since -->
+
 ## Swap an exercise mid-session
 
 In a workout you built yourself, tap the circled dots<!-- until 1.8 --> beside the exercise name<!-- /until --><!-- since 1.8 --> at the right end of the button group at the top of the screen<!-- /since --> and choose **Swap exercise** for as long as one of its working sets is still ahead. Sets you have already logged stay under the lift you did them as, and the sets still to come, and any warm-up sets you have not done, move to the new lift. If the new weight is lighter than the old one, a line under the weight says which lift it is now for. Program days cannot be swapped.
+
+<!-- since next -->
+
+The swap list puts movements your gym lacks gear for under **Missing equipment**. You can pick one anyway, or tap **Add ... to my gym** under it to add the gear to your gym.
+
+<!-- /since -->
 
 <!-- since 1.8 -->
 

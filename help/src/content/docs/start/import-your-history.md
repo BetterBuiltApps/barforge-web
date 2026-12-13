@@ -2,18 +2,18 @@
 title: "Import your weightlifting log from another app"
 description: "Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong."
 covers:
-  - LiftingLab/Features/Me/DataPrivacySettingsView.swift
-  - LiftingLab/Features/Me/HistoryImportView.swift
-  - LiftingLab/Features/Me/HistoryImporter.swift
-  - LiftingLab/Domain/Import/HistoryImport.swift
-  - LiftingLab/Domain/Import/HistoryImportTemplate.swift
-  - LiftingLab/Domain/Import/ImportedPRCandidates.swift
-  - LiftingLab/Domain/Import/ExerciseNameAliases.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImportScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImporter.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/ImportCoordinator.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
-verified_for: "1.6"
+  - shared/ios/App/Features/Me/DataPrivacySettingsView.swift
+  - shared/ios/App/Features/Me/HistoryImportView.swift
+  - shared/ios/App/Features/Me/HistoryImporter.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/HistoryImport.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/HistoryImportTemplate.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/ImportedPRCandidates.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/ExerciseNameAliases.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImportScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImporter.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/ImportCoordinator.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
+verified_for: "1.8"
 since: "1.6"
 ---
 

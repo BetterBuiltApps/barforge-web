@@ -5,25 +5,25 @@ covers:
   - Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
   - Docs/FEATURES.md#Log Book (`Train/History/`)
   - Docs/FEATURES.md#VBT import (`Train/History/VBTImport/`)
-  - LiftingLab/Features/Train/PRTracker/PRTrackerView.swift
-  - LiftingLab/Features/Train/History/LogBookView.swift
-  - LiftingLab/Features/Train/History/SessionDetailView.swift
-  - LiftingLab/Domain/RecentWin.swift
-  - LiftingLab/Domain/Complex/ComplexHistory.swift
-  - LiftingLab/App/SessionDeletion.swift
-  - LiftingLab/Features/Train/History/VBTImport/VBTImporter.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/PRTrackerScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/LogBookScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/vbt/VBTImportScreen.kt
-  - LiftingLab/Domain/LoadVelocityProfile.swift
-  - LiftingLab/Features/Train/Dashboard/StrengthTrendTile.swift
-  - LiftingLab/Features/Train/PRTracker/StrengthTrendChart.swift
-  - LiftingLab/Domain/Progression/StrengthTrend.swift
-  - LiftingLab/Domain/Progression/StrengthTrendDisplay.swift
-  - LiftingLab/Domain/PRRules.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/PRTrackerViewModel.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/StrengthTrendTile.kt
-verified_for: "1.5"
+  - shared/ios/App/Features/Train/PRTracker/PRTrackerView.swift
+  - shared/ios/App/Features/Train/History/LogBookView.swift
+  - shared/ios/App/Features/Train/History/SessionDetailView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/RecentWin.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Complex/ComplexHistory.swift
+  - shared/ios/App/App/SessionDeletion.swift
+  - shared/ios/App/Features/Train/History/VBTImport/VBTImporter.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/PRTrackerScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/LogBookScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/vbt/VBTImportScreen.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/LoadVelocityProfile.swift
+  - shared/ios/App/Features/Train/Dashboard/StrengthTrendTile.swift
+  - shared/ios/App/Features/Train/PRTracker/StrengthTrendChart.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthTrend.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthTrendDisplay.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/PRRules.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/PRTrackerViewModel.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/StrengthTrendTile.kt
+verified_for: "1.8"
 ---
 
 The PR Tracker holds your records. The Log Book holds everything you have trained.

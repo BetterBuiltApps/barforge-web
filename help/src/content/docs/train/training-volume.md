@@ -3,16 +3,16 @@ title: "Training volume and intensity for lifters"
 description: "See your average relative intensity, how many lifts you took at 70% or more, and how your work splits between the lifts, pulls and squats."
 covers:
   - Docs/IMPORT_AND_VOLUME.md
-  - LiftingLab/Features/Me/Progress/PlayerProgressView.swift
-  - LiftingLab/Features/Me/Progress/TrainingVolumeCard.swift
-  - LiftingLab/Features/Me/Progress/VolumeSplitView.swift
-  - LiftingLab/Features/Train/Dashboard/GainsVolumeTile.swift
-  - LiftingLab/Domain/TrainingVolume.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/PlayerProgressScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingVolumeCard.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/VolumeSplitView.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/GainsVolumeTile.kt
-verified_for: "1.5"
+  - shared/ios/App/Features/Me/Progress/PlayerProgressView.swift
+  - shared/ios/App/Features/Me/Progress/TrainingVolumeCard.swift
+  - shared/ios/App/Features/Me/Progress/VolumeSplitView.swift
+  - shared/ios/App/Features/Train/Dashboard/GainsVolumeTile.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/TrainingVolume.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/PlayerProgressScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingVolumeCard.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/VolumeSplitView.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/GainsVolumeTile.kt
+verified_for: "1.8"
 since: "1.5"
 ---
 

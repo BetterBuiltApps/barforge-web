@@ -4,23 +4,23 @@ description: "Find out which habits in your own training log go with your strong
 covers:
   - Docs/FEATURES.md#Dashboard (`Train/Dashboard/DashboardView.swift`)
   - Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
-  - LiftingLab/Features/Train/StrengthDrivers/StrengthDriversHubView.swift
-  - LiftingLab/Features/Train/StrengthDrivers/DriverDetailView.swift
-  - LiftingLab/Features/Train/StrengthDrivers/DriverComponents.swift
-  - LiftingLab/Features/Train/StrengthDrivers/StrengthDriversService.swift
-  - LiftingLab/Features/Train/StrengthDrivers/DriverGapViews.swift
-  - LiftingLab/Domain/Progression/StrengthDriversGaps.swift
-  - LiftingLab/Features/Train/Dashboard/StrengthTrendTile.swift
-  - LiftingLab/Features/Train/Session/DriverNudgeBanner.swift
-  - LiftingLab/Domain/Progression/StrengthDrivers.swift
-  - LiftingLab/Domain/Progression/StrengthDriversCopy.swift
-  - LiftingLab/Domain/Progression/HealthReadCopy.swift
-  - LiftingLab/Domain/Progression/HealthReadSchedule.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/StrengthDriversHubScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/DriverDetailScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/StrengthDriversService.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/StrengthDriversCopy.kt
-verified_for: "1.6"
+  - shared/ios/App/Features/Train/StrengthDrivers/StrengthDriversHubView.swift
+  - shared/ios/App/Features/Train/StrengthDrivers/DriverDetailView.swift
+  - shared/ios/App/Features/Train/StrengthDrivers/DriverComponents.swift
+  - shared/ios/App/Features/Train/StrengthDrivers/StrengthDriversService.swift
+  - shared/ios/App/Features/Train/StrengthDrivers/DriverGapViews.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthDriversGaps.swift
+  - shared/ios/App/Features/Train/Dashboard/StrengthTrendTile.swift
+  - shared/ios/App/Features/Train/Session/DriverNudgeBanner.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthDrivers.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthDriversCopy.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/HealthReadCopy.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/HealthReadSchedule.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/StrengthDriversHubScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/DriverDetailScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/StrengthDriversService.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/StrengthDriversCopy.kt
+verified_for: "1.8"
 since: "1.5"
 ---
 
@@ -32,7 +32,7 @@ The Strength tile tells you whether you are getting stronger. This guide is abou
 2. **What's moving your lifts.** Tap this button on the tile, or the same entry on the Strength card in the PR Tracker, to open the full list of what the app found.
 3. **PR Tracker.** Tapping the Strength tile opens the PR Tracker, as before.
 
-The verdict and the **Fix next** line are free. The full list, each factor's detail and the numbers behind them are Pro.
+The verdict and the **Fix next** line are free. The full list, each factor's detail and the numbers behind them are Pro. The bodyweight explanation is free too.
 
 ## The verdict words
 
@@ -74,6 +74,8 @@ Before it can tell you anything, the app needs:
 - **Apple Health** for sleep, resting heart rate and HRV. Turn on **Suggest readiness** under Settings, then Apple Health. If it is off, the app says: "Connect Apple Health to see if sleep and recovery matter for you." The app reads up to a year of this history, and it reads it only when that switch is on.
 
 Until there is enough data, the tile says how many more weeks it needs.
+
+Once you have logged ten sessions, the What's moving your lifts screen also shows a **Want a second opinion?** card with **Analyze with AI**. See [Analyze with AI](/help/more/analyze-with-ai/).
 
 <!-- since 1.8 -->
 ### What would sharpen this

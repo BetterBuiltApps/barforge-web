@@ -2,15 +2,16 @@
 title: Start a session with Siri or a shortcut
 description: Ask Siri or use the Shortcuts app to open today's session, your Log Book, your PRs or the days to your meet.
 covers:
-  - LiftingLab/App/Intents/LiftingLabIntents.swift
-  - LiftingLab/App/Intents/IntentRouting.swift
-  - LiftingLab/App/Intents/SpokenLiftEnum.swift
-  - LiftingLab/Domain/Competition/SiriAnswers.swift
-  - LiftingLab/Domain/Competition/MeetCountdown.swift
-  - lifting-lab-android/app/src/main/res/xml/shortcuts.xml
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/shortcuts/ShortcutRequests.kt
-  - lifting-lab-android/domain/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/shortcuts/AppShortcuts.kt
-verified_for: "1.6"
+  - shared/ios/App/App/Intents/BarforgeWeightliftingIntents.swift
+  - shared/ios/App/App/Intents/NextMeetCountdownIntent.swift
+  - shared/ios/App/App/Intents/IntentRouting.swift
+  - weightlifting/ios/App/App/Intents/SpokenLiftEnum.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Competition/SiriAnswers.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Competition/MeetCountdown.swift
+  - weightlifting/android/flavor/main/res/xml/shortcuts.xml
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/shortcuts/ShortcutRequests.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/shortcuts/AppShortcuts.kt
+verified_for: "1.8"
 since: "1.5"
 ---
 
@@ -24,7 +25,7 @@ Siri and the Shortcuts app can take you straight to the part of Barforge Weightl
 
 <!-- since 1.6 -->
 
-- **What's My PR**: Siri says your best for a lift out loud, for example your snatch PR. Say the lift in the request, or Siri asks "Which lift?".
+- **What's My PR**: Siri says your best for a lift out loud, with the date you set it, for example your snatch PR. If that best came from the 1RM calculator rather than a lift, Siri calls it an estimate. Say the lift in the request, or Siri asks "Which lift?".
 - **What's My Next Session**: Siri tells you what is scheduled next and when, without opening the app.
 - **Log a PR**: Siri asks for the weight, then opens the new PR sheet with the lift and weight filled in. **Nothing is saved until you tap Save**, so check the number first.
 
