@@ -29,6 +29,8 @@ There are ten ratios: C&J : Snatch, Front Squat : Clean, Back Squat : Front Squa
 
 A ratio needs both of its lifts. If one is missing, the card says which ("Needs Snatch and Back Squat") and the header counts how many ratios are waiting on a lift.
 
+The free web versions are the [strength ratios calculator](/calculators/strength-ratios/) and the [snatch to clean and jerk ratio calculator](/calculators/snatch-to-clean-and-jerk-ratio/).
+
 ## Does it change your sessions
 
 Under the limiter the screen says one of three things: your generated sessions favour work for this limiter, it is not far enough out yet, or it is a technique limit that does not change your sessions. The ranges are a coaching convention, not a test.

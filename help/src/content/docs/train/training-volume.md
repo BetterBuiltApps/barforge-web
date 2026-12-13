@@ -28,6 +28,8 @@ You can also see the last four weeks without leaving the Train tab. The **Gains 
 
 <!-- /since -->
 
+To add up sets, reps and weight by hand, use the free [training volume calculator](/calculators/training-volume-calculator/).
+
 ## What is counted
 
 Made sets only. Warm-up and bar-work sets are left out, and so are timed, distance and bodyweight movements. A complex counts as the reps of its parts.

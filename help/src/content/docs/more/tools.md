@@ -123,6 +123,8 @@ The loader uses the plates in your default gym. To change them, go to Locker, th
 Opening a tool from a workout or a logged set can fill in the weight for you.
 :::
 
+On the web, the free [barbell plate calculator](/calculators/barbell-plates/) does the same job.
+
 ## Estimate your one-rep max
 
 1. Open **1RM Estimator**.
@@ -136,6 +138,8 @@ Estimates get less reliable as reps go up, so sets of five or fewer give the bes
 :::note
 An estimated PR is only a starting point. It stays your PR, and programs keep loading from it, until you log a heavier single. A lift you make at a meet that is heavier than anything you have actually lifted is still saved as a competition PR, even when the estimate is higher. To let your real lifts take over from an estimate, delete it from the lift's history in the PR Tracker.<!-- since 1.5 --> Saving an estimate is not announced as a new PR: it never shows in the **NEW PR** banner or the **Recent PRs** strip on the Train tab.<!-- /since -->
 :::
+
+On the web, try the free [1RM calculator](/calculators/one-rep-max/).
 
 ## Strength Ratios in a nutshell
 

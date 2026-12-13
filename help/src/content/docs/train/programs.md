@@ -42,6 +42,8 @@ A program is a multi-week plan with every session laid out for you. Use one when
 
 Beginner Foundation is free. Every other program is Pro, including the Classic Systems below. To write your own, see [Write your own program](/help/train/program-builder/).
 
+To check working weights without the app, see the free [weightlifting percentage chart](/calculators/percentage-chart/).
+
 ## Classic systems (Pro)
 
 Below the Program Library, **Classic Systems** holds four programs built on the principles of well-known national training traditions:

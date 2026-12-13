@@ -14,6 +14,7 @@ import { ProofStrip, DownloadRow } from './sections/Conversion';
 import { Pricing } from './sections/Pricing';
 import { FAQ, SiteFooter } from './sections/FAQFooter';
 import { Contact } from './sections/Contact';
+import { Calculators } from './sections/Calculators';
 import { StructuredData } from './lib/StructuredData';
 import { LightboxProvider } from './lib/Lightbox';
 import { scrollToHashOnLoad } from './lib/hashScroll';
@@ -42,6 +43,7 @@ function App() {
         <DownloadRow />
         <Pricing />
         <FAQ />
+        <Calculators />
         <Contact />
       </main>
       <SiteFooter />
