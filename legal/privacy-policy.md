@@ -35,6 +35,8 @@ On iPhone, with your permission, Barforge Weightlifting reads the following from
 
 For Strength Drivers, Barforge Weightlifting may read up to about a year of your daily sleep, heart rate variability, and resting heart rate history from Apple Health, so it can compare weeks. These readings are processed on your device and kept only in the app's memory; they are not saved in the app's data.
 
+The Log Book also shows each training day's body weight and the sleep from the night before, read from Apple Health on your device and not stored by the app.
+
 If you choose to use a bodyweight reading from Apple Health, it is stored only on that iPhone. It is not synced to iCloud and is not included in backups. A bodyweight you type in yourself is part of your profile and syncs to your private iCloud.
 
 With your permission, Barforge Weightlifting also writes your finished workouts to Apple Health, so they appear in the Fitness app and count toward your Activity rings.
@@ -48,6 +50,8 @@ On Android, Barforge Weightlifting connects to Health Connect, Android's on-devi
 *   Your weight, to keep your bodyweight current.
 
 By default, Health Connect lets an app read only about the last 30 days of data. Where your phone supports it, Barforge Weightlifting also asks for permission to read older Health Connect data (up to about a year of daily sleep, heart rate variability, and resting heart rate), used only for the Strength Drivers trends. Without that permission, Strength Drivers works with the shorter history Health Connect allows by default. These readings are processed on your device and are not saved in the app's data.
+
+The Log Book also shows each training day's body weight and the sleep from the night before for the last 30 days, read from Health Connect on your device and not stored by the app.
 
 If you choose to use a weight reading from Health Connect, that one value is saved in the app's database on your device with your other bodyweight entries.
 
@@ -209,7 +213,7 @@ Your training data benefits from the security of your device and, on iPhone, you
 
 We may update this policy as the app changes. We'll post the updated version here with a new effective date. If a change is significant, we'll make a reasonable effort to let you know inside the app.
 
-This privacy policy is effective as of 2026-12-01.
+This privacy policy is effective as of 2026-12-13.
 
 **Contact**
 
