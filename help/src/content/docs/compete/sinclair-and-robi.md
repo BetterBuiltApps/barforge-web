@@ -44,6 +44,8 @@ Points are 1000 times your total over the record total, raised to the power log2
 
 The classes are the IWF classes in force from 1 August 2026. Men: 60, 65, 70, 75, 85, 95, 110 and +110 kg. Women: 49, 53, 57, 61, 69, 77, 86 and +86 kg. If your profile still holds a retired class, such as 71 or 58 kg, Robi scores against a current class and says so. Pick one on the screen, or update your profile.
 
+To score a total without the app, use the free [Sinclair calculator](/calculators/sinclair/) or [Robi points calculator](/calculators/robi-points/) on the web.
+
 ## Gotchas
 
 - Both screens need a total. Without records, enter a snatch and a clean and jerk by hand.

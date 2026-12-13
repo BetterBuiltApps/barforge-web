@@ -47,6 +47,8 @@ The screen is one scroll, with a **Snatch** and **Clean & Jerk** switch at the t
 
 Tap **Finish**, then **Finish & Save**, to end the meet. Your best makes are saved as competition records where they beat your current ones. **Abandon meet** discards the attempts.
 
+To sketch all six attempts before meet day, the free [meet attempt calculator](/calculators/meet-attempt-calculator/) works on the web.
+
 ## Gotchas
 
 - The screen picks up where you left it if you leave and come back.

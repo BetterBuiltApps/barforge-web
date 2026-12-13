@@ -884,3 +884,12 @@ a:hover { color: var(--amber); }
 
 /* Analyze with AI section (AskAI.jsx): three step cards stacked beside the pitch. */
 .askai-steps { display: grid; gap: 14px; }
+
+/* Homepage links to the free calculators (sections/Calculators.jsx). */
+.calc-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.calc-links li { border-top: 1px solid var(--hairline); }
+.calc-links a { display: grid; gap: 4px; padding: 16px 0; text-decoration: none; }
+.calc-links strong { color: var(--text-primary); }
+.calc-links span { font: var(--type-subheadline); color: var(--text-secondary); }
+.calc-links a:hover strong { color: var(--amber); }
+@media (max-width: 640px) { .calc-links { grid-template-columns: minmax(0, 1fr); } }
