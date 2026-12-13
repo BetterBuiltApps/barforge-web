@@ -6,6 +6,11 @@ covers:
   - Docs/FEATURES.md#Log Book (`Train/History/`)
   - Docs/FEATURES.md#VBT import (`Train/History/VBTImport/`)
   - shared/ios/App/Features/Train/PRTracker/PRTrackerView.swift
+  - shared/ios/App/Features/Train/PRTracker/LiftHistoryView.swift
+  - shared/ios/App/Features/Train/PRTracker/TopWeightCard.swift
+  - shared/ios/App/Features/Train/PRTracker/LoadVelocityCard.swift
+  - shared/ios/App/Features/Train/ExerciseLibrary/ExerciseHistoryView.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/HeavyDays.swift
   - shared/ios/App/Features/Train/History/LogBookView.swift
   - shared/ios/App/Features/Train/History/SessionDetailView.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/RecentWin.swift
@@ -37,9 +42,15 @@ The PR Tracker holds your records. The Log Book holds everything you have traine
 
 ## The PR Tracker
 
-The tracker shows<!-- since 1.5 --> your strength trend,<!-- /since --> your Total (calculated for you), your main lifts, your secondary lifts, and a history for each lift with a progress line. A summary of your strength ratios links to the full ratios screen.
+The tracker shows<!-- since 1.5 --> your strength trend,<!-- /since --> your Total (calculated for you), your main lifts, your secondary lifts, and a history for each lift<!-- until next --> with a progress line<!-- /until -->. A summary of your strength ratios links to the full ratios screen.
 
 To add a record by hand, use the new PR button, enter the weight, and set the reps. One rep is a 1RM (the heaviest single you can lift).
+
+<!-- since next -->
+
+At the top of the tracker, the **Strength** box shows your trend for the last 12 weeks as a big number. The line on each lift's row follows the heaviest weight you made each week over the last 12 weeks, so a stalled lift stands out. It appears once three of those weeks have a made set, and it is left out at the largest text sizes. When one of your ratios is out of range, a **Biggest gap** box under **Coaching Ratios** shows it beside its target.
+
+<!-- /since -->
 
 <!-- since 1.5 -->
 
@@ -52,12 +63,26 @@ The trend comes from your best sets of 1 to 5 reps in the snatch, clean and jerk
 It needs a few weeks of training before it shows a number. Until then, and whenever you have not trained any of those lifts in the last four weeks, the tile says **Log a few more sets to see your trend.**
 <!-- /since -->
 
+<!-- since next -->
+
+On the tile the figure sits in a box marked **12 weeks**. When the app has one thing for you to work on, a **Fix next** box sits beside it.
+
+<!-- /since -->
+
 
 <!-- since 1.8 -->
 
 The trend, your training max and the estimated 1RM in exercise history all read your sets the same way, and they use the effort you log. A set of 1 to 5 reps counts, and so does a set of 6 reps when you rated it RPE 8 or more. A hard set of 6 reps or fewer rated RPE 8 or more counts for what your effort says you had left in the tank, so 100 kg for 5 at RPE 8 reads as about 120 kg, not the 117 kg that reps alone suggest. A set of 1 to 5 reps without a hard rating is read by its reps. A set of 6 reps rated below RPE 8 or not rated, a set of 7 or more reps, a miss and a warm-up never count. You can log effort in half points (7.5, 8.5 and 9.5) as well as whole ones. See [Log a weightlifting session](/help/train/log-a-session/).
 
 In a lift's exercise history, a day's **Est. 1RM** is the best estimate from that day's qualifying sets, and the **Est. 1RM** chart plots it. A day with no qualifying set, such as a day of sets of 8, shows no estimate at all, rather than a number that means little.
+
+<!-- /since -->
+
+<!-- since next -->
+
+The snatch, the clean and jerk and their close variations show no estimated 1RM in exercise history: they usually fail at the turnover, so a double or triple says little about your single.
+
+To open a lift's history, tap **Full training history** on its PR Tracker page. The chart plots **Top set**, **Est. 1RM** (not for the lifts above) or **Lifts at 70%+**, the reps you made at 70% or more of your max in each session. Choose 3 months, 6 months, 1 year or all.
 
 <!-- /since -->
 
@@ -92,10 +117,13 @@ Next session, work up to a heavy single. If you already know your max, tap **Ent
 The card is for self-coached athletes. If you have a coach, it does not appear.
 
 <!-- /since -->
-<!-- since 1.5 -->
-
+<!-- until next -->
 
 At the top of the PR Tracker, the **Strength** chart shows the same trend larger. Choose **12 weeks**, **6 months** or **All** under it.
+
+<!-- /until -->
+
+<!-- since 1.5 -->
 
 If a lift has no 1RM yet, its row shows your best rep record instead, such as **2RM 117.5 kg**, with **Best set of 2** and the date under the name. It is labelled with its reps so it is never mistaken for a single, and it does not count toward your Total. A lift with no records at all shows a dash and **No records yet**.
 
@@ -130,24 +158,74 @@ If you reset your numbers in Settings, the board and Total still show your true 
 
 A lift done inside a complex never counts as a record for that lift, because the weight was chosen to suit the complex's weakest part. Each complex keeps its own **Complex best** instead. A session's detail shows it, along with **Save as complex** to keep that complex in your library. See [Build and log a complex](/help/train/complexes/).
 
+<!-- /since -->
+
+<!-- until next -->
+
 ## Make rate
 
 Each lift's history includes **Make rate by intensity**. It shows one bar for each weight band you have attempted (as a share of your best), with the share you made and the number of sets. Bands with fewer than five sets are drawn faint, because a few sets say little. The headline names the heaviest band you make at least four times in five.
 
 Below it you may see **Effort at the same weight**, which shows whether the same loads are feeling harder or easier lately, and **Load and bar speed**, which plots how fast the bar moves at each weight. It only comments on your last session when the line is a good fit and your weights sit inside the range it covers, so a PR heavier than anything on the line is not called slow. Camera peak speed is a rough measure, so a slow day there is a hint, not proof of fatigue.
 
+<!-- /until -->
+
+<!-- since next -->
+
+## Top weight each day
+
+Tap a lift in the PR Tracker to see how close to your best you have been training it. The chart covers the last 12 weeks, with one dot for each day you trained the lift, at the heaviest weight you attempted: a filled dot for a make and a hollow ring for a miss. A solid line shows your best at the time, and a dashed line sits at 90% of it. Press and hold the chart to read one day.
+
+Above the chart, boxes sum it up:
+
+- **Last 90%+**: how long ago you last worked at 90% of your best or more.
+- **Heavy days**: how many days in the last 4 weeks reached it.
+- **Made**: the share of your sets at 90% or more that you made in the last 4 weeks. It appears when there is at least one.
+
+When two or more of those heavy sets were missed in the last 4 weeks and all carry the same miss tag, a line names the tag. Tap it to open that fault.
+
+The chart needs three training days of the lift and a best on file. Only barbell work sets count, so warm-ups, dumbbell sets and complexes are left out.
+
+## Load and bar speed
+
+Below it, **Load and bar speed** compares your last session with your own bar speed at similar weights, from imported velocity data or from Bar Trace videos, whichever has more points. It needs at least three different weights. When the pattern is clear enough, a **Last session** box shows how much faster or slower you were, with a chart under it. Otherwise it shows a sentence instead. Camera peak speed is a rough measure, so one slow day there is a hint, not proof of fatigue.
+
+Tables under charts show your latest 8 entries. Tap **Show all** for the rest.
+
 <!-- /since -->
 
-<!-- since 1.8 -->
+<!-- until next -->
 
 ## Your year of training and your top lifts
 
 Your year of training is on the **Gains** screen, not the PR Tracker. Open **Locker** and tap the level strip (or tap the **Gains** tile on the Train tab). Under **Share your top lifts** and your streak, the **Consistency** card shows the last 12 months as a calendar, one small square for each day and one column for each week. A day you trained is shaded, darker the more working sets you did that day, and an untrained day stays plain. Above it a line counts your training days and how many of the last 53 weeks you were active in, for example "Active in 31 of 53 weeks". Warm-ups do not count, and the squares are a picture, so nothing opens when you tap one. For a day's detail, use the Log Book.
 
+<!-- /until -->
+
+<!-- since next -->
+
+## Share your top lifts
+
+<!-- /since -->
+
+<!-- since 1.8 -->
+
 To share your best lifts, tap **Share your top lifts** at the top of Gains. It makes a square card titled **TOP LIFTS** with your current record for each of the snatch, clean and jerk, front squat, back squat and strict press that you have one for, your **Total** when you have both classic lifts, and, when your bodyweight is on file, your Sinclair score with the bodyweight it was scored at. It carries the date and the Barforge name, with no photo and no name of yours. The share sheet opens to send it. With no record yet, the row reads **Log a 1RM to share your top lifts.**
+
+<!-- /since -->
+
+<!-- until next -->
 
 :::note[Android]
 Android has the same **Consistency** card and the same **Share your top lifts** row on Gains.
+:::
+
+<!-- /until -->
+
+<!-- since next -->
+
+:::note[Android]
+Android has the same **Share your top lifts** row on Gains.
 :::
 
 <!-- /since -->
@@ -155,6 +233,12 @@ Android has the same **Consistency** card and the same **Share your top lifts** 
 ## The Log Book
 
 The Log Book is a newest-first timeline grouped by month. It holds your sessions and your written reflections.
+
+<!-- since next -->
+
+A session can also show that day's body weight and the previous night's sleep from Apple Health or Health Connect. See [Log Book](/help/train/log-book/#body-weight-and-sleep).
+
+<!-- /since -->
 
 - Tap a session to see summary numbers and every set grouped by exercise. Filmed sets link to their bar path. Warm-up sets stay in the list, labelled in words such as **Warm-up 2**, so you can read back how you worked up to the bar.
 - Switch between **List** and **Calendar** to see trained days in a month view.

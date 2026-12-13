@@ -40,6 +40,12 @@ With two or more analyses, the list on the **Bar Trace** tab ends with **Bar Spe
 
 Peak speed depends on the weight on the bar, so read it with that in mind. The path score does not: a straighter, smoother path scores higher at any weight. Clips where the tracker lost the bar are left out, and the card says how many.
 
+<!-- since next -->
+
+The table under each chart shows your latest 8 clips. Tap **Show all** for the rest.
+
+<!-- /since -->
+
 For two clips side by side, see [Compare two lifts](/help/bar-trace/compare/).
 
 :::note[Android]

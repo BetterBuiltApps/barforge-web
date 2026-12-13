@@ -46,7 +46,17 @@ Nothing is rewritten. The app keeps every weight in kilograms behind the scenes 
 
 ### Peeking at the other unit during a session
 
+<!-- until next -->
+
 The session screen has a kg/lb button in its toolbar. It shows what that screen would look like in the other unit, which is handy when you want to know what 102.5 kg comes to in pounds. It is a preview only: it ends when you leave the session, it does not change your Settings, and while it is on the working weight cannot be edited. To change the unit for good, use Settings.
+
+<!-- /until -->
+
+<!-- since next -->
+
+The session screen has a unit button in its toolbar, labelled with the unit a tap switches to: **LB** while you view kilograms, **KG** while you view pounds. It shows what that screen would look like in the other unit, which is handy when you want to know what 102.5 kg comes to in pounds. It is a preview only: it ends when you leave the session, it does not change your Settings, and while it is on the working weight cannot be edited. To change the unit for good, use Settings.
+
+<!-- /since -->
 
 ## Where your data lives
 
@@ -128,7 +138,7 @@ If something in the app is not working, you can send us a short record of recent
 1. Open **Locker**, then **Settings**, then **Data & Privacy**.
 2. Under **Help**, tap **Share diagnostics**.
 3. Read the text under **What will be shared**. That is exactly what gets sent.
-4. Tap **Share diagnostics** and choose how to send it, for example by email. You can also copy it into the form at **Contact Support** in Settings.
+4. Tap **Share diagnostics** and choose how to send it, for example by email. You can also copy it into the form at **Contact Support** in Settings. When you share it, it goes as a text file.
 5. Tell us what you were doing when the problem happened.
 
 The record lists the app version, your phone's model and system version, and up to 500 recent events, such as a save that failed or a video that could not be analyzed, each with a time and an error code. It has no lifts, videos, names or notes.
