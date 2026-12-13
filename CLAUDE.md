@@ -106,6 +106,11 @@ if unreleased content is in the output.
   hero-only, smaller than the App Store badge, never below 30px, with Health text beside it and never the bare Apple logo. The footer
   credits every Apple mark shown. Check Apple's current guidelines before changing any of this.
 
+## Growth data
+
+Before changing copy, layout or calls to action to win installs, read `BRIEF.md` in the growth hub and log the proposal in
+its `decisions.jsonl`. Where the hub lives and its rules: `../barforge/scripts/monitoring/README.md`.
+
 ## Writing conventions
 
 **No em dashes or en dashes.** Not in copy, not in comments, not in commit
