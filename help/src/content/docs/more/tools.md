@@ -50,7 +50,7 @@ The Tools tab holds quick calculators and planners. They work offline, and weigh
 
 <!-- since 1.6 -->
 
-- **Exercise Library**: every lift in the app, with demos, cues and a search. It is also on the Train tab. It includes hamstring and posterior chain work such as Romanian, dumbbell, single-leg and snatch-grip RDLs, leg curls, Nordic curls and barbell hip thrusts. Leg curls need a leg curl machine, which you can add to your gym in Locker, under My Gyms.
+- **Exercise Library**: every lift in the app, with demos, cues and a search. It is also on the Train tab.<!-- since next --> It now has the Bulgarian split squat, which you can load with a bar or dumbbells.<!-- /since --> It includes hamstring and posterior chain work such as Romanian, dumbbell, single-leg and snatch-grip RDLs, leg curls, Nordic curls and barbell hip thrusts. Leg curls need a leg curl machine, which you can add to your gym in Locker, under My Gyms.
 - **Hand Care**: keeping calluses low, looking after your hands while you train, what to do when the skin tears, and when to get it looked at. General care tips, not medical advice.
 
 <!-- /since -->
