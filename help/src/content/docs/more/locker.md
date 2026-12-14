@@ -2,7 +2,7 @@
 title: "Profile, XP, badges and settings: the Locker"
 description: "Where to find your profile, XP and badges, settings, Apple Health or Health Connect, and your subscription in the Locker tab."
 covers:
-  - Docs/FEATURES.md#Tab 4, Locker
+  - shared/ios/Docs/FEATURES.md#Tab 4, Locker
   - shared/ios/App/Features/Me/SettingsView.swift
   - shared/ios/App/Features/Me/Progress/PlayerProgressView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
@@ -10,6 +10,11 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/LockerHomeScreen.kt
   - shared/ios/App/Features/Me/TrainingSettingsView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingSettingsScreen.kt
+  - shared/ios/App/Features/Me/MeHubView.swift
+  - shared/ios/App/Features/Me/ProfileView.swift
+  - shared/ios/App/Features/Me/DataPrivacySettingsView.swift
+  - shared/ios/App/Features/Me/Progress/AchievementDetailSheet.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/DataPrivacyScreen.kt
 verified_for: "1.8"
 ---
 
@@ -28,7 +33,7 @@ The Locker tab is about you: who you are as a lifter, how you are progressing, a
 
 The top of the Locker shows your photo, age category, bodyweight and experience, plus your level, XP and streak. Three stats sit underneath: Sinclair, your total, and your clean and jerk to snatch ratio. Tap any of them to open the tool that works it out. That includes a stat showing a dash, where the tool will tell you what is missing.
 
-Open your profile to set your name, coach's name, date of birth, bodyweight, weight class, photo and height.<!-- since 1.5 --> A Technique section walks you through finding your grip, squat stance, lead leg and dip depth.<!-- /since --><!-- since 1.6 --> On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.<!-- /since -->
+Open your profile to set your name, date of birth, bodyweight, weight class, photo and height.<!-- since 1.5 --> A Technique section walks you through finding your grip, squat stance, lead leg and dip depth.<!-- /since --><!-- since 1.6 --> On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.<!-- /since -->
 
 Other sections in the Locker:
 
@@ -61,7 +66,7 @@ Open **Body** to log an area you are training around, check in with a pain ratin
 
 <!-- /until -->
 
-Tap the level strip to open **Gains** and see your level, an XP breakdown, your streak and your badges. Each badge shows how close you are, and you can share a progress card as an image.<!-- since 1.5 --> Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see [Read your training volume](/help/train/training-volume/)).<!-- /since --><!-- until next --> The Train dashboard also has a Gains tile for the last four weeks, and tapping it opens this screen.<!-- /until -->
+Tap the level strip to open **Gains** and see your level, an XP breakdown, your streak and your badges. Tap a badge to see more: many locked ones show how close you are, and one you have earned can be shared as an image with **Share Badge**.<!-- since 1.5 --> Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see [Read your training volume](/help/train/training-volume/)).<!-- /since --><!-- until next --> The Train dashboard also has a Gains tile for the last four weeks, and tapping it opens this screen.<!-- /until -->
 
 ## Settings
 
@@ -83,7 +88,7 @@ Open Settings from the Locker. The main rows are:
 
 - **Sounds**, and **Units** for kilograms or pounds.
 - **Appearance**: light or dark theme, a look, and Gym Branding (see [Light, dark and your gym's look](/help/more/appearance/)).
-- **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself<!-- /since -->, and the Privacy Policy and Terms are under **About**.<!-- since 1.8 --> **Erase all my data** is in Data & Privacy too, under **Your data**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).<!-- /since -->
+- **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself<!-- /since -->, and the Privacy Policy and Terms are in Data & Privacy under **Legal** on iPhone, and under **About** in Settings on Android.<!-- since 1.8 --> **Erase all my data** is in Data & Privacy too, under **Your data**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).<!-- /since -->
 
 ## Accessibility
 

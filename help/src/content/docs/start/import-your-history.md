@@ -13,6 +13,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImporter.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/ImportCoordinator.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/ExerciseNameMatcher.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/WorkNotation.swift
 verified_for: "1.8"
 since: "1.6"
 ---
@@ -24,8 +26,8 @@ leaves your phone, and nothing is saved until you tap **Import**.
 
 - **Choose File**: a CSV, TSV or text file. Excel and Numbers files themselves are not
   read: export as CSV, or copy the cells and paste.
-- **Paste from Spreadsheet**: in Google Sheets, Excel or Numbers, select the cells
-  including the header row, copy, then tap Paste. A title line above the header is fine.
+- **Paste** (on Android, **Paste from Spreadsheet**): in Google Sheets, Excel or Numbers, select the cells
+  including the header row, copy, then tap the button. A title line above the header is fine.
 - **Get the Template**: a CSV with the columns the app reads best (Date, Session,
   Exercise, Set, Reps, Weight, Unit, Result, RPE, Kind) and three example rows.
 
@@ -38,7 +40,7 @@ leaves your phone, and nothing is saved until you tap **Import**.
 | The work written in one cell | `80x2x3`, `85x1m` (missed), `3x5 @ 100`, `100kg x 2` |
 | The app's own export, Hevy, Strong | as exported |
 
-A date written once per day and left blank below is carried down in the last two layouts,
+A date written once per day and left blank below is carried down when your sheet has one row per exercise or the work written in one cell,
 and the review says so. When nothing in a shorthand sheet shows whether `5x3x4` means
 weight, reps, sets or sets, reps, weight, it reads weight first and asks you.
 

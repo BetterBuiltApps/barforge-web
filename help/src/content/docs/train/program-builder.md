@@ -2,7 +2,7 @@
 title: "Write your own weightlifting program"
 description: "Build a multi-week weightlifting program in Program Builder, set each day's lifts and loads, then run it, print it or send it."
 covers:
-  - Docs/FEATURES.md#Program Builder (`Features/Coach/`)
+  - shared/ios/Docs/FEATURES.md#Program Builder (`Features/Coach/`)
   - shared/ios/App/Features/Coach/CoachProgramsView.swift
   - shared/ios/App/Features/Coach/ProgramEditorView.swift
   - shared/ios/App/Features/Coach/DayEditorView.swift
@@ -15,6 +15,7 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/MyProgramsScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/ImportCoordinator.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/sharing/WorkoutShareCodec.kt
+  - shared/ios/App/Features/Train/Sharing/ExportMenu.swift
 verified_for: "1.8"
 ---
 
@@ -47,7 +48,7 @@ In a day, give it a name and a **Weekday offset**, which places it in the week f
 - **Accessory**, to mark it as supporting work, and **Notes** for yourself or the lifter.<!-- since 1.6 --> Each exercise can also have a **Tempo**, optional, typed as four figures such as 3-1-X-1 or 31X1: seconds down, seconds still at the bottom, seconds up (X for as fast as you can) and seconds at the top. The meaning is spelled out under the field, and a tempo that is only half typed says **Not saved yet**. The tempo shows on the set card when you train the day, stays when you swap the movement, and travels with the program when you share it.<!-- /since -->
 - **Swap**, which keeps the sets, reps, rest and note and changes the movement, and **Remove**.<!-- since 1.5 --> If the new movement is measured differently, such as a squat swapped for a plank, the amount starts from the new movement's usual one instead of carrying 5 reps over as 5 seconds.<!-- /since -->
 
-You can drag exercises to reorder them. The app asks before it deletes anything you wrote.
+You can drag exercises to reorder them (on Android, use **Up** and **Down** on an exercise). The app asks before it deletes anything you wrote.
 
 <!-- since 1.5 -->
 
@@ -60,7 +61,7 @@ For back-off sets, choose **% of top set** as the Load. Put a top set of the sam
 The exercise list also shows complexes beside single lifts. A complex row is written as a percentage of the contest lift it belongs to. See [Build and log a complex](/help/train/complexes/).
 
 :::note[Android]
-On Android, an exercise row also offers **Make it a complex**, and a day offers **Add complex**.
+On Android, **Add exercise** lists single lifts only. Use **Add complex** on a day, or **Make it a complex** on a row. The list opened by **Swap** shows complexes too.
 :::
 
 <!-- /since -->
@@ -82,7 +83,7 @@ If you delete a program that is running, the running copy ends with it. Sessions
 :::
 
 :::note[Android]
-On Android the **Export** menu offers the same three choices, and the Programs screen has the same **Add a Program You Were Sent** button. Sets, Reps and Rest have the same ranges.<!-- since 1.5 --> An imported program is held to the same limits of 50 reps, 3,600 seconds and 10,000 meters. A swap on Android keeps the number whatever the new movement is, and a new row starts at 3.<!-- /since -->
+On Android the **Export** menu offers the same three choices, and the Programs screen has the same **Add a Program You Were Sent** button. Sets, Reps and Rest have the same ranges.<!-- since 1.5 --> An imported program is held to the same limits of 50 reps, 3,600 seconds and 10,000 meters. Swaps and new rows set the number by the same rule on Android as on iPhone.<!-- /since -->
 :::
 
 ## Share a workout
@@ -95,7 +96,7 @@ The file holds the exercises, sets, reps and percentages or effort levels, so lo
 
 A file from a newer version of Barforge Weightlifting, or one that uses an exercise your friend's version does not have, is not imported, and the app asks them to update. A routine that cannot be read has no Share option.
 
-A file that was edited by hand, or damaged, is made safe on the way in. A set count, rep count, time, distance or intensity beyond what the builder allows is brought back to the nearest allowed value, and a complex that cannot be lifted as written is replaced by its main lift. Either way the import message tells your friend what was changed. This is the same on iPhone and Android.
+A file that was edited by hand, or damaged, is made safe on the way in. A set count, rep count, time, distance or intensity beyond the app's limits is brought back to the nearest allowed value, and a complex that cannot be lifted as written is replaced by its main lift. Either way the import message tells your friend what was changed. This is the same on iPhone and Android.
 
 If Barforge Weightlifting cannot prepare the file to send, for example because the device is out of storage, nothing is sent and a banner says so. On iPhone it reads **Couldn't prepare the file to share**. On Android it is the save-failure banner, **Couldn't save your last change**, with the step it was on. Your programs are not affected. The same banner appears when a program PDF, a program file (.liftinglab) or a session file cannot be prepared.
 

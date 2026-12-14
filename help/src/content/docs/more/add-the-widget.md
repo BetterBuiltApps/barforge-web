@@ -11,6 +11,12 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/A4Widgets.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/WidgetRefresher.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/WidgetSnapshotLoader.kt
+  - shared/ios/Widgets/MeetCountdownWidget.swift
+  - shared/ios/Widgets/MeetCountdownContent.swift
+  - shared/ios/Widgets/WidgetDisplay.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/WidgetSnapshot.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/MeetCountdownWidget.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/WidgetDisplay.kt
 verified_for: "1.8"
 since: "1.5"
 ---
@@ -19,7 +25,7 @@ The Barforge Weightlifting widget puts the numbers you check most on your home s
 
 <!-- since 1.6 -->
 
-There are four widgets: **Training Summary** (the one described below), **Next Session**, **Best Lifts** and **Meet Countdown**. Tap any of them to go straight to that screen in the app.
+There are four widgets: **Training Summary** (the one described below), **Next Session**, **Best Lifts** and **Meet Countdown**. Tap Next Session, Best Lifts or Meet Countdown to go straight to that screen in the app. Tapping Training Summary just opens the app.
 
 <!-- /since -->
 
@@ -30,7 +36,7 @@ There are four widgets: **Training Summary** (the one described below), **Next S
 - **Latest PR**: the personal record you set most recently. With none logged it reads **No PRs yet**.
 - **Meet**: the days left to your meet. This tile only appears when a meet is planned in the Meet Planner, which is **Pro**. Without a planned meet, the widget shows the other tiles and no meet tile. When a meet's date has passed and you listed another under **Later meets**, the tile counts down to that one.
 
-It comes in two sizes, small and medium.
+It comes in two sizes. Small shows **Next session** and **This week**. Medium adds **Latest PR** and **Meet**.
 
 <!-- since 1.6 -->
 
@@ -47,7 +53,7 @@ It comes in two sizes, small and medium.
 1. Touch and hold an empty spot on your home screen.
 2. Tap the plus button in the top corner.
 3. Search for **Barforge Weightlifting** and pick the widget.
-4. Choose small or medium, then tap **Add Widget**.
+4. For Training Summary, choose small or medium (the other widgets come in small only), then tap **Add Widget**.
 
 <!-- since 1.6 -->
 
@@ -59,7 +65,7 @@ Touch and hold the Lock Screen, tap **Customize**, then tap the widget area and 
 
 ## When it updates
 
-On iPhone the widget refreshes when you open the app, leave it, finish a session<!-- since 1.6 -->, save a PR<!-- /since -->, or your Pro status changes. Today and Tomorrow flip at midnight on their own.<!-- since 1.6 --> Next Session and the meet countdown also move on at midnight by themselves.<!-- /since --> If the numbers come from an earlier day, the widget says **As of** with that date, so you know how old they are. Open Barforge Weightlifting to bring it up to date.
+On iPhone the widget refreshes when you open the app, leave it, finish a session<!-- since 1.6 -->, save a PR<!-- /since -->, or your Pro status changes. If the numbers were saved on an earlier day, Training Summary shows **As of** with that date in place of **Today** or **Tomorrow**, so you know how old they are.<!-- since 1.6 --> Next Session and the meet countdown move on at midnight by themselves.<!-- /since --> Open Barforge Weightlifting to bring it up to date.
 
 :::note[Android]
 To add it, touch and hold an empty spot on your home screen, tap **Widgets**, then find **Barforge Weightlifting**.
