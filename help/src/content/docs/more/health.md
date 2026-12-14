@@ -27,6 +27,12 @@ Open **Locker**, then **Settings**, then **Apple Health**. On Android the row is
 - **Save workouts to Health**: finished sessions count toward your Fitness rings. On Android the switch is **Save workouts to Health Connect** and saves each session as a workout.
 - **Sync bodyweight**: offers your latest weigh-in when it is newer than the one you saved, and never overwrites it by itself. On iPhone, tap **Use Health value** under bodyweight in your profile.
 
+<!-- since next -->
+
+**Sync bodyweight** and **Suggest readiness** also put each training day's body weight and the previous night's sleep in the [Log Book](/help/train/log-book/#body-weight-and-sleep) (on Android, for the last 30 days).
+
+<!-- /since -->
+
 Each switch asks for permission when you turn it on. If a switch is greyed out, Health is not available on that device. Turning a switch off stops it using the data. On Android, take back the permission itself in Health Connect.
 
 On iPhone, if workouts will not save, allow the app under Health, **Sharing**, **Apps**.

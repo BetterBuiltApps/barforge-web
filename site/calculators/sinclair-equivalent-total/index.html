@@ -62,12 +62,15 @@
 <fieldset class="calc-seg"><legend>Category</legend><label><input type="radio" name="sex" value="men" checked><span>Men</span></label><label><input type="radio" name="sex" value="women"><span>Women</span></label></fieldset><div class="calc-fields"><label class="calc-field"><span>Bodyweight now</span><input type="number" name="bodyweight" inputmode="decimal" min="0" step="0.1" value="81"></label><label class="calc-field"><span>Your total</span><input type="number" name="total" inputmode="decimal" min="0" step="any" value="300"></label><label class="calc-field"><span>Bodyweight to compare</span><input type="number" name="newBodyweight" inputmode="decimal" min="0" step="0.1" value="88"></label><label class="calc-field is-unit"><span>Unit</span><select name="unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></label></div>
 </form>
 <div id="calc-result" class="calc-result" aria-live="polite"><div class="calc-stats"><div class="calc-stat"><span class="calc-stat-label">Equal total at 88 kg</span><span class="calc-stat-value is-accent">313.2 kg</span></div><div class="calc-stat"><span class="calc-stat-label">Sinclair total</span><span class="calc-stat-value">380.7</span></div></div><p class="calc-sentence">A 300 kg total at 81 kg scores a Sinclair total of 380.7. To score the same at 88 kg, you would need 313.2 kg, which is 13.2 kg more than you lift now.</p></div>
+<div class="calc-nudge">
+<p>Want this worked out from your own lifts, every session?</p>
+<a class="btn" href="/get/?src=calc-sinclair-equivalent-total" data-cta="result">Get Barforge free</a>
+</div>
 <div class="calc-share" hidden>
 <button type="button" class="calc-share-btn" data-share="native" hidden>Share this calculator</button>
 <button type="button" class="calc-share-btn" data-share="copy">Copy link</button>
 <span class="calc-share-status" role="status" aria-live="polite"></span>
 </div>
-<p class="calc-nudge">Want this worked out from your own lifts, every session? <a href="/get/?src=calc-sinclair-equivalent-total" data-cta="inline">Get Barforge free</a></p>
 </section>
 
 </div>

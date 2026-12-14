@@ -67,8 +67,30 @@ const NEXT_CARDS = [
   },
 ];
 
+/* The release after 1.8: three more, so the grid stays three across. */
+const LATER_CARDS = [
+  {
+    tier: 'Free',
+    title: 'Your day, on one notebook page.',
+    body: 'Open any session in the Log Book and read it the way lifters write it: one line per lift, a cross for a miss, a circle round a record. Share it as a picture.',
+    href: '/help/train/notebook-page/',
+  },
+  {
+    tier: 'Free',
+    title: 'Back from a break? Eased in.',
+    body: 'After more than four weeks away from a lift, its training max starts lower and climbs back over about four weeks of training, not in one session.',
+    href: '/help/train/programs/',
+  },
+  {
+    tier: 'Free',
+    title: 'Set up before your first set.',
+    body: 'First launch offers your gym and plates, rest and warm-ups, Health and calendar. All optional, and all changeable later.',
+    href: '/help/start/getting-started/',
+  },
+];
+
 export function Engine() {
-  const cards = released('1.8') ? [...CARDS, ...NEXT_CARDS] : CARDS;
+  const cards = [...CARDS, ...(released('1.8') ? NEXT_CARDS : []), ...(released('next') ? LATER_CARDS : [])];
   return (
     <section id="engine" style={{ padding: 'clamp(60px,7vw,110px) 0' }}>
       <div style={siteWrap}>

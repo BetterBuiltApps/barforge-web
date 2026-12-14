@@ -196,7 +196,7 @@ If you change a weight and make the lift, the remaining sets of that exercise mo
 
 <!-- since 1.5 -->
 
-A complex (several lifts on one bar) is one set with its lifts listed in order. If you miss one, the app asks **Where did it go?** so you can tap the lift that failed. Complexes cannot be filmed yet.<!-- since 1.6 --> The picture button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues.<!-- /since --> See [Build and log a complex](/help/train/complexes/).
+A complex (several lifts on one bar) is one set with its lifts listed in order. If you miss one, the app asks **Where did it go?** so you can tap the lift that failed. Complexes cannot be filmed yet.<!-- until next --> The picture button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues.<!-- /until --><!-- since next --> The graduation cap button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues.<!-- /since --> See [Build and log a complex](/help/train/complexes/).
 
 <!-- /since -->
 

@@ -42,6 +42,8 @@ A program is a multi-week plan with every session laid out for you. Use one when
 
 Beginner Foundation is free. Every other program is Pro, including the Classic Systems below. To write your own, see [Write your own program](/help/train/program-builder/).
 
+To check working weights without the app, see the free [weightlifting percentage chart](/calculators/percentage-chart/).
+
 ## Classic systems (Pro)
 
 Below the Program Library, **Classic Systems** holds four programs built on the principles of well-known national training traditions:
@@ -126,6 +128,14 @@ Android reads only sleep from Health Connect. It does not read HRV or resting he
 <!-- /since -->
 
 Open today's session from the Train tab and it runs in the same live screen as any other workout.
+
+<!-- since next -->
+
+### Coming back after a break
+
+After more than four weeks without training a lift, its training max starts lower. It then climbs back to your record over about four weeks of training, rather than returning in full after one session. Making the record weight again ends the climb at once.
+
+<!-- /since -->
 
 ## Pause, end or restart
 

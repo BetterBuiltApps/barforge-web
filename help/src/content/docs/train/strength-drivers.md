@@ -28,7 +28,7 @@ The Strength tile tells you whether you are getting stronger. This guide is abou
 
 ## Where to find it
 
-1. **Train tab, Strength tile.** The tile shows one verdict, the factor it is about, a line saying why, and sometimes a **Fix next** action. Free.
+1. **Train tab, Strength tile.** The tile shows one verdict, the factor it is about, a line saying why, and sometimes a **Fix next** action<!-- since next -->, which sits in a box beside your 12-week figure<!-- /since -->. Free.
 2. **What's moving your lifts.** Tap this button on the tile, or the same entry on the Strength card in the PR Tracker, to open the full list of what the app found.
 3. **PR Tracker.** Tapping the Strength tile opens the PR Tracker, as before.
 

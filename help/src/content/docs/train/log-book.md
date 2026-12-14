@@ -4,6 +4,8 @@ description: Find every session you have trained, view it as a list or calendar,
 covers:
   - shared/ios/App/Features/Train/History/LogBookView.swift
   - shared/ios/App/Features/Train/History/SessionDetailView.swift
+  - shared/ios/App/Features/Train/History/TrainingDayHealthLoader.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/TrainingDayHealthLoader.kt
   - shared/ios/App/Features/Train/Sharing/ExportMenu.swift
   - shared/ios/App/Features/Train/History/TrainingCSVExporter.swift
   - shared/ios/App/Features/Train/History/StatsCSVExporter.swift
@@ -24,11 +26,28 @@ Open **Train** and tap **Log Book** in the row of links under today's workout.
 ## Look back
 
 - Use the **List** and **Calendar** switch at the top to see your sessions as a list or on a calendar.
-- Tap a session to see its sets, notes and clips.
-- Tap **Trends** for your reflection ratings, sleep and nutrition per session, and [readiness outcomes](/help/train/readiness/).
+- Tap a session to see its sets, notes and clips.<!-- since next --> Switch from **Details** to **Page** to see it as a [notebook page](/help/train/notebook-page/).<!-- /since -->
+- Tap **Trends** for <!-- until next -->your reflection ratings, sleep and nutrition per session, and [readiness outcomes](/help/train/readiness/)<!-- /until --><!-- since next -->any reflection ratings that are slipping, and how your tired days compare with fresh ones (see [readiness outcomes](/help/train/readiness/))<!-- /since -->.
 - Tap the pencil to **Write a reflection**.
 
 There is no search box in the Log Book. To find an old session, scroll by month or use the calendar.
+
+<!-- since next -->
+
+## Body weight and sleep
+
+The list and each session can show a line such as **Body weight 82.4kg · Sleep 7h 12m**, read from Apple Health (Health Connect on Android). Readings that other apps and devices write there count too.
+
+- **Body weight** is the last weigh-in recorded on that training day. It needs **Sync bodyweight** turned on.
+- **Sleep** is the night that ended that day. It needs **Suggest readiness** turned on.
+
+Turn both switches on to see both (see [Connect Apple Health or Health Connect](/help/more/health/)). A day with no reading shows nothing. The app reads these when you open the screen and does not save them.
+
+:::note[Android]
+The Log Book only reads the last 30 days from Health Connect, so older sessions show no body weight or sleep.
+:::
+
+<!-- /since -->
 
 ## Print, share or save a session
 

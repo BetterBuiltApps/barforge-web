@@ -93,6 +93,12 @@ Recorded clips are copied to your gallery, in the Movies folder under Barforge W
 
 If you filmed yourself walking to the bar and back, trim the clip so only the lift is analysed. Drag the two handles to the stretch you want. The video file itself is never cut, so nothing is lost. Skipping the trim analyses the whole clip, which just takes longer.
 
+<!-- since next -->
+
+On a snatch or a clean and jerk the trace ends once you hold the lockout, so walking with the bar and dropping it do not count against your straightness score.
+
+<!-- /since -->
+
 ## Mark the plate
 
 Drag the circle over the plate nearest the camera and size it to match. This tells the app what to follow and gives it a sense of scale. The app often suggests a circle for you, so check it sits on the plate and adjust if not.
