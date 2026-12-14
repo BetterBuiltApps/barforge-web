@@ -2,8 +2,8 @@
 title: "Build a custom weightlifting workout"
 description: "Create a one-off workout from a quick check-in, then swap exercises, edit blocks and sets, and start it. Built around how you feel today."
 covers:
-  - Docs/FEATURES.md#Workout builder (`Train/Builder/`)
-  - Docs/FEATURES.md#The Build tab (`App/RootTabView.swift`, `App/CreateWorkoutSheet.swift`)
+  - shared/ios/Docs/FEATURES.md#Workout builder (`Train/Builder/`)
+  - shared/ios/Docs/FEATURES.md#The Build tab (`App/RootTabView.swift`, `App/CreateWorkoutSheet.swift`)
   - shared/ios/App/Features/Train/Builder/WorkoutBuilderView.swift
   - shared/ios/App/Features/Train/Builder/CheckInSheet.swift
   - shared/ios/App/Features/Train/Builder/ExercisePickerSheet.swift
@@ -24,6 +24,10 @@ covers:
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/WorkoutDraft.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/RepAwareIntensity.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/builder/GymLimits.kt
+  - shared/ios/App/Features/Train/Builder/BuilderModel.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderBlockCard.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderCheckIn.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderPreviewCards.kt
 verified_for: "1.8"
 ---
 
@@ -92,7 +96,7 @@ The "Training at" row lets you pick which gym you are in, so the bar, plates and
 
 ## How heavy the draft goes
 
-The draft follows what is normal in weightlifting: the classic lifts are mostly singles and doubles, and the app never prescribes a classic lift or a squat set above 92% of your record on its own, however the sliders are set. You can still type a higher percentage on an exercise yourself. When those blocks are in the draft, and before the sliders move anything, the day's top work is:
+The draft follows what is normal in weightlifting: the classic lifts are mostly singles and doubles, and the app never prescribes a classic lift or a squat set above 92% of your record on its own, however the sliders are set. You can still set a higher percentage on an exercise yourself. When those blocks are in the draft, and before the sliders move anything, the day's top work is:
 
 | Energy | Snatch and clean & jerk | Squats |
 |---|---|---|
@@ -101,7 +105,7 @@ The draft follows what is normal in weightlifting: the classic lifts are mostly 
 | 3 | a double at 77% | 3 reps at 78% |
 | 1 or 2 | 3 reps at 68% | 3 reps at 70% |
 
-The percentage shown on a single or a double is the weight you lift: when a snatch single reads 87%, 87% of your snatch is what goes on the bar. A set of eight and a set of two are not the same percentage off the same record, so the app starts a longer set lighter than a short one.
+The percentage on the exercise row is the weight you lift: when a snatch single reads 87%, 87% of your snatch is what goes on the bar. The percent stepper under it shows the same work as a set of three, so on a single or a double it reads a few points lower than the row. A set of eight and a set of two are not the same percentage off the same record, so the app starts a longer set lighter than a short one.
 
 If your experience level is Beginner, nothing in a loaded strength block goes above 80%. Pulls and deadlifts are the exception for everyone else: they can be prescribed at or above the lift they help, so they are not held to the 92% line.
 
@@ -141,7 +145,7 @@ Distances, such as a run, are shown in kilometres or miles to match your kg or l
 
 ## Change exercises
 
-- **Swap:** tap Swap on an exercise<!-- since 1.5 -->. The closest matches from the same kind of lift appear first<!-- /since -->, and the list is limited to the equipment you have<!-- since next -->, with movements that need gear you lack listed apart under Missing equipment. You can pick one anyway, or tap Add ... to my gym under it to add the gear<!-- /since -->.<!-- since 1.5 --> The new exercise keeps the sets, and keeps the reps when they are counted the same way. A plank swapped for sit-ups gets the sit-ups' own rep count, and a rowing machine swapped for a run keeps the same number of minutes. Its weight is set for today the way the app would set it, so swapping in a full clean on a technique day does not jump to a near-maximum.<!-- /since --><!-- since next -->
+- **Swap:** tap Swap on an exercise<!-- since 1.5 -->. The closest matches from the same kind of lift appear first<!-- /since -->. Movements that need gear you lack are listed apart under **Missing equipment**, and you can pick one anyway<!-- since next -->, or tap Add ... to my gym under it to add the gear<!-- /since -->.<!-- since 1.5 --> The new exercise keeps the sets, and keeps the reps when they are counted the same way. A plank swapped for sit-ups gets the sit-ups' own rep count, and a rowing machine swapped for a run keeps the same number of minutes. Its weight is set for today the way the app would set it, so swapping in a full clean on a technique day does not jump to a near-maximum.<!-- /since --><!-- since next -->
   If the exercise a block would normally use was replaced because your gym lacks the gear, the row says what it stands in for and what is missing, with an Add ... to my gym button that adds the gear to your gym and swaps the original back in. On iPhone a swapped exercise is also marked "(swapped)" on the closed block.<!-- /since -->
 - **Add exercise:** use Add exercise at the foot of a block.<!-- since 1.5 --> Its weight follows the same rule as a swap.<!-- /since -->
 

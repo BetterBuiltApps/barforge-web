@@ -2,7 +2,7 @@
 title: "Training volume and intensity for lifters"
 description: "See your average relative intensity, how many lifts you took at 70% or more, and how your work splits between the lifts, pulls and squats."
 covers:
-  - Docs/IMPORT_AND_VOLUME.md
+  - shared/ios/Docs/IMPORT_AND_VOLUME.md
   - shared/ios/App/Features/Me/Progress/PlayerProgressView.swift
   - shared/ios/App/Features/Me/Progress/TrainingVolumeCard.swift
   - shared/ios/App/Features/Me/Progress/VolumeSplitView.swift
@@ -40,7 +40,7 @@ Under the numbers the card keeps to one line, "Made sets only. Warm-ups excluded
 
 ## The three readings
 
-- **Average relative intensity.** Each rep's weight as a share of that lift's reference max, averaged over every rep. A set of 2 at 80 kg against a 100 kg reference counts twice, at 80%. The reference is the max the session was built from. When a set has none, for example an imported set, your current personal record for that lift is used, and the card says how many lifts that was, because a newer record can make an older set look lighter than it was.
+- **Average relative intensity.** Each rep's weight as a share of that lift's reference max, averaged over every rep. A set of 2 at 80 kg against a 100 kg reference counts twice, at 80%. The reference is the max the session was built from. When a set has none, for example an imported set, your current personal record for that lift is used, or for a movement with no record of its own, such as a pull, the record of the lift its percentages come from. The card says how many lifts that was, because a newer record can make an older set look lighter than it was.
 - **Lifts at 70%+.** The number of reps at or above 70% of the reference max. Seventy percent is this app's own line, not a standard, and the card prints it.
 - **Workload split.** Lifts, share and tonnage for the snatch, the clean and jerk, pulls, squats and other. The snatch and the clean and jerk include their power, hang, block, pause and tall versions, and the jerks. Pulls are the pull and deadlift variations. Squats include front, back, pause, overhead and split squats. Other is presses, receiving drills and assistance work. A dumbbell set counts both hands in tonnage.
 

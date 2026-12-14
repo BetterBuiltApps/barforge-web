@@ -2,7 +2,7 @@
 title: "Kilograms or pounds, and where your data lives"
 description: "Switch the weightlifting app between kilograms and pounds, and learn where your training data and video clips are stored on your phone."
 covers:
-  - Docs/FEATURES.md#Tab 4, Locker
+  - shared/ios/Docs/FEATURES.md#Tab 4, Locker
   - shared/ios/App/Features/Me/SettingsView.swift
   - shared/ios/App/Features/Me/DataPrivacySettingsView.swift
   - shared/ios/App/Features/Me/DataExportView.swift
@@ -20,6 +20,9 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/data/DataErasure.kt
   - shared/ios/App/Features/Me/DiagnosticsView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/DiagnosticsScreen.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Sharing/StatsCSV.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/Exports.kt
+  - shared/ios/App/Features/Train/Session/ActiveSessionView+Toolbar.swift
 verified_for: "1.8"
 ---
 
@@ -38,7 +41,7 @@ You pick a unit during first-run setup, and you can change it at any time.
 2. Open **Settings**.
 3. Find **Units**, near the top just under **Training**, and choose **Kilograms** or **Pounds**.
 
-Every weight in the app then shows in your chosen unit. That includes the set card, your PRs, your history, and the numbers on screen when you load the bar.
+Weights then show in your chosen unit, including on the set card, your PRs, your history, and the numbers on screen when you load the bar. Meet Day is the exception: it is always in kilograms, as competitions are.
 
 ### What happens to your old numbers
 
@@ -60,7 +63,7 @@ The session screen has a unit button in its toolbar, labelled with the unit a ta
 
 ## Where your data lives
 
-Your sessions, sets and records are stored on your device, so the app works without a connection. The Data & Privacy screen shows where your training data is kept.<!-- since 1.5 --> Right now it says one of three things:<!-- /since -->
+Your sessions, sets and records are stored on your device, so the app works without a connection. The Data & Privacy screen shows where your training data is kept.<!-- since 1.5 --> On iPhone, the **Data** line says one of three things:<!-- /since -->
 
 <!-- since 1.5 -->
 
@@ -124,7 +127,7 @@ On Android, open **Locker**, then **Settings**, and tap **Export PRs, stats & hi
 :::
 
 :::note
-Data & Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in [Import your training history from a CSV](/help/start/import-from-csv/)<!-- since 1.6 --> and [Import your training history](/help/start/import-your-history/)<!-- /since -->, the Terms & Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app's numbers.
+On iPhone, Data & Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in [Import your training history from a CSV](/help/start/import-from-csv/)<!-- since 1.6 --> and [Import your training history](/help/start/import-your-history/)<!-- /since -->, the Terms & Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app's numbers. On Android, Import Training History (CSV) is in **Settings** under **Data**, About the Data is in **Settings** under **About**, and Data & Privacy holds the documents and your acceptance record.
 :::
 
 <!-- /since -->
@@ -159,7 +162,7 @@ If you want to start over, or you are handing the phone on, Barforge Weightlifti
 
 1. Open **Locker**, then **Settings**, then **Data & Privacy**.
 2. Under **Your data**, tap **Erase all my data**. A sheet opens.
-3. Read **What is erased** and **What is not**. To keep a copy, tap **Export your data first** (iPhone) or use the export in Settings (Android, see above), then come back.
+3. Read **What is erased** and **What is not**. To keep a copy first, tap **Export your data first** (iPhone) or **Export PRs, stats & history (CSV)** on the same sheet (Android).
 4. Type **ERASE** in the box. The red **Erase all my data** button stays off until the word matches exactly.
 5. Tap **Erase all my data**, then confirm with **Yes, erase everything**. **No, keep my data** backs out.
 

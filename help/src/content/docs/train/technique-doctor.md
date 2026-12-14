@@ -2,13 +2,17 @@
 title: "Fix snatch and clean & jerk faults"
 description: "Read what your own filmed lifts and tagged misses keep showing, see which snatch or clean & jerk fault to work on first, and browse drills."
 covers:
-  - Docs/FEATURES.md#Exercise library & coaching (`Train/ExerciseLibrary/`, `Train/Coaching/`)
+  - shared/ios/Docs/FEATURES.md#Exercise library & coaching (`Train/ExerciseLibrary/`, `Train/Coaching/`)
   - weightlifting/ios/App/Features/Train/Coaching/TechniqueDoctorView.swift
   - shared/ios/App/Features/Train/Coaching/RecurringFaultPresentation.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/Coaching/TechniqueReview.swift
   - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/TechniqueDoctorScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/LiftErrorDetailScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/coaching/TechniqueReview.kt
+  - shared/ios/App/Features/Train/Coaching/LiftErrorDetailView.swift
+  - shared/ios/App/Features/Train/Coaching/LearningStepView.swift
+  - weightlifting/ios/App/Features/Train/Coaching/LearnTheLiftsView.swift
+  - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/LearnTheLiftsScreen.kt
 verified_for: "1.8"
 since: "1.5"
 ---
@@ -17,7 +21,7 @@ Technique Doctor answers one question: what should I fix? It reads what your own
 
 ## Open it
 
-- **Train tab:** tap **Technique** (the stethoscope) in the row of shortcuts.
+- **Train tab:** tap **Technique** in the row of shortcuts.
 - **Train tab card:** when a fault shows up on two or more different lifts, the card on the Train tab names it. Tap that row.
 - **Bar Trace result:** the technique findings card links here.
 

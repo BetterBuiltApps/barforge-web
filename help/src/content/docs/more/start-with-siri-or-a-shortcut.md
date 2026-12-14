@@ -11,11 +11,13 @@ covers:
   - weightlifting/android/flavor/main/res/xml/shortcuts.xml
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/shortcuts/ShortcutRequests.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/shortcuts/AppShortcuts.kt
+  - weightlifting/ios/App/App/Intents/WeightliftingShortcuts.swift
+  - shared/android/app/src/main/res/values/strings.xml
 verified_for: "1.8"
 since: "1.5"
 ---
 
-Siri and the Shortcuts app can take you straight to the part of Barforge Weightlifting you use most, without you finding it first. This is free.
+Siri and the Shortcuts app can take you straight to the part of Barforge Weightlifting you use most, without you finding it first. Most of this is free. The meet countdown is part of **Pro**.
 
 ## What you can ask for
 
@@ -27,7 +29,7 @@ Siri and the Shortcuts app can take you straight to the part of Barforge Weightl
 
 - **What's My PR**: Siri says your best for a lift out loud, with the date you set it, for example your snatch PR. If that best came from the 1RM calculator rather than a lift, Siri calls it an estimate. Say the lift in the request, or Siri asks "Which lift?".
 - **What's My Next Session**: Siri tells you what is scheduled next and when, without opening the app.
-- **Log a PR**: Siri asks for the weight, then opens the new PR sheet with the lift and weight filled in. **Nothing is saved until you tap Save**, so check the number first.
+- **Log a PR**: Siri asks for the weight, then opens the new PR sheet with the lift and weight filled in. **Nothing is saved until you tap Save**, so check the number first. If a workout is open on screen, Siri leaves you in it and nothing is logged.
 
 The lifts Siri knows are snatch, clean and jerk, clean, back squat, front squat and power snatch. PR and next-session answers are free.
 
@@ -58,12 +60,12 @@ On iPhone, a request made before first-time setup is finished waits until you fi
 4. Tap **Done**.
 
 :::note[Android]
-Android has no spoken phrases yet. Instead, touch and hold the Barforge Weightlifting icon to see three shortcuts: **Start my session**, **Log Book** and **Next meet**. Drag any of them onto your home screen to keep it there.
+Android has no spoken phrases yet. Instead, touch and hold the Barforge Weightlifting icon to see the app's shortcuts: **Start my session**, **Log Book**, **Next meet**<!-- since 1.6 --> and **Log a PR**<!-- /since -->. Drag any of them onto your home screen to keep it there.
 
-**Next meet** opens the Meet Planner. A shortcut tapped while a set is in progress or the camera is open does not interrupt it. A short message, **Finish or leave this workout first**, tells you it was skipped. A shortcut tapped before first-time setup is finished does nothing.
+**Next meet** opens the Meet Planner. A shortcut tapped while a workout or the camera is open does not interrupt it. A short message, **Finish or leave this workout first**, tells you it was skipped. A shortcut tapped before first-time setup is finished does nothing.
 <!-- since 1.6 -->
 
-Touch and hold the icon and you also see a fourth shortcut, **Log a PR**. It opens the new PR sheet with the weight empty, and nothing is saved until you tap Save. There is still no voice command on Android.
+**Log a PR** opens the new PR sheet with the weight empty, and nothing is saved until you tap Save. There is still no voice command on Android.
 
 <!-- /since -->
 :::

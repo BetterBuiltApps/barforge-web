@@ -9,6 +9,8 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/Import/ExerciseNameAliases.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImportScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/SettingsScreen.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Import/ExerciseNameMatcher.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/history/HistoryImporter.kt
 verified_for: "1.8"
 since: "1.5"
 ---
@@ -38,7 +40,7 @@ For a spreadsheet, **Date**, **Exercise**, **Reps** and **Weight** are needed, a
 
 ## How rows are handled
 
-- **Exercises** are matched to the app's library by name. A name that does not match is skipped and listed for you, with how many rows it covers. The app never invents an exercise. The library is a competitive weightlifting list, so a bench press or a machine exercise is listed rather than imported. "Squat (Barbell)" is read as the back squat, "(Barbell)" is ignored on other names, and "and" matches "&". Nothing else is guessed.
+- **Exercises** are matched to the app's library by name, allowing for certain spellings such as plurals, "C+J" and "and" for "&". Other names are shown under **Match Exercises**, where you pick the lift, choose one from the library or skip those rows. Skipped rows are listed for you with how many there are. The app never invents an exercise. The library is built around competitive weightlifting, so a lift such as the bench press is not in it. "Squat (Barbell)" is read as the back squat, and "(Barbell)" is ignored on other names.
 - **Timed, distance and bodyweight movements** are skipped.
 - **Sets you already have** are skipped. A set counts as a duplicate when the day, the exercise and the set number are the same. Without a **Set** column, the set number is the row's order for that exercise in that session. A skipped row still counts, so you can fix a name in the file and import again without adding a set twice.
 - **Dates written as 3/4/2025** are read in your phone's date order. When that was a guess, the review screen warns you.
@@ -52,5 +54,5 @@ Before anything is saved you see a review: the counts, the skipped rows with the
 Imported sessions carry the note **Imported from a CSV file.** so you can tell them apart in your Log Book. The done screen has **Undo This Import** while it is open; after that, delete sessions one at a time in the Log Book. If the import finds a made single that beats your PR, or one for a lift with no PR yet, that screen also asks **Set your PRs from this history?**. <!-- until next -->Every row is off until you switch it on.<!-- /until --><!-- since next -->Lifts with no PR yet start switched on, and a lift that already has a PR starts off. Check the list before you save and switch off anything that is not real.<!-- /since --> If the save fails, nothing from that import is kept, and you can try again.
 
 :::note[Android]
-The **Import Training History (CSV)** row is in the **Data** section of **Settings**, next to Export, not under Data & Privacy. After you tap it and choose a file, you pick it with the system document picker.
+The **Import Training History (CSV)** row is in the **Data** section of **Settings**, next to Export, not under Data & Privacy. Tap it, tap **Choose File**, then pick the file with the system document picker.
 :::

@@ -2,9 +2,9 @@
 title: "Weightlifting PR tracker and Log Book"
 description: "See whether you are getting stronger, how personal records are saved, how to review past sessions, and how to import bar-speed data."
 covers:
-  - Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
-  - Docs/FEATURES.md#Log Book (`Train/History/`)
-  - Docs/FEATURES.md#VBT import (`Train/History/VBTImport/`)
+  - shared/ios/Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
+  - shared/ios/Docs/FEATURES.md#Log Book (`Train/History/`)
+  - shared/ios/Docs/FEATURES.md#VBT import (`Train/History/VBTImport/`)
   - shared/ios/App/Features/Train/PRTracker/PRTrackerView.swift
   - shared/ios/App/Features/Train/PRTracker/LiftHistoryView.swift
   - shared/ios/App/Features/Train/PRTracker/TopWeightCard.swift
@@ -28,6 +28,10 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/PRRules.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/PRTrackerViewModel.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/StrengthTrendTile.kt
+  - shared/ios/App/Features/Train/Sharing/ExportMenu.swift
+  - shared/ios/App/Features/Me/Progress/TopLiftsShareCard.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/TopLiftsCard.swift
+  - shared/ios/App/Features/Tools/OneRMView.swift
 verified_for: "1.8"
 ---
 
@@ -58,7 +62,7 @@ At the top of the tracker, the **Strength** box shows your trend for the last 12
 
 You do not need to test a 1RM to see progress. The **Strength** tile on the Train tab, just under the start of your workout, shows your overall trend over the last 12 weeks, such as **+6% getting stronger**, **holding steady** or **down a little**. Tap it to open the PR Tracker. To see what is going along with the trend, tap **What's moving your lifts** on the tile. See [See what is moving your lifts](/help/train/strength-drivers/).
 
-The trend comes from your best sets of 1 to 5 reps in the snatch, clean and jerk, front squat, back squat and strict press. The app estimates the single each of those sets suggests and follows the best one for each lift, week by week. Warm-ups, misses, complexes and dumbbell work are left out. Each lift is compared with its own first week in that period, and the trend is the average across your lifts. A lift counts at its best from the last four weeks, so one light or deload week does not read as lost strength. A lift joins the trend once you have trained it in two different weeks, and it is left out if you have not trained it in the last four weeks. If your first week in the period was unusually light for a lift, its gain will look bigger than it is. The result is an estimate, and it is never saved as a record.
+The trend comes from your best sets of 1 to 5 reps (or 6 reps rated RPE 8 or more) in the snatch, clean and jerk, front squat, back squat and strict press. The app estimates the single each of those sets suggests and follows the best one for each lift, week by week. Warm-ups, misses, complexes and dumbbell work are left out. Each lift is compared with its own first week in that period, and the trend is the average across your lifts. A lift counts at its best from the last four weeks, so one light or deload week does not read as lost strength. A lift joins the trend once you have trained it in two different weeks, and it is left out if you have not trained it in the last four weeks. If your first week in the period was unusually light for a lift, its gain will look bigger than it is. The result is an estimate, and it is never saved as a record.
 
 It needs a few weeks of training before it shows a number. Until then, and whenever you have not trained any of those lifts in the last four weeks, the tile says **Log a few more sets to see your trend.**
 <!-- /since -->
@@ -77,6 +81,12 @@ The trend, your training max and the estimated 1RM in exercise history all read 
 In a lift's exercise history, a day's **Est. 1RM** is the best estimate from that day's qualifying sets, and the **Est. 1RM** chart plots it. A day with no qualifying set, such as a day of sets of 8, shows no estimate at all, rather than a number that means little.
 
 <!-- /since -->
+
+<!-- until next -->
+
+To open a lift's history, tap **Full training history** on its PR Tracker page (it appears once the lift has two records). The chart plots **Top set**, **Est. 1RM** or **Volume**, over 3M, 6M, 1Y or All.
+
+<!-- /until -->
 
 <!-- since next -->
 
@@ -135,7 +145,7 @@ Your 1RM is always a single. When you make a heavier set during a session, the a
 
 <!-- since 1.5 -->
 
-The **NEW PR** banner and the **Recent PRs** strip on the Train tab only show a real record: a single heavier than your best on the day it was set. If you add an older or lighter single by hand, it goes into the lift's history but is not celebrated and does not appear as a recent PR. A 1RM you save from the **1RM Estimator** is never celebrated either, because nobody lifted it, and it does not stop a lighter single you really lift from showing as a recent PR.
+The **Recent PRs** strip on the Train tab shows record singles, each heavier than every earlier single on file for that lift. If you add an older or lighter single by hand, it goes into the lift's history but is not celebrated and does not appear as a recent PR. A rep record that is celebrated (see below) gets the **New PR!** banner, with its rep count beside the lift's name, but is not listed in Recent PRs. A 1RM you save from the **1RM Estimator** counts as your best on file: it can appear in Recent PRs, and a single you lift in a session is only recorded and celebrated once it beats it. The **NEW PR** card on the Train tab leaves estimates out.
 
 A record follows the set that earned it. If you step back to a set you just logged and correct the weight or the reps, or log it again as a miss, the record the session saved for it is corrected or removed to match. A record from an earlier session, or one you added by hand, is never touched. A corrected record is dated from the moment you made the correction, so it stays matched to its set.
 
@@ -198,7 +208,7 @@ Tables under charts show your latest 8 entries. Tap **Show all** for the rest.
 
 ## Your year of training and your top lifts
 
-Your year of training is on the **Gains** screen, not the PR Tracker. Open **Locker** and tap the level strip (or tap the **Gains** tile on the Train tab). Under **Share your top lifts** and your streak, the **Consistency** card shows the last 12 months as a calendar, one small square for each day and one column for each week. A day you trained is shaded, darker the more working sets you did that day, and an untrained day stays plain. Above it a line counts your training days and how many of the last 53 weeks you were active in, for example "Active in 31 of 53 weeks". Warm-ups do not count, and the squares are a picture, so nothing opens when you tap one. For a day's detail, use the Log Book.
+Your year of training is on the **Gains** screen, not the PR Tracker. Open **Locker** and tap the level strip (or tap the **Gains** tile on the Train tab). Under **Share your top lifts** and your streak, the **Consistency** card shows the last 12 months as a calendar, one small square for each day and one column for each week. A day you trained is shaded, darker the more working sets you did that day, and an untrained day stays plain. Above it a line counts your training days and how many of the last 53 weeks you were active in, for example "Active in 31 of 53 weeks". A day counts once you attempted any set; warm-up sets do not make its square darker, and the squares are a picture, so nothing opens when you tap one. For a day's detail, use the Log Book.
 
 <!-- /until -->
 
@@ -259,7 +269,7 @@ When you finish a session, tap **Share Workout** on the finish screen. Later you
 - **Save as PDF** to save or send a printed-style page of the same workout.
 - **Print Workout**, when your device can print.
 
-When there is a coach hand-off for the session, **Send to Your Coach (.liftinglabsession)** is offered too.
+
 
 :::note[Android]
 Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**: from the finish screen's **Share Workout** sheet, from the menu on a Log Book row (press and hold), or from the share button on the workout.
