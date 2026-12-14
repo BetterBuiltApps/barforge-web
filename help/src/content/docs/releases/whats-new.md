@@ -11,6 +11,55 @@ Notes for each version appear here as it ships, newest first.
 
 <!-- Add a section per released version from weightlifting/store/ios/WHATS_NEW.md, only after the build is live on the App Store. -->
 
+<!-- since next -->
+
+## Barforge Weightlifting 1.9
+
+Version 1.9 is out on iPhone and Android.
+
+### Build and log
+
+- The check-in suggests what to train from your last four weeks, and says why. Tap any block to change it.
+- Clearer equipment limits: you are warned as you tick a block your gym cannot fully do, a swapped exercise says what it replaced, and you can add missing gear from the workout.
+- A block you tick on the check-in is now built on meet day too, kept very light.
+- Bulgarian Split Squat is in the exercise library, with its own illustration.
+- A planned weight heavier than your plates can build is no longer lowered to your heaviest load.
+
+### Training weights
+
+- RPE sets open on a weight that fits today's reps, and an easier RPE than last time opens lower.
+- After a layoff your training max climbs back over about four weeks. See [Weightlifting programs](/help/train/programs/).
+- Three misses at the same weight back the lift off until you make it.
+- Dumbbell sets open from your own dumbbell weights, per hand.
+
+### Bar Trace
+
+- It keeps following the plate when its color washes out, such as a black plate against a bright ceiling.
+- A snatch or clean and jerk ends at the lockout, so walking with the bar no longer counts against your score.
+
+### Log Book, Body and progress
+
+- [Notebook page](/help/train/notebook-page/): see a session the way lifters write it, and share it as a picture. Free.
+- Body entries can be edited, and you say how long a sore spot has been going on.
+- The Log Book shows each day's body weight and sleep from Apple Health or Health Connect.
+- PR Tracker is simpler, with the top weight of each training day, and results read as big numbers.
+- Charts that did not help you train are gone, including make rate, effort drift and the year heatmap.
+
+### First launch, screens and data
+
+- First launch has an optional step, [Set Up More](/help/start/getting-started/#set-up-more).
+- The home screen name is now Barforge WL.
+- Clearer buttons at the top of a workout, and shared files have clear names.
+- Share diagnostics, in Settings, Data & Privacy. Nothing is sent unless you share it.
+- On iPhone with iCloud, a workout started on one device and logged offline is no longer deleted by another.
+
+### Scores and fixes
+
+- Sinclair scores use the 2025-2028 coefficients, so your score differs from the one 1.8 showed.
+- Fixed a crash in Journal Trends, calendar sessions added twice, and imported history not switching on PRs.
+
+<!-- /since -->
+
 <!-- since 1.8 -->
 
 ## Barforge Weightlifting 1.8

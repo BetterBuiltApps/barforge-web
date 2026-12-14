@@ -26,7 +26,7 @@ Open **Train** and tap **Log Book** in the row of links under today's workout.
 ## Look back
 
 - Use the **List** and **Calendar** switch at the top to see your sessions as a list or on a calendar.
-- Tap a session to see its sets, notes and clips.
+- Tap a session to see its sets, notes and clips.<!-- since next --> Switch from **Details** to **Page** to see it as a [notebook page](/help/train/notebook-page/).<!-- /since -->
 - Tap **Trends** for <!-- until next -->your reflection ratings, sleep and nutrition per session, and [readiness outcomes](/help/train/readiness/)<!-- /until --><!-- since next -->any reflection ratings that are slipping, and how your tired days compare with fresh ones (see [readiness outcomes](/help/train/readiness/))<!-- /since -->.
 - Tap the pencil to **Write a reflection**.
 

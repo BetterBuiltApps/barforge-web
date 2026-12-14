@@ -4,10 +4,10 @@ description: "Set up Barforge Weightlifting, the weightlifting app for the snatc
 covers:
   - Docs/FEATURES.md#Onboarding
   - Docs/FEATURES.md#The Build tab
-  - LiftingLab/Features/Onboarding/OnboardingFlowView.swift
-  - LiftingLab/App/RootTabView.swift
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/onboarding/OnboardingFlowScreen.kt
-  - lifting-lab-android/app/src/main/java/com/betterbuiltapps/liftinglab/features/RootTabView.kt
+  - shared/ios/App/Features/Onboarding/OnboardingFlowView.swift
+  - shared/ios/App/App/RootTabView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/onboarding/OnboardingFlowScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/RootTabView.kt
 verified_for: "1.5"
 ---
 
@@ -28,7 +28,7 @@ The first time you open the app, a short setup walks you through a few screens. 
 
 1. **Units.** Choose kilograms or pounds. Kilograms are the competition standard. Pounds work everywhere too. See [Units and your data](/help/start/units-and-data/) for how this works.
 2. **Your Numbers.** Pick your bar (men's 20 kg or women's 15 kg), your experience level, and optionally your bodyweight. This sets your starting bar, your warm-up sets, and how programs scale.<!-- since next --> Experience starts on Beginner until you choose.<!-- /since --> Bodyweight is also used for your Sinclair score, a number that lets lifters of different sizes be compared.<!-- since 1.5 --> If you chose pounds, the men's choice is the 45 lb bar and the women's choice is the 15 kg bar. The bar choice also sets men's or women's scoring for your Sinclair and weight classes.<!-- /since -->
-3. **Current bests (optional).** Enter your current best lifts if you know them. Programs use these to work out percentages. Skip any you are unsure of. You can add records later, or set them in a session.
+3. **Current bests (optional).** Enter your current best lifts if you know them. Programs use these to work out percentages. Skip any you are unsure of. You can add records later, or set them in a session.<!-- since next --> Then comes [Set Up More](#set-up-more), which is optional.<!-- /since -->
 4. **<!-- until 1.8 -->Locked and Loaded.<!-- /until --><!-- since 1.8 -->You're set up.<!-- /since -->** The last screen <!-- since 1.8 -->suggests three things to try this week (see below) and <!-- /since --><!-- until 1.8 -->lists the tabs and <!-- /until -->asks for one confirmation: tick the box that says you are 16 or older, or that a parent or guardian is agreeing on your behalf. <!-- until 1.8 -->The Start training button stays off until you do.<!-- /until --><!-- since 1.8 -->Both buttons stay off until you do, and a line says "Tick the box above to start."<!-- /since --> Weightlifting carries a risk of injury, so this screen also shows a short safety note, with the Terms and Privacy Policy one tap away.
 
 If you tap Skip on an earlier screen, you keep anything you already entered and jump to the last screen. You still need to tick the box there.
@@ -42,6 +42,23 @@ On Android the Back gesture steps back one screen during setup, keeping what you
 <!-- /since -->
 
 The app does not ask for any permissions up front. Camera, notifications and similar requests appear later, at the moment you use a feature that needs them.
+
+<!-- since next -->
+
+## Set Up More
+
+After Current bests, one screen lets you set up the rest before your first workout. Every row is optional: open the ones you want, come back, and tap **Let's Go**.
+
+| Row | What it opens |
+|---|---|
+| **Gym and plates** | your equipment, bar and plates. Workouts only use what you have. |
+| **Training and warm-ups** | the rest timer, warm-up ramps and how custom workouts are built |
+| **Apple Health** (**Health Connect** on Android) | sharing workouts and bodyweight. On Android the row shows only where Health Connect is available. |
+| **Calendar** | putting your training days on your calendar |
+
+You can change all of this later in the app. On your home screen the app is named **Barforge WL**, so the name is not cut off.
+
+<!-- /since -->
 
 <!-- since 1.8 -->
 

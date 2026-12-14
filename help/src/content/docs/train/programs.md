@@ -129,6 +129,14 @@ Android reads only sleep from Health Connect. It does not read HRV or resting he
 
 Open today's session from the Train tab and it runs in the same live screen as any other workout.
 
+<!-- since next -->
+
+### Coming back after a break
+
+After more than four weeks without training a lift, its training max starts lower. It then climbs back to your record over about four weeks of training, rather than returning in full after one session. Making the record weight again ends the climb at once.
+
+<!-- /since -->
+
 ## Pause, end or restart
 
 On the Programs list and on the running program's own page you can **End Program** or **Restart from Week 1**. Both ask you to confirm. Ending only stops the remaining schedule. Sessions you already finished stay in your Log Book.
