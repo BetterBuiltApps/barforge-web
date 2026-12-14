@@ -166,7 +166,7 @@ Each exercise has steppers for sets and reps. Percentage work shows a percent of
 
 Each loaded exercise also has a **Pyramid** switch. When it is on, the sets climb or descend like a ladder instead of repeating one weight. Low-rep work such as doubles and singles holds its reps and ramps the weight.<!-- since 1.6 --> A ladder reads as its sets and reps in full, for example "2 sets · 3, 2 reps" for a set of three followed by a set of two. Sets that all have the same reps still read like "4×2": four sets of two.<!-- /since -->
 
-Sliders for volume and intensity scale the whole session.
+Sliders for volume and intensity scale the whole session.<!-- since next --> When the dial opens somewhere other than Standard, a line under it also says why, for example **Set automatically for your age group. Slide to change it.** The line goes away once you move the dial.<!-- /since -->
 
 <!-- since 1.5 -->
 

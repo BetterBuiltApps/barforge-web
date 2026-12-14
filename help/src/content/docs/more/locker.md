@@ -41,9 +41,13 @@ Other sections in the Locker:
 <!-- since 1.7 -->
 
 - **Analyze with AI**: the row under Explore features. It writes your log as one file for ChatGPT, Claude or Gemini, made on your phone and shared only when you choose. It is part of Pro (see [Analyze with AI](/help/more/analyze-with-ai/)).
-- **Training heatmap**: opens **Gains**, where a year of training days is shown as a grid.
 
 <!-- /since -->
+<!-- until next -->
+
+- **Training heatmap**: opens **Gains**, where a year of training days is shown as a grid.
+
+<!-- /until -->
 
 ## Body
 
@@ -51,13 +55,13 @@ Open **Body** to log an area you are training around, check in with a pain ratin
 
 ## Progress, XP and badges
 
-<!-- since 1.7 -->
+<!-- until next -->
 
 **Gains** also holds a **training heatmap**: a year of training days as a grid, one square a day, with a darker square for a bigger day. A day counts when you attempted at least one set, and the shades are scaled to your own biggest days. It is free.
 
-<!-- /since -->
+<!-- /until -->
 
-Tap the level strip to open **Gains** and see your level, an XP breakdown, your streak and your badges. Each badge shows how close you are, and you can share a progress card as an image.<!-- since 1.5 --> Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see [Read your training volume](/help/train/training-volume/)). The Train dashboard also has a Gains tile for the last four weeks, and tapping it opens this screen.<!-- /since -->
+Tap the level strip to open **Gains** and see your level, an XP breakdown, your streak and your badges. Each badge shows how close you are, and you can share a progress card as an image.<!-- since 1.5 --> Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see [Read your training volume](/help/train/training-volume/)).<!-- /since --><!-- until next --> The Train dashboard also has a Gains tile for the last four weeks, and tapping it opens this screen.<!-- /until -->
 
 ## Settings
 
@@ -90,6 +94,12 @@ In Settings, the Accessibility section has four switches:
 - **Spoken rest cues**: says when 30 seconds remain, then when rest is over and what is next.
 - **Show charts as tables**: opens a table of the same numbers under every chart.
 - **Accessibility view**: draws your next set very large with bigger Made and Miss buttons and clear edges on controls.
+
+<!-- /since -->
+
+<!-- since next -->
+
+A table opens on your latest 8 entries, with **Show all** for the rest.
 
 <!-- /since -->
 
