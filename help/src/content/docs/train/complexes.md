@@ -3,7 +3,7 @@ title: "Weightlifting complexes: build and log one"
 description: "Chain two or more lifts on one bar, check every transition, load it off your weakest part, and log the complex as one set."
 covers:
   - weightlifting/docs/COMPLEX_BUILDER.md
-  - Docs/FEATURES.md#Complex builder (`Train/Complex/`)
+  - shared/ios/Docs/FEATURES.md#Complex builder (`Train/Complex/`)
   - weightlifting/ios/App/Features/Train/Complex/ComplexBuilderView.swift
   - weightlifting/ios/App/Features/Train/Complex/ComplexLibraryView.swift
   - weightlifting/ios/App/Features/Train/Complex/ComplexCopy.swift
@@ -12,6 +12,9 @@ covers:
   - weightlifting/ios/App/Features/Train/Complex/ComplexDemoView.swift
   - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/complex/ComplexBuilderScreen.kt
   - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/complex/ExerciseComplexesCard.kt
+  - weightlifting/ios/App/Features/Train/Complex/ExerciseComplexesCard.swift
+  - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/complex/ComplexLibraryScreen.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Complex/ComplexSelection.swift
 verified_for: "1.8"
 since: "1.5"
 ---
@@ -26,13 +29,13 @@ Building and editing complexes is **Pro**. Without Pro you can open any complex 
 - **My Programs**: the **Complexes** row.
 - **Exercise library**: the **Complexes** chip, or **Use in a complex** on any lift's page. Each lift's page also lists **Complexes with this lift**.
 
-Each place opens the same list: **Yours** and eight **Starters**. Open a starter to see how the bar gets from each lift to the next, then save your own copy.
+The **Complex Builder** tile and the **Complexes** row open the same list: **Yours** and eight **Starters**. The **Complexes** chip shows the starters, with a link to that full list, and **Use in a complex** opens the builder with that lift already in it. Open a starter to see how the bar gets from each lift to the next, then save your own copy.
 
 ## Build a complex (Pro)
 
 1. Tap **New complex**.
 2. Under **Lifts, in order**, tap **Add a movement** for each lift, in the order you will do them. Lifts that start where the bar already is are listed first.
-3. Set the reps for each lift (one to five), and the **Rounds**: how many times through before the bar goes down (one to three). Drag to reorder.
+3. Set the reps for each lift (one to five), and the **Rounds**: how many times through before the bar goes down (one to three). Drag to reorder (on Android, use the up and down arrows).
 4. Read the note between each pair of lifts. It says how the bar gets there, such as **Stay there** or **Lower to the rack**. If it says **Can't get there**, the bar would have to be put down, and the note says what to add first.
 5. Check **Loading** (see below).
 6. Give it a name, then tap **Save to library** to keep it, or **Add to workout** when you opened the builder from a workout.
@@ -86,6 +89,6 @@ A complex's weight is never filled in from the history of a single lift in it, b
 
 ## Records
 
-A complex never changes your PRs, rep records or training maxes, because the weight was chosen to suit its weakest part. Each complex keeps its own best instead, shown as **Complex best** on the complex and in the session's detail. Bests are each complex's own.
+A complex never changes your PRs, rep records or training maxes, because the weight was chosen to suit its weakest part. Each complex keeps its own best instead, shown in your complex list, on the pages of its lifts and in the session's detail.
 
-To keep a complex you did in a past session, open the session in the Log Book and tap **Save as complex**.
+To keep a complex you did in a past session, open the session in the Log Book and tap **Save as complex** (**Pro**). The button shows only while that complex is not already in your library.

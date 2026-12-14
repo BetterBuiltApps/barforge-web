@@ -2,7 +2,7 @@
 title: "Bar path tracker: film a lift and read it"
 description: "Track your bar path from a phone video. Film or import a lift, mark the plate, and read bar speed, path and phase timing. No sensor needed."
 covers:
-  - Docs/FEATURES.md#Tab 2, Bar Trace
+  - shared/ios/Docs/FEATURES.md#Tab 2, Bar Trace
   - shared/ios/App/Features/BarPath/BarPathHomeView.swift
   - shared/ios/App/Features/BarPath/BarPathClipList.swift
   - shared/ios/App/Features/BarPath/BarPathArchivedView.swift
@@ -43,6 +43,10 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/ProgressComparison.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/PlayerCards.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ConsistencyCard.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/GradingAllowance.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/CameraPlacement.swift
+  - shared/ios/App/Features/Me/MobilitySettingsView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarPathClipList.kt
 verified_for: "1.8"
 ---
 
@@ -244,7 +248,7 @@ The grades on the Bar Trace tab follow the level too: change it, go back to the 
 Some bodies can't reach a full squat catch yet, or shouldn't while something heals. The grade allows for it, and always says so.
 
 - **Mobility**: in **Settings** under **Mobility**, just below Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
-- **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce (or a long-term one is flaring), and allows 4 cm once it is in Rebuild. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
+- **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
 
 Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
 
@@ -275,9 +279,9 @@ The Masters level is covered under [Pick a grading level](#pick-a-grading-level)
 
 - **Sort:** tap the order shown above your analyses (it reads **Newest** at first) and pick Newest, Oldest, Best grade or Heaviest. The app remembers your choice.
 - **Filter by lift:** once your list holds more than one lift, chips under the heading show one lift at a time, or **All**. Clips with no lift tagged have their own **Untagged** chip.
-- **Archive a clip:** press and hold it (long-press on Android) and choose **Archive**. It leaves the list and the Compare picker, but it still counts in your trends and lift history, and the video stays on your device and in iCloud.
+- **Archive a clip:** press and hold it (long-press on Android) and choose **Archive**. It leaves the list and the Compare picker, but it still counts in your trends and lift history, and archiving does not delete the video.
 - **See archived clips:** an **Archived** row with the count appears under the list once something is archived. Press and hold a clip there and choose **Unarchive** to put it back.
-- **Tidy many at once:** choose **Select** from the same menu, tick the clips, then **Archive** or **Delete**. **Archive clips older than 90 days** in the same menu archives every older clip in one go, after asking first.
+- **Tidy many at once:** open the order menu above your analyses and choose **Select**, tick the clips, then **Archive** or **Delete**. **Archive clips older than 90 days** in that same order menu archives every older clip in one go, after asking first.
 
 <!-- /since -->
 

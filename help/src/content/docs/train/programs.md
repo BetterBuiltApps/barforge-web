@@ -2,8 +2,8 @@
 title: "Weightlifting programs: pick and run one"
 description: "Choose one of the built-in weightlifting programs, follow each session, and handle the days you miss without losing your place."
 covers:
-  - Docs/FEATURES.md#Programs (`Train/Programs/`)
-  - Docs/FEATURES.md#Missed sessions (`Train/MissedSession/`)
+  - shared/ios/Docs/FEATURES.md#Programs (`Train/Programs/`)
+  - shared/ios/Docs/FEATURES.md#Missed sessions (`Train/MissedSession/`)
   - shared/ios/App/Features/Train/Programs/ProgramDetailView.swift
   - shared/ios/App/Features/Train/Programs/MyProgramsView.swift
   - shared/ios/Core/Sources/BarforgeCore/SeedData/ProgramTemplates/ProgramTemplates.swift
@@ -21,6 +21,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/MyProgramsScreen.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/MissedSessionPolicy.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/LoadProgression.kt
+  - shared/ios/App/Features/Train/Dashboard/StartTrainingSection.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/TrainDashboardScreen.kt
 verified_for: "1.8"
 ---
 
@@ -36,7 +38,7 @@ A program is a multi-week plan with every session laid out for you. Use one when
 ## Start a program
 
 1. Tap the **Build** button, then **Start a Program**.
-2. Browse the list. Each card shows the number of weeks and the type of training.
+2. Browse the list. Each card shows the number of weeks, the level and the days per week.
 3. Open one to preview its weeks and days.
 4. Tap **Start This Program**, then **Start Today**. The program begins today. If you already have a program running, the app asks before it abandons that one, and the sessions you finished stay in your Log Book.
 
@@ -64,7 +66,7 @@ On a daily-heavy-single day, the back-off sets are a percentage of the top singl
 In Program Builder, a day's exercise list includes complexes beside single lifts. See [Build and log a complex](/help/train/complexes/).
 
 :::note[Android]
-On Android, an exercise row in Program Builder also offers **Make it a complex**, and a day offers **Add complex**.
+On Android, **Add exercise** in Program Builder lists single lifts only. Use **Add complex** on a day, or **Make it a complex** on an exercise row. The list opened by **Swap** shows complexes too.
 :::
 
 <!-- /since -->
@@ -95,7 +97,7 @@ If you train on your own, the same check-in starts with a line saying whether yo
 
 <!-- since 1.5 -->
 
-A lift is only backed off after a stall when you were really straining on it: a missed rep, an effort of RPE 8 or more, or a set made well under its target percentage. If a program holds a lift at 68% and you made every rep, you are not backed off for it. A rise is a small weekly step, paid in whole kilos when the usual plate step would round down to nothing, so lighter lifters can advance too. After a long break the weights you start from stay a little under your record, rather than jumping back to it. Rises and back-offs land on a weight your gym's bar and plates can build, so a pound gym moves in the plate steps it really has, not in a fractional number.
+A lift is only backed off after a stall when you were really straining on it: a missed rep, a set short of its reps or well under its prescribed weight, or, where the sets carry no percentage, an effort of RPE 8 or more. If a program holds a lift at 68% and you made every rep at that weight, you are not backed off for it, however hard it felt. A rise is a small weekly step, paid in whole kilos when the usual plate step would round down to nothing, so lighter lifters can advance too. After a long break the weights you start from are at first a little under your record. Rises and back-offs land on a weight your gym's bar and plates can build, so a pound gym moves in the plate steps it really has, not in a fractional number.
 
 <!-- /since -->
 
@@ -139,11 +141,11 @@ After more than four weeks without training a lift, its training max starts lowe
 
 ## Pause, end or restart
 
-On the Programs list and on the running program's own page you can **End Program** or **Restart from Week 1**. Both ask you to confirm. Ending only stops the remaining schedule. Sessions you already finished stay in your Log Book.
+On the running program's own page you can **End Program** or **Restart from Week 1**. The Programs list offers ending only. Both ask you to confirm. Ending only stops the remaining schedule. Sessions you already finished stay in your Log Book.
 
 <!-- since 1.5 -->
 
-Restarting a Pro program starts it again from the beginning, so it needs Pro. If your subscription has ended, you can still continue or end a Pro program you started, but **Restart from Week 1** asks you to unlock Pro first. Beginner Foundation and your own programs can always be restarted.
+Restarting a Pro program starts it again from the beginning, so it needs Pro. If your subscription has ended, you can still continue or end a Pro program you started, but **Restart from Week 1** is not offered until you have Pro again. Beginner Foundation and your own programs can always be restarted.
 
 :::note[Android]
 On Android, the Restart from Week 1 button is replaced by a line saying that restarting needs Pro. Continue Program and End Program stay available.

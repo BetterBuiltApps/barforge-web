@@ -2,7 +2,7 @@
 title: "Weightlifting calculators and plate loader"
 description: "Load a barbell plate by plate and estimate a one-rep max in the Tools tab, plus what every weightlifting calculator in the app does."
 covers:
-  - Docs/FEATURES.md#Tab 3, Tools
+  - shared/ios/Docs/FEATURES.md#Tab 3, Tools
   - shared/ios/App/Features/Tools/ToolsHubView.swift
   - shared/ios/App/Features/Tools/BarbellLoaderView.swift
   - shared/ios/App/Features/Tools/OneRMView.swift
@@ -22,10 +22,18 @@ covers:
   - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/tools/RobiScreen.kt
   - shared/ios/Core/Sources/BarforgeCore/Domain/RobiCalculator.swift
   - weightlifting/data/iwf_weight_classes.json
+  - shared/ios/App/Features/Compete/ActiveMeetView.swift
+  - shared/ios/App/Features/Compete/MeetSetupView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/meet/ActiveMeetContent.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/meet/MeetPlannerSections.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Competition/MeetTaper.swift
+  - weightlifting/ios/App/Features/Tools/SinclairView.swift
+  - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/tools/SinclairScreen.kt
+  - weightlifting/data/world_records.json
 verified_for: "1.8"
 ---
 
-The Tools tab holds quick calculators and planners. They work offline, and weights show in the unit you chose in Settings.
+The Tools tab holds quick calculators and planners. They work offline, and weights show in the unit you chose in Settings, except on Meet Day, which is always in kilograms, as competitions are.
 
 ![The Tools tab, with tools grouped under Prep, Diagnose, Calculate and Compete.](../../../assets/screens/tools-hub.png)
 

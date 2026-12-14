@@ -2,9 +2,9 @@
 title: "Log a weightlifting session"
 description: "Start a workout from the Train tab, log each set as Made or Miss, use the rest timer, and finish. Works for the snatch, clean & jerk and accessories."
 covers:
-  - Docs/FEATURES.md#Dashboard
-  - Docs/FEATURES.md#Active session
-  - Docs/FEATURES.md#Pre-session
+  - shared/ios/Docs/FEATURES.md#Dashboard
+  - shared/ios/Docs/FEATURES.md#Active session
+  - shared/ios/Docs/FEATURES.md#Pre-session
   - shared/ios/App/Features/Train/Session/ActiveSessionView.swift
   - shared/ios/App/Features/Train/Complex/ComplexSequenceRow.swift
   - weightlifting/ios/App/Features/Train/Complex/ComplexDemoView.swift
@@ -21,6 +21,9 @@ covers:
   - shared/ios/App/Features/Train/Session/MissRiskHeadsUpBanner.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/Coaching/MissRiskCopy.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SessionSetFocusCard.kt
+  - shared/ios/App/Features/Train/Session/ActiveSessionView+Finish.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/SessionExerciseHub.kt
+  - shared/ios/App/Features/Train/Session/ActiveSessionView+Sheets.swift
 verified_for: "1.8"
 ---
 
@@ -216,11 +219,7 @@ When a set asks for an effort easier than the set the app is going by, such as a
 
 In a workout you built yourself, tap the circled dots<!-- until 1.8 --> beside the exercise name<!-- /until --><!-- since 1.8 --> at the right end of the button group at the top of the screen<!-- /since --> and choose **Swap exercise** for as long as one of its working sets is still ahead. Sets you have already logged stay under the lift you did them as, and the sets still to come, and any warm-up sets you have not done, move to the new lift. If the new weight is lighter than the old one, a line under the weight says which lift it is now for. Program days cannot be swapped.
 
-<!-- since next -->
-
-The swap list puts movements your gym lacks gear for under **Missing equipment**. You can pick one anyway, or tap **Add ... to my gym** under it to add the gear to your gym.
-
-<!-- /since -->
+The swap list puts movements your gym lacks gear for under **Missing equipment**. You can pick one anyway.<!-- since next --> Or tap **Add ... to my gym** under it to add the gear to your gym.<!-- /since -->
 
 <!-- since 1.8 -->
 
@@ -251,7 +250,7 @@ Android has the same three ways to add a set, **Remove added set**, and the same
 
 ## Rest timer
 
-Once you log a set, the rest timer starts. By default it counts up so you can see how long you have rested. In **Settings > Training** you can turn on the countdown timer, which signals when rest is up even if your phone is locked. It keeps running if you leave the session and come back<!-- since 1.5 -->, and adding an exercise from the session list does not restart it<!-- /since -->.
+Once you log a set, the rest timer starts. By default it counts down and signals when rest is up, even if your phone is locked, once you allow notifications. In **Settings > Training** you can turn off **Countdown rest timer** to see how long you have rested instead, or turn off **Rest timer alert** to stop the signal. The timer keeps running if you leave the session and come back<!-- since 1.5 -->, and adding an exercise from the session list does not restart it<!-- /since -->.
 
 <!-- since 1.8 -->
 
@@ -305,9 +304,9 @@ Switching the view on and off mid-session never changes your logged sets.
 
 ## Finish
 
-When every set is done, tap **Finish Session**. You can end early with **Cut It Short**, which saves what you have logged.<!-- since 1.5 --> In a workout you built yourself, on iPhone, these buttons stay pinned to the bottom of the screen, including while you are inside an exercise. In a program day they sit at the end of the exercise list.<!-- /since --><!-- since 1.5 --> If you have not logged a single set, there is nothing to save, so the same button reads **Discard** and removes the workout instead of counting it as done. A program day you discard goes back on your schedule.<!-- /since --> A celebration screen shows any new records. From there, tap **Done** to leave, **Log the Damage** to add a note (it reads **Edit your note** once you have written one), or **Share Workout**. The note is optional and stays available from the Log Book.
+When every set is done, tap **Finish Session**. You can end early with **Cut It Short**, which saves what you have logged. The button sits at the end of the exercise list, in any kind of session, and asks before it finishes.<!-- since 1.5 --> If you have not logged a single set, there is nothing to save, so the question says that ending now discards the workout, and **Yes, Discard** removes it instead of counting it as done. A program day you discard goes back on your schedule.<!-- /since --> A celebration screen shows how many sets you made, the weight you moved, your XP and any badges. New records are announced as you make them. From there, tap **Done** to leave, **Log the Damage** to add a note (it reads **Edit your note** once you have written one), or **Share Workout**. The note is optional and stays available from the Log Book.
 
-Changed your mind about a workout? The finish menu also offers **Discard Workout**, which asks before deleting.
+Changed your mind about a workout? **Discard Workout**, at the very bottom of the exercise list, asks before deleting.
 
 <!-- since 1.5 -->
 

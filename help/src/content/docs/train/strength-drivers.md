@@ -2,8 +2,8 @@
 title: "Strength Drivers: what moves your lifts"
 description: "Find out which habits in your own training log go with your strongest weeks, what each verdict word means, and what to try for two weeks."
 covers:
-  - Docs/FEATURES.md#Dashboard (`Train/Dashboard/DashboardView.swift`)
-  - Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
+  - shared/ios/Docs/FEATURES.md#Dashboard (`Train/Dashboard/DashboardView.swift`)
+  - shared/ios/Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
   - shared/ios/App/Features/Train/StrengthDrivers/StrengthDriversHubView.swift
   - shared/ios/App/Features/Train/StrengthDrivers/DriverDetailView.swift
   - shared/ios/App/Features/Train/StrengthDrivers/DriverComponents.swift
@@ -20,6 +20,12 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/DriverDetailScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/StrengthDriversService.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/StrengthDriversCopy.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthDriversNudge.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/StrengthDriversWeekly.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/DriverGapViews.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/DriverComponents.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/strengthdrivers/DriverNudgeBanner.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/progression/HealthReadCopy.kt
 verified_for: "1.8"
 since: "1.5"
 ---
@@ -71,11 +77,11 @@ Before it can tell you anything, the app needs:
 <!-- since 1.8 -->
 - **About eight weeks of entries** for each thing it checks.
 <!-- /since -->
-- **Apple Health** for sleep, resting heart rate and HRV. Turn on **Suggest readiness** under Settings, then Apple Health. If it is off, the app says: "Connect Apple Health to see if sleep and recovery matter for you." The app reads up to a year of this history, and it reads it only when that switch is on.
+- **Apple Health** for sleep, resting heart rate and HRV. Turn on **Suggest readiness** under Settings, then Apple Health. If it is off, Pro shows this line under **What would sharpen this**: "Connect Apple Health to see if sleep and recovery matter for you." The app reads up to a year of this history, and it reads it only when that switch is on.
 
 Until there is enough data, the tile says how many more weeks it needs.
 
-Once you have logged ten sessions, the What's moving your lifts screen also shows a **Want a second opinion?** card with **Analyze with AI**. See [Analyze with AI](/help/more/analyze-with-ai/).
+With Pro, once you have finished ten sessions, the What's moving your lifts screen can also show a **Want a second opinion?** card with **Analyze with AI**, unless you have closed that tip or turned off **Tips and feature ideas**. See [Analyze with AI](/help/more/analyze-with-ai/).
 
 <!-- since 1.8 -->
 ### What would sharpen this
@@ -85,21 +91,21 @@ Pro shows a **What would sharpen this** card on the What's moving your lifts scr
 | Line | What it counts | What to do |
 |---|---|---|
 | Strength readings | Weeks with a tracked lift so far, out of the 12 needed. A deload week does not count | Keep training |
-| A lift, for example "Clean and jerk in 2 weeks" | Weeks you trained that lift. It joins your strength line once it is in 4 | Train it more often, if your plan has it |
+| A lift, for example "Clean & Jerk in 2 weeks" | Weeks you trained that lift. It joins your strength line once it is in 4 | Train it more often, if your plan has it |
 | RPE | How many of your sets have an RPE, and how many weeks have it on at least 5 sets, out of 8 | Answer the effort question after **Made** instead of skipping it |
 | Make rate | Weeks with fewer than 10 barbell attempts | None needed; it fills in on its own with more attempts |
 | Bodyweight | Weeks with a weight logged, out of 8 | Tap **Log weight** |
 | Reflections | Weekly reflections, needed in 8 weeks to read fatigue | Tap **Add reflection** |
 | A rating that never changes, for example "Your sleep ratings are always 3" | The same answer every time can't show a pattern | Rate each day as it really was |
 | Pain | Weeks where an injury was open and had no pain check-in, so pain is unknown | Tap **Check in pain**, shown while the injury is still open |
-| Apple Health | Health is connected, but has little or no sleep or heart data | Wear your watch, overnight too |
-| Anything else, for example eating ratings | Weeks with an entry, out of 8 | Rate it when you start a session |
+| Apple Health | Health is connected, but has no sleep or heart data, or has it on only some days (a week counts with 3) | If there is none at all, check that the Health app allows reading sleep and heart data |
+| Anything else, for example eating ratings | Weeks with an entry, out of 8 | As the line says: rate it when you start a session, log your weights, or wear your watch overnight |
 
-A line appears only when that thing fell behind the weeks you trained. If something is in every week you trained, it is just waiting on time, and the strength readings line already says how long.
+Apart from the strength readings, single lift and unchanging rating lines, a line appears only when that thing fell behind the weeks you trained. If something is in every week you trained, it is just waiting on time, and the strength readings line already says how long.
 <!-- /since -->
 
 :::note[Android]
-On Android only sleep comes from Health Connect; the app does not read HRV or resting heart rate. The message reads "Connect Health Connect to see if sleep and recovery matter for you." Tap **Connect Health Connect** under <!-- until 1.8 -->**To learn more**<!-- /until --><!-- since 1.8 -->**What would sharpen this**<!-- /since --> on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. The app does not ask for older Health Connect data, so when you first connect it can read only about the last 30 days. Until it has enough history, sleep stays on <!-- until 1.8 -->"keep logging"<!-- /until --><!-- since 1.8 -->a Health Connect line in that card, which counts the days it has<!-- /since -->.
+On Android only sleep comes from Health Connect; the app does not read HRV or resting heart rate. With Pro, the message reads "Connect Health Connect to see if sleep and recovery matter for you." With Pro, tap **Connect Health Connect** under <!-- until 1.8 -->**To learn more**<!-- /until --><!-- since 1.8 -->**What would sharpen this**<!-- /since --> on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. The app does not ask for older Health Connect data, so when you first connect it can read only about the last 30 days. Until it has enough history, sleep stays on <!-- until 1.8 -->"keep logging"<!-- /until --><!-- since 1.8 -->a Health Connect line in that card, which counts the days it has<!-- /since -->.
 :::
 
 ### When Apple Health cannot be read
@@ -124,7 +130,7 @@ The app calls something a driver only when the pattern repeats across your weeks
 
 ## Try this
 
-Each **Try this** is one change, sized to two weeks. After two weeks, log as usual and look again.
+Each **Try this** is one small change. Some say to try it for two weeks, others are for this week or your next session. Log as usual, and look again after a couple of weeks.
 
 The app never asks you to add sets, lift heavier or push harder than your plan. Where a suggestion is about volume or effort, it asks you to do what your plan already has.
 
@@ -136,11 +142,12 @@ Everything is worked out on your phone from your own log. Nothing is sent anywhe
 
 ## The line between sets
 
-The first time you rest in a session, you may see one line under the rest ring. It appears once per session and disappears when the rest ends. It can say:
+The first time you rest in a session, you may see one line: under the rest card on iPhone, above the set card on Android. It appears once per session and disappears when the rest ends. It can say:
 
 - **Short sleep last night:** you slept under six hours, or rated your sleep 1 or 2 when you did not log hours. Keep top sets around RPE 8 today.
-- **Pain is up today:** your latest check-in is higher than the one before. Stay inside your injury plan, and stop a set early if it bites.
-- **Recovery is below your usual**, or you feel tired or smoked. Hit the plan and skip the extras.
+- **Pain is up:** your latest check-in on an open injury, from today or yesterday, is 4 or more out of 10, or at least 2 points higher than the one before. Stay inside your injury plan, and stop a set early if it bites.
+- **Recovery is below your usual**, or you feel smoked. Hit the plan and skip the extras.
+- **Tired today.** Make the planned sets and leave it there.
 - **You slept well**, and for you that goes with good lifting. Run the plan as written.
 
 The line never changes your weights and never adds work. It is free.
