@@ -83,6 +83,12 @@ Standing too close is the most common problem: the plate looks oversized and the
 3. When recording, you can flip between the back and front cameras, pinch to zoom, and use the rotate button if the phone is lying flat or leaning on a plate. The front camera preview looks mirrored, but the saved clip is not.
 4. While a take is running, the close button is greyed out. Tap Stop first, so the clip is kept and analysed.<!-- since 1.5 --> On iPhone, if a call or another interruption ends the recording, a clip that was saved whole is kept and goes on to analysis. If it was not saved, the app says so and you can try again.<!-- /since -->
 
+<!-- since next -->
+
+If camera access is off, the record screen says so and offers **Open Settings**, on iPhone and Android.
+
+<!-- /since -->
+
 <!-- since 1.5 -->
 
 A clip you record in the app is also saved to your photo library, so the video survives a new phone or a reinstall. The first time, iPhone asks for permission to add to Photos. If you decline, or a save fails, the app tells you once: your recordings then live only inside Barforge Weightlifting and are left out of iCloud backup, so a new phone will not bring them over. You can allow "Add Photos Only" in Settings. Clips you import already live in your library and are not copied again.
@@ -286,7 +292,7 @@ The Masters level is covered under [Pick a grading level](#pick-a-grading-level)
 <!-- /since -->
 
 :::note
-Free users can run three analyses a month. Pro removes the limit. A failed trace does not count against it<!-- since 1.5 -->, and re-analyzing a clip you already have is always free<!-- /since -->.
+Free users can run three analyses a month. Pro removes the limit. A failed trace does not count against it<!-- since 1.5 -->, and re-analyzing a clip you already have is always free<!-- /since -->.<!-- since next --> If the month is used up when an analysis starts, the screen offers **See Pro** and **Close**. Buy Pro there and you return to the plate circle with the same clip.<!-- /since -->
 :::
 
 <!-- since 1.5 -->

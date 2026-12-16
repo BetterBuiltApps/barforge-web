@@ -70,6 +70,12 @@ On a new install, the last setup screen is called "You're set up." and lists thr
 - **Film a lift, get a grade.** Bar Trace draws the bar path and names one thing to fix. Three a month are free. See [Film a lift](/help/bar-trace/film-a-lift/).
 - **Train around a sore spot.** Log a sore knee or shoulder in Body and every workout trains around it. See [Train around an injury with Body](/help/more/body/).
 
+<!-- since next -->
+
+The three are things to read, not buttons.
+
+<!-- /since -->
+
 After you tick the box you have two buttons:
 
 - **Build Today's Workout** finishes setup and opens Build My Workout. If you have already picked a program and it has a session for today, the button reads **Start Today's Program** and starts that session instead. The list above still describes Build My Workout.
