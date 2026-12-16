@@ -40,5 +40,14 @@ For the details of the draft, swapping exercises and the loads, see [Build a cus
 Sleep only comes in through the readiness check-in at the start of a program session: with **Suggest readiness** on in your health settings, the app on iPhone suggests a level from your sleep and other readings (see [Connect Apple Health or Health Connect](/help/more/health/)). On Android no level is suggested. That check-in belongs to programs, not to Build My Workout.
 
 :::note[Android]
-<!-- until next -->The same Check In screen<!-- /until --><!-- since next -->The same screen<!-- /since -->, with the same rows and the same **Load It Up** and **Send It** buttons.
+<!-- until next -->
+
+The same Check In screen, with the same rows and the same **Load It Up** and **Send It** buttons.
+
+<!-- /until -->
+<!-- since next -->
+
+The same screen, with the same rows and the same **Load It Up** and **Send It** buttons.
+
+<!-- /since -->
 :::

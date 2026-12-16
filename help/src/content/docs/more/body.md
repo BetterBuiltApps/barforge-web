@@ -10,7 +10,16 @@ covers:
 verified_for: "1.6"
 ---
 
-<!-- until next -->**Body**<!-- /until --><!-- since next -->**Injuries**<!-- /since --> tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
+<!-- until next -->
+
+**Body** tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
+
+<!-- /until -->
+<!-- since next -->
+
+**Injuries** tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
+
+<!-- /since -->
 
 ## Log an injury
 
@@ -84,5 +93,14 @@ Bar Trace can take your injuries and your mobility into account when it grades a
 <!-- /since -->
 
 :::caution
-<!-- until next -->Body is<!-- /until --><!-- since next -->This is<!-- /since --> training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
+<!-- until next -->
+
+Body is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
+
+<!-- /until -->
+<!-- since next -->
+
+This is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
+
+<!-- /since -->
 :::

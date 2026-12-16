@@ -155,9 +155,14 @@ On Android, the Restart from Week 1 button is replaced by a line saying that res
 
 ## Skipping and missed days
 
-<!-- since 1.5 -->
+<!-- until next -->
 
-<!-- until next -->To skip a day on purpose, tap **Skip Today** on the Train tab before you start it.<!-- /until --><!-- since next -->The Train tab's card shows today's workout by name, its first three exercises with **Show all**, and one button. A day you have started shows **Back Under the Bar** there. To skip a day on purpose, open the **More** menu on the card and choose **Skip Today** before you start it. **End Program** is in the same menu.<!-- /since --> The day is recorded as skipped and the program carries on with the next one.
+To skip a day on purpose, tap **Skip Today** on the Train tab before you start it. The day is recorded as skipped and the program carries on with the next one.
+
+<!-- /until -->
+<!-- since next -->
+
+The Train tab's card shows today's workout by name, its first three exercises with **Show all**, and one button. A day you have started shows **Back Under the Bar** there. To skip a day on purpose, open the **More** menu on the card and choose **Skip Today** before you start it. **End Program** is in the same menu. The day is recorded as skipped and the program carries on with the next one.
 
 <!-- /since -->
 

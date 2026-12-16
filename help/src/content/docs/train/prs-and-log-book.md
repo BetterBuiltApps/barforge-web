@@ -73,7 +73,6 @@ On the tile the figure sits in a box marked **12 weeks**. When the app has one t
 
 <!-- /since -->
 
-
 <!-- since 1.8 -->
 
 The trend, your training max and the estimated 1RM in exercise history all read your sets the same way, and they use the effort you log. A set of 1 to 5 reps counts, and so does a set of 6 reps when you rated it RPE 8 or more. A hard set of 6 reps or fewer rated RPE 8 or more counts for what your effort says you had left in the tank, so 100 kg for 5 at RPE 8 reads as about 120 kg, not the 117 kg that reps alone suggest. A set of 1 to 5 reps without a hard rating is read by its reps. A set of 6 reps rated below RPE 8 or not rated, a set of 7 or more reps, a miss and a warm-up never count. You can log effort in half points (7.5, 8.5 and 9.5) as well as whole ones. See [Log a weightlifting session](/help/train/log-a-session/).
@@ -269,15 +268,12 @@ When you finish a session, tap **Share Workout** on the finish screen. Later you
 - **Save as PDF** to save or send a printed-style page of the same workout.
 - **Print Workout**, when your device can print.
 
-
-
 :::note[Android]
 Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**: from the finish screen's **Share Workout** sheet, from the menu on a Log Book row (press and hold), or from the share button on the workout.
 :::
 
 <!-- /since -->
 <!-- since 1.5 -->
-
 
 Use the menu at the top to export your history, or your PRs, stats and history, as CSV files.
 
