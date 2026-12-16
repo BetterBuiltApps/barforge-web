@@ -21,7 +21,7 @@ Build My Workout makes today's session when you are not following the plan, or h
 
 1. Tap **Build**, the plus in the middle of the tab bar.
 2. Tap **Build My Workout** ("Around how you feel today").
-3. In **Check In**, set your **Energy** (Wrecked, Tired, OK, Good or Strong), tick any **Sore muscles**, and pick **Time available** (Open, 30m, 45m, 60m or 90m).
+3. In <!-- until next -->**Check In**<!-- /until --><!-- since next -->**Build My Workout**<!-- /since -->, set your **Energy** (Wrecked, Tired, OK, Good or Strong), tick any **Sore muscles**, and pick **Time available** (Open, 30m, 45m, 60m or 90m).
 4. Optionally tick what you want to train under **What are you training?**. Leave it blank and the app chooses.
 5. Tap **Load It Up**, read the draft, then tap **Send It** to start.
 
@@ -40,5 +40,5 @@ For the details of the draft, swapping exercises and the loads, see [Build a cus
 Sleep only comes in through the readiness check-in at the start of a program session: with **Suggest readiness** on in your health settings, the app on iPhone suggests a level from your sleep and other readings (see [Connect Apple Health or Health Connect](/help/more/health/)). On Android no level is suggested. That check-in belongs to programs, not to Build My Workout.
 
 :::note[Android]
-The same Check In screen, with the same rows and the same **Load It Up** and **Send It** buttons.
+<!-- until next -->The same Check In screen<!-- /until --><!-- since next -->The same screen<!-- /since -->, with the same rows and the same **Load It Up** and **Send It** buttons.
 :::

@@ -20,7 +20,16 @@ verified_for: "1.8"
 
 The Locker tab is about you: who you are as a lifter, how you are progressing, and how the app behaves.
 
+<!-- until next -->
+
 ![The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, then My Gyms, Body, Profile and Settings.](../../../assets/screens/locker.png)
+
+<!-- /until -->
+<!-- since next -->
+
+![The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, then My Gyms, Injuries and Settings.](../../../assets/screens/locker.png)
+
+<!-- /since -->
 
 <video controls playsinline preload="none" poster="/help/videos/v2/K4-poster.webp" width="300" aria-describedby="K4-desc">
   <source src="/help/videos/v2/K4.mp4" type="video/mp4">
@@ -33,7 +42,7 @@ The Locker tab is about you: who you are as a lifter, how you are progressing, a
 
 The top of the Locker shows your photo, age category, bodyweight and experience, plus your level, XP and streak. Three stats sit underneath: Sinclair, your total, and your clean and jerk to snatch ratio. Tap any of them to open the tool that works it out. That includes a stat showing a dash, where the tool will tell you what is missing.
 
-Open your profile to set your name, date of birth, bodyweight, weight class, photo and height.<!-- since 1.5 --> A Technique section walks you through finding your grip, squat stance, lead leg and dip depth.<!-- /since --><!-- since 1.6 --> On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.<!-- /since -->
+<!-- until next -->Open your profile<!-- /until --><!-- since next -->Tap the card at the top (**Set Up Your Profile** until you add a name)<!-- /since --> to set your name, date of birth, bodyweight, weight class, photo and height.<!-- since 1.5 --> A Technique section walks you through finding your grip, squat stance, lead leg and dip depth.<!-- /since --><!-- since 1.6 --> On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.<!-- /since -->
 
 Other sections in the Locker:
 
@@ -54,9 +63,9 @@ Other sections in the Locker:
 
 <!-- /until -->
 
-## Body
+## <!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->
 
-Open **Body** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.8 --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
+Open **<!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.8 --> The row's second line reads <!-- until next -->"Injuries and pain, trained around"<!-- /until --><!-- since next -->"Sore spots and pain we train around"<!-- /since -->.<!-- /since --> Full guide: [Train around an injury](/help/more/body/).
 
 ## Progress, XP and badges
 
