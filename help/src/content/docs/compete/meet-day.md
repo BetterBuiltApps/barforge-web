@@ -29,7 +29,7 @@ Meet Day is the competition-day assistant: a warm-up card paced by the attempts 
 
 ## Set up
 
-1. Open the **Tools** tab, then <!-- until next -->**Meet Day** under **Compete**<!-- /until --><!-- since next -->**Meet Day** under **Meet**<!-- /since -->.
+1. Open the **Tools** tab, then **Meet Day** under **Compete**.
 2. Enter a **Meet name**, your **Snatch opener** and your **C&J opener**. If you have records, the openers are filled in at 95% of your current strength. Each must be at least the bar weight, or **Start Meet Day** stays off and says why.
 3. Check the **Weigh-in bodyweight**. It starts from your profile.
 4. Tap **Start Meet Day**.

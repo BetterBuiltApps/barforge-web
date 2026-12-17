@@ -20,7 +20,7 @@ The file is made on your phone. It only leaves when you share it yourself, and t
 The same screen is also under **Settings**, **Data & Privacy**, next to Export Data (CSV) on iPhone. A tip on **Gains** and on **What is moving your lifts** points to it once you have finished ten sessions, and you can reach it from **Explore features** too. Without Pro, the screen shows a notice that leads to the Pro screen, and the share button stays off.
 
 :::note[Android]
-On Android, CSV export and import are <!-- until next -->under **Data** in Settings<!-- /until --><!-- since next -->under **Data & Privacy** in Settings<!-- /since -->. **Analyze with AI** is in Data & Privacy.
+On Android, CSV export and import are under **Data** in Settings. **Analyze with AI** is in Data & Privacy.
 :::
 
 ## Choose what goes in

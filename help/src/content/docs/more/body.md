@@ -10,22 +10,13 @@ covers:
 verified_for: "1.6"
 ---
 
-<!-- until next -->
-
 **Body** tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
-
-<!-- /until -->
-<!-- since next -->
-
-**Injuries** tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
-
-<!-- /since -->
 
 ## Log an injury
 
 <!-- until next -->
 
-1. Open the **Locker** tab and tap <!-- until next -->**Body**<!-- /until --><!-- since next -->**Injuries**<!-- /since -->.
+1. Open the **Locker** tab and tap **Body**.
 2. Tap **Add** (the plus). Choose **Where**: the area, and the side (Left, Right or Both).
 3. Choose **What kind**:
    - **Acute**: expected to heal. It starts protective and steps back up as your check-ins improve.
@@ -37,7 +28,7 @@ verified_for: "1.6"
 
 <!-- since next -->
 
-1. Open the **Locker** tab and tap <!-- until next -->**Body**<!-- /until --><!-- since next -->**Injuries**<!-- /since -->.
+1. Open the **Locker** tab and tap **Body**.
 2. Tap **Add** (the plus). Choose **Where**: the area, and the side (Left, Right or Both).
 3. Choose **What kind**:
    - **Acute**: expected to heal. It starts protective and steps back up as your check-ins improve.
@@ -74,7 +65,7 @@ Tap **Log check-in** on an injury and rate how it feels now. The screen shows yo
 
 <!-- since next -->
 
-Long-term limits ask too. When you open <!-- until next -->the Check In before a workout<!-- /until --><!-- since next -->**Build My Workout** before a workout<!-- /since -->, each long-term limit shows **Fine** and **Aggravated**, or a 0 to 10 slider under **Rate 0 to 10**. Tap one, or skip it: nothing is recorded for a row you leave alone.
+Long-term limits ask too. When you open the Check In before a workout, each long-term limit shows **Fine** and **Aggravated**, or a 0 to 10 slider under **Rate 0 to 10**. Tap one, or skip it: nothing is recorded for a row you leave alone.
 
 <!-- /since -->
 
@@ -93,14 +84,5 @@ Bar Trace can take your injuries and your mobility into account when it grades a
 <!-- /since -->
 
 :::caution
-<!-- until next -->
-
 Body is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
-
-<!-- /until -->
-<!-- since next -->
-
-This is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
-
-<!-- /since -->
 :::

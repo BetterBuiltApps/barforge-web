@@ -18,29 +18,11 @@ The app can read your heart rate, sleep and weigh-ins from Health and save your 
 
 ## Open it
 
-Open **Locker**, <!-- until next -->then **Settings**, then **Apple Health**.<!-- /until --><!-- since next -->then **Settings**, then **Apple Health** under **Health**.<!-- /since --> On Android the row is **Health Connect**, and it only appears when Health Connect is available on your phone.
-
-<!-- until next -->
+Open **Locker**, then **Settings**, then **Apple Health**. On Android the row is **Health Connect**, and it only appears when Health Connect is available on your phone.
 
 ## The four switches
 
-<!-- /until -->
-<!-- since next -->
-
-## The switches
-
-<!-- /since -->
-
-<!-- until next -->
-
 - **Adapt rest to heart rate**: marks when your heart rate has mostly recovered, as a prompt on the rest card, not a change to the timer. See [Rest timer](/help/train/rest-timer/).
-
-<!-- /until -->
-<!-- since next -->
-
-- **Adapt rest to heart rate** is on **Settings**, then **Training**, with the other rest settings. See [Rest timer](/help/train/rest-timer/).
-
-<!-- /since -->
 - **Suggest readiness**: on iPhone, suggests a level on the program Check In sheet ("Suggested: Normal") from HRV, resting heart rate and sleep, with the reasons. You always choose. On Android it does not suggest a level: the app reads only sleep, and a suggestion needs at least two of these measures.
 - **Save workouts to Health**: finished sessions count toward your Fitness rings. On Android the switch is **Save workouts to Health Connect** and saves each session as a workout.
 - **Sync bodyweight**: offers your latest weigh-in when it is newer than the one you saved, and never overwrites it by itself. On iPhone, tap **Use Health value** under bodyweight in your profile.

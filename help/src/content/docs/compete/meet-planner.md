@@ -24,7 +24,7 @@ Meet Planner works backwards from your competition date. It is a **Pro** feature
 
 ## Plan a meet
 
-1. Open the **Tools** tab, then <!-- until next -->**Meet Planner** under **Compete**<!-- /until --><!-- since next -->**Meet Planner** under **Meet**<!-- /since -->.
+1. Open the **Tools** tab, then **Meet Planner** under **Compete**.
 2. Enter the **Meet name** and the **Date**.
 3. Choose a **Priority**: **A** to peak for it, with the full build-up and the longest taper, **B** for a shorter run-in and taper, or **C** to train through it as a practice meet.
 4. Optionally set a **Target class**. Classes follow the sex on your profile.
