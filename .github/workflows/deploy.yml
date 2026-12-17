@@ -13,6 +13,7 @@ on:
       - "tokens/**"
       # The release flag and its guard change what a build contains.
       - "tools/**"
+      - "live-content.lock"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -92,6 +93,11 @@ jobs:
       # Fails the deploy if content for a release that has not been reached is anywhere in the output.
       - name: Release guard
         run: node tools/release-guard.mjs
+      # Fails the deploy if the public would see anything that live-content.lock does not already say is live
+      # (tools/live-guard.mjs). Holding mode publishes only a notice and the legal pages, so it is exempt.
+      - name: Live content guard
+        if: ${{ vars.HOLDING != '1' }}
+        run: node tools/live-guard.mjs
       - name: Record the release
         run: echo "Built for APP_RELEASE=${APP_RELEASE:-default (live)}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5

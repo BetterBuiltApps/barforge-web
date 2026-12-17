@@ -1,0 +1,19 @@
+name: Live content guard
+
+# Fails a pull request that would change what the public sees. See "Nothing public ahead of the app" in CLAUDE.md.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  live-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: tools/build-all.sh
+      - run: node tools/live-guard.mjs
