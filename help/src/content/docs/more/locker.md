@@ -74,7 +74,7 @@ Other sections in the Locker:
 
 ## <!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->
 
-Open **<!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment. The row's second line reads <!-- until next -->"Injuries and pain, trained around"<!-- /until --><!-- since next -->"Sore spots and pain we train around"<!-- /since -->. Full guide: [Train around an injury](/help/more/body/).
+Open **<!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment. The row's second line reads "<!-- until next -->Injuries and pain, trained around<!-- /until --><!-- since next -->Sore spots and pain we train around<!-- /since -->". Full guide: [Train around an injury with Body](/help/more/body/).
 
 ## Progress, XP and badges
 
