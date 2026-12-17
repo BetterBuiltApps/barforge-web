@@ -61,7 +61,7 @@ Every one of these is optional and has its own switch in Settings. Nothing is re
 
 **Injury and pain records**
 
-In Locker, under Body, you can record an area you are training around, along with pain check-ins and a note in your own words. You type this in yourself, and it can describe your health, so we name it separately. It is stored on your device. On iPhone it is also stored in your own private iCloud database, with the rest of your training data, when iCloud sync is available. On Android it stays on your device only. These records are never shared with us. They are not written to Apple Health or Health Connect, and they are not included in the program, session, or training files you export. Barforge Weightlifting uses them only on your device, to adjust the training it suggests, for example by swapping an exercise or limiting a kind of loading. Deleting an injury in the app deletes its check-ins too, from your device and, on iPhone, from iCloud once sync catches up.
+In Locker, under Injuries, you can record an area you are training around, along with pain check-ins and a note in your own words. You type this in yourself, and it can describe your health, so we name it separately. It is stored on your device. On iPhone it is also stored in your own private iCloud database, with the rest of your training data, when iCloud sync is available. On Android it stays on your device only. These records are never shared with us. They are not written to Apple Health or Health Connect, and they are not included in the program, session, or training files you export. Barforge Weightlifting uses them only on your device, to adjust the training it suggests, for example by swapping an exercise or limiting a kind of loading. Deleting an injury in the app deletes its check-ins too, from your device and, on iPhone, from iCloud once sync catches up.
 
 **Camera, video, and on-device body tracking**
 
@@ -213,7 +213,7 @@ Your training data benefits from the security of your device and, on iPhone, you
 
 We may update this policy as the app changes. We'll post the updated version here with a new effective date. If a change is significant, we'll make a reasonable effort to let you know inside the app.
 
-This privacy policy is effective as of 2026-12-13.
+This privacy policy is effective as of 2026-12-16.
 
 **Contact**
 
