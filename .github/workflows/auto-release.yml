@@ -37,6 +37,12 @@ jobs:
       - name: Promote "next" to the live version
         if: steps.check.outputs.promote == 'true'
         run: node tools/promote-release.mjs "${{ steps.check.outputs.live }}"
+      - name: Record what the release makes live
+        if: steps.check.outputs.promote == 'true'
+        run: |
+          tools/build-all.sh
+          node tools/live-guard.mjs --update --reason "app release ${{ steps.check.outputs.live }}"
+          rm -rf site/dist
       - name: Commit to main
         if: steps.check.outputs.promote == 'true'
         run: |

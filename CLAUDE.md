@@ -87,6 +87,18 @@ It's useful for previewing a token change in a browser and nothing else. Do not
 treat it as a design surface, changes made there have no path back to Swift and
 no test to catch a bad port.
 
+## Nothing public ahead of the app (strict rule, David, 2026-12-16)
+
+Nothing the public can see may go live before the app version it belongs to is live in **both** stores. That covers this
+site, the guides, the Privacy Policy and Terms, images, video, and anything else published outside the app.
+
+- Content for an unreleased version is tagged `next`. Anything that cannot be tagged (legal text, page titles, file
+  swaps) waits in a **draft PR labelled `hold`** until the release.
+- `live-content.lock` is what is live. `tools/live-guard.mjs` fails the pull request check and the deploy if a build
+  differs from it. **Never run `--update` to get a check to pass.** Only the release workflow, or David saying this
+  exact change goes live now, updates it.
+- Never merge a PR whose live content check is red.
+
 ## Releases: nothing unreleased goes live early
 
 What the site and the guides say is controlled by one flag, `APP_RELEASE` (`tools/release.mjs`), which defaults to
