@@ -81,7 +81,7 @@ Before it can tell you anything, the app needs:
 
 Until there is enough data, the tile says how many more weeks it needs.
 
-With Pro, once you have finished ten sessions, the What's moving your lifts screen can also show a **Want a second opinion?** card with **Analyze with AI**, unless you have closed that tip or turned off **Tips and feature ideas**. See [Analyze with AI](/help/more/analyze-with-ai/).
+With Pro, once you have finished ten sessions, the What's moving your lifts screen can also show a **Want a second opinion?** card with **Analyze with AI**, unless you have closed that tip or turned off **Tips and feature ideas**. See [Analyze with AI](/help/start/analyze-with-ai/).
 
 <!-- since 1.8 -->
 ### What would sharpen this

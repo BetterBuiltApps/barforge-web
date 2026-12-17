@@ -48,7 +48,7 @@ The chip at the bottom of the card, **Grading level**, sets how strict the grade
 
 Below it, **Next priority** names a second fault, and **More observations** lists the rest. The app asks you to work on two at most, because chasing more fixes none of them. The earlier fault in the lift comes first, since it often causes the later one.
 
-If nothing is flagged the card says so. Under it, **Seen this before? See your patterns** opens [Technique Doctor](/help/bar-trace/technique-doctor/), which reads many lifts instead of one.
+If nothing is flagged the card says so. Under it, **Seen this before? See your patterns** opens [Technique Doctor](/help/train/technique-doctor/), which reads many lifts instead of one.
 
 If you tagged a miss on the linked set, the faults that match your tag lead the list, and the card says whether the trace agrees with how you felt it failed.
 

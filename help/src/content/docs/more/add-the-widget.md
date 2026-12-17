@@ -17,6 +17,7 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/WidgetSnapshot.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/widget/MeetCountdownWidget.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/WidgetDisplay.kt
+  - weightlifting/ios/Widgets/BarforgeWeightliftingWidgetsBundle.swift
 verified_for: "1.8"
 since: "1.5"
 ---

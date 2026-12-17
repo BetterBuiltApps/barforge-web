@@ -32,6 +32,13 @@ covers:
   - shared/ios/App/Features/Me/Progress/TopLiftsShareCard.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/TopLiftsCard.swift
   - shared/ios/App/Features/Tools/OneRMView.swift
+  - shared/ios/App/Features/Train/History/TrainingDayHealthLoader.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/TrainingDayHealthLoader.kt
+  - shared/ios/App/Features/Train/History/TrainingCSVExporter.swift
+  - shared/ios/App/Features/Train/History/StatsCSVExporter.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/LogBookDataMenu.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/logbook/SessionDetailScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/session/FinishShareSheet.kt
 verified_for: "1.8"
 ---
 
@@ -242,22 +249,37 @@ Android has the same **Share your top lifts** row on Gains.
 
 ## The Log Book
 
-The Log Book is a newest-first timeline grouped by month. It holds your sessions and your written reflections.
+The Log Book is a newest-first timeline grouped by month. It holds your sessions and your written reflections. It is free.
 
-<!-- since next -->
+Open **Train** and tap **Log Book** in the row of links under today's workout. There is no search box, so to find an old session, scroll by month or use the calendar.
 
-A session can also show that day's body weight and the previous night's sleep from Apple Health or Health Connect. See [Log Book](/help/train/log-book/#body-weight-and-sleep).
-
-<!-- /since -->
-
-- Tap a session to see summary numbers and every set grouped by exercise. Filmed sets link to their bar path. Warm-up sets stay in the list, labelled in words such as **Warm-up 2**, so you can read back how you worked up to the bar.
+- Tap a session to see summary numbers and every set grouped by exercise. Filmed sets link to their bar path. Warm-up sets stay in the list, labelled in words such as **Warm-up 2**, so you can read back how you worked up to the bar.<!-- since next --> Switch from **Details** to **Page** to see it as a [notebook page](/help/train/notebook-page/).<!-- /since -->
 - Switch between **List** and **Calendar** to see trained days in a month view.
-- Use the notes button to write a reflection. After 28 days the app suggests taking stock.
+- Tap **Trends** for <!-- until next -->your reflection ratings, sleep and nutrition per session, and [readiness outcomes](/help/train/readiness/)<!-- /until --><!-- since next -->any reflection ratings that are slipping, and how your tired days compare with fresh ones (see [readiness outcomes](/help/train/readiness/))<!-- /since -->.
+- Use the notes button or the pencil to **Write a reflection**. After 28 days the app suggests taking stock.
 - To delete a workout, press and hold its row, or use the menu on its detail screen. You are asked to confirm. A PR you set in that session, your Apple Health workout (Health Connect on Android) and any bar-path clip are kept.<!-- since 1.5 --> If the workout belonged to a program, that day goes back on your schedule so you can train or skip it. If it was the last day of a finished program, the program opens again to take it.<!-- /since -->
 
 :::note[Android]
-Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
+The Log Book is on the Train screen as **Log Book**. Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
 :::
+
+<!-- since next -->
+
+### Body weight and sleep
+
+The list and each session can show a line such as **Body weight 82.4kg · Sleep 7h 12m**, read from Apple Health (Health Connect on Android). Readings that other apps and devices write there count too.
+
+- **Body weight** is the last weigh-in recorded on that training day. It needs **Sync bodyweight** turned on.
+- **Sleep** is the night that ended that day. It needs **Suggest readiness** turned on.
+
+Turn both switches on to see both (see [Connect Apple Health or Health Connect](/help/more/health/)). A day with no reading shows nothing. The app reads these when you open the screen and does not save them.
+
+:::note[Android]
+The Log Book only reads the last 30 days from Health Connect, so older sessions show no body weight or sleep.
+:::
+
+<!-- /since -->
+
 
 <!-- since 1.8 -->
 
@@ -268,6 +290,7 @@ When you finish a session, tap **Share Workout** on the finish screen. Later you
 - **Send as Text** to send a plain message with the workout title and date, each exercise with its sets, your stats, any new PRs and your note, ending with a "via" line naming the app.
 - **Save as PDF** to save or send a printed-style page of the same workout.
 - **Print Workout**, when your device can print.
+- **Send to Your Coach** to send the session as a file your coach can open.
 
 
 
@@ -279,7 +302,18 @@ Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**:
 <!-- since 1.5 -->
 
 
-Use the menu at the top to export your history, or your PRs, stats and history, as CSV files.
+### Export everything
+
+Tap the share button at the top of the Log Book to export CSV files:
+
+- **Export All History (CSV)**: every session as a spreadsheet file.
+- **Export PRs, Stats & History (CSV)**: your PRs, a summary of each lift and the history.
+
+Export only appears when there is something to export. To bring in an old log instead, see [Import your history](/help/start/import-your-history/).
+
+:::note[Android]
+The share icon at the top of the Log Book is **Export or import training data**, with the same two export rows.
+:::
 
 <!-- /since -->
 

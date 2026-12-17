@@ -28,6 +28,10 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderBlockCard.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderCheckIn.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/BuilderPreviewCards.kt
+  - shared/ios/App/App/CreateWorkoutSheet.swift
+  - shared/ios/App/Features/Train/Builder/LabNotesCard.swift
+  - shared/ios/App/Features/Discovery/DiscoveryRouter.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/discovery/DiscoveryNavigation.kt
 verified_for: "1.8"
 ---
 
@@ -114,6 +118,10 @@ If your experience level is Beginner, nothing in a loaded strength block goes ab
 **Losing weight fast.** If your logged bodyweight has been dropping by about 1% a week or more, across at least two weeks of weigh-ins, the top loads in a built workout are capped 5% lighter until your weight levels off. This needs at least four weigh-ins in the last four weeks, with one in the last seven days. With fewer, nothing changes. The note names the rate and how many readings it used.
 
 <!-- /since -->
+
+## Sleep and readiness
+
+Sleep only comes in through the readiness check-in at the start of a program session: with **Suggest readiness** on in your health settings, the app on iPhone suggests a level from your sleep and other readings (see [Connect Apple Health or Health Connect](/help/more/health/)). On Android no level is suggested. That check-in belongs to programs, not to Build My Workout.
 
 ## Read the draft
 
