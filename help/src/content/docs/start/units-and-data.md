@@ -161,7 +161,7 @@ The steps are the same on Android.
 If you want to start over, or you are handing the phone on, Barforge Weightlifting can wipe everything it holds. There is no undo, so export a copy first if you might want one.
 
 1. Open **Locker**, then **Settings**, then **Data & Privacy**.
-2. Under <!-- until next -->**Your data**, tap **Erase all my data**<!-- /until --><!-- since next -->**Delete everything**, at the bottom of the screen, tap **Erase all my data**<!-- /since -->. A sheet opens.
+2. Tap **Erase all my data**<!-- until next -->, under **Your data**<!-- /until --><!-- since next -->, at the bottom of the screen under **Delete everything**<!-- /since -->. A sheet opens.
 3. Read **What is erased** and **What is not**. To keep a copy first, tap **Export your data first** (iPhone) or **Export PRs, stats & history (CSV)** on the same sheet (Android).
 4. Type **ERASE** in the box. The red **Erase all my data** button stays off until the word matches exactly.
 5. Tap **Erase all my data**, then confirm with **Yes, erase everything**. **No, keep my data** backs out.
