@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: baseline: what is live on 2026-12-16 (c8c3e2c)
+# Last change: David approved 2026-12-16: fix the Tools screenshot description
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -7428,7 +7428,7 @@
   Strength Ratios in a nutshell
   Weightlifting calculators and plate loader
   The Tools tab holds quick calculators and planners. They work offline, and weights show in the unit you chose in Settings, except on Meet Day, which is always in kilograms, as competitions are.
-  [image] tools-hub.BAtU3QXm_Z26ebog.webp The Tools tab, &lt;!-- until next --&gt;with tools grouped under Prep, Diagnose, Calculate and Compete.&lt;!-- /until --&gt;&lt;!-- since next --&gt;with tools grouped by what they are for.&lt;!-- /since --&gt;
+  [image] tools-hub.BAtU3QXm_Z26ebog.webp The Tools tab, with tools grouped under Prep, Diagnose, Calculate and Compete.
   Video, 21 seconds, with narration and captions. 100 kg: 25 + 15 per side, exact. 103 kg on a 15 kg bar, exact.
   What is in there
   Section titled “What is in there”
