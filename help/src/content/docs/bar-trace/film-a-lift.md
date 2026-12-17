@@ -83,12 +83,6 @@ Standing too close is the most common problem: the plate looks oversized and the
 3. When recording, you can flip between the back and front cameras, pinch to zoom, and use the rotate button if the phone is lying flat or leaning on a plate. The front camera preview looks mirrored, but the saved clip is not.
 4. While a take is running, the close button is greyed out. Tap Stop first, so the clip is kept and analysed.<!-- since 1.5 --> On iPhone, if a call or another interruption ends the recording, a clip that was saved whole is kept and goes on to analysis. If it was not saved, the app says so and you can try again.<!-- /since -->
 
-<!-- since next -->
-
-If camera access is off, the record screen says so and offers **Open Settings**, on iPhone and Android.
-
-<!-- /since -->
-
 <!-- since 1.5 -->
 
 A clip you record in the app is also saved to your photo library, so the video survives a new phone or a reinstall. The first time, iPhone asks for permission to add to Photos. If you decline, or a save fails, the app tells you once: your recordings then live only inside Barforge Weightlifting and are left out of iCloud backup, so a new phone will not bring them over. You can allow "Add Photos Only" in Settings. Clips you import already live in your library and are not copied again.
@@ -223,13 +217,13 @@ Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phon
 
 <!-- until 1.8 -->
 
-The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or <!-- until next -->in **Settings** under Film Room<!-- /until --><!-- since next -->in **Settings** under Bar Trace<!-- /since -->, on iPhone and on Android.
+The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
 
 <!-- /until -->
 
 <!-- since 1.8 -->
 
-The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or <!-- until next -->in **Settings** under Film Room<!-- /until --><!-- since next -->in **Settings** under Bar Trace<!-- /since -->, on iPhone and on Android.
+The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
 
 <!-- /since -->
 
@@ -253,16 +247,17 @@ The grades on the Bar Trace tab follow the level too: change it, go back to the 
 
 Some bodies can't reach a full squat catch yet, or shouldn't while something heals. The grade allows for it, and always says so.
 
-- **Mobility**: <!-- until next -->in **Settings** under **Mobility**, just below Film Room,<!-- /until --><!-- since next -->in **Settings** under **Bar Trace**, below the grading level,<!-- /since --> set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
-- **<!-- until next -->Injuries in Body<!-- /until --><!-- since next -->Logged injuries<!-- /since -->**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen <!-- until next -->in Body<!-- /until --><!-- since next -->in Injuries<!-- /since --> says what it changes and links to Mobility.
+- **Mobility**: in **Settings** under **Mobility**, just below Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
+- **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
 
 Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
 
 :::note[Android]
-The same levels, mobility settings and Adjusted for line are on Android, <!-- until next -->in Settings under Film Room and Mobility<!-- /until --><!-- since next -->in Settings under Bar Trace<!-- /since -->.
+The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room and Mobility.
 :::
 
 <!-- /since -->
+
 
 <!-- since 1.8 -->
 
@@ -291,7 +286,7 @@ The Masters level is covered under [Pick a grading level](#pick-a-grading-level)
 <!-- /since -->
 
 :::note
-Free users can run three analyses a month. Pro removes the limit. A failed trace does not count against it<!-- since 1.5 -->, and re-analyzing a clip you already have is always free<!-- /since -->.<!-- since next --> If the month is used up when an analysis starts, the screen offers **See Pro** and **Close**. Buy Pro there and you return to the plate circle with the same clip.<!-- /since -->
+Free users can run three analyses a month. Pro removes the limit. A failed trace does not count against it<!-- since 1.5 -->, and re-analyzing a clip you already have is always free<!-- /since -->.
 :::
 
 <!-- since 1.5 -->

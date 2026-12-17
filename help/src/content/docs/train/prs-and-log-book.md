@@ -73,6 +73,7 @@ On the tile the figure sits in a box marked **12 weeks**. When the app has one t
 
 <!-- /since -->
 
+
 <!-- since 1.8 -->
 
 The trend, your training max and the estimated 1RM in exercise history all read your sets the same way, and they use the effort you log. A set of 1 to 5 reps counts, and so does a set of 6 reps when you rated it RPE 8 or more. A hard set of 6 reps or fewer rated RPE 8 or more counts for what your effort says you had left in the tank, so 100 kg for 5 at RPE 8 reads as about 120 kg, not the 117 kg that reps alone suggest. A set of 1 to 5 reps without a hard rating is read by its reps. A set of 6 reps rated below RPE 8 or not rated, a set of 7 or more reps, a miss and a warm-up never count. You can log effort in half points (7.5, 8.5 and 9.5) as well as whole ones. See [Log a weightlifting session](/help/train/log-a-session/).
@@ -144,7 +145,7 @@ Your 1RM is always a single. When you make a heavier set during a session, the a
 
 <!-- since 1.5 -->
 
-The **Recent PRs** strip on the Train tab shows record singles, each heavier than every earlier single on file for that lift. If you add an older or lighter single by hand, it goes into the lift's history but is not celebrated and does not appear as a recent PR. A rep record that is celebrated (see below) gets the **New PR!** banner, with its rep count beside the lift's name, but is not listed in Recent PRs. A 1RM you save from the **1RM Estimator** counts as your best on file: it can appear in Recent PRs, and a single you lift in a session is only recorded and celebrated once it beats it. The **NEW PR** card on the Train tab leaves estimates out.<!-- since next --> Tap any card in the strip to open your PRs.<!-- /since -->
+The **Recent PRs** strip on the Train tab shows record singles, each heavier than every earlier single on file for that lift. If you add an older or lighter single by hand, it goes into the lift's history but is not celebrated and does not appear as a recent PR. A rep record that is celebrated (see below) gets the **New PR!** banner, with its rep count beside the lift's name, but is not listed in Recent PRs. A 1RM you save from the **1RM Estimator** counts as your best on file: it can appear in Recent PRs, and a single you lift in a session is only recorded and celebrated once it beats it. The **NEW PR** card on the Train tab leaves estimates out.
 
 A record follows the set that earned it. If you step back to a set you just logged and correct the weight or the reps, or log it again as a miss, the record the session saved for it is corrected or removed to match. A record from an earlier session, or one you added by hand, is never touched. A corrected record is dated from the moment you made the correction, so it stays matched to its set.
 
@@ -268,12 +269,15 @@ When you finish a session, tap **Share Workout** on the finish screen. Later you
 - **Save as PDF** to save or send a printed-style page of the same workout.
 - **Print Workout**, when your device can print.
 
+
+
 :::note[Android]
 Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**: from the finish screen's **Share Workout** sheet, from the menu on a Log Book row (press and hold), or from the share button on the workout.
 :::
 
 <!-- /since -->
 <!-- since 1.5 -->
+
 
 Use the menu at the top to export your history, or your PRs, stats and history, as CSV files.
 

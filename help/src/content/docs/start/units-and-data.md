@@ -39,7 +39,7 @@ You pick a unit during first-run setup, and you can change it at any time.
 
 1. Open the **Locker** tab.
 2. Open **Settings**.
-3. Find **Units**, <!-- until next -->near the top just under **Training**<!-- /until --><!-- since next -->near the top, below **Subscription**<!-- /since -->, and choose **Kilograms** or **Pounds**.
+3. Find **Units**, near the top just under **Training**, and choose **Kilograms** or **Pounds**.
 
 Weights then show in your chosen unit, including on the set card, your PRs, your history, and the numbers on screen when you load the bar. Meet Day is the exception: it is always in kilograms, as competitions are.
 
@@ -123,7 +123,7 @@ If the app cannot prepare a file for the share sheet, for example when the devic
 A dumbbell set's weight is per hand, so its exercise is named with "(dumbbell, per hand)", for example Push Press (dumbbell, per hand). When you import such a file again, those rows are listed as not matched rather than read as a barbell weight.
 
 :::note[Android]
-On Android, open **Locker**, then **Settings**, <!-- until next -->and tap **Export PRs, stats & history (CSV)** under **Data**<!-- /until --><!-- since next -->and tap **Export PRs, stats & history (CSV)** under **Data & Privacy**<!-- /since -->. It sends all three files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with **Couldn't save your last change** and names what it was doing, for example "While exporting your training data". Nothing is sent, and your log is not affected.
+On Android, open **Locker**, then **Settings**, and tap **Export PRs, stats & history (CSV)** under **Data**. It sends all three files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with **Couldn't save your last change** and names what it was doing, for example "While exporting your training data". Nothing is sent, and your log is not affected.
 :::
 
 :::note
@@ -161,7 +161,7 @@ The steps are the same on Android.
 If you want to start over, or you are handing the phone on, Barforge Weightlifting can wipe everything it holds. There is no undo, so export a copy first if you might want one.
 
 1. Open **Locker**, then **Settings**, then **Data & Privacy**.
-2. Tap **Erase all my data**<!-- until next -->, under **Your data**<!-- /until --><!-- since next -->, at the bottom of the screen under **Delete everything**<!-- /since -->. A sheet opens.
+2. Under **Your data**, tap **Erase all my data**. A sheet opens.
 3. Read **What is erased** and **What is not**. To keep a copy first, tap **Export your data first** (iPhone) or **Export PRs, stats & history (CSV)** on the same sheet (Android).
 4. Type **ERASE** in the box. The red **Erase all my data** button stays off until the word matches exactly.
 5. Tap **Erase all my data**, then confirm with **Yes, erase everything**. **No, keep my data** backs out.

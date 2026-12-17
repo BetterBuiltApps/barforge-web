@@ -68,15 +68,7 @@ On a new install, the last setup screen is called "You're set up." and lists thr
 
 - **Build around how you feel.** Say how much energy you have and what is sore, and Build My Workout makes today's session and says why. See [Build a workout](/help/train/build-a-workout/).
 - **Film a lift, get a grade.** Bar Trace draws the bar path and names one thing to fix. Three a month are free. See [Film a lift](/help/bar-trace/film-a-lift/).
-- **Train around a sore spot.** Log a sore knee or shoulder <!-- until next -->in Body<!-- /until --><!-- since next -->in Injuries<!-- /since --> and every workout trains around it. See [Train around an injury](/help/more/body/).
-
-<!-- /since -->
-<!-- since next -->
-
-The three are things to read, not buttons.
-
-<!-- /since -->
-<!-- since 1.8 -->
+- **Train around a sore spot.** Log a sore knee or shoulder in Body and every workout trains around it. See [Train around an injury with Body](/help/more/body/).
 
 After you tick the box you have two buttons:
 
