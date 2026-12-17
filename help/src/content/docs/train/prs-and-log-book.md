@@ -2,6 +2,9 @@
 title: "Weightlifting PR tracker and Log Book"
 description: "See whether you are getting stronger, how personal records are saved, how to review past sessions, and how to import bar-speed data."
 covers:
+  - shared/ios/App/Features/Me/Progress/YearInReviewShareCard.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/YearInReviewShareCard.kt
+  - shared/ios/Core/Sources/BarforgeCore/Domain/YearInReview.swift
   - shared/ios/Docs/FEATURES.md#PR tracker (`Train/PRTracker/`)
   - shared/ios/Docs/FEATURES.md#Log Book (`Train/History/`)
   - shared/ios/Docs/FEATURES.md#VBT import (`Train/History/VBTImport/`)
@@ -237,6 +240,16 @@ Android has the same **Consistency** card and the same **Share your top lifts** 
 :::note[Android]
 Android has the same **Share your top lifts** row on Gains.
 :::
+
+<!-- /since -->
+
+<!-- since next -->
+
+## Share your year in review
+
+In December and January, a **Share your 2026 in review** row (with the year it covers) sits below **Share your top lifts** on Gains. In January it covers the year just ended. It appears once that year has at least 8 finished sessions.
+
+The square card shows your finished sessions, the total weight lifted (warm-ups not counted), the number of new PRs, your biggest jump on one lift compared with before that year, and your longest run of weeks with a session. A lift's first PR entry and 1RM calculator estimates do not count as new PRs, and a line with nothing to show is left off. It carries the Barforge name, with no photo and no name of yours. Android has the same row.
 
 <!-- /since -->
 
