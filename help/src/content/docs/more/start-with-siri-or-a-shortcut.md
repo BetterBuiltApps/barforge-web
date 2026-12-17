@@ -22,7 +22,7 @@ Siri and the Shortcuts app can take you straight to the part of Barforge Weightl
 ## What you can ask for
 
 - **Start My Session**: opens today's session so you can start it. With nothing scheduled, it says so and starts nothing. If a workout is already open and nothing is scheduled, Siri also leaves you in the workout.
-- **Open My Log Book**: opens your Log Book. If a workout is open on screen, Siri leaves you in it and tells you to finish or leave it first.
+- **Open My Log Book**: opens your Log Book. If a workout is open on screen, Siri leaves you in it and tells you to finish or leave it first.<!-- since next --> While the camera, Delayed Replay or a clip being analysed is open, no request moves you away from it, and a short message on screen says to close it first. A widget tap gets the same message.<!-- /since -->
 - **Show My Next Meet Countdown**: Siri answers out loud with the days left, for example "12 days to NAME." It names the next meet that is today or still to come, so once a meet has passed it moves on to the next one in your season under **Later meets**. If every meet has passed, it says how many days ago the last one was and that no upcoming meet is planned. With no meet at all, it says there is no meet planned. The Meet Planner is **Pro**, so on the free plan Siri tells you the countdown is part of Pro.
 
 <!-- since 1.6 -->
@@ -62,7 +62,7 @@ On iPhone, a request made before first-time setup is finished waits until you fi
 :::note[Android]
 Android has no spoken phrases yet. Instead, touch and hold the Barforge Weightlifting icon to see the app's shortcuts: **Start my session**, **Log Book**, **Next meet**<!-- since 1.6 --> and **Log a PR**<!-- /since -->. Drag any of them onto your home screen to keep it there.
 
-**Next meet** opens the Meet Planner. A shortcut tapped while a workout or the camera is open does not interrupt it. A short message, **Finish or leave this workout first**, tells you it was skipped. A shortcut tapped before first-time setup is finished does nothing.
+**Next meet** opens the Meet Planner. A shortcut tapped while a workout or the camera is open does not interrupt it. A short message, <!-- until next -->**Finish or leave this workout first**, tells you it was skipped.<!-- /until --><!-- since next -->such as **Finish or leave this workout first** or **Close the camera first**, tells you it was skipped.<!-- /since --> A shortcut tapped before first-time setup is finished does nothing.
 <!-- since 1.6 -->
 
 **Log a PR** opens the new PR sheet with the weight empty, and nothing is saved until you tap Save. There is still no voice command on Android.

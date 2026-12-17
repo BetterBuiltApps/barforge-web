@@ -20,7 +20,16 @@ verified_for: "1.8"
 
 The Locker tab is about you: who you are as a lifter, how you are progressing, and how the app behaves.
 
+<!-- until next -->
+
 ![The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, then My Gyms, Body, Profile and Settings.](../../../assets/screens/locker.png)
+
+<!-- /until -->
+<!-- since next -->
+
+![The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, then My Gyms, Injuries and Settings.](../../../assets/screens/locker.png)
+
+<!-- /since -->
 
 <video controls playsinline preload="none" poster="/help/videos/v2/K4-poster.webp" width="300" aria-describedby="K4-desc">
   <source src="/help/videos/v2/K4.mp4" type="video/mp4">
@@ -33,7 +42,16 @@ The Locker tab is about you: who you are as a lifter, how you are progressing, a
 
 The top of the Locker shows your photo, age category, bodyweight and experience, plus your level, XP and streak. Three stats sit underneath: Sinclair, your total, and your clean and jerk to snatch ratio. Tap any of them to open the tool that works it out. That includes a stat showing a dash, where the tool will tell you what is missing.
 
-Open your profile to set your name, date of birth, bodyweight, weight class, photo and height.<!-- since 1.5 --> A Technique section walks you through finding your grip, squat stance, lead leg and dip depth.<!-- /since --><!-- since 1.6 --> On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.<!-- /since -->
+<!-- until next -->
+
+Open your profile to set your name, date of birth, bodyweight, weight class, photo and height. A Technique section walks you through finding your grip, squat stance, lead leg and dip depth. On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.
+
+<!-- /until -->
+<!-- since next -->
+
+Tap the card at the top (**Set Up Your Profile** until you add a name) to set your name, date of birth, bodyweight, weight class, photo and height. A Technique section walks you through finding your grip, squat stance, lead leg and dip depth. On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.
+
+<!-- /since -->
 
 Other sections in the Locker:
 
@@ -54,9 +72,9 @@ Other sections in the Locker:
 
 <!-- /until -->
 
-## Body
+## <!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->
 
-Open **Body** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.8 --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
+Open **<!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment. The row's second line reads "<!-- until next -->Injuries and pain, trained around<!-- /until --><!-- since next -->Sore spots and pain we train around<!-- /since -->". Full guide: [Train around an injury with Body](/help/more/body/).
 
 ## Progress, XP and badges
 
@@ -72,31 +90,61 @@ Tap the level strip to open **Gains** and see your level, an XP breakdown, your 
 
 Open Settings from the Locker. The main rows are:
 
-- **Training**: rest timer, bar choice, your warm-up ramp, and how custom workouts pick exercises.<!-- since 1.6 --> It also holds **Drift heads-up before heavy singles**, the note a set card shows before a heavy single when today's filmed reps show the bar drifting forward. The note is Pro, and the switch is on until you turn it off.<!-- /since -->
+<!-- until next -->
+
+- **Training**: rest timer, bar choice, your warm-up ramp, and how custom workouts pick exercises. It also holds **Drift heads-up before heavy singles**, the note a set card shows before a heavy single when today's filmed reps show the bar drifting forward. The note is Pro, and the switch is on until you turn it off.
 - **Reset Your Numbers**: coming back from illness or injury? Enter what you can lift now and workouts load from that. Your records stay untouched.
 - **Apple Health** (Health Connect on Android): four switches for adapting rest, suggesting readiness, saving workouts and syncing bodyweight.
 - **Calendar**: sync your upcoming sessions and planned meets to your calendar (see [Put your sessions in your calendar](/help/train/calendar-sync/)).
 - **Film Room**: the grading level for technique grades. It changes the technique grade only.
-<!-- since 1.8 -->
   Masters is the default for masters lifters. Under it, **Mobility** (squat depth and overhead) lets the grade allow for a body that can't reach a full catch yet. See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
-<!-- /since -->
-<!-- since 1.6 -->
 
 - **Session Coaching**: **Hold to verify**, off until you turn it on. On technique sets of a lift with a catch, the set card reminds you to hold the receiving position for a slow two or three count before you recover. It never stops you logging the set and times nothing.
 
-<!-- /since -->
-
 - **Sounds**, and **Units** for kilograms or pounds.
 - **Appearance**: light or dark theme, a look, and Gym Branding (see [Light, dark and your gym's look](/help/more/appearance/)).
-- **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself<!-- /since -->, and the Privacy Policy and Terms are in Data & Privacy under **Legal** on iPhone, and under **About** in Settings on Android.<!-- since 1.8 --> **Erase all my data** is in Data & Privacy too, under **Your data**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).<!-- /since -->
+- **Data & Privacy**: clip storage, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself, and the Privacy Policy and Terms are in Data & Privacy under **Legal** on iPhone, and under **About** in Settings on Android. **Erase all my data** is in Data & Privacy too, under **Your data**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).
+
+<!-- /until -->
+<!-- since next -->
+
+- **Training**: every rest setting (default rest, countdown, alert, spoken rest cues and adapting rest to your heart rate), bar choice, your warm-up ramp, how custom workouts pick exercises, the drift heads-up before heavy singles (Pro) and **Hold to verify**. **Reset Your Numbers** is here too: coming back from illness or injury, enter what you can lift now and workouts load from that. Your records stay untouched.
+- **Subscription**: your plan, See Pro and Restore Purchases.
+- **Units**: kilograms or pounds.
+- **Bar Trace**: the grading level for technique grades, and **Mobility** (squat depth and overhead). See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
+- **Health** (Apple Health, or Health Connect on Android): switches for suggesting readiness, saving workouts and syncing bodyweight.
+- **Calendar**: sync your upcoming sessions and planned meets to your calendar (see [Put your sessions in your calendar](/help/train/calendar-sync/)).
+- **Appearance**: light or dark theme, a look, and Gym Branding (see [Light, dark and your gym's look](/help/more/appearance/)).
+- **Accessibility**: celebration sounds, reduced celebrations, charts as tables and Accessibility view.
+- **Help**: Quick Start, the guides, support, What's New, tips and Share diagnostics.
+- **Data & Privacy**: clip storage, exporting and importing your data, the Privacy Policy and Terms, and, last, **Erase all my data** (see [Erase all my data](/help/start/units-and-data/#erase-all-my-data)). On Android the export and import rows sit in this section of Settings itself.
+
+<!-- /since -->
 
 ## Accessibility
 
-<!-- since 1.5 -->
+<!-- until next -->
 
 In Settings, the Accessibility section has four switches:
 
+<!-- /until -->
+<!-- since next -->
+
+In Settings, the Accessibility section holds these:
+
+<!-- /since -->
+<!-- until next -->
+
 - **Spoken rest cues**: says when 30 seconds remain, then when rest is over and what is next.
+
+<!-- /until -->
+<!-- since next -->
+
+- **Spoken rest cues** is now on the **Training** screen, with the other rest settings.
+
+<!-- /since -->
+<!-- since 1.5 -->
+
 - **Show charts as tables**: opens a table of the same numbers under every chart.
 - **Accessibility view**: draws your next set very large with bigger Made and Miss buttons and clear edges on controls.
 
