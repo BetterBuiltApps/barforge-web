@@ -215,6 +215,14 @@ When a set asks for an effort easier than the set the app is going by, such as a
 
 <!-- /since -->
 
+<!-- since next -->
+
+## How big the next step is
+
+When you make every rep of a lift, Barforge picks a heavier weight for next time. If you have a max for that lift and you're a long way under it, the step is bigger, about a quarter of the gap, so you get back to your working weights in a few sessions. As you close in on your max, the step shrinks to the usual one. The bigger step comes at most once a week, and it never goes past loadable plates. With no max for a lift, nothing changes.
+
+<!-- /since -->
+
 ## Swap an exercise mid-session
 
 In a workout you built yourself, tap the circled dots<!-- until 1.8 --> beside the exercise name<!-- /until --><!-- since 1.8 --> at the right end of the button group at the top of the screen<!-- /since --> and choose **Swap exercise** for as long as one of its working sets is still ahead. Sets you have already logged stay under the lift you did them as, and the sets still to come, and any warm-up sets you have not done, move to the new lift. If the new weight is lighter than the old one, a line under the weight says which lift it is now for. Program days cannot be swapped.
