@@ -1,7 +1,7 @@
 The result readout for every Barforge Weightlifting calculator: 60px heavy amber number, unit on the baseline, caption beneath.
 
 ```jsx
-<BigNumberCard number="347.2" caption="Sinclair total · 2021-2024 coefficients" />
+<BigNumberCard number="347.2" caption="Sinclair total · 2025-2028 coefficients" />
 <BigNumberCard number="182" unit="kg" caption="Estimated 1RM (Epley)" />
 ```
 
