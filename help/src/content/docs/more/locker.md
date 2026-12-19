@@ -45,7 +45,7 @@ Other sections in the Locker:
 <!-- /since -->
 <!-- since 1.7 -->
 
-- **Analyze with AI**: the row under Explore features. It writes your log as one file for ChatGPT, Claude or Gemini, made on your phone and shared only when you choose. It is part of Pro (see [Analyze with AI](/help/more/analyze-with-ai/)).
+- **Analyze with AI**: the row under Explore features. It writes your log as one file for ChatGPT, Claude or Gemini, made on your phone and shared only when you choose. It is part of Pro (see [Analyze with AI](/help/start/analyze-with-ai/)).
 
 <!-- /since -->
 <!-- until next -->

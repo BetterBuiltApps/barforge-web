@@ -29,7 +29,7 @@ Open **Locker**, then **Settings**, then **Apple Health**. On Android the row is
 
 <!-- since next -->
 
-**Sync bodyweight** and **Suggest readiness** also put each training day's body weight and the previous night's sleep in the [Log Book](/help/train/log-book/#body-weight-and-sleep) (on Android, for the last 30 days).
+**Sync bodyweight** and **Suggest readiness** also put each training day's body weight and the previous night's sleep in the [Log Book](/help/train/prs-and-log-book/#body-weight-and-sleep) (on Android, for the last 30 days).
 
 <!-- /since -->
 

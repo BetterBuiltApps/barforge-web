@@ -40,4 +40,4 @@ A notebook page is a whole session at a glance: the date, the unit, and one line
 
 Tap **Share page** to send the page as a picture, with the Barforge Weightlifting wordmark under it. If the session has notes, an **Include notes** switch appears above the button. It is off each time you open the page, so your notes go on the picture only when you choose.
 
-For a full record as text or PDF, see [Log Book](/help/train/log-book/).
+For a full record as text or PDF, see [Log Book](/help/train/prs-and-log-book/).
