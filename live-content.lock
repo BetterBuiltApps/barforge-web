@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: David approved 2026-12-16: fix the Tools screenshot description
+# Last change: Contact section: clearer text and a Topic dropdown, approved by David to go live now (2026-12-19)
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -11258,10 +11258,11 @@
   Robi points calculatorYour total on the Robi scale
   Bodyweight multipleYour lifts as multiples of bodyweight
   See all the calculators
-  Have a question?
-  Got a question the FAQ didn't answer? Ask it here. Bug reports, feature requests and privacy requests (start the message with “Privacy request”) land in the same inbox, and a real person reads every message: me.
+  Get in touch
+  Ask a question, report a bug, suggest a feature or tell us what is missing. Whether you found us here or came from the app, your message goes straight to the developer and I read every one myself.
   Name
   Email
+  TopicChoose a topicQuestionBug reportFeature requestSomething is missingPrivacy requestSomething else
   Message
   Send
   Sending this form passes your name, email address and message to Web3Forms, a form-relay service that emails it to the developer. It is used only to reply to you.
