@@ -129,7 +129,7 @@ Clarity data is not linked to your name or any account either. Microsoft keeps i
 
 **If you contact us**
 
-If you reach us through the [contact form](https://barforgeweightlifting.com/#contact) on our website, the form sends your name, email address, and message. It is relayed to us by email by Web3Forms, an India-based form service that acts as our processor. Web3Forms may send your IP address and email address to the spam filters CleanTalk and Akismet, and may keep a copy of your submission for up to 3 years under its own terms (see its [privacy policy](https://web3forms.com/privacy)). If you email us directly, we receive your email address and message. We use these only to reply to you and handle your request. We do not use them for marketing, and we share them only with the service providers that carry them to us (see "Who receives data" below). We keep your messages for as long as we need to handle your request, and delete our copy (in the developer's inbox) no later than 12 months after our last exchange, unless you ask us to delete it sooner.
+If you reach us through the [contact form](https://barforgeweightlifting.com/#contact) on our website, the form sends your name, email address, and message. It is relayed to us by email by Web3Forms, an India-based form service that acts as our processor. Web3Forms may send your IP address and email address to the spam filters CleanTalk and Akismet, and may keep a copy of your submission for up to 3 years under its own terms (see its [privacy policy](https://web3forms.com/privacy)). If you email us directly, we receive your email address and message. We use these only to reply to you and handle your request. We do not use them for marketing, and we share them only with the service providers that carry them to us (see "Who receives data" below). We keep your messages for as long as we need them to handle your request and to keep a record of it. We delete our copy (in the developer's inbox) when you ask us to.
 
 **Our website hosting**
 
@@ -180,14 +180,14 @@ Because your training data lives on your device and, on iPhone, optionally in yo
 *   On Android, Barforge Weightlifting's data is kept out of Google's device backup, so there is no backup copy of it in your Google account to manage. On a new phone set up by phone-to-phone transfer, the copy lives on that phone and is removed by deleting the app or its data.
 *   On Android, Health Connect data is managed in Health Connect, where you can review and delete it and withdraw Barforge Weightlifting's access.
 
-Because we hold no copy of your training data, there is nothing on our end to delete when you take any of these steps, we simply never had it. The one thing we do hold is any correspondence you've sent us directly (for example, through our contact form), which we keep only as long as needed to handle it and no longer than 12 months after our last exchange, and which you can ask us to delete at any time.
+Because we hold no copy of your training data, there is nothing on our end to delete when you take any of these steps, we simply never had it. The one thing we do hold is any correspondence you've sent us directly (for example, through our contact form), which we keep for as long as we need it to handle the request and keep a record of it, and which you can ask us to delete at any time.
 
 **How long data is kept**
 
 *   App data stays on your device, and on iPhone in your own iCloud account if sync is on, until you delete it. We never hold a copy.
 *   Website analytics data is kept by Google Analytics for 2 months, then deleted.
 *   Website behavior data from Clarity is kept by Microsoft under its own retention rules.
-*   Messages you send us are deleted from our inbox no later than 12 months after our last exchange. Web3Forms may keep its own copy for up to 3 years, then deletes it automatically.
+*   Messages you send us stay in our inbox while we need them, and are deleted when you ask us to. Web3Forms may keep its own copy for up to 3 years, then deletes it automatically.
 *   Website server logs are kept by GitHub under its own policies.
 
 **Your privacy rights**
