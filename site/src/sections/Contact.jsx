@@ -62,9 +62,9 @@ export function Contact() {
         <Reveal className="split" style={{ '--split-cols': 'minmax(0,0.85fr) minmax(0,1.15fr)', alignItems: 'start' }}>
           <div style={{ display: 'grid', gap: 28, alignContent: 'start' }}>
             <SiteHead
-              title="Have a question?"
+              title="Get in touch"
               max={420}
-              body="Got a question the FAQ didn't answer? Ask it here. Bug reports, feature requests and privacy requests (start the message with “Privacy request”) land in the same inbox, and a real person reads every message: me."
+              body="Ask a question, report a bug, suggest a feature or tell us what is missing. Whether you found us here or came from the app, your message goes straight to the developer and I read every one myself. For a privacy request, start your message with “Privacy request”."
             />
           </div>
 
