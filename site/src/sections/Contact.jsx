@@ -16,6 +16,10 @@ const FIELDS = [
   { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
 ];
 
+/* What the message is about. It travels as the `topic` field, so the email says which kind it is
+   and a privacy request never depends on a visitor typing a magic phrase. */
+const TOPICS = ["Question", "Bug report", "Feature request", "Something is missing", "Privacy request", "Something else"];
+
 export function Contact() {
   // idle -> sending -> sent | error. One string beats three booleans that can
   // contradict each other, and the button label reads straight off it.
@@ -64,7 +68,7 @@ export function Contact() {
             <SiteHead
               title="Get in touch"
               max={420}
-              body="Ask a question, report a bug, suggest a feature or tell us what is missing. Whether you found us here or came from the app, your message goes straight to the developer and I read every one myself. For a privacy request, start your message with “Privacy request”."
+              body="Ask a question, report a bug, suggest a feature or tell us what is missing. Whether you found us here or came from the app, your message goes straight to the developer and I read every one myself."
             />
           </div>
 
@@ -90,6 +94,14 @@ export function Contact() {
                 />
               </div>
             ))}
+
+            <div className="contact-field contact-field--wide">
+              <label className="contact-label" htmlFor="contact-topic">Topic</label>
+              <select className="contact-input" id="contact-topic" name="topic" required defaultValue="">
+                <option value="" disabled>Choose a topic</option>
+                {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
 
             <div className="contact-field contact-field--wide">
               <label className="contact-label" htmlFor="contact-message">Message</label>
