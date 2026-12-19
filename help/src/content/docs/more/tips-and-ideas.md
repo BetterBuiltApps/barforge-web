@@ -19,7 +19,7 @@ The app has more in it than the tabs show. Two quiet helpers point at the parts 
 
 ## The card on Train
 
-Under your start button, the Train tab can show one card with one idea. It has a title, a line about what the feature does and an action button. Ideas include Build My Workout, Body, Compare, Looks and importing from another app.
+Under your start button, the Train tab can show one card with one idea. It has a title, a line about what the feature does and an action button. Ideas include Build My Workout, <!-- until next -->Body<!-- /until --><!-- since next -->Injuries<!-- /since -->, Compare, Looks and importing from another app.
 
 - **Tap the action** to go straight to the feature. That idea is done and the card goes away for the day.
 - **Tap the close button** to hide that idea for good. Nothing replaces it today.
@@ -44,7 +44,7 @@ A tip is a one-line note, usually with one button, that shows up on the screen w
 These are the moments that can bring one:
 
 - **After your tenth finished workout:** ask an AI about your training. The button opens Analyze with AI, which is Pro.
-- **The same muscle sore for a third time in two weeks:** the check-in offers to log it in Body, so workouts train around it. It only shows when you have no active injury logged.
+- **The same muscle sore for a third time in two weeks:** the check-in offers to log it <!-- until next -->in Body<!-- /until --><!-- since next -->in Injuries<!-- /since -->, so workouts train around it. It only shows when you have no active injury logged.
 - **A finished session with two or more misses and no reason tagged:** a note on the finish summary points to Miss Coach (see [How Miss Coach works](/help/train/miss-coach/)).
 - **You filmed the same lift twice:** a tip offers Compare, which is Pro. **Three times:** the next tip points to your progress card for that lift.
 - **A clip worth sharing:** after a clip that graded B or better, or set a speed record, the player offers to share it with the trace and grade on it.
