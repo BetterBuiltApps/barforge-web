@@ -7,7 +7,7 @@ This privacy policy explains how Better Built Apps LLC ("Better Built Apps," "we
 *   Name: Better Built Apps LLC
 *   Address: 7901 4th St N STE 300, St. Petersburg, FL 33702
 *   Privacy contact: {{PRIVACY_EMAIL}}
-*   Privacy requests and other questions: the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of barforgeweightlifting.com. Start your message with "Privacy request" so we can find it.
+*   Privacy requests and other questions: the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of barforgeweightlifting.com. Choose "Privacy request" as the topic so we can find it.
 
 
 Better Built Apps LLC is the controller for the personal data described in this policy. For any question about this policy or your data, email us at the privacy address above or use the form.
@@ -201,7 +201,7 @@ Depending on where you live, you may have rights under laws like the EU/UK GDPR 
 *   receive it in a portable format (data portability);
 *   withdraw your consent at any time, where we rely on consent, without affecting what was done before.
 
-For the vast majority of your data, the practical way to exercise these rights is directly, in the app or in your device's iCloud, Google account, or Health Connect settings, since that's where your data actually lives and we have no access to it. The app can also export your sessions and programs as files. For anything we do hold (your correspondence with us, described above), use the [contact form](https://barforgeweightlifting.com/#contact) on our website (start your message with "Privacy request") or email {{PRIVACY_EMAIL}}. We will respond within one month, as the GDPR requires (we may extend this by up to two further months for complex requests, and will tell you if we do).
+For the vast majority of your data, the practical way to exercise these rights is directly, in the app or in your device's iCloud, Google account, or Health Connect settings, since that's where your data actually lives and we have no access to it. The app can also export your sessions and programs as files. For anything we do hold (your correspondence with us, described above), use the [contact form](https://barforgeweightlifting.com/#contact) on our website (choose "Privacy request" as the topic) or email {{PRIVACY_EMAIL}}. We will respond within one month, as the GDPR requires (we may extend this by up to two further months for complex requests, and will tell you if we do).
 
 If you believe your rights have been violated, you have the right to complain to a data protection supervisory authority. In the EU, that is the authority in the country where you live or work, or where you think the problem happened. In the UK, it is the Information Commissioner's Office (ICO). We would appreciate the chance to sort it out with you first.
 
@@ -217,4 +217,4 @@ This privacy policy is effective as of 2026-12-13.
 
 **Contact**
 
-Questions about this policy or your data: use the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of our website (start your message with "Privacy request" for a privacy request) or email {{PRIVACY_EMAIL}}.
+Questions about this policy or your data: use the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of our website (choose "Privacy request" as the topic for a privacy request) or email {{PRIVACY_EMAIL}}.
