@@ -1,26 +1,19 @@
-// Bakes the rendered homepage back into dist/index.html.
+// Bakes the rendered homepage into dist/index.html.
 //
-// The site is a plain client-rendered SPA (ReactDOM.createRoot, no SSR
-// framework), so the file vite writes is `<div id="root"></div>` plus a
-// script tag: zero words for any crawler that does not execute JavaScript,
-// which today is Bing, most social unfurlers, and the AI crawlers now
-// driving real referral traffic. Google runs the JS eventually, but on a
-// deferred second pass.
-//
-// This is the standard workaround for a client-rendered app with no SSR
-// framework in place: render the page once at build time with a real
-// browser, and splice the resulting markup back into the shipped HTML. The
-// original script tag stays, so a real visitor's browser still boots React
-// and re-renders on top, the same content, same interactivity, just with a
-// crawlable snapshot underneath it.
+// Vite writes `<div id="root"></div>` plus a script tag: zero words for any
+// crawler that does not execute JavaScript (Bing, most social unfurlers, the
+// AI crawlers). So at build time the page is rendered once with React's server
+// renderer (src/entry-server.jsx) and spliced into the shell. main.jsx then
+// hydrates that markup instead of rebuilding it, which keeps the first paint
+// as the real paint (see the note above the build call below).
 //
 // privacy/index.html and terms/index.html are untouched: those already come
 // out of tools/legal/build.py as real static HTML, not React shells.
 
-import { preview } from 'vite';
-import puppeteer from 'puppeteer';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { build } from 'vite';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const root = resolve(import.meta.dirname, '..');
 const outFile = resolve(root, 'dist/index.html');
@@ -52,54 +45,34 @@ const sitemapFile = resolve(root, 'dist/sitemap.xml');
   writeFileSync(sitemapFile, withLegal);
 }
 
-const server = await preview({ root, preview: { port: 0, strictPort: false } });
-const url = server.resolvedUrls.local[0];
-
-// --no-sandbox is required in GitHub Actions' runner: it has no unprivileged
-// user namespaces available, so Chromium's own sandbox refuses to start
-// ("No usable sandbox!"). The build container is already isolated per-run, so
-// this doesn't weaken anything the CI environment was relying on.
-const browser = await puppeteer.launch({
-  headless: true,
-  args: ['--no-sandbox', '--disable-setuid-sandbox'],
+// Render the home page with React's server renderer and splice it into the
+// built shell. This used to be a browser snapshot (puppeteer, after a scroll
+// walk), which captured the page AFTER effects and animations ran, so it could
+// never match React's first render: main.jsx had to throw it away with
+// createRoot and repaint, and that repaint was the home page LCP (D7,
+// 2026-12-20). renderToString output is React's first render by construction,
+// so main.jsx hydrates it in place.
+const ssrOut = resolve(root, 'node_modules/.prerender-ssr');
+const entry = resolve(root, 'src/entry-server.jsx');
+await build({
+  root,
+  logLevel: 'warn',
+  build: { ssr: entry, outDir: ssrOut, emptyOutDir: true },
+  // vite.config.js lists every page as a rollup input; the SSR build wants only
+  // the server entry, so replace (not merge) the input after the config loads.
+  plugins: [{ name: 'prerender-ssr-input', config(c) { c.build.rollupOptions.input = entry; } }],
 });
-try {
-  const page = await browser.newPage();
-  await page.goto(url, { waitUntil: 'networkidle0' });
+const { render } = await import(pathToFileURL(resolve(ssrOut, 'entry-server.js')).href + `?t=${Date.now()}`);
+const app = render();
 
-// The page reveals sections on scroll via IntersectionObserver
-// (`Reveal`/`whileInView`). Walking down once settles every section into
-// its final, visible state before the snapshot is taken, rather than
-// freezing some of them mid-animation at opacity 0.
-await page.evaluate(async () => {
-  const step = 400;
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  // Height is re-read every step: images and lazy sections change it as the
-  // walk goes, and a height captured once stopped short of the final Contact
-  // block, which was then snapshotted at opacity 0.
-  for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-    window.scrollTo(0, y);
-    await wait(60);
-  }
-  window.scrollTo(0, document.documentElement.scrollHeight);
-  await wait(400);
-  window.scrollTo(0, 0);
-});
-  await new Promise((r) => setTimeout(r, 200));
+// Scroll reveals render their hidden state (opacity 0) until Motion runs. A
+// visitor without JavaScript would get blank sections, so show everything.
+const noscript = '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>';
 
-// Fail loudly if a Reveal is still hidden: a snapshot with invisible
-  // sections is exactly the regression this walk exists to prevent.
-  const hidden = await page.evaluate(() =>
-    [...document.querySelectorAll('main section, main section > div')]
-      .filter((el) => getComputedStyle(el).opacity === '0' && el.textContent.trim().length > 40).length);
-  if (hidden > 0) console.warn(`prerender: warning, ${hidden} section block(s) still at opacity 0 in the snapshot`);
+const shell = readFileSync(outFile, 'utf8');
+if (!shell.includes('<div id="root"></div>')) throw new Error('prerender: no empty <div id="root"></div> in dist/index.html');
+writeFileSync(outFile, shell.replace('</head>', `${noscript}</head>`).replace('<div id="root"></div>', `<div id="root">${app}</div>`));
+rmSync(ssrOut, { recursive: true, force: true });
 
-const html = await page.evaluate(() => document.documentElement.outerHTML);
-  writeFileSync(outFile, `<!doctype html>\n${html}\n`);
-
-const words = await page.evaluate(() => document.body.innerText.trim().split(/\s+/).length);
-  console.log(`prerender: wrote ${words} words of rendered text into dist/index.html`);
-} finally {
-  await browser.close();
-  await server.close();
-}
+const words = app.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').trim().split(/\s+/).length;
+console.log(`prerender: rendered ${words} words into dist/index.html`);
