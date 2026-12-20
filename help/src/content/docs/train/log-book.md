@@ -59,7 +59,7 @@ The Log Book only reads the last 30 days from Health Connect, so older sessions 
 Tap the share button at the top of the Log Book, then choose:
 
 - **Export All History (CSV)**: every session as a spreadsheet file.
-- **Export PRs, Stats & History (CSV)**: your PRs, a summary of each lift and the history.
+- **Export PRs, Stats & History (CSV)**: your PRs, a summary of each lift and the history.<!-- since next --> If you have rep records, such as a 2RM or 3RM, they come as a fourth file.<!-- /since -->
 
 Export only appears when there is something to export. The same menu has **Import Velocity Data (CSV)…**, which is **Pro**. To bring in an old log instead, see [Import your history](/help/more/import-history/).
 

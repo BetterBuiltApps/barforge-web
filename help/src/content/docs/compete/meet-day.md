@@ -53,7 +53,7 @@ To sketch all six attempts before meet day, the free [meet attempt calculator](/
 
 - The screen picks up where you left it if you leave and come back.
 - The Sinclair line needs your sex in your profile and a weigh-in bodyweight.
-- Entering weights uses kg even if the rest of the app is in lb.
+- Entering weights uses kg even if the rest of the app is in lb.<!-- since next --> The warm-up card loads a kilo bar and kilo plates too, even if your gym is set up in pounds.<!-- /since -->
 
 Plan the build-up to the day in [Meet Planner](/help/compete/meet-planner/). See [Sinclair and Robi points](/help/compete/sinclair-and-robi/) for the score.
 
