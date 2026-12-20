@@ -113,6 +113,12 @@ Circle a full-size 450 mm plate, the kind of bumper plate marked 20 kg or 45 lb.
 
 <!-- /since -->
 
+<!-- since next -->
+
+The circle can now shrink as small as the plate looks. In a clip filmed from far back, or in landscape, the plate is small on screen, and the circle used to stop at a size bigger than the plate, so every speed read low. Make the circle match the plate's rim, however small.
+
+<!-- /since -->
+
 <!-- since 1.8 -->
 
 ### How the scale is read from the plate

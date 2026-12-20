@@ -147,7 +147,7 @@ Distances, such as a run, are shown in kilometres or miles to match your kg or l
 
 - **Swap:** tap Swap on an exercise<!-- since 1.5 -->. The closest matches from the same kind of lift appear first<!-- /since -->. Movements that need gear you lack are listed apart under **Missing equipment**, and you can pick one anyway<!-- since next -->, or tap Add ... to my gym under it to add the gear<!-- /since -->.<!-- since 1.5 --> The new exercise keeps the sets, and keeps the reps when they are counted the same way. A plank swapped for sit-ups gets the sit-ups' own rep count, and a rowing machine swapped for a run keeps the same number of minutes. Its weight is set for today the way the app would set it, so swapping in a full clean on a technique day does not jump to a near-maximum.<!-- /since --><!-- since next -->
   If the exercise a block would normally use was replaced because your gym lacks the gear, the row says what it stands in for and what is missing, with an Add ... to my gym button that adds the gear to your gym and swaps the original back in. On iPhone a swapped exercise is also marked "(swapped)" on the closed block.<!-- /since -->
-- **Add exercise:** use Add exercise at the foot of a block.<!-- since 1.5 --> Its weight follows the same rule as a swap.<!-- /since -->
+- **Add exercise:** use Add exercise at the foot of a block.<!-- since 1.5 --> Its weight follows the same rule as a swap.<!-- /since --><!-- since next --> The exercise goes into the block for its kind of lift, whichever block you tapped: a press joins the press block and a clean joins the clean and jerk block. If the workout has no such block yet, the app adds one.<!-- /since -->
 
 <!-- since 1.5 -->
 
