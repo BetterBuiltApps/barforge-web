@@ -249,7 +249,7 @@ export function AppStoreButton({ size = 'large' }) {
     return <ComingSoonPill height={height}>Coming soon to Google Play</ComingSoonPill>;
   }
 
-  // A desktop visitor (and the prerendered snapshot crawlers read) gets both
+  // A desktop visitor (and the prerendered HTML crawlers read) gets both
   // stores, since both apps are live. Apple asks for the black badge whenever
   // another platform's badge sits beside it, as on /get.
   if (device === 'other' && SITE.released && playReady) {
