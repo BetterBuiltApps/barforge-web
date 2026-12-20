@@ -13,16 +13,16 @@ verified_for: "1.8"
 since: "1.8"
 ---
 
-**Analyze with AI** turns your training log into one file that an AI assistant can read. Attach it in ChatGPT, Claude or Gemini and ask about your own training: which lifts are moving, what your misses have in common, what a realistic next target is. It is part of Pro.
+**Analyze with AI** turns your training log into one file that an AI assistant can read. Attach it in ChatGPT, Claude or Gemini and ask about your own training: which lifts are moving, what your misses have in common, what a realistic next target is. It is part of Pro. The CSV export stays free.
 
 ## Make the file
 
-1. Open **Locker** and tap **Analyze with AI**. (It is also under **Settings**, then **Data & Privacy**.)
+1. Open **Locker** and tap **Analyze with AI**. (It is also under **Settings**, then **Data & Privacy**, and in **Explore features**. A tip on **Gains** and on **What is moving your lifts** points to it once you have finished ten sessions.) Without Pro, the screen shows a notice that leads to the Pro screen, and the share button stays off.
 2. Pick a range: **Last 12 weeks**, **Last year** or **All time**. Your sessions, bodyweight, reflections and bar-path results come from that window. Your records, your current program and Strength Drivers are always the latest.
 3. Choose what else to include (both are off each time you open the screen):
    - **Injuries and pain**: your injuries, their notes and your pain check-ins. While it is off, the file has no injury or pain data at all.
    - **Your name**.
-4. Tap **Share** and send the file where you want it, for example to Files or straight into the assistant's app. It is named `barforge-data-` followed by today's date.
+4. Wait for **Preparing your file** to finish, then tap **Share** and send the file where you want it, for example to Files or straight into the assistant's app. It is named `barforge-data-` followed by today's date.
 
 ## Ask a question
 

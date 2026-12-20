@@ -13,6 +13,11 @@ covers:
   - shared/ios/App/Features/Train/Coaching/LearningStepView.swift
   - weightlifting/ios/App/Features/Train/Coaching/LearnTheLiftsView.swift
   - weightlifting/android/flavor/main/java/com/betterbuiltapps/liftinglab/features/train/coaching/LearnTheLiftsScreen.kt
+  - shared/ios/App/Features/BarPath/BarPathPlayerView.swift
+  - shared/ios/App/Features/BarPath/TechniqueFindingsCard.swift
+  - shared/ios/App/Features/Train/Dashboard/DashboardView.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/TechniqueFindingsCard.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/TrainDashboardScreen.kt
 verified_for: "1.8"
 since: "1.5"
 ---
@@ -25,12 +30,20 @@ Technique Doctor answers one question: what should I fix? It reads what your own
 - **Train tab card:** when a fault shows up on two or more different lifts, the card on the Train tab names it. Tap that row.
 - **Bar Trace result:** the technique findings card links here.
 
+### Open it from a clip
+
+1. Open the **Bar Trace** tab and tap a lift.
+2. Under **What the trace says**, tap **Seen this before? See your patterns**.
+3. Tap Back to return to the clip.
+
 ## What your lifts show
 
 The top of the screen says which fault your lifts show most, then lists the faults ranked by how often each one turned up. Two things feed the list:
 
 - **Bar traces:** faults measured off the bar path of the lifts you filmed. See [Film a lift](/help/bar-trace/film-a-lift/).
 - **Misses you tagged:** when you miss a set and tag what went wrong, that counts too, even if you did not film it.
+
+Faults that need a side-on view of your body are skipped for clips where the app could not tell which way you faced. Film side-on with your whole body in frame, as in [Where to put the phone](/help/bar-trace/filming/).
 
 Each fault card shows:
 
@@ -59,5 +72,5 @@ A fault page opens with where to put the phone to film that fault, and one quest
 At the top of the screen, **Learn the Lifts** is a set of step-by-step progressions for the snatch, the clean and the jerk, from position to movement to speed to load. Each step says why it comes there, how to do it and what ready to move on looks like, and links the exercise. You can mark steps done. Nothing is locked, because the checks are your own judgement. It is free.
 
 :::note[Android]
-Technique Doctor works the same on Android, with the same 5 and 20 lift windows.
+Technique Doctor works the same on Android, with the same link under **What the trace says** and the same 5 and 20 lift windows.
 :::

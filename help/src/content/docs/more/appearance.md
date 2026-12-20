@@ -9,6 +9,7 @@ covers:
   - shared/ios/App/Features/Me/ThemeLookView.swift
   - weightlifting/data/theme-presets.json
   - shared/ios/App/Features/Me/GymBrandingView.swift
+  - shared/contracts/store.json
 verified_for: "1.8"
 since: "1.8"
 ---

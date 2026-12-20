@@ -19,8 +19,10 @@ verified_for: "1.8"
 since: "1.6"
 ---
 
-Go to **Settings**, then **Data & Privacy**, then **Import Training History (CSV)**. Free for everyone. Nothing
+Open **Locker**, then **Settings**, then **Data & Privacy**, and tap **Import Training History (CSV)**. Free for everyone. Nothing
 leaves your phone, and nothing is saved until you tap **Import**.
+
+Hevy and Strong exports, this app's own export and spreadsheet CSV files all work. For CSV details, see [Import a CSV, Hevy or Strong workout history](/help/start/import-from-csv/).
 
 ## Three ways in
 
