@@ -1,7 +1,6 @@
 import React from 'react';
 import { siteWrap, AppStoreButton, HealthBadge, StillShot } from './Chrome';
 import { useDevice } from '../lib/device';
-import { asset } from '../lib/asset';
 import { VideoClip } from '../lib/VideoClip';
 import { still } from '../lib/stills';
 import videos from '@videos';
@@ -26,15 +25,8 @@ function HealthBadgeNote() {
 
 export function Hero() {
   return (
-    <header style={{
-      background: `radial-gradient(110% 80% at 76% 6%, rgba(245,166,35,0.16), transparent 60%),
-        linear-gradient(90deg, var(--bg) 0%, var(--bg) 30%, rgba(26,26,26,0.72) 62%, rgba(26,26,26,0.42) 100%),
-        url(${asset('assets/backgrounds/hero-mens-snatch.webp')})`,
-      backgroundSize: 'auto, auto, cover',
-      backgroundPosition: 'center, center, right center',
-      backgroundRepeat: 'no-repeat',
-      paddingBottom: 'clamp(56px,7vw,104px)',
-    }}>
+    // The background is .hero-bg in styles.css: see the note there for why it is not inline.
+    <header className="hero-bg" style={{ paddingBottom: 'clamp(56px,7vw,104px)' }}>
       <div className="hero-grid" style={{ ...siteWrap, paddingTop: 'clamp(36px,4vw,60px)' }}>
         {/* No pill row above the h1. It used to read "Coming soon" and "Built for
             competitive weightlifting", a kicker stack saying nothing the
