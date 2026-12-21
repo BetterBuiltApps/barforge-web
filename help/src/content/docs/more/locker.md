@@ -33,7 +33,7 @@ The Locker tab is about you: who you are as a lifter, how you are progressing, a
 
 The top of the Locker shows your photo, age category, bodyweight and experience, plus your level, XP and streak. Three stats sit underneath: Sinclair, your total, and your clean and jerk to snatch ratio. Tap any of them to open the tool that works it out. That includes a stat showing a dash, where the tool will tell you what is missing.
 
-Open your profile to set your name, date of birth, bodyweight, weight class, photo and height.<!-- since 1.5 --> A Technique section walks you through finding your grip, squat stance, lead leg and dip depth.<!-- /since --><!-- since 1.6 --> On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so. A bodyweight you type in yourself syncs to your other devices as before.<!-- /since -->
+Open your profile to set your name, date of birth, bodyweight, weight class, photo and height.<!-- since 1.5 --> A Technique section walks you through finding your grip, squat stance, lead leg and dip depth.<!-- /since --><!-- since 1.6 --> <!-- until next -->On iPhone, **Use Health value** under bodyweight takes your latest weigh-in from Apple Health. That reading stays on this iPhone and is not synced to iCloud, and the row says so.<!-- /until --><!-- since next -->With **Sync bodyweight** on in Health settings, your weigh-ins are read by themselves and the newest weight is used. On iPhone, weigh-ins from Apple Health stay on that phone and are not synced to iCloud.<!-- /since --> A bodyweight you type in yourself syncs to your other devices as before.<!-- /since -->
 
 Other sections in the Locker:
 
