@@ -41,7 +41,7 @@ On iPhone the same line shows on the Lock Screen and in the Dynamic Island while
 
 ## Spoken rest cues
 
-Open **Locker**, **Settings**, and under **Accessibility** turn on **Spoken rest cues**. It is off by default.
+Open **Locker**, **Settings**, <!-- until next -->and under **Accessibility** turn on **Spoken rest cues**<!-- /until --><!-- since next -->then **Training**, and turn on **Spoken rest cues**<!-- /since -->. It is off by default.
 
 - On a countdown of 60 seconds or more, the app says "30 seconds" when 30 seconds are left.
 - When the rest ends it says "Rest over", then the next set, such as the exercise, set number, reps and weight.
@@ -51,10 +51,10 @@ Each cue is said once per rest.
 
 ## Heart rate
 
-Open **Locker**, **Settings**, then **Apple Health** (**Health Connect** on Android) and turn on **Adapt rest to heart rate**. This does not change the timer. When fresh heart rate readings are available, the rest card shows your heart rate and how far you have recovered, such as "60% recovered". Once you are mostly recovered, and at least 60 seconds into the rest, it shows **Recovered, go**. You also feel one haptic. It is a prompt, not a verdict.
+Open **Locker**, **Settings**, <!-- until next -->then **Apple Health** (**Health Connect** on Android) and turn on **Adapt rest to heart rate**<!-- /until --><!-- since next -->then **Training**, and turn on **Adapt rest to heart rate**<!-- /since -->. This does not change the timer. When fresh heart rate readings are available, the rest card shows your heart rate and how far you have recovered, such as "60% recovered". Once you are mostly recovered, and at least 60 seconds into the rest, it shows **Recovered, go**. You also feel one haptic. It is a prompt, not a verdict.
 
 With no recent readings, which is common without a watch or heart rate sensor writing to Health, you simply get the normal timer. See [Connect Apple Health or Health Connect](/help/more/health/).
 
 :::note[Android]
-The same switches and wording: **Default rest**, **Countdown rest timer** and **Rest timer alert** under Training, **Spoken rest cues** under Accessibility, and **Adapt rest to heart rate** under Health Connect. The Next line and **Recovered, go** appear on the rest card the same way.
+The same switches and wording: **Default rest**, **Countdown rest timer** and **Rest timer alert** under Training, <!-- until next -->**Spoken rest cues** under Accessibility, and **Adapt rest to heart rate** under Health Connect.<!-- /until --><!-- since next -->**Spoken rest cues** and **Adapt rest to heart rate** under Training.<!-- /since --> The Next line and **Recovered, go** appear on the rest card the same way.
 :::
