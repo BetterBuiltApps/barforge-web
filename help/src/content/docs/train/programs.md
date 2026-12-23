@@ -46,6 +46,12 @@ Beginner Foundation is free. Every other program is Pro, including the Classic S
 
 To check working weights without the app, see the free [weightlifting percentage chart](/calculators/percentage-chart/).
 
+<!-- since next -->
+
+Three programs have their own guides: [First Meet](/help/train/first-meet/), which ends on your meet day, [Jerk Specialty](/help/train/jerk-specialty/) and [Comeback](/help/train/comeback/). All three are Pro. On a program day the app can also [offer a drill](/help/train/drill-offers/) for a fault that keeps coming back.
+
+<!-- /since -->
+
 ## Classic systems (Pro)
 
 Below the Program Library, **Classic Systems** holds four programs built on the principles of well-known national training traditions:
