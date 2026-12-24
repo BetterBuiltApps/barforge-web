@@ -13,6 +13,17 @@ Notes for each version appear here as it ships, newest first.
 
 <!-- since next -->
 
+## Barforge Weightlifting 1.11
+
+- Lift pages can now show [where your max is heading](/help/train/prs-and-log-book/#where-your-max-is-heading-pro), as a range from your own log (Pro).
+- Thinking about a PR? [Your lift page](/help/train/prs-and-log-book/#ready-for-a-pr-today-pro) can say if today looks right and what to try (Pro).
+- Moving a meet? [See the new plan first](/help/compete/meet-planner/#move-a-meet-and-see-the-plan-first), then decide.
+- Meet Planner's [weight class guidance](/help/compete/meet-planner/#weight-class-guidance) is now for lifters 18 and over with a date of birth in Profile, with clearer warnings about losing weight too fast.
+
+<!-- /since -->
+
+<!-- since next -->
+
 ## Barforge Weightlifting 1.9
 
 Version 1.9 is out on iPhone and Android.
