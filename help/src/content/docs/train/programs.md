@@ -50,6 +50,8 @@ To check working weights without the app, see the free [weightlifting percentage
 
 Three programs have their own guides: [First Meet](/help/train/first-meet/), which ends on your meet day, [Jerk Specialty](/help/train/jerk-specialty/) and [Comeback](/help/train/comeback/). All three are Pro. On a program day the app can also [offer a drill](/help/train/drill-offers/) for a fault that keeps coming back.
 
+For lifters 35 and over, see [Masters Power and Blocks](/help/train/masters/#masters-power-and-blocks-pro), also Pro.
+
 <!-- /since -->
 
 ## Classic systems (Pro)
