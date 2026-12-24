@@ -80,18 +80,19 @@ For adults, it compares your latest bodyweight with the class limit (add your bo
 - Over about 1% of bodyweight a week to make the class gets a caution, and over 1.5% a warning.
 - In the last 7 days it gives no weekly pace. Do not try to lose it in a hurry: lift in the class above.
 - If your log shows you have been losing 1% a week or more, it says so. Over 1.5%, eat and drink normally and talk to a doctor or a sports dietitian.
-- From 8 weeks to just over a week out, if you have logged enough recent bodyweight, it can show where your last four weeks would put you on meet day.
+- From 8 weeks to just over a week out, if your recent weigh-ins cover at least three weeks, it can show where they would put you on meet day.
+- Once the meet has passed, it shows your bodyweight and no limit, pace or warnings.
 
-Where the pace or the projection is a problem, the suggestion is the class above or a later meet (only a later meet in the top class). The open class has no limit. The chart appears once bodyweight is logged on two days.
+Where the pace or the projection is a problem, the suggestion is the class above or a later meet. The open class has no limit. The chart appears once bodyweight is logged on two days.
 
 Tap **How we set these limits** to see the sources in About the Data:
 
 - [National Athletic Trainers' Association position statement (2011)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3419563/): weekly loss should not pass 1.5% of bodyweight.
 - [American College of Sports Medicine consensus statement](https://researchonline.ljmu.ac.uk/id/eprint/17789/1/ACSM%20Consensus%20Statement%20Weight%20Making.pdf): extreme methods often harm health and performance, and qualified nutrition help is advised.
 - [American Academy of Pediatrics clinical report (2017)](https://doi.org/10.1542/peds.2017-1871): athletes who are still growing should not be pushed to lose weight for performance.
-- [Garthe and others (2011)](https://pubmed.ncbi.nlm.nih.gov/21558571/): in 24 athletes who strength trained, losing about 0.7% a week worked better than losing faster.
+- [Garthe and others (2011)](https://pubmed.ncbi.nlm.nih.gov/21558571/): in 24 athletes who strength trained, those who lost about 0.7% a week gained more muscle and upper body strength than a faster group.
 
-The 1% caution is the app's own figure. This is planning guidance, not medical advice.
+The 1% caution is the app's own line, set between the study's 0.7% and the 1.5% ceiling. This is planning guidance, not medical advice.
 
 <!-- /since -->
 

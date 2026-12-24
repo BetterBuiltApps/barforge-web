@@ -222,12 +222,12 @@ Tap a lift in the PR Tracker. The **Ready for a PR today?** card reads your own 
 
 - **Looks like a good day to try.** Nothing below stands in the way.
 - **Could go either way.** You checked in as tired, you have not made a set at 90% or more of your best in the last three weeks, you made under 60% of at least four such sets in the last four weeks, or you have logged no training in the last week.
-- **Not today.** An active injury limit affects the lift, you already set a best in it today, you have missed two or more sets at 90% or more today, you checked in as smoked, your last hard session was too recent, or your next meet is within 7 days (an A meet), 4 days (B) or 2 days (C).
+- **Not today.** An active injury limit affects the lift, you already set a best in it today, you have missed two or more sets at 90% or more today, you checked in as smoked, your last hard session was too recent, or your next meet is 14 days away or less (the days generated workouts ease off).
 - **Can't tell yet.** The lift has no best, you reset it, or there is not enough recent training to go on.
 
 On a good day, or when it could go either way, the card also shows the next step up: the first whole kilo above your best, or the next 2.5 lb step in pounds (one more step when that would add under 0.25 kg).
 
-**About 6 in 10** comes from your own logged singles: tries at a weight above your best at the time, by no more than 4%, made or missed, over the last two years. It appears once there are at least eight, and it allows for the small number of tries, so it never reads 0 or 10 in 10. With fewer, the card gives the counts and no odds. A record you typed in by hand is not a logged try.
+**About 6 in 10** comes from your own logged singles: tries at a weight above your best at the time, by no more than 4% or one next step (whichever is more), made or missed, over the last two years. It appears once there are at least eight, and it allows for the small number of tries, so it never reads 0 or 10 in 10. With fewer, the card gives the counts and no odds. A record you typed in by hand is not a logged try.
 
 Your warm-ups get the last word: if they feel slow, save it for another day. If your profile says you are under 18, only go for a max with a coach watching. On the back squat and front squat, use a spotter or safety pins.
 
@@ -243,7 +243,7 @@ Often the card gives one sentence and no number:
 
 - You need six weeks with a heavy set of the lift, spread over at least seven weeks. A gap of more than four weeks starts the count again.
 - There has been no heavy set in the last two weeks.
-- Your heavy sets go up and down too much, or are holding steady.
+- Your heavy sets go up and down too much, or are not moving past your old best.
 - You are still climbing back toward your best and have not passed it.
 - You reset the lift, or it has no best yet.
 
