@@ -24,6 +24,8 @@ A ghost is the bar path from another of your clips of the same lift, drawn over 
 
 Only the ghost's bar path is drawn, not its video.
 
+For a clean and jerk, both clips line up on the clean, so the ghost follows the clean. If only the jerk is found in both, it follows the jerk.
+
 ## Before you start
 
 - Analyse at least two clips of the same lift, and tag both with that lift.
@@ -78,6 +80,7 @@ The screen shows one of these lines instead.
 | One of these clips has no plate scale, so the ghost can't be sized. | Re-analyse that clip from its result screen. |
 | The tracker lost the bar in one of these clips, so the ghost would be wrong. | Pick a different clip, or film again with the plate in clear view. |
 | Couldn't find where one of these lifts starts, so there's nothing to line up. | Pick a clip that shows the whole lift. A bar that barely rose cannot be lined up. |
+| Couldn't find the same movement, the clean or the jerk, in both of these clips, so there's nothing to line up. | Pick clips that both show the clean, or both show the jerk, from the start of the movement. |
 | These clips don't measure the same. | Check the plates. The ghost needs 45 cm plates in both clips. |
 | The ghost falls outside today's clip. | Pick another ghost, or a clip that shows more of the lift. |
 
