@@ -93,6 +93,14 @@ The Meet Planner on Android is **Pro** as well, and has the same **Taper** secti
 - **Sinclair**: a score that lets you compare totals across bodyweights.
 - **Robi Points**: your total against the world record for your category.
 
+<!-- since next -->
+
+**Gym**
+
+- **Gym Leaderboard**: compare your lifts with your gym by QR code or file. Free, with no account. See [Gym leaderboard](/help/compete/gym-leaderboard/).
+
+<!-- /since -->
+
 Pro tools show a lock until you subscribe<!-- since 1.5 -->, and a locked screen has a See Pro button that opens the subscription<!-- /since -->.
 
 <!-- since 1.8 -->
