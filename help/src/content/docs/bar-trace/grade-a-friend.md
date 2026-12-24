@@ -1,6 +1,6 @@
 ---
 title: Grade a friend's lift
-description: Film or import someone else's lift and send them a card with their bar path, grade and peak bar speed. Free, and it stays out of your records.
+description: Film or import someone else's lift and send them a card with their bar path, grade and peak bar speed. Three a month free, unlimited with Pro, and it stays out of your records.
 covers:
   - shared/ios/App/Features/BarPath/BarPathHomeView.swift
   - shared/ios/App/Features/BarPath/BarPathCaptureView.swift
@@ -9,6 +9,8 @@ covers:
   - shared/ios/App/Features/BarPath/FriendLiftShareCard.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/FriendLift.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/FriendLiftCopy.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/FriendGradeAllowance.swift
+  - shared/ios/App/Features/BarPath/FriendGradeStore.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/BarTraceHomeScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/PlateSeedScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/PlateSeedViewModel.kt
@@ -16,13 +18,24 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/ui/FriendLiftResult.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/FriendLiftShareCard.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/FriendLiftCopy.kt
+  - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/FriendGradeAllowance.kt
 verified_for: "next"
 since: "next"
 ---
 
-Grade a Friend's Lift rates someone else's lift on your phone and gives you a picture to send them. It is free. It never uses one of your monthly analyses, never counts toward your records or your own analyses, and is never added to your log.
+Grade a Friend's Lift rates someone else's lift on your phone and gives you a picture to send them. It never uses one of your monthly analyses, never counts toward your records or your own analyses, and is never added to your log.
 
 Ask before you film someone.
+
+## How many you get
+
+Without Pro you can grade a friend three times each calendar month. These are counted on their own, apart from your three analyses. With Pro there is no limit.
+
+The **Grade a Friend's Lift** row and the screen where you circle the plate both say how many you have left. When they are used up, the app offers Pro. More arrive on the first of next month.
+
+- A grade counts only when you get a grade or a bar speed. Cancelling, a failed run, or a clip the tracker could not follow does not count.
+- Running the same lift from the same clip again in the same month does not count twice.
+- The count is kept on your phone only. It does not follow you to another phone.
 
 ## Start from the Bar Trace tab
 
@@ -35,7 +48,7 @@ Ask before you film someone.
 
 If you have already tapped **Record** or **Import** for a clip that turns out to be someone else's, switch on **Someone else's lift** on the screen where you circle the plate.
 
-When your three free analyses for the month are used up, **Record** and **Import** are locked. Start from **Grade a Friend's Lift** instead. If you switch **Someone else's lift** off, the clip counts as your own again, with the usual limit.
+When your three free analyses for the month are used up, **Record** and **Import** are locked. Start from **Grade a Friend's Lift** instead, which has its own count. If you switch **Someone else's lift** off, the clip counts as your own again, with the usual limit.
 
 The switch is not there when you film a set from a workout, or when you re-analyze one of your clips.
 
