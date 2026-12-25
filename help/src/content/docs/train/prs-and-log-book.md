@@ -32,6 +32,16 @@ covers:
   - shared/ios/App/Features/Me/Progress/TopLiftsShareCard.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/TopLiftsCard.swift
   - shared/ios/App/Features/Tools/OneRMView.swift
+  - shared/ios/App/Features/Train/PRTracker/MaxForecastCard.swift
+  - shared/ios/App/Features/Train/PRTracker/PRReadinessCard.swift
+  - shared/ios/App/Features/Train/PRTracker/PRReadinessFeed.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/MaxForecast.swift
+  - shared/ios/Core/Sources/BarforgeCore/Domain/Progression/PRReadiness.swift
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/LiftHistoryScreen.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/LiftHistoryViewModel.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/MaxForecastCard.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/PRReadinessCard.kt
+  - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/prtracker/PRReadinessFeed.kt
 verified_for: "1.8"
 ---
 
@@ -201,6 +211,45 @@ The chart needs three training days of the lift and a best on file. Only barbell
 Below it, **Load and bar speed** compares your last session with your own bar speed at similar weights, from imported velocity data or from Bar Trace videos, whichever has more points. It needs at least three different weights. When the pattern is clear enough, a **Last session** box shows how much faster or slower you were, with a chart under it. Otherwise it shows a sentence instead. Camera peak speed is a rough measure, so one slow day there is a hint, not proof of fatigue.
 
 Tables under charts show your latest 8 entries. Tap **Show all** for the rest.
+
+<!-- /since -->
+
+<!-- since 1.11 -->
+
+## Ready for a PR today? (Pro)
+
+Tap a lift in the PR Tracker. The **Ready for a PR today?** card reads your own log and says one of four things, with its reasons:
+
+- **Looks like a good day to try.** Nothing below stands in the way.
+- **Could go either way.** You checked in as tired, you have not made a set at 90% or more of your best in the last three weeks, you made under 60% of at least four such sets in the last four weeks, or you have logged no training in the last week.
+- **Not today.** An active injury limit affects the lift, you already set a best in it today, you have missed two or more sets at 90% or more today, you checked in as smoked, your last hard session was too recent, or your next meet is 14 days away or less (the days generated workouts ease off).
+- **Can't tell yet.** The lift has no best, you reset it, or there is not enough recent training to go on.
+
+On a good day, or when it could go either way, the card also shows the next step up: the first whole kilo above your best, or the next 2.5 lb step in pounds (one more step when that would add under 0.25 kg).
+
+**About 6 in 10** comes from your own logged singles: tries at a weight above your best at the time, by no more than 4% or one next step (whichever is more), made or missed, over the last two years. It appears once there are at least eight, and it allows for the small number of tries, so it never reads 0 or 10 in 10. With fewer, the card gives the counts and no odds. A record you typed in by hand is not a logged try.
+
+Your warm-ups get the last word: if they feel slow, save it for another day. If your profile says you are under 18, only go for a max with a coach watching. On the back squat and front squat, use a spotter or safety pins.
+
+The card is for self-coached athletes. If you have a coach, or you use the app as a coach, it does not appear. It never sends a notification.
+
+## Where your max is heading (Pro)
+
+**Where your max is heading**, on the same lift page, shows a range and a rough date, such as early March, if you keep going as you have been. It is a range because progress rarely runs in a straight line, and the low end assumes yours slows down. It is an estimate, not a promise.
+
+It reads your made barbell work sets from the last 16 weeks (up to 5 reps, or 6 rated RPE 8 or more) that were heavy for you: singles at 94% or more of your best at the time for the snatch, clean and jerk and their close variations, and sets estimated at 90% or more for squats, pulls and presses. It takes the best of each week, looks no more than 12 weeks ahead (never further than your data goes back), and never more than 5% above your best.
+
+Often the card gives one sentence and no number:
+
+- You need six weeks with a heavy set of the lift, spread over at least seven weeks. A gap of more than four weeks starts the count again.
+- There has been no heavy set in the last two weeks.
+- Your heavy sets go up and down too much, or are not moving past your old best.
+- You are still climbing back toward your best and have not passed it.
+- You reset the lift, or it has no best yet.
+
+Assistance work and lifts with no load have no forecast card. The forecast is never saved as a record, and it never changes your program, your weights or your scores.
+
+Both cards are Pro. Without Pro, one locked card stands in for them. Your records, charts and history stay free.
 
 <!-- /since -->
 
