@@ -7,8 +7,8 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/MastersAgeGroup.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/MastersAgeGroupCopy.swift
   - weightlifting/data/program_templates/masters_power_blocks.json
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 The **Masters** screen puts your age group, your best lifts and your targets in one place. It is free. The Masters Power and Blocks program below is **Pro**.

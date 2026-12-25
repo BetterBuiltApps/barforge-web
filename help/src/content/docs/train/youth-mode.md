@@ -9,8 +9,8 @@ covers:
   - shared/ios/App/Features/Train/Session/ActiveSessionView+SetCard.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/YouthModeViews.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingSettingsScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 Youth mode is for lifters aged 13 to 17 with a coach or guardian. It keeps planned weights light and logging simple. It is free.

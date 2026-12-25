@@ -7,8 +7,8 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/IntervalTimer.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/timer/IntervalTimerScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/timer/IntervalTimerViewModel.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 The **Timer** runs intervals with a large countdown. The timer modes are free. The percentage barbell timer is **Pro**.
