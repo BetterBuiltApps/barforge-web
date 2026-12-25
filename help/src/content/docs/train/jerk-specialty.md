@@ -5,8 +5,8 @@ covers:
   - weightlifting/data/program_templates/jerk_specialty.json
   - shared/ios/App/Features/Train/Programs/ProgramDetailView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/ProgramDetailScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 Jerk Specialty is for a jerk that lags behind your clean. It runs 6 weeks, 4 days a week, at an intermediate level. It is a **Pro** program.

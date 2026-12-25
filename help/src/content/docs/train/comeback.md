@@ -8,8 +8,8 @@ covers:
   - shared/ios/App/Features/Train/Session/ReadinessSheet.swift
   - shared/ios/App/Features/Train/Programs/ProgramDetailView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/ProgramDetailScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 Comeback is for returning after four weeks or more away. It runs 6 weeks, 3 days a week. It is a **Pro** program.
