@@ -278,6 +278,12 @@ If you turn on **Spoken rest cues** in **Settings > Accessibility**, the phone s
 
 <!-- since 1.5 -->
 
+<!-- since next -->
+## Sound during a workout
+
+The speaker button in the group at the top of a session turns sound on or off in one tap. It switches **Celebration sounds** and **Spoken rest cues** together, so a crossed-out speaker means the phone stays silent. Both are off until you turn them on. **Settings** still has each one on its own. The button is hidden while **Reduce celebrations** is on, because that setting silences both.
+<!-- /since -->
+
 ## The Accessibility view
 
 If you prop your phone on the floor, or you simply want bigger controls, turn on the Accessibility view. Tap the **A** in the session's top corner, or go to **Settings > Accessibility**. The weight, reps and set label become very large, white on black. **Made** and **Miss** grow into huge buttons, and gray controls get a clear outline. You can still type or step the weight and set the reps.
