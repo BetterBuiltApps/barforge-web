@@ -12,8 +12,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/PlateauCard.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/PlateauStartSheet.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/TrainingSettingsScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 If you keep working at a lift and it does not move, the Train tab can show a card: **Your Snatch has stalled**, or the same for another lift. It shows your best set from the last 6 weeks and your best from before that, and offers a 4-week block for the lift. Seeing the card is free. Starting a block from it is **Pro**.

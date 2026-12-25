@@ -37,7 +37,7 @@ The same card stays all day. Tomorrow brings a different idea, if one fits.
 
 An idea that you have been shown on three different days retires on its own. A Pro idea is marked **Pro**, and the app does not offer one to a free account more than about once a week.
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 Two things are separate from the daily card and have their own guides: the [plateau breaker](/help/train/plateau-breaker/) card on Train, which has its own switch, and the [monthly challenge](/help/more/monthly-challenge/) on Gains.
 

@@ -7,8 +7,8 @@ covers:
   - shared/ios/App/Features/Me/Progress/MonthlyChallengeCard.swift
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/MonthlyChallenge.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/locker/MonthlyChallengeCard.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 Each month has one challenge. It is free, there is nothing to join, and the app counts it from your log.

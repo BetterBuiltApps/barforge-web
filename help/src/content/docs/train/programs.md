@@ -52,7 +52,7 @@ Three programs have their own guides: [First Meet](/help/train/first-meet/), whi
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 The list also has three 4-week plateau blocks, for the snatch, the clean and jerk and the squat. They are Pro. The app can offer one when a lift stalls: see [Plateau breaker](/help/train/plateau-breaker/). For a new goal every month, see [The monthly challenge](/help/more/monthly-challenge/).
 
