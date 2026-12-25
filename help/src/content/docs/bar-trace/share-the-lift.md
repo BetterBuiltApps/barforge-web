@@ -35,7 +35,7 @@ Share Video turns an analysed lift into a short video: your footage with the bar
 
 1. Open the **Bar Trace** tab and tap a lift.
 2. Tap **Share Video** on the result screen.
-3. Pick a format: <!-- until next -->**9:16 Story** for stories and reels, or **1:1 Square** for feeds and messages.<!-- /until --><!-- since next -->**9:16 Story** for stories and reels, **4:5 Post** (Pro) for a taller feed post, or **1:1 Square** for feeds and messages.<!-- /since -->
+3. Pick a format: <!-- until 1.11 -->**9:16 Story** for stories and reels, or **1:1 Square** for feeds and messages.<!-- /until --><!-- since 1.11 -->**9:16 Story** for stories and reels, **4:5 Post** (Pro) for a taller feed post, or **1:1 Square** for feeds and messages.<!-- /since -->
 4. Switch on what to show: **Show weight**, **Show bar speed**, **Show grade**. If your clip was filmed at a high frame rate, **Slow motion (0.5x)** appears too.
 5. Tap **Create video**. When it says "Your video is ready", tap **Share Video** to send it or save it from the share sheet.
 
@@ -43,7 +43,7 @@ The preview shows the layout before you render. Change any option and the finish
 
 A clip of a set that set a personal record gets a **NEW PR** badge. A miss, or a tie of your best, never does.
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 ## 4:5, themes and the intro card (Pro)
 
@@ -67,13 +67,13 @@ To export a GIF from Ghost mode, switch **Show ghost** off first. If the app say
 
 ## What the app remembers
 
-The format, weight, speed, grade and slow-motion choices are saved on the phone and open the same way on the next clip.<!-- since next --> So are the theme and the intro card.<!-- /since --> One exception: when the tracker lost the bar for much of a clip, bar speed and the grade start switched off whatever you saved, because a video cannot carry that caveat. You can switch them on.
+The format, weight, speed, grade and slow-motion choices are saved on the phone and open the same way on the next clip.<!-- since 1.11 --> So are the theme and the intro card.<!-- /since --> One exception: when the tracker lost the bar for much of a clip, bar speed and the grade start switched off whatever you saved, because a video cannot carry that caveat. You can switch them on.
 
 Slow motion is only offered for clips filmed at about 100 frames per second or more.
 
 ## Free and Pro
 
-Sharing is free. With Pro, your gym's logo goes in the top corner and your gym card closes the video. See [Gym Branding](/help/more/gym-branding/) to set it up. Without Pro the video carries the Barforge Weightlifting watermark only.<!-- since next --> Pro also adds the 4:5 format, the Black, Chalk and Steel themes, the intro card and GIF export. If Pro ends, your videos go back to the free look.<!-- /since -->
+Sharing is free. With Pro, your gym's logo goes in the top corner and your gym card closes the video. See [Gym Branding](/help/more/gym-branding/) to set it up. Without Pro the video carries the Barforge Weightlifting watermark only.<!-- since 1.11 --> Pro also adds the 4:5 format, the Black, Chalk and Steel themes, the intro card and GIF export. If Pro ends, your videos go back to the free look.<!-- /since -->
 
 :::note[Android]
 Android has the same screen, formats and options, and it also remembers your choices. Its share sheet is Android's own.

@@ -19,8 +19,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/FriendLiftShareCard.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/FriendLiftCopy.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/barpath/FriendGradeAllowance.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 Grade a Friend's Lift rates someone else's lift on your phone and gives you a picture to send them. It never uses one of your monthly analyses, never counts toward your records or your own analyses, and is never added to your log.
