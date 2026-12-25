@@ -12,8 +12,8 @@ covers:
   - weightlifting/ios/App/Features/Train/Coaching/TechniqueDoctorView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/reports/TrainingReportsScreen.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/reports/ReportScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 Training reports turn your log into pages you can keep, show a coach or print. There are three: a **monthly report**, an **8-week technique report** and a **coaching book** of one year. They are **Pro**. Without Pro you see a lock, and nothing is worked out.

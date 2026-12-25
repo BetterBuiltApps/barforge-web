@@ -34,7 +34,7 @@ const PRO_V16_ITEMS = [ /* pro-list:start */
   ] : []),
   ...(released('next') ? [
     { features: ['drillPrescriptions'], text: 'Drills for your faults: when a fault keeps coming back, your program day offers the drill for it, added in one tap' },
-    { features: ['trainingReports'], text: 'Training reports: a monthly report, an 8-week technique report and a printable book of your year' },
+    ...(released('1.11') ? [{ features: ['trainingReports'], text: 'Training reports: a monthly report, an 8-week technique report and a printable book of your year' }] : []),
   ] : []),
 /* pro-list:end */ ];
 
