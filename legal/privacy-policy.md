@@ -7,7 +7,7 @@ This privacy policy explains how Better Built Apps LLC ("Better Built Apps," "we
 *   Name: Better Built Apps LLC
 *   Address: 7901 4th St N STE 300, St. Petersburg, FL 33702
 *   Privacy contact: {{PRIVACY_EMAIL}}
-*   Privacy requests and other questions: the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of barforgeweightlifting.com. Start your message with "Privacy request" so we can find it.
+*   Privacy requests and other questions: the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of barforgeweightlifting.com. Choose "Privacy request" as the topic so we can find it.
 
 
 Better Built Apps LLC is the controller for the personal data described in this policy. For any question about this policy or your data, email us at the privacy address above or use the form.
@@ -129,7 +129,7 @@ Clarity data is not linked to your name or any account either. Microsoft keeps i
 
 **If you contact us**
 
-If you reach us through the [contact form](https://barforgeweightlifting.com/#contact) on our website, the form sends your name, email address, and message. It is relayed to us by email by Web3Forms, an India-based form service that acts as our processor. Web3Forms may send your IP address and email address to the spam filters CleanTalk and Akismet, and may keep a copy of your submission for up to 3 years under its own terms (see its [privacy policy](https://web3forms.com/privacy)). If you email us directly, we receive your email address and message. We use these only to reply to you and handle your request. We do not use them for marketing, and we share them only with the service providers that carry them to us (see "Who receives data" below). We keep your messages for as long as we need to handle your request, and delete our copy (in the developer's inbox) no later than 12 months after our last exchange, unless you ask us to delete it sooner.
+If you reach us through the [contact form](https://barforgeweightlifting.com/#contact) on our website, the form sends your name, email address, and message. It is relayed to us by email by Web3Forms, an India-based form service that acts as our processor. Web3Forms may send your IP address and email address to the spam filters CleanTalk and Akismet, and may keep a copy of your submission for up to 3 years under its own terms (see its [privacy policy](https://web3forms.com/privacy)). If you email us directly, we receive your email address and message. We use these only to reply to you and handle your request. We do not use them for marketing, and we share them only with the service providers that carry them to us (see "Who receives data" below). We keep your messages for as long as we need them to handle your request and to keep a record of it. We delete our copy (in the developer's inbox) when you ask us to.
 
 **Our website hosting**
 
@@ -180,14 +180,14 @@ Because your training data lives on your device and, on iPhone, optionally in yo
 *   On Android, Barforge Weightlifting's data is kept out of Google's device backup, so there is no backup copy of it in your Google account to manage. On a new phone set up by phone-to-phone transfer, the copy lives on that phone and is removed by deleting the app or its data.
 *   On Android, Health Connect data is managed in Health Connect, where you can review and delete it and withdraw Barforge Weightlifting's access.
 
-Because we hold no copy of your training data, there is nothing on our end to delete when you take any of these steps, we simply never had it. The one thing we do hold is any correspondence you've sent us directly (for example, through our contact form), which we keep only as long as needed to handle it and no longer than 12 months after our last exchange, and which you can ask us to delete at any time.
+Because we hold no copy of your training data, there is nothing on our end to delete when you take any of these steps, we simply never had it. The one thing we do hold is any correspondence you've sent us directly (for example, through our contact form), which we keep for as long as we need it to handle the request and keep a record of it, and which you can ask us to delete at any time.
 
 **How long data is kept**
 
 *   App data stays on your device, and on iPhone in your own iCloud account if sync is on, until you delete it. We never hold a copy.
 *   Website analytics data is kept by Google Analytics for 2 months, then deleted.
 *   Website behavior data from Clarity is kept by Microsoft under its own retention rules.
-*   Messages you send us are deleted from our inbox no later than 12 months after our last exchange. Web3Forms may keep its own copy for up to 3 years, then deletes it automatically.
+*   Messages you send us stay in our inbox while we need them, and are deleted when you ask us to. Web3Forms may keep its own copy for up to 3 years, then deletes it automatically.
 *   Website server logs are kept by GitHub under its own policies.
 
 **Your privacy rights**
@@ -201,7 +201,7 @@ Depending on where you live, you may have rights under laws like the EU/UK GDPR 
 *   receive it in a portable format (data portability);
 *   withdraw your consent at any time, where we rely on consent, without affecting what was done before.
 
-For the vast majority of your data, the practical way to exercise these rights is directly, in the app or in your device's iCloud, Google account, or Health Connect settings, since that's where your data actually lives and we have no access to it. The app can also export your sessions and programs as files. For anything we do hold (your correspondence with us, described above), use the [contact form](https://barforgeweightlifting.com/#contact) on our website (start your message with "Privacy request") or email {{PRIVACY_EMAIL}}. We will respond within one month, as the GDPR requires (we may extend this by up to two further months for complex requests, and will tell you if we do).
+For the vast majority of your data, the practical way to exercise these rights is directly, in the app or in your device's iCloud, Google account, or Health Connect settings, since that's where your data actually lives and we have no access to it. The app can also export your sessions and programs as files. For anything we do hold (your correspondence with us, described above), use the [contact form](https://barforgeweightlifting.com/#contact) on our website (choose "Privacy request" as the topic) or email {{PRIVACY_EMAIL}}. We will respond within one month, as the GDPR requires (we may extend this by up to two further months for complex requests, and will tell you if we do).
 
 If you believe your rights have been violated, you have the right to complain to a data protection supervisory authority. In the EU, that is the authority in the country where you live or work, or where you think the problem happened. In the UK, it is the Information Commissioner's Office (ICO). We would appreciate the chance to sort it out with you first.
 
@@ -217,4 +217,4 @@ This privacy policy is effective as of 2026-12-13.
 
 **Contact**
 
-Questions about this policy or your data: use the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of our website (start your message with "Privacy request" for a privacy request) or email {{PRIVACY_EMAIL}}.
+Questions about this policy or your data: use the [contact form](https://barforgeweightlifting.com/#contact) at the bottom of our website (choose "Privacy request" as the topic for a privacy request) or email {{PRIVACY_EMAIL}}.
