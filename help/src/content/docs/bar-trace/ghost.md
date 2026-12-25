@@ -16,8 +16,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/compare/GhostTraceOverlay.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/player/PlayerCards.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/barpath/share/ShareClipScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 A ghost is the bar path from another of your clips of the same lift, drawn over the video you are watching. Your lift shows as usual, and the ghost is a dashed blue line with a ring the size of the plate. Both start from where the lift starts and run at their real speed, so a quicker lift finishes first. It is a **Pro** feature.
