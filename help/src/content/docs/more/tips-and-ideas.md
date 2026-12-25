@@ -55,6 +55,14 @@ These are the moments that can bring one:
 
 A tip waits for its moment. If the moment has been true for two weeks and the tip never showed, it is dropped.
 
+<!-- since next -->
+
+## Tell us what's missing
+
+After your third training day, a **What's missing?** card can show on Train. **Tell Us** opens our contact page, **Not Now** hides it for a while, and **Don't Ask Again** turns it off. It never shows next to the max card. After a new record and your fifth training day, the app may also ask for a store review. That is your phone's own review box, shown at most once per version.
+
+<!-- /since -->
+
 ## Turn them off, or bring them back
 
 1. Open **Locker**, then **Settings**, then the **Help** section.
