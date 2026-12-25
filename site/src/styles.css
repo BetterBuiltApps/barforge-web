@@ -228,6 +228,21 @@ a:hover { color: var(--amber); }
   min-width: 0;
 }
 
+/* The hero photo lives here, not in an inline style. When the home page was a
+   browser snapshot, an inline background shorthand containing var() came out
+   as empty longhands ("background-image: ;"), so the static page shipped
+   without the photo (D7, 2026-12-20). In the stylesheet it paints with the
+   prerendered HTML whatever renders it. index.html preloads the same file. */
+.hero-bg {
+  background:
+    radial-gradient(110% 80% at 76% 6%, rgba(245,166,35,0.16), transparent 60%),
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 30%, rgba(26,26,26,0.72) 62%, rgba(26,26,26,0.42) 100%),
+    url(/assets/backgrounds/hero-mens-snatch.webp);
+  background-size: auto, auto, cover;
+  background-position: center, center, right center;
+  background-repeat: no-repeat;
+}
+
 /* Thesis and offer left, the two screenshots carrying the hardest claim right.
    This used to stack, which pushed the proof below the fold and left the first
    screen carrying only words. */

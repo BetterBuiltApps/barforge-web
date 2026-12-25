@@ -19,4 +19,4 @@ Tagging takes one tap and you can skip it. When a session ends with two or more 
 
 ## Where the tags go
 
-Your tags feed [Technique Doctor](/help/train/technique-doctor/), which counts them with your filmed lifts and shows which fault to work on first. A miss you tagged counts even if you did not film it.
+Your tags feed [Technique Doctor](/help/train/technique-doctor/), which counts them with your filmed lifts and shows which fault to work on first. A miss you tagged counts even if you did not film it.<!-- since next --> On program days, a fault that keeps coming back can also bring a [drill offer](/help/train/drill-offers/) (Pro).<!-- /since -->
