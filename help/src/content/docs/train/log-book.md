@@ -34,7 +34,7 @@ There is no search box in the Log Book. To find an old session, scroll by month 
 
 <!-- since next -->
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 **Trends** also has a **Bodyweight** card: your latest weight, the change per week and a chart over 1 month, 3 months or 1 year. It uses the weights you typed, meet weigh-ins and, with **Sync bodyweight** on, your weigh-ins from Apple Health or Health Connect.
 

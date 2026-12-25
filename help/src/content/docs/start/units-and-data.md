@@ -79,7 +79,7 @@ On a new iPhone signed in to the same iCloud account, the app waits a few second
 
 With iCloud sync on, a workout or PR you log on one of your devices shows up on the others while Barforge Weightlifting is open or in the background, without reopening the app.
 
-A bodyweight taken from Apple Health<!-- until next --> (**Use Health value** in your profile)<!-- /until --><!-- since next --> (with **Sync bodyweight** on)<!-- /since --> stays on that iPhone. It is not synced to iCloud and not included in your iPhone backup. A bodyweight you type in yourself syncs like the rest of your training.
+A bodyweight taken from Apple Health<!-- until 1.11 --> (**Use Health value** in your profile)<!-- /until --><!-- since 1.11 --> (with **Sync bodyweight** on)<!-- /since --> stays on that iPhone. It is not synced to iCloud and not included in your iPhone backup. A bodyweight you type in yourself syncs like the rest of your training.
 
 <!-- /since -->
 
