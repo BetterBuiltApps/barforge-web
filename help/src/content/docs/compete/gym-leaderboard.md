@@ -19,8 +19,8 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/gymboard/GymBoardImportSheet.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/tools/gymboard/GymBoardViewModel.kt
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/interop/ImportCoordinator.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 The Gym Leaderboard compares your lifts with other people at your gym. It is free and needs no account. Each person shares their numbers as a QR code or a small file, and the board they build is kept only on their own phone.

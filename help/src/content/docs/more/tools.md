@@ -93,7 +93,7 @@ The Meet Planner on Android is **Pro** as well, and has the same **Taper** secti
 - **Sinclair**: a score that lets you compare totals across bodyweights.
 - **Robi Points**: your total against the world record for your category.
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 **Gym**
 
