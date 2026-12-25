@@ -214,7 +214,7 @@ Tables under charts show your latest 8 entries. Tap **Show all** for the rest.
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 ## Ready for a PR today? (Pro)
 

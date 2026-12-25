@@ -22,7 +22,7 @@ Notes for each version appear here as it ships, newest first.
 
 <!-- /since -->
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 ## Barforge Weightlifting 1.9
 

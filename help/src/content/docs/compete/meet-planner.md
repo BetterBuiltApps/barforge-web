@@ -41,7 +41,7 @@ Meet Planner works backwards from your competition date. It is a **Pro** feature
 3. Choose a **Priority**: **A** to peak for it, with the full build-up and the longest taper, **B** for a shorter run-in and taper, or **C** to train through it as a practice meet.
 4. Optionally set a **Target class**. Classes follow the sex on your profile.
 
-Everything saves as you type.<!-- since next --> The one exception is a new date for a meet you have already planned, [described below](#move-a-meet-and-see-the-plan-first).<!-- /since --> Opening the screen alone plans nothing.
+Everything saves as you type.<!-- since 1.11 --> The one exception is a new date for a meet you have already planned, [described below](#move-a-meet-and-see-the-plan-first).<!-- /since --> Opening the screen alone plans nothing.
 
 ## What it lays out
 
@@ -49,7 +49,7 @@ Everything saves as you type.<!-- since next --> The one exception is a new date
 - **Training blocks:** the programs to run, in order, with their dates. For an A meet that is Strength Phase 1, then Specification Phase, then Competition Peak. A B meet runs the last two. A C meet has no blocks. Tap a block to open the program. A date too close for a full block says to keep your current training and taper.
 - **Taper:** for the last 14 days, workouts the app generates ease off: about 80% of usual volume until a week out, about 60% in the last week with no heavier loads than you have recently planned, and the lightest volume for the final two days. On meet day they <!-- until next -->give recovery work only<!-- /until --><!-- since next -->stay very light<!-- /since -->. Programs have their own taper built in.
 - **Rehearse meet day:** two habits with a start date that depends on priority, training with collars on (28, 21 or 14 days out for A, B or C) and warming up with the jumps the warm-up room will use (21, 14 or 7 days).
-- **Making your class:** <!-- until next -->with a target class, your latest bodyweight is set against the limit and a sentence says whether your pace is on track. A chart appears once bodyweight is logged on two days. Add your bodyweight in your profile first. The open class has no limit, so there is nothing to make.<!-- /until --><!-- since next -->with a target class, a section shows where you stand. See [Weight class guidance](#weight-class-guidance).<!-- /since -->
+- **Making your class:** <!-- until 1.11 -->with a target class, your latest bodyweight is set against the limit and a sentence says whether your pace is on track. A chart appears once bodyweight is logged on two days. Add your bodyweight in your profile first. The open class has no limit, so there is nothing to make.<!-- /until --><!-- since 1.11 -->with a target class, a section shows where you stand. See [Weight class guidance](#weight-class-guidance).<!-- /since -->
 
 <!-- since next -->
 
@@ -59,7 +59,7 @@ Building to your first meet? [First Meet](/help/train/first-meet/) (Pro) is a pr
 
 The planner does not set your openers. That happens when you start Meet Day.
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 ## Move a meet and see the plan first
 
