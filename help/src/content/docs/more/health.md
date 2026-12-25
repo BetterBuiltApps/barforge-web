@@ -25,7 +25,16 @@ Open **Locker**, then **Settings**, then **Apple Health**. On Android the row is
 - **Adapt rest to heart rate**: marks when your heart rate has mostly recovered, as a prompt on the rest card, not a change to the timer. See [Rest timer](/help/train/rest-timer/).
 - **Suggest readiness**: on iPhone, suggests a level on the program Check In sheet ("Suggested: Normal") from HRV, resting heart rate and sleep, with the reasons. You always choose. On Android it does not suggest a level: the app reads only sleep, and a suggestion needs at least two of these measures.
 - **Save workouts to Health**: finished sessions count toward your Fitness rings. On Android the switch is **Save workouts to Health Connect** and saves each session as a workout.
+<!-- until 1.11 -->
+
 - **Sync bodyweight**: offers your latest weigh-in when it is newer than the one you saved, and never overwrites it by itself. On iPhone, tap **Use Health value** under bodyweight in your profile.
+
+<!-- /until -->
+<!-- since 1.11 -->
+
+- **Sync bodyweight**: reads your last year of weigh-ins by itself. The newer of your latest weigh-in and a weight you typed is the one the app uses. **Trends** in the Log Book charts it over 1 month, 3 months or a year, with the change per week. On Android the first read covers the last 30 days.
+
+<!-- /since -->
 
 <!-- since next -->
 
