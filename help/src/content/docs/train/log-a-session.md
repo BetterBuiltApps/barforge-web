@@ -281,7 +281,7 @@ If you turn on **Spoken rest cues** in **Settings > Accessibility**, the phone s
 <!-- since next -->
 ## Sound during a workout
 
-The speaker button in the group at the top of a session turns sound on or off in one tap. It switches **Celebration sounds** and **Spoken rest cues** together, so a crossed-out speaker means the phone stays silent. Both are off until you turn them on. **Settings** still has each one on its own.
+The speaker button in the group at the top of a session turns sound on or off in one tap. It switches **Celebration sounds** and **Spoken rest cues** together, so a crossed-out speaker means the phone stays silent. Both are off until you turn them on. **Settings** still has each one on its own. The button is hidden while **Reduce celebrations** is on, because that setting silences both.
 <!-- /since -->
 
 ## The Accessibility view
