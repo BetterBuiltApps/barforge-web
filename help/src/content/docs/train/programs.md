@@ -52,6 +52,12 @@ Three programs have their own guides: [First Meet](/help/train/first-meet/), whi
 
 <!-- /since -->
 
+<!-- since 1.11 -->
+
+For lifters 35 and over, see [Masters Power and Blocks](/help/train/masters/#masters-power-and-blocks-pro), also Pro.
+
+<!-- /since -->
+
 ## Classic systems (Pro)
 
 Below the Program Library, **Classic Systems** holds four programs built on the principles of well-known national training traditions:

@@ -50,6 +50,12 @@ The Tools tab holds quick calculators and planners. They work offline, and weigh
 
 - **Warm-Up**: a guided warm-up, using your own routine if you have written one.
 
+<!-- since 1.11 -->
+
+- **Timer**: EMOM, AMRAP, for time, and work and rest. With Pro it can put a barbell lift on the clock. See [Interval timer](/help/more/timer/).
+
+<!-- /since -->
+
 <!-- since 1.5 -->
 
 - **Complex Builder** (Pro): chain lifts on one bar and check every transition. See [Build and log a complex](/help/train/complexes/).
