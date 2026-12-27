@@ -39,7 +39,7 @@ Everything saves as you type. Opening the screen alone plans nothing.
 - **Rehearse meet day:** two habits with a start date that depends on priority, training with collars on (28, 21 or 14 days out for A, B or C) and warming up with the jumps the warm-up room will use (21, 14 or 7 days).
 - **Making your class:** with a target class, your latest bodyweight is set against the limit and a sentence says whether your pace is on track. A chart appears once bodyweight is logged on two days. Add your bodyweight in your profile first. The open class has no limit, so there is nothing to make.
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 Building to your first meet? [First Meet](/help/train/first-meet/) (Pro) is a program that ends on your meet day. While it is running toward your planned meet, **Training blocks** shows which week you are on instead of the list of programs.
 
