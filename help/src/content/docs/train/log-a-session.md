@@ -58,7 +58,7 @@ Leaving a session never loses a set. Backing out just pauses it, and every set y
 
 On iPhone, leave the session with the **Back** arrow (a chevron) at the top left of the exercise list. Swiping from the edge of the screen no longer leaves it. On recent versions of iOS that swipe could start anywhere, so a sideways brush of the thumb in the middle of a set could slide the whole session away. Inside an exercise, **Exercises** at the top left takes you up to the list.
 
-:::note[Android]
+:::note[Android: leaving a session]
 Android's back gesture starts at the screen edge, so a brush across the card never leaves the session. The back arrow at the top left of the exercise list and the system back gesture both pause the session, as before.
 :::
 
@@ -68,7 +68,7 @@ Android's back gesture starts at the screen edge, so a brush across the card nev
 
 To end a paused session without going back in, press and hold its row. **Finish It** closes the session at the last set you logged, so it shows in your Log Book as the short session it was, and a program day counts as done. **Discard** deletes the workout after asking. If a program day has nothing logged yet, only **Discard** is offered, which puts the day back on your schedule instead of marking a session you never did as complete.
 
-:::note[Android]
+:::note[Android: ending a paused session]
 On Android, tap the three dots at the end of the row instead of pressing and holding.
 :::
 
@@ -122,7 +122,7 @@ If you raise a working set and miss it, the sets after it that were planned at t
 
 <!-- since 1.6 -->
 
-:::note[Android]
+:::note[Android: warm-up weights]
 Android uses the same rule and gives the same warm-up weights.
 :::
 
@@ -136,7 +136,7 @@ If you turn on **Hold to verify** in **Settings**, under **Session Coaching**, t
 
 **Pro:** before a heavy single, at 85% of your best or more, a short note can appear above the set card when the reps you filmed of that lift today show the bar drifting further forward through the pull. It never changes the weight or stops the set. Close it with the cross, or turn it off in **Settings > Training** under **Drift heads-up before heavy singles**.
 
-:::note[Android]
+:::note[Android: tempo and hold cues]
 Android shows the tempo, the hold reminder and the drift note the same way.
 :::
 
@@ -171,7 +171,7 @@ Some sets ask how hard it felt. Pick the answer that fits, from easy to all out.
 
 When you tap **Made**, one question comes up first: **How hard was that set?** Pick <!-- until 1.8 -->one of the five answers, from easy to all out<!-- /until --><!-- since 1.8 -->one of the answers, from 6 (easy) to 10 (all out)<!-- /since -->, or tap **Skip** to log the set without a rating. Nothing is logged, the rest timer does not start and the card does not move on until you answer or skip, and the question cannot be swiped away. A set that already has a rating, such as one you log again after stepping back, is logged straight away.
 
-:::note[Android]
+:::note[Android: missing weight and warm-ups]
 Android asks the same question the same way when you tap Made. On the exercise list, the dots for a long warm-up ramp are easier to see and wrap onto a second line instead of running off the card. A warm-up set you have not done yet is a dashed circle and a working set you have not done yet is a solid circle, with a thin line between the two groups.
 :::
 
@@ -187,7 +187,7 @@ That question is the only place to rate a set, on iPhone and Android. There is n
 
 You can rate in half points. The answers are 6, 7, 7.5, 8, 8.5, 9, 9.5 and 10, and each has a few words under the number, from "3 left" at 7 to "maybe 1 more" at 9.5 and "all out" at 10. Half points start at 7.5 because effort that far from failure is hard to judge. A line under the answers says what your rating does: above 8 keeps this weight next time instead of adding to it, and 10 also stops the rest of today's sets going heavier. Your logged effort also feeds your training max, your strength trend and the estimated 1RM in exercise history. See [Are you getting stronger?](/help/train/prs-and-log-book/#are-you-getting-stronger).
 
-:::note[Android]
+:::note[Android: miss reasons]
 Android shows the same eight answers and the same line under them.
 :::
 
@@ -242,7 +242,7 @@ Neither removes a set you have already logged.
 
 After you log the last set of an exercise, the app may ask **That looked easy. One more set?** (on a lift with a weight it names the weight, for example "One more set at 72 kg?") with **Add set** and **I'm done**. It asks only when every working set was made with every rep, none was rated all out, and the last set was rated clearly easier than asked: at least a point and a half under the effort the set called for, or 7 or easier when it called for none. A last set you did not rate gets no offer. It asks once per exercise, only for a set with a weight, and holds the **Complete** card back until you answer. **I'm done** closes the exercise as usual.
 
-:::note[Android]
+:::note[Android: adding sets]
 Android has the same three ways to add a set, **Remove added set**, and the same offer with **Add set** and **I'm done**.
 :::
 
@@ -258,7 +258,7 @@ The rest timer sits below **Made** and **Miss**, so the buttons stay where your 
 
 Warm-up sets rest for your warm-up ladder's time, 60 seconds unless you changed it, and never for the longer working rest. A rest written on a warm-up that is shorter than that is kept. Change the ladder's time in **Settings > Training**, then **Warm-up ramp** (iPhone) or **Edit Your Ramp** (Android), under **Rest** (**Between warm-up sets**, from 15 seconds to 5 minutes).
 
-:::note[Android]
+:::note[Android: rest timer]
 Android puts the rest timer below **Made** and **Miss** too, shows the same **Next** line and gives warm-ups the same ladder rest.
 :::
 
@@ -288,7 +288,7 @@ If you prop your phone on the floor, or you simply want bigger controls, turn on
 
 On a set that asks for an effort, such as RPE 8, the Accessibility view shows the effort to aim for under the weight, the same place as the standard view.
 
-:::note[Android]
+:::note[Android: large text]
 At large text sizes, the session's top bar shows the back arrow without its label, lets the workout name wrap onto two lines, and keeps the **A** and **KG** buttons large enough to tap.
 :::
 
