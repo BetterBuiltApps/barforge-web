@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: David approved 2026-12-28: shorter search descriptions and help title suffix
+# Last change: Speed fixes: WebP social icons and help video poster; approved by David 2026-12-28
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -147,7 +147,9 @@
 == assets/screens/session-signals.png 1e5ea89dada167f7
 == assets/social/facebook.svg 00b1f39a83837211
 == assets/social/instagram.png 0fc1e1459e7dd327
+== assets/social/instagram.webp 18df5b534c0479f8
 == assets/social/tiktok.png b8d17429c440bb45
+== assets/social/tiktok.webp 1c6f215d64b83362
 == assets/social/youtube.svg 1ecd796ed273739d
 == assets/stills/A4-1-600.webp f54d16f5114d2352
 == assets/stills/A4-1-900.webp a8c4b267da8d3027
@@ -10978,6 +10980,7 @@
 == help/videos/build-a-workout-poster.png a90664f7c40f2067
 == help/videos/build-a-workout.mp4 9bfae52879b558f5
 == help/videos/log-a-set-poster.png 6327136750f730a6
+== help/videos/log-a-set-poster.webp 145a4d75ed050707
 == help/videos/log-a-set.mp4 593fd6bdfb6a4568
 == help/videos/v2/B2-poster.webp 65ce6610723898fa
 == help/videos/v2/B2.mp4 8615b67c783c8e11
@@ -11270,9 +11273,9 @@
   [image] logo.svg Barforge Weightlifting
   Snatch. Clean & Jerk. Measured.
   [link] https://www.instagram.com/barforgeapp/
-  [image] instagram.png
+  [image] instagram.webp
   [link] https://www.tiktok.com/@barforgeapp
-  [image] tiktok.png
+  [image] tiktok.webp
   [link] https://www.facebook.com/profile.php?id=61596798436233
   [image] facebook.svg
   [link] https://www.youtube.com/@BarforgeWeightlifting

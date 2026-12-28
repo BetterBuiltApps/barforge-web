@@ -5,6 +5,7 @@ import { SITE } from '../config';
 import { asset } from '../lib/asset';
 import { released } from '../lib/release';
 import PRO_LIST_ORDER from '../data/pro-list-order.json';
+import { useNearScreen } from '../lib/useNearScreen';
 
 /* What Pro unlocks, from the app's Pro card: barforge shared/contracts/store.json paywallBullets. The barforge gate
    (scripts/gate.d/85-pricing-lists.sh) fails when the list between the pro-list markers misses a feature the app sells.
@@ -48,6 +49,7 @@ const PRO_V16 = PRO_V16_ITEMS
   .map(({ item }) => item.text);
 
 export function Pricing() {
+  const [bgRef, bgNear] = useNearScreen();
   const { free, pro } = SITE.pricing;
   const tiers = [
     { t: free.name, price: free.price, note: 'Everything you need to train, forever, no account required.', highlight: false, items: [
@@ -80,9 +82,9 @@ export function Pricing() {
     ] },
   ];
   return (
-    <section id="pricing" style={{
+    <section id="pricing" ref={bgRef} style={{
       background: `linear-gradient(180deg, rgba(35,35,35,0.85) 0%, rgba(35,35,35,0.68) 45%, rgba(35,35,35,0.82) 100%),
-        url(${asset('assets/backgrounds/pricing-womens-clean.webp')})`,
+        ${bgNear ? `url(${asset('assets/backgrounds/pricing-womens-clean.webp')})` : 'none'}`,
       backgroundSize: 'auto, cover',
       backgroundPosition: 'center, center 20%',
       backgroundRepeat: 'no-repeat',

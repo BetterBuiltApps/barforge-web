@@ -233,6 +233,10 @@ a:hover { color: var(--amber); }
    as empty longhands ("background-image: ;"), so the static page shipped
    without the photo (D7, 2026-12-20). In the stylesheet it paints with the
    prerendered HTML whatever renders it. index.html preloads the same file. */
+/* The other platform's store badge and Apple Health note: see index.html. */
+html[data-os="android"] [data-store="ios"],
+html[data-os="ios"] [data-store="play"] { display: none !important; }
+
 .hero-bg {
   background:
     radial-gradient(110% 80% at 76% 6%, rgba(245,166,35,0.16), transparent 60%),
