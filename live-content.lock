@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: Contact section: clearer text and a Topic dropdown, approved by David to go live now (2026-12-19)
+# Last change: David approved 2026-12-28: distinct Android note titles (accessibility)
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -9392,10 +9392,10 @@
   .
   Leaving a session never loses a set. Backing out just pauses it, and every set you logged is already saved.
   On iPhone, leave the session with the Back arrow (a chevron) at the top left of the exercise list. Swiping from the edge of the screen no longer leaves it. On recent versions of iOS that swipe could start anywhere, so a sideways brush of the thumb in the middle of a set could slide the whole session away. Inside an exercise, Exercises at the top left takes you up to the list.
-  Android
+  Android: leaving a session
   Android’s back gesture starts at the screen edge, so a brush across the card never leaves the session. The back arrow at the top left of the exercise list and the system back gesture both pause the session, as before.
   To end a paused session without going back in, press and hold its row. Finish It closes the session at the last set you logged, so it shows in your Log Book as the short session it was, and a program day counts as done. Discard deletes the workout after asking. If a program day has nothing logged yet, only Discard is offered, which puts the day back on your schedule instead of marking a session you never did as complete.
-  Android
+  Android: ending a paused session
   On Android, tap the three dots at the end of the row instead of pressing and holding.
   A program day you started late and carried past midnight stays open, so the app does not close it for you in the middle of your workout. A day you stopped more than 12 hours ago is closed with the sets you logged, or put back on your schedule if you had logged none.
   The exercise list says how it works until you log your first set: Tap a lift to start. Hold to remove. Tap any card to log its sets, in whatever order suits the gym, and press and hold a card to remove that exercise. Each card ends in an arrow to show it opens. Before your first set a short tip explains the lift cards, and another explains the Off, Light, Normal and Heavy chips over a block. Tips never show while you are logging a set or resting.
@@ -9410,14 +9410,14 @@
   Warm-ups never step down. If you put more on a warm-up set than it asked for, the warm-up sets after it climb from that weight to your first working set, spaced evenly, so the next one is never lighter than the one you just lifted. A warm-up weight you typed yourself is left as you set it.
   Make a warm-up at or past your first working weight and the app takes it as a strong day: your working sets move up, by up to 10% of the weight they were planned at, and the warm-ups still ahead keep climbing but stay below them. Fix a mistyped warm-up and the working sets go back.
   If you raise a working set and miss it, the sets after it that were planned at the same weight stay at the weight you chose instead of dropping back. Lighter back-off sets keep their own weight.
-  Android
+  Android: warm-up weights
   Android uses the same rule and gives the same warm-up weights.
   A lift in a program you wrote yourself can carry a tempo, such as 3-1-X-1. The set card shows it under the weight and spells out what it means: three seconds down, one second still at the bottom, drive up fast, one second at the top. Nothing is timed for you. See
   Write your own program
   .
   If you turn on Hold to verify in Settings, under Session Coaching, technique sets of a lift with a catch show a reminder under the weight: hold the receiving position for a slow two or three count before you recover. It is only a reminder. Made and Miss work as usual.
   Pro: before a heavy single, at 85% of your best or more, a short note can appear above the set card when the reps you filmed of that lift today show the bar drifting further forward through the pull. It never changes the weight or stops the set. Close it with the cross, or turn it off in Settings > Training under Drift heads-up before heavy singles.
-  Android
+  Android: tempo and hold cues
   Android shows the tempo, the hold reminder and the drift note the same way.
   To log a set:
   Check the weight. Tap the number to type a new one, or use the minus and plus buttons to step to the next weight your plates can build.
@@ -9430,13 +9430,13 @@
   When the app offers one more set after an easy last set, the weight it suggests on a squat, pull or press is worked out the same way, and is never lighter than your last set.
   Some sets ask how hard it felt. Pick the answer that fits, from easy to all out. Rating a working set as all out holds the next sets at that weight instead of climbing.
   When you tap Made, one question comes up first: How hard was that set? Pick one of the answers, from 6 (easy) to 10 (all out), or tap Skip to log the set without a rating. Nothing is logged, the rest timer does not start and the card does not move on until you answer or skip, and the question cannot be swiped away. A set that already has a rating, such as one you log again after stepping back, is logged straight away.
-  Android
+  Android: missing weight and warm-ups
   Android asks the same question the same way when you tap Made. On the exercise list, the dots for a long warm-up ramp are easier to see and wrap onto a second line instead of running off the card. A warm-up set you have not done yet is a dashed circle and a working set you have not done yet is a solid circle, with a thin line between the two groups.
   That question is the only place to rate a set, on iPhone and Android. There is no effort row on the set screen, so a set you skip stays unrated, a rating cannot be changed once given, and a missed set is not rated.
   You can rate in half points. The answers are 6, 7, 7.5, 8, 8.5, 9, 9.5 and 10, and each has a few words under the number, from “3 left” at 7 to “maybe 1 more” at 9.5 and “all out” at 10. Half points start at 7.5 because effort that far from failure is hard to judge. A line under the answers says what your rating does: above 8 keeps this weight next time instead of adding to it, and 10 also stops the rest of today’s sets going heavier. Your logged effort also feeds your training max, your strength trend and the estimated 1RM in exercise history. See
   Are you getting stronger?
   .
-  Android
+  Android: miss reasons
   Android shows the same eight answers and the same line under them.
   Not every set is a weight. A bodyweight movement such as a pull-up shows the rep count as the big number, with no bar and no plates. A timed hold, such as a plank or an L-sit, shows a clock instead: tap Start, then Pause or Resume, and Reset clears it. You can also tap the time to type the seconds. A distance piece shows the distance in kilometers or miles to match your kg or lb setting, with buttons to step it or a tap to type it. Android has the same controls.
   If you change a weight and make the lift, the remaining sets of that exercise move by the same amount, so you do not have to retype it each time.
@@ -9461,14 +9461,14 @@
   The easy-set offer
   Section titled “The easy-set offer”
   After you log the last set of an exercise, the app may ask That looked easy. One more set? (on a lift with a weight it names the weight, for example “One more set at 72 kg?”) with Add set and I’m done. It asks only when every working set was made with every rep, none was rated all out, and the last set was rated clearly easier than asked: at least a point and a half under the effort the set called for, or 7 or easier when it called for none. A last set you did not rate gets no offer. It asks once per exercise, only for a set with a weight, and holds the Complete card back until you answer. I’m done closes the exercise as usual.
-  Android
+  Android: adding sets
   Android has the same three ways to add a set, Remove added set, and the same offer with Add set and I’m done.
   Rest timer
   Section titled “Rest timer”
   Once you log a set, the rest timer starts. By default it counts down and signals when rest is up, even if your phone is locked, once you allow notifications. In Settings > Training you can turn off Countdown rest timer to see how long you have rested instead, or turn off Rest timer alert to stop the signal. The timer keeps running if you leave the session and come back, and adding an exercise from the session list does not restart it.
   The rest timer sits below Made and Miss, so the buttons stay where your thumb is. It also shows what is on the bar next, such as Next: 72 kg × 2, the weight and reps of the set coming up, so you can load the bar while you rest. A set with no weight, such as a plank hold or a run, shows no rest timer and no Next line. With the countdown on, the phone buzzes when rest is over.
   Warm-up sets rest for your warm-up ladder’s time, 60 seconds unless you changed it, and never for the longer working rest. A rest written on a warm-up that is shorter than that is kept. Change the ladder’s time in Settings > Training, then Warm-up ramp (iPhone) or Edit Your Ramp (Android), under Rest (Between warm-up sets, from 15 seconds to 5 minutes).
-  Android
+  Android: rest timer
   Android puts the rest timer below Made and Miss too, shows the same Next line and gives warm-ups the same ladder rest.
   On a built-in program, the rest starts at what suits the program’s phase, and a line under the timer gives the range and why. With the Meet Planner (Pro), it tightens to two to three minutes in the last three weeks before a planned A or B meet. A rest written on the set always wins, and once you change the default rest in Settings > Training, your number is always kept. A program you wrote yourself has no phase, so it keeps your default.
   If you turn on Spoken rest cues in Settings > Accessibility, the phone says when 30 seconds remain on the countdown and when rest is over. At the end of a rest it names the set you are about to do, numbered the way the card shows it (a warm-up as a warm-up set), at the weight on the bar. After the last set of an exercise it just says rest is over.
@@ -9476,7 +9476,7 @@
   Section titled “The Accessibility view”
   If you prop your phone on the floor, or you simply want bigger controls, turn on the Accessibility view. Tap the A in the session’s top corner, or go to Settings > Accessibility. The weight, reps and set label become very large, white on black. Made and Miss grow into huge buttons, and gray controls get a clear outline. You can still type or step the weight and set the reps.
   On a set that asks for an effort, such as RPE 8, the Accessibility view shows the effort to aim for under the weight, the same place as the standard view.
-  Android
+  Android: large text
   At large text sizes, the session’s top bar shows the back arrow without its label, lets the workout name wrap onto two lines, and keeps the A and KG buttons large enough to tap.
   Tip
   Switching the view on and off mid-session never changes your logged sets.
