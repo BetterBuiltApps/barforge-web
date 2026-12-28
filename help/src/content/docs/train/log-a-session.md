@@ -322,7 +322,7 @@ If you paused a session and finished it hours later, it ends at your last logged
 
 ![The set card: the exercise name, the weight in large type with the reps, a bar loading diagram, a Reps done stepper, and Made and Miss buttons.](../../../assets/screens/set-card.png)
 
-<video controls muted playsinline preload="metadata" poster="/help/videos/log-a-set-poster.png" width="300" aria-describedby="log-a-set-desc">
+<video controls muted playsinline preload="none" poster="/help/videos/log-a-set-poster.webp" width="300" aria-describedby="log-a-set-desc">
   <source src="/help/videos/log-a-set.mp4" type="video/mp4">
 </video>
 
