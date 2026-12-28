@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<!-- The prerendered page holds both store badges. Name the phone before first
+     paint so styles.css hides the other one, instead of it vanishing after
+     hydration and moving everything below. Same test as src/lib/device.js. -->
+<script>(function(u){var o=/iPhone|iPad|iPod/.test(u)||(u.indexOf('Macintosh')>-1&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'';if(o)document.documentElement.setAttribute('data-os',o)})(navigator.userAgent)</script>
 <!-- Google Analytics (GA4) is NOT loaded here. Consent Mode "basic": the
      banner script below loads gtag.js only after the visitor accepts (or on a
      stored Accept), so nothing from Google is requested before consent. The
