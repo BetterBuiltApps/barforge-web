@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: Speed fixes: WebP social icons and help video poster; approved by David 2026-12-28
+# Last change: Accessibility second pass: distinct Android note titles; approved by David 2026-12-28
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -4491,7 +4491,7 @@
   When recording, you can flip between the back and front cameras, pinch to zoom, and use the rotate button if the phone is lying flat or leaning on a plate. The front camera preview looks mirrored, but the saved clip is not.
   While a take is running, the close button is greyed out. Tap Stop first, so the clip is kept and analysed. On iPhone, if a call or another interruption ends the recording, a clip that was saved whole is kept and goes on to analysis. If it was not saved, the app says so and you can try again.
   A clip you record in the app is also saved to your photo library, so the video survives a new phone or a reinstall. The first time, iPhone asks for permission to add to Photos. If you decline, or a save fails, the app tells you once: your recordings then live only inside Barforge Weightlifting and are left out of iCloud backup, so a new phone will not bring them over. You can allow “Add Photos Only” in Settings. Clips you import already live in your library and are not copied again.
-  Android
+  Android: recorded clips
   Recorded clips are copied to your gallery, in the Movies folder under Barforge Weightlifting, on Android 10 and newer, with no permission prompt. If the phone refuses the copy or it fails, for example with no free space, Barforge Weightlifting tells you once for each of those two cases that it holds the only copy of the clip, so a new phone or a reinstall will not bring it over. On Android 9 and older the clip stays in the app only, so keep your own copy if you want one. Moving to a new phone with Android’s phone-to-phone transfer, on Android 12 and newer, brings the clips you filmed in Barforge Weightlifting across with the rest of your training. Google’s cloud backup does not carry them.
   Trim the clip
   Section titled “Trim the clip”
@@ -4528,7 +4528,7 @@
   Rep consistency (Pro)
   Section titled “Rep consistency (Pro)”
   Film three or more reps of one lift at one weight in a workout, each from its set, and the result scores how alike their bar paths were, from 0 to 100, with the average spread in centimetres. The score only appears when there is one: too few reps, rough tracking or a clip imported on its own shows nothing. Compare shows the same score for two clips from one workout at one weight.
-  Android
+  Android: rep consistency
   Android shows the same comparison, phases, positions and consistency score.
   The Setup note about your hips and knees only appears for lifts that start from the floor. Hang, block, segment and tall lifts start with a straighter knee by design, so they get no setup note. If the bar leaves the top of the frame before the catch, the app cannot see the catch and leaves it out of the grade rather than giving you credit for it.
   When the tracker lost the bar for much of a clip, its speeds and distances are not trusted. That clip is left out of your trend charts (the card says how many), it is not scored against your average, and it can never set a speed PR. Compare still shows both clips’ numbers but not the differences between them.
@@ -4551,7 +4551,7 @@
   Mobility: in Settings under Mobility, just below Film Room, set Squat depth (Full, Limited or Very limited) and Overhead (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
   Injuries in Body: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury’s screen in Body says what it changes and links to Mobility.
   Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an Adjusted for line lists what was allowed for on that lift, such as “Adjusted for: masters 45-49, left knee (rebuild)”. Old clips are regraded too.
-  Android
+  Android: grading settings
   The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room and Mobility.
   Masters grading and mobility
   Section titled “Masters grading and mobility”
@@ -8558,7 +8558,7 @@
   With iCloud sync on, a workout or PR you log on one of your devices shows up on the others while Barforge Weightlifting is open or in the background, without reopening the app.
   A bodyweight taken from Apple Health (Use Health value in your profile) stays on that iPhone. It is not synced to iCloud and not included in your iPhone backup. A bodyweight you type in yourself syncs like the rest of your training.
   Bar Trace video clips are handled separately. They save to your photo library either way. You can choose in Data &#x26; Privacy whether they also sync to iCloud so your other devices can play them, and the screen shows how much space your clips use.
-  Android
+  Android: where your data lives
   Android keeps everything on the phone. There is no iCloud sync and no sync setting. Your sessions, records, profile and Bar Trace clips are stored on this device only, clips are copied into the app’s private storage, and the app makes no network calls of its own. Clips you record in the app are also copied to your gallery (Movies, then Barforge Weightlifting) on Android 10 and newer, so you keep the video if you change phones. What your gallery backs up is up to you; Barforge Weightlifting sends nothing.
   Android: a new phone
   Google’s cloud backup of your phone carries nothing from Barforge Weightlifting: not your training log, not your clips and not your settings. Moving to a new phone with Android’s phone-to-phone transfer, on Android 12 and newer, brings everything across: your history, PRs, programs, meets, clips and settings. On Android 11 and older, phone-to-phone transfer leaves Barforge Weightlifting’s data behind too, so export your data as CSV first and import it on the new phone.
@@ -8577,7 +8577,7 @@
   The day columns in Lift Summary (PR Date, Training Max As Of, First Trained and Last Trained) are your own calendar days, in your phone’s time zone. A session you did on a Tuesday morning is dated Tuesday, even if you are east of Greenwich and it was still Monday there.
   If the app cannot prepare a file for the share sheet, for example when the device is out of storage, nothing is sent and a banner tells you so. Your training log is not affected: free some space and export again. A cell that a spreadsheet would read as a formula, such as a note starting with an equals sign, is written so that it opens as plain text.
   A dumbbell set’s weight is per hand, so its exercise is named with “(dumbbell, per hand)”, for example Push Press (dumbbell, per hand). When you import such a file again, those rows are listed as not matched rather than read as a barbell weight.
-  Android
+  Android: CSV export
   On Android, open Locker, then Settings, and tap Export PRs, stats &#x26; history (CSV) under Data. It sends all three files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with Couldn’t save your last change and names what it was doing, for example “While exporting your training data”. Nothing is sent, and your log is not affected.
   Note
   On iPhone, Data &#x26; Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in
@@ -8618,7 +8618,7 @@
   If it fails
   Section titled “If it fails”
   If the app could not clear its data, it says “Your training data was not erased” and nothing was deleted, though the rest timer, reminders and calendar events may already have been cleared. Restart the app and try again. If the app could not open its saved data at all, it says nothing was erased and that what you see is a temporary store. Restart, and contact support before erasing if it stays that way.
-  Android
+  Android: erasing your data
   Android has no iCloud, so the confirmation says all of your data goes from this device. Anything the erase could not clean up is listed after it, for example calendar events to delete in your calendar app.
   Previous
   Import your weightlifting log from another app
@@ -8740,7 +8740,7 @@
   New to the app. If you have logged less than four weeks, the app says so (“not logged since you started 6 days ago”) and does not add volume for a block you have simply not logged yet.
   Sore muscles. A sore muscle can keep a block out of a blank check-in, for example sore hamstrings keep pulls out. The note says when that happened.
   The “How this session was built” note says why each block is there, for example “Squats: last trained 9 days ago”. It only mentions a volume change when the number of sets really changed.
-  Android
+  Android: recent training
   The Android app looks at the same four weeks and makes the same choices, with the same wording.
   The “Training at” row lets you pick which gym you are in, so the bar, plates and equipment match what you actually have.
   How heavy the draft goes
@@ -8792,7 +8792,7 @@
   A percentage you typed moves with the slider from where you typed it, and holds at 95% on the bar (80% for a beginner). A weight you typed above that is never cut just for being touched. Moving the slider back to zero puts every weight back where it started.
   If you gave a time limit, the sets it trimmed stay trimmed when you set a block to Light, Normal or Heavy, or move the volume slider. Only what you change grows or shrinks.
   The Light, Normal and Heavy buttons and the Volume slider keep to the same 92% cap (80% for a beginner), even though changing the sets also changes how a ladder ends. Going Light and then back to Normal gives a set the percentage it started at, and a percentage you typed above the cap is never cut just because you touched a dial.
-  Android
+  Android: sets and weights
   The Android builder gives the same loads, caps and slider range as the iPhone app, so the same check-in builds the same draft on both.
   Reshuffle
   Section titled “Reshuffle”
@@ -9829,7 +9829,7 @@
   The exercise list also shows complexes beside single lifts. A complex row is written as a percentage of the contest lift it belongs to. See
   Build and log a complex
   .
-  Android
+  Android: editing a day
   On Android, Add exercise lists single lifts only. Use Add complex on a day, or Make it a complex on a row. The list opened by Swap shows complexes too.
   Run it, print it or send it
   Section titled “Run it, print it or send it”
@@ -9838,7 +9838,7 @@
   Each set keeps the range of its own unit when a program is imported. A counted lift is held to 50 reps, a timed hold such as a plank to 60 minutes (3,600 seconds), and a distance to 10,000 meters, so a 60 second plank or a 3000 meter run arrives as your friend wrote it. A value above its limit is brought down to the limit, and a value below 1 is raised to 1, with a warning in both cases.
   Caution
   If you delete a program that is running, the running copy ends with it. Sessions you already finished stay in your Log Book.
-  Android
+  Android: export and print
   On Android the Export menu offers the same three choices, and the Programs screen has the same Add a Program You Were Sent button. Sets, Reps and Rest have the same ranges. An imported program is held to the same limits of 50 reps, 3,600 seconds and 10,000 meters. Swaps and new rows set the number by the same rule on Android as on iPhone.
   Share a workout
   Section titled “Share a workout”
@@ -9847,7 +9847,7 @@
   A file from a newer version of Barforge Weightlifting, or one that uses an exercise your friend’s version does not have, is not imported, and the app asks them to update. A routine that cannot be read has no Share option.
   A file that was edited by hand, or damaged, is made safe on the way in. A set count, rep count, time, distance or intensity beyond the app’s limits is brought back to the nearest allowed value, and a complex that cannot be lifted as written is replaced by its main lift. Either way the import message tells your friend what was changed. This is the same on iPhone and Android.
   If Barforge Weightlifting cannot prepare the file to send, for example because the device is out of storage, nothing is sent and a banner says so. On iPhone it reads Couldn’t prepare the file to share. On Android it is the save-failure banner, Couldn’t save your last change, with the step it was on. Your programs are not affected. The same banner appears when a program PDF, a program file (.liftinglab) or a session file cannot be prepared.
-  Android
+  Android: sharing a workout
   Long-press the routine card in the same way. The menu item has the same name, and the file goes out through Android’s share sheet, so the apps offered are the ones on your phone (AirDrop is iPhone only). Tapping a received file in Files, a chat or an email opens it in Barforge Weightlifting. Workout files work between iPhone and Android in both directions.
   Previous
   How Miss Coach works
@@ -9976,10 +9976,10 @@
   In Program Builder, a day’s exercise list includes complexes beside single lifts. See
   Build and log a complex
   .
-  Android
+  Android: adding complexes
   On Android, Add exercise in Program Builder lists single lifts only. Use Add complex on a day, or Make it a complex on an exercise row. The list opened by Swap shows complexes too.
   Without Pro you can still open a Pro program and read its first week. Unlock with Pro at the bottom takes you to the upgrade.
-  Android
+  Android: unlocking Pro
   On Android, Unlock with Pro opens Settings, Subscription, where you choose a plan.
   How sessions are made
   Section titled “How sessions are made”
@@ -9999,17 +9999,17 @@
   Squats, pulls, presses and accessories read your reps and your RPE together. One set a single rep short keeps the weight. A set two or more reps short, or two or more sets short, backs the lift off. When every set made its reps and your effort was at least a point under the target (or RPE 7 or less when there was no target), the next rise can take an extra plate step, sized from what those reps at that effort say you can lift.
   On a squat, pull or press with a target RPE, a weight is held when your effort ran more than half a point over the target. With no target, the line is RPE 8, as before.
   The check-in before the day names the reason, for example “A set finished 2 reps short at 140 kg last time.”
-  Android
+  Android: reps count
   Android applies the same rules and shows the same reasons.
   When recovery is well down. If Suggest readiness is on in Health settings and today’s HRV, resting heart rate and sleep are clearly below your usual, the Check In sheet shows “Held to Tired today” with the numbers behind it. Fresh and Normal then start the session at Tired, which eases fixed weights by 5%. Turn off “Apply this” on the card to train at the level you pick. It only uses readings from today, and it never raises your weights.
-  Android
+  Android: sleep from Health Connect
   Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. The readiness suggestion needs at least two of these measures, so the “Held to Tired today” card does not appear on Android.
   Open today’s session from the Train tab and it runs in the same live screen as any other workout.
   Pause, end or restart
   Section titled “Pause, end or restart”
   On the running program’s own page you can End Program or Restart from Week 1. The Programs list offers ending only. Both ask you to confirm. Ending only stops the remaining schedule. Sessions you already finished stay in your Log Book.
   Restarting a Pro program starts it again from the beginning, so it needs Pro. If your subscription has ended, you can still continue or end a Pro program you started, but Restart from Week 1 is not offered until you have Pro again. Beginner Foundation and your own programs can always be restarted.
-  Android
+  Android: restarting without Pro
   On Android, the Restart from Week 1 button is replaced by a line saying that restarting needs Pro. Continue Program and End Program stay available.
   Skipping and missed days
   Section titled “Skipping and missed days”
@@ -10175,7 +10175,7 @@
   Section titled “Your year of training and your top lifts”
   Your year of training is on the Gains screen, not the PR Tracker. Open Locker and tap the level strip (or tap the Gains tile on the Train tab). Under Share your top lifts and your streak, the Consistency card shows the last 12 months as a calendar, one small square for each day and one column for each week. A day you trained is shaded, darker the more working sets you did that day, and an untrained day stays plain. Above it a line counts your training days and how many of the last 53 weeks you were active in, for example “Active in 31 of 53 weeks”. A day counts once you attempted any set; warm-up sets do not make its square darker, and the squares are a picture, so nothing opens when you tap one. For a day’s detail, use the Log Book.
   To share your best lifts, tap Share your top lifts at the top of Gains. It makes a square card titled TOP LIFTS with your current record for each of the snatch, clean and jerk, front squat, back squat and strict press that you have one for, your Total when you have both classic lifts, and, when your bodyweight is on file, your Sinclair score with the bodyweight it was scored at. It carries the date and the Barforge name, with no photo and no name of yours. The share sheet opens to send it. With no record yet, the row reads Log a 1RM to share your top lifts.
-  Android
+  Android: consistency card
   Android has the same Consistency card and the same Share your top lifts row on Gains.
   The Log Book
   Section titled “The Log Book”
@@ -10184,7 +10184,7 @@
   Switch between List and Calendar to see trained days in a month view.
   Use the notes button to write a reflection. After 28 days the app suggests taking stock.
   To delete a workout, press and hold its row, or use the menu on its detail screen. You are asked to confirm. A PR you set in that session, your Apple Health workout (Health Connect on Android) and any bar-path clip are kept. If the workout belonged to a program, that day goes back on your schedule so you can train or skip it. If it was the last day of a finished program, the program opens again to take it.
-  Android
+  Android: Log Book menu
   Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
   Share a finished workout
   Section titled “Share a finished workout”
@@ -10192,7 +10192,7 @@
   Send as Text to send a plain message with the workout title and date, each exercise with its sets, your stats, any new PRs and your note, ending with a “via” line naming the app.
   Save as PDF to save or send a printed-style page of the same workout.
   Print Workout, when your device can print.
-  Android
+  Android: sharing a finished workout
   Android offers the same Send as Text, Save as PDF and Print Workout: from the finish screen’s Share Workout sheet, from the menu on a Log Book row (press and hold), or from the share button on the workout.
   Use the menu at the top to export your history, or your PRs, stats and history, as CSV files.
   [image] log-book.BXm0mR_Q_ZHPkCj.webp The Log Book: a List and Calendar switch, a Trends row, and your sessions newest first with sets completed, time and total weight.
@@ -10713,7 +10713,7 @@
   Weeks with an entry, out of 8
   As the line says: rate it when you start a session, log your weights, or wear your watch overnight
   Apart from the strength readings, single lift and unchanging rating lines, a line appears only when that thing fell behind the weeks you trained. If something is in every week you trained, it is just waiting on time, and the strength readings line already says how long.
-  Android
+  Android: connecting Health Connect
   On Android only sleep comes from Health Connect; the app does not read HRV or resting heart rate. With Pro, the message reads “Connect Health Connect to see if sleep and recovery matter for you.” With Pro, tap Connect Health Connect under What would sharpen this on the What’s moving your lifts screen. That also turns on Suggest readiness, which you can switch off later in Settings. The app does not ask for older Health Connect data, so when you first connect it can read only about the last 30 days. Until it has enough history, sleep stays on a Health Connect line in that card, which counts the days it has.
   When Apple Health cannot be read
   Section titled “When Apple Health cannot be read”
@@ -10722,7 +10722,7 @@
   The read worked but found nothing. “Apple Health returned no sleep, HRV or resting heart rate.” iPhone does not tell the app whether that is because nothing is recorded or because reading it is not allowed, so the line says both and points you to the Health app to check access.
   Health is not on this device. The line says sleep and recovery are left out.
   While any of these applies, sleep, HRV and resting heart rate drop out of the What would sharpen this card, because logging more would not help.
-  Android
+  Android: when Health Connect cannot be read
   On Android the same lines name Health Connect, for example “Health Connect couldn’t be read just now”, with the same 15 minute wait and the same “Your training log isn’t affected.” Health Connect does say whether reading is allowed, so Android splits the empty case in two: “None is recorded yet”, or reading “isn’t allowed”, with a pointer to allow access in Health Connect.
   Why most things say Fine
   Section titled “Why most things say Fine”
