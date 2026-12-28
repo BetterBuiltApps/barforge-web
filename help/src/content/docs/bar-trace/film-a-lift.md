@@ -87,7 +87,7 @@ Standing too close is the most common problem: the plate looks oversized and the
 
 A clip you record in the app is also saved to your photo library, so the video survives a new phone or a reinstall. The first time, iPhone asks for permission to add to Photos. If you decline, or a save fails, the app tells you once: your recordings then live only inside Barforge Weightlifting and are left out of iCloud backup, so a new phone will not bring them over. You can allow "Add Photos Only" in Settings. Clips you import already live in your library and are not copied again.
 
-:::note[Android]
+:::note[Android: recorded clips]
 Recorded clips are copied to your gallery, in the Movies folder under Barforge Weightlifting, on Android 10 and newer, with no permission prompt. If the phone refuses the copy or it fails, for example with no free space, Barforge Weightlifting tells you once for each of those two cases that it holds the only copy of the clip, so a new phone or a reinstall will not bring it over. On Android 9 and older the clip stays in the app only, so keep your own copy if you want one.<!-- since 1.6 --> Moving to a new phone with Android's phone-to-phone transfer, on Android 12 and newer, brings the clips you filmed in Barforge Weightlifting across with the rest of your training. Google's cloud backup does not carry them.<!-- /since -->
 :::
 
@@ -175,7 +175,7 @@ A speed PR still only counts against your clips at a similar weight, peak speed 
 
 Film three or more reps of one lift at one weight in a workout, each from its set, and the result scores how alike their bar paths were, from 0 to 100, with the average spread in centimetres. The score only appears when there is one: too few reps, rough tracking or a clip imported on its own shows nothing. Compare shows the same score for two clips from one workout at one weight.
 
-:::note[Android]
+:::note[Android: rep consistency]
 Android shows the same comparison, phases, positions and consistency score.
 :::
 
@@ -258,7 +258,7 @@ Some bodies can't reach a full squat catch yet, or shouldn't while something hea
 
 Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
 
-:::note[Android]
+:::note[Android: grading settings]
 The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room and Mobility.
 :::
 

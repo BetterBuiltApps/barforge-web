@@ -912,3 +912,6 @@ html[data-os="ios"] [data-store="play"] { display: none !important; }
 .calc-links span { font: var(--type-subheadline); color: var(--text-secondary); }
 .calc-links a:hover strong { color: var(--amber); }
 @media (max-width: 640px) { .calc-links { grid-template-columns: minmax(0, 1fr); } }
+
+/* Forced colours paint the play button black and leave its black triangle invisible. */
+@media (forced-colors: active) { .play-icon { border: 2px solid ButtonText; } .play-icon path { fill: ButtonText; } }
