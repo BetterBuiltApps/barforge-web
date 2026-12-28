@@ -84,7 +84,7 @@ The app looks back over your last four weeks of training.
 
 The "How this session was built" note says why each block is there, for example "Squats: last trained 9 days ago". It only mentions a volume change when the number of sets really changed.
 
-:::note[Android]
+:::note[Android: recent training]
 The Android app looks at the same four weeks and makes the same choices, with the same wording.
 :::
 
@@ -182,7 +182,7 @@ If you gave a time limit, the sets it trimmed stay trimmed when you set a block 
 
 The Light, Normal and Heavy buttons and the Volume slider keep to the same 92% cap (80% for a beginner), even though changing the sets also changes how a ladder ends. Going Light and then back to Normal gives a set the percentage it started at, and a percentage you typed above the cap is never cut just because you touched a dial.
 
-:::note[Android]
+:::note[Android: sets and weights]
 The Android builder gives the same loads, caps and slider range as the iPhone app, so the same check-in builds the same draft on both.
 :::
 

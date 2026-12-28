@@ -226,7 +226,7 @@ To share your best lifts, tap **Share your top lifts** at the top of Gains. It m
 
 <!-- until next -->
 
-:::note[Android]
+:::note[Android: consistency card]
 Android has the same **Consistency** card and the same **Share your top lifts** row on Gains.
 :::
 
@@ -234,7 +234,7 @@ Android has the same **Consistency** card and the same **Share your top lifts** 
 
 <!-- since next -->
 
-:::note[Android]
+:::note[Android: sharing top lifts]
 Android has the same **Share your top lifts** row on Gains.
 :::
 
@@ -255,7 +255,7 @@ A session can also show that day's body weight and the previous night's sleep fr
 - Use the notes button to write a reflection. After 28 days the app suggests taking stock.
 - To delete a workout, press and hold its row, or use the menu on its detail screen. You are asked to confirm. A PR you set in that session, your Apple Health workout (Health Connect on Android) and any bar-path clip are kept.<!-- since 1.5 --> If the workout belonged to a program, that day goes back on your schedule so you can train or skip it. If it was the last day of a finished program, the program opens again to take it.<!-- /since -->
 
-:::note[Android]
+:::note[Android: Log Book menu]
 Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
 :::
 
@@ -271,7 +271,7 @@ When you finish a session, tap **Share Workout** on the finish screen. Later you
 
 
 
-:::note[Android]
+:::note[Android: sharing a finished workout]
 Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**: from the finish screen's **Share Workout** sheet, from the menu on a Log Book row (press and hold), or from the share button on the workout.
 :::
 

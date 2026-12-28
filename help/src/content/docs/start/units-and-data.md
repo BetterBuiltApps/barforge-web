@@ -85,7 +85,7 @@ A bodyweight taken from Apple Health (**Use Health value** in your profile) stay
 
 Bar Trace video clips are handled separately. They save to your photo library either way. You can choose in Data & Privacy whether they also sync to iCloud so your other devices can play them, and the screen shows how much space your clips use.
 
-:::note[Android]
+:::note[Android: where your data lives]
 Android keeps everything on the phone. There is no iCloud sync and no sync setting. Your sessions, records, profile and Bar Trace clips are stored on this device only, clips are copied into the app's private storage, and the app makes no network calls of its own.<!-- since 1.5 --> Clips you record in the app are also copied to your gallery (Movies, then Barforge Weightlifting) on Android 10 and newer, so you keep the video if you change phones. What your gallery backs up is up to you; Barforge Weightlifting sends nothing.<!-- /since -->
 :::
 
@@ -122,7 +122,7 @@ If the app cannot prepare a file for the share sheet, for example when the devic
 
 A dumbbell set's weight is per hand, so its exercise is named with "(dumbbell, per hand)", for example Push Press (dumbbell, per hand). When you import such a file again, those rows are listed as not matched rather than read as a barbell weight.
 
-:::note[Android]
+:::note[Android: CSV export]
 On Android, open **Locker**, then **Settings**, and tap **Export PRs, stats & history (CSV)** under **Data**. It sends all three files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with **Couldn't save your last change** and names what it was doing, for example "While exporting your training data". Nothing is sent, and your log is not affected.
 :::
 
@@ -148,7 +148,7 @@ The record lists the app version, your phone's model and system version, and up 
 
 It stays on your phone unless you share it. Nothing is sent automatically, and **Erase all my data** clears it.
 
-:::note[Android]
+:::note[Android: sending diagnostics]
 The steps are the same on Android.
 :::
 
@@ -198,7 +198,7 @@ In each case the notice tells you how to remove it yourself: open iOS Settings, 
 
 If the app could not clear its data, it says "Your training data was not erased" and nothing was deleted, though the rest timer, reminders and calendar events may already have been cleared. Restart the app and try again. If the app could not open its saved data at all, it says nothing was erased and that what you see is a temporary store. Restart, and contact support before erasing if it stays that way.
 
-:::note[Android]
+:::note[Android: erasing your data]
 Android has no iCloud, so the confirmation says all of your data goes from this device. Anything the erase could not clean up is listed after it, for example calendar events to delete in your calendar app.
 :::
 
