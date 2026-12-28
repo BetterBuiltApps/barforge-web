@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: David approved 2026-12-28: distinct Android note titles (accessibility)
+# Last change: David approved 2026-12-28: shorter search descriptions and help title suffix
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -4135,7 +4135,7 @@
 == google88a06e6f66d15e8c.html
   google-site-verification: google88a06e6f66d15e8c.html
 == help/404.html
-  404 | Barforge Weightlifting Help
+  404 | Barforge Help
   [meta] 404
   [meta] Step-by-step guides for Barforge Weightlifting, the snatch and clean & jerk training app: logging sessions, building workouts, Bar Trace and more.
   [meta] Step-by-step guides for Barforge Weightlifting, the snatch and clean & jerk training app: logging sessions, building workouts, Bar Trace and more.
@@ -4148,7 +4148,7 @@
   404
   Page not found. Check the URL or try using the search bar.
 == help/bar-trace/compare/index.html
-  Compare two lifts | Barforge Weightlifting Help
+  Compare two lifts | Barforge Help
   [meta] Compare two lifts
   [meta] Play two clips of the same lift side by side, see their bar paths on one chart and read what changed between them.
   [meta] Play two clips of the same lift side by side, see their bar paths on one chart and read what changed between them.
@@ -4262,7 +4262,7 @@
   Next
   Watch your set a few seconds later
 == help/bar-trace/delayed-replay/index.html
-  Watch your set a few seconds later | Barforge Weightlifting Help
+  Watch your set a few seconds later | Barforge Help
   [meta] Watch your set a few seconds later
   [meta] Use Delayed Replay to see each rep on your phone a few seconds after you lift it, without recording anything.
   [meta] Use Delayed Replay to see each rep on your phone a few seconds after you lift it, without recording anything.
@@ -4365,7 +4365,7 @@
   Next
   Bar path tracker: film a lift and read it
 == help/bar-trace/film-a-lift/index.html
-  Bar path tracker: film a lift and read it | Barforge Weightlifting Help
+  Bar path tracker: film a lift and read it | Barforge Help
   [meta] Bar path tracker: film a lift and read it
   [meta] Track your bar path from a phone video. Film or import a lift, mark the plate, and read bar speed, path and phase timing. No sensor needed.
   [meta] Track your bar path from a phone video. Film or import a lift, mark the plate, and read bar speed, path and phase timing. No sensor needed.
@@ -4578,7 +4578,7 @@
   Next
   Where to put the phone
 == help/bar-trace/filming/index.html
-  Where to put the phone | Barforge Weightlifting Help
+  Where to put the phone | Barforge Help
   [meta] Where to put the phone
   [meta] Set up the camera at the right angle and distance so Bar Trace can grade your lift and trace the bar cleanly.
   [meta] Set up the camera at the right angle and distance so Bar Trace can grade your lift and trace the bar cleanly.
@@ -4692,7 +4692,7 @@
   Next
   Your grade and the one thing to fix
 == help/bar-trace/grade-and-what-to-fix/index.html
-  Your grade and the one thing to fix | Barforge Weightlifting Help
+  Your grade and the one thing to fix | Barforge Help
   [meta] Your grade and the one thing to fix
   [meta] Read the letter grade on a Bar Trace result, see the fault to work on first, and learn how many analyses are free each month.
   [meta] Read the letter grade on a Bar Trace result, see the fault to work on first, and learn how many analyses are free each month.
@@ -4818,7 +4818,7 @@
   Next
   See your progress over time
 == help/bar-trace/progress-over-time/index.html
-  See your progress over time | Barforge Weightlifting Help
+  See your progress over time | Barforge Help
   [meta] See your progress over time
   [meta] Check whether a lift is getting better against your own earlier clips, and read the trend on the Bar Trace tab.
   [meta] Check whether a lift is getting better against your own earlier clips, and read the trend on the Bar Trace tab.
@@ -4924,7 +4924,7 @@
   Next
   Share a lift with the bar path
 == help/bar-trace/share-the-lift/index.html
-  Share a lift with the bar path | Barforge Weightlifting Help
+  Share a lift with the bar path | Barforge Help
   [meta] Share a lift with the bar path
   [meta] Make a video of an analysed lift with the bar path, the grade and your stats burned in, and send or save it anywhere.
   [meta] Make a video of an analysed lift with the bar path, the grade and your stats burned in, and send or save it anywhere.
@@ -5032,7 +5032,7 @@
   Next
   Technique Doctor from your Bar Trace clips
 == help/bar-trace/technique-doctor/index.html
-  Technique Doctor from your Bar Trace clips | Barforge Weightlifting Help
+  Technique Doctor from your Bar Trace clips | Barforge Help
   [meta] Technique Doctor from your Bar Trace clips
   [meta] See which snatch or clean and jerk fault your filmed lifts keep showing, starting from a Bar Trace result.
   [meta] See which snatch or clean and jerk fault your filmed lifts keep showing, starting from a Bar Trace result.
@@ -5142,7 +5142,7 @@
   Next
   Run meet day with the warm-up room
 == help/compete/meet-day/index.html
-  Run meet day with the warm-up room | Barforge Weightlifting Help
+  Run meet day with the warm-up room | Barforge Help
   [meta] Run meet day with the warm-up room
   [meta] Set your openers, pace your warm-ups by counting platform attempts, track each attempt and watch your total build.
   [meta] Set your openers, pace your warm-ups by counting platform attempts, track each attempt and watch your total build.
@@ -5261,7 +5261,7 @@
   Next
   Plan back from your meet date
 == help/compete/meet-planner/index.html
-  Plan back from your meet date | Barforge Weightlifting Help
+  Plan back from your meet date | Barforge Help
   [meta] Plan back from your meet date
   [meta] Enter your meet date and get a countdown, training blocks, a taper, rehearsal habits and a weight class pace laid out for you.
   [meta] Enter your meet date and get a countdown, training blocks, a taper, rehearsal habits and a weight class pace laid out for you.
@@ -5372,7 +5372,7 @@
   Next
   Score your total with Sinclair and Robi points
 == help/compete/sinclair-and-robi/index.html
-  Score your total with Sinclair and Robi points | Barforge Weightlifting Help
+  Score your total with Sinclair and Robi points | Barforge Help
   [meta] Score your total with Sinclair and Robi points
   [meta] Turn a snatch and clean and jerk total into a Sinclair score or Robi points, and see how each is worked out and what is free.
   [meta] Turn a snatch and clean and jerk total into a Sinclair score or Robi points, and see how each is worked out and what is free.
@@ -5493,8 +5493,8 @@
 == help/index.html
   Weightlifting app help and guides | Barforge Weightlifting
   [meta] Barforge Weightlifting Help
-  [meta] Step-by-step guides for Barforge Weightlifting, the weightlifting app for the snatch and clean & jerk: logging sessions, programs, bar path video analysis, Technique Doctor and meet tools.
-  [meta] Step-by-step guides for Barforge Weightlifting, the weightlifting app for the snatch and clean & jerk: logging sessions, programs, bar path video analysis, Technique Doctor and meet tools.
+  [meta] Guides for Barforge Weightlifting, the snatch and clean & jerk app: logging, programs, bar path video, Technique Doctor and meet tools.
+  [meta] Guides for Barforge Weightlifting, the snatch and clean & jerk app: logging, programs, bar path video, Technique Doctor and meet tools.
   Skip to content
   Barforge Weightlifting Help
   SearchCtrlK
@@ -5547,7 +5547,7 @@
   free weightlifting calculators
   cover Sinclair, Robi points, 1RM, plates, weight classes and more.
 == help/more/add-the-widget/index.html
-  Add the weightlifting widget to your Home Screen | Barforge Weightlifting Help
+  Add the weightlifting widget to your Home Screen | Barforge Help
   [meta] Add the weightlifting widget to your Home Screen
   [meta] Put your next session, this week's tonnage, your best lifts, your latest PR and the days to your meet on your iPhone or Android home screen.
   [meta] Put your next session, this week's tonnage, your best lifts, your latest PR and the days to your meet on your iPhone or Android home screen.
@@ -5668,7 +5668,7 @@
   Next
   Analyze with AI
 == help/more/analyze-with-ai/index.html
-  Analyze with AI | Barforge Weightlifting Help
+  Analyze with AI | Barforge Help
   [meta] Analyze with AI
   [meta] Export your own training log as one file, choose what goes in, and ask an AI assistant questions about it.
   [meta] Export your own training log as one file, choose what goes in, and ask an AI assistant questions about it.
@@ -5777,7 +5777,7 @@
   Next
   Light, dark and your gym's look
 == help/more/appearance/index.html
-  Light, dark and your gym's look | Barforge Weightlifting Help
+  Light, dark and your gym's look | Barforge Help
   [meta] Light, dark and your gym's look
   [meta] Pick a light or dark theme, give the app a look from the platform, or put your gym on it.
   [meta] Pick a light or dark theme, give the app a look from the platform, or put your gym on it.
@@ -5935,7 +5935,7 @@
   Next
   Train around an injury with Body
 == help/more/body/index.html
-  Train around an injury with Body | Barforge Weightlifting Help
+  Train around an injury with Body | Barforge Help
   [meta] Train around an injury with Body
   [meta] Log an injury, pick a stage, and the app keeps loading movements out of your weightlifting sessions and brings them back as you recover. Free.
   [meta] Log an injury, pick a stage, and the app keeps loading movements out of your weightlifting sessions and brings them back as you recover. Free.
@@ -6067,7 +6067,7 @@
   Next
   iCloud clip storage
 == help/more/clip-storage/index.html
-  iCloud clip storage | Barforge Weightlifting Help
+  iCloud clip storage | Barforge Help
   [meta] iCloud clip storage
   [meta] Keep your filmed Bar Trace clips in iCloud so they follow you to a new iPhone, and what Android does instead.
   [meta] Keep your filmed Bar Trace clips in iCloud so they follow you to a new iPhone, and what Android does instead.
@@ -6165,7 +6165,7 @@
   Next
   Explore features and tips
 == help/more/explore-features/index.html
-  Explore features and tips | Barforge Weightlifting Help
+  Explore features and tips | Barforge Help
   [meta] Explore features and tips
   [meta] Find what the app can do in the Explore list, what the daily feature card and tips are, how to turn them off, and where What's New lives.
   [meta] Find what the app can do in the Explore list, what the daily feature card and tips are, how to turn them off, and where What's New lives.
@@ -6291,7 +6291,7 @@
   Next
   Gym Branding
 == help/more/gym-branding/index.html
-  Gym Branding | Barforge Weightlifting Help
+  Gym Branding | Barforge Help
   [meta] Gym Branding
   [meta] Put your gym's logo, colour, name and motto on the app and on the clips you share.
   [meta] Put your gym's logo, colour, name and motto on the app and on the clips you share.
@@ -6393,7 +6393,7 @@
   Next
   Connect Apple Health or Health Connect
 == help/more/health/index.html
-  Connect Apple Health or Health Connect | Barforge Weightlifting Help
+  Connect Apple Health or Health Connect | Barforge Help
   [meta] Connect Apple Health or Health Connect
   [meta] Turn on the four Health switches to adapt rest, suggest readiness, save workouts and offer your latest bodyweight.
   [meta] Turn on the four Health switches to adapt rest, suggest readiness, save workouts and offer your latest bodyweight.
@@ -6499,7 +6499,7 @@
   Next
   Import your history
 == help/more/import-history/index.html
-  Import your history | Barforge Weightlifting Help
+  Import your history | Barforge Help
   [meta] Import your history
   [meta] Where to find the import, which files it reads, and what to expect before you bring an old log into the Log Book.
   [meta] Where to find the import, which files it reads, and what to expect before you bring an old log into the Log Book.
@@ -6611,7 +6611,7 @@
   Next
   Profile, XP, badges and settings: the Locker
 == help/more/locker/index.html
-  Profile, XP, badges and settings: the Locker | Barforge Weightlifting Help
+  Profile, XP, badges and settings: the Locker | Barforge Help
   [meta] Profile, XP, badges and settings: the Locker
   [meta] Where to find your profile, XP and badges, settings, Apple Health or Health Connect, and your subscription in the Locker tab.
   [meta] Where to find your profile, XP and badges, settings, Apple Health or Health Connect, and your subscription in the Locker tab.
@@ -6783,7 +6783,7 @@
   Next
   Pick a Look
 == help/more/looks/index.html
-  Pick a Look | Barforge Weightlifting Help
+  Pick a Look | Barforge Help
   [meta] Pick a Look
   [meta] Change the accent and surfaces of the whole app to a look you like.
   [meta] Change the accent and surfaces of the whole app to a look you like.
@@ -6870,7 +6870,7 @@
   Next
   Reset your numbers
 == help/more/reset-your-numbers/index.html
-  Reset your numbers | Barforge Weightlifting Help
+  Reset your numbers | Barforge Help
   [meta] Reset your numbers
   [meta] Lower the maxes your workouts load from after time off, illness or injury, without touching your PR history.
   [meta] Lower the maxes your workouts load from after time off, illness or injury, without touching your PR history.
@@ -6976,7 +6976,7 @@
   Next
   Start a session with Siri or a shortcut
 == help/more/start-with-siri-or-a-shortcut/index.html
-  Start a session with Siri or a shortcut | Barforge Weightlifting Help
+  Start a session with Siri or a shortcut | Barforge Help
   [meta] Start a session with Siri or a shortcut
   [meta] Ask Siri or use the Shortcuts app to open today's session, your Log Book, your PRs or the days to your meet.
   [meta] Ask Siri or use the Shortcuts app to open today's session, your Log Book, your PRs or the days to your meet.
@@ -7094,7 +7094,7 @@
   Next
   Strength ratios
 == help/more/strength-ratios/index.html
-  Strength ratios | Barforge Weightlifting Help
+  Strength ratios | Barforge Help
   [meta] Strength ratios
   [meta] Set your lifts against each other to see which one is lagging and what your generated sessions do about it.
   [meta] Set your lifts against each other to see which one is lagging and what your generated sessions do about it.
@@ -7206,7 +7206,7 @@
   Next
   The daily idea card and moment tips
 == help/more/tips-and-ideas/index.html
-  The daily idea card and moment tips | Barforge Weightlifting Help
+  The daily idea card and moment tips | Barforge Help
   [meta] The daily idea card and moment tips
   [meta] How the one-idea-a-day card on Train and the short tips at the right moment work, when they stay away, and how to switch them off or bring them back.
   [meta] How the one-idea-a-day card on Train and the short tips at the right moment work, when they stay away, and how to switch them off or bring them back.
@@ -7341,7 +7341,7 @@
   Next
   Weightlifting calculators and plate loader
 == help/more/tools/index.html
-  Weightlifting calculators and plate loader | Barforge Weightlifting Help
+  Weightlifting calculators and plate loader | Barforge Help
   [meta] Weightlifting calculators and plate loader
   [meta] Load a barbell plate by plate and estimate a one-rep max in the Tools tab, plus what every weightlifting calculator in the app does.
   [meta] Load a barbell plate by plate and estimate a one-rep max in the Tools tab, plus what every weightlifting calculator in the app does.
@@ -7502,7 +7502,7 @@
   Next
   The What's New screen
 == help/more/whats-new-screen/index.html
-  The What's New screen | Barforge Weightlifting Help
+  The What's New screen | Barforge Help
   [meta] The What's New screen
   [meta] What the short What's New screen shows after an update, when it appears, how to open it again and how to find new features in Explore.
   [meta] What the short What's New screen shows after an update, when it appears, how to open it again and how to find new features in Explore.
@@ -7615,7 +7615,7 @@
   Next
   Home screen widgets
 == help/more/widgets/index.html
-  Home screen widgets | Barforge Weightlifting Help
+  Home screen widgets | Barforge Help
   [meta] Home screen widgets
   [meta] The four widgets that put your next session, best lifts and meet countdown on the home screen, and which one to pick.
   [meta] The four widgets that put your next session, best lifts and meet countdown on the home screen, and which one to pick.
@@ -7734,7 +7734,7 @@
   Next
   What's new: release notes
 == help/releases/whats-new/index.html
-  What's new: release notes | Barforge Weightlifting Help
+  What's new: release notes | Barforge Help
   [meta] What's new: release notes
   [meta] Release notes for each version of the Barforge Weightlifting app that has shipped: new features, improvements and fixes.
   [meta] Release notes for each version of the Barforge Weightlifting app that has shipped: new features, improvements and fixes.
@@ -7918,7 +7918,7 @@
   Previous
   Home screen widgets
 == help/start/analyze-with-ai/index.html
-  Ask an AI about your training | Barforge Weightlifting Help
+  Ask an AI about your training | Barforge Help
   [meta] Ask an AI about your training
   [meta] Export your log as one file, attach it in ChatGPT, Claude or Gemini, and ask questions about your own numbers.
   [meta] Export your log as one file, attach it in ChatGPT, Claude or Gemini, and ask questions about your own numbers.
@@ -8032,7 +8032,7 @@
   Next
   Get started with the weightlifting app
 == help/start/getting-started/index.html
-  Get started with the weightlifting app | Barforge Weightlifting Help
+  Get started with the weightlifting app | Barforge Help
   [meta] Get started with the weightlifting app
   [meta] Set up Barforge Weightlifting, the weightlifting app for the snatch and clean & jerk: the tabs, your first session and what is free.
   [meta] Set up Barforge Weightlifting, the weightlifting app for the snatch and clean & jerk: the tabs, your first session and what is free.
@@ -8173,7 +8173,7 @@
   Next
   Import a CSV, Hevy or Strong workout history
 == help/start/import-from-csv/index.html
-  Import a CSV, Hevy or Strong workout history | Barforge Weightlifting Help
+  Import a CSV, Hevy or Strong workout history | Barforge Help
   [meta] Import a CSV, Hevy or Strong workout history
   [meta] Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm.
   [meta] Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm.
@@ -8291,7 +8291,7 @@
   Next
   Import your weightlifting log from another app
 == help/start/import-your-history/index.html
-  Import your weightlifting log from another app | Barforge Weightlifting Help
+  Import your weightlifting log from another app | Barforge Help
   [meta] Import your weightlifting log from another app
   [meta] Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong.
   [meta] Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong.
@@ -8436,7 +8436,7 @@
   Next
   Kilograms or pounds, and where your data lives
 == help/start/units-and-data/index.html
-  Kilograms or pounds, and where your data lives | Barforge Weightlifting Help
+  Kilograms or pounds, and where your data lives | Barforge Help
   [meta] Kilograms or pounds, and where your data lives
   [meta] Switch the weightlifting app between kilograms and pounds, and learn where your training data and video clips are stored on your phone.
   [meta] Switch the weightlifting app between kilograms and pounds, and learn where your training data and video clips are stored on your phone.
@@ -8623,7 +8623,7 @@
   Next
   Build a custom weightlifting workout
 == help/train/build-a-workout/index.html
-  Build a custom weightlifting workout | Barforge Weightlifting Help
+  Build a custom weightlifting workout | Barforge Help
   [meta] Build a custom weightlifting workout
   [meta] Create a one-off workout from a quick check-in, then swap exercises, edit blocks and sets, and start it. Built around how you feel today.
   [meta] Create a one-off workout from a quick check-in, then swap exercises, edit blocks and sets, and start it. Built around how you feel today.
@@ -8812,7 +8812,7 @@
   Next
   Build My Workout
 == help/train/build-my-workout/index.html
-  Build My Workout | Barforge Weightlifting Help
+  Build My Workout | Barforge Help
   [meta] Build My Workout
   [meta] Answer a short check-in and get a session built around your energy, sore muscles and time, with a note saying why.
   [meta] Answer a short check-in and get a session built around your energy, sore muscles and time, with a note saying why.
@@ -8922,7 +8922,7 @@
   Next
   Put your sessions in your calendar
 == help/train/calendar-sync/index.html
-  Put your sessions in your calendar | Barforge Weightlifting Help
+  Put your sessions in your calendar | Barforge Help
   [meta] Put your sessions in your calendar
   [meta] Sync your next two weeks of program sessions and your planned meets to your calendar, or add a whole program once as an .ics file.
   [meta] Sync your next two weeks of program sessions and your planned meets to your calendar, or add a whole program once as an .ics file.
@@ -9046,7 +9046,7 @@
   Next
   Weightlifting complexes: build and log one
 == help/train/complexes/index.html
-  Weightlifting complexes: build and log one | Barforge Weightlifting Help
+  Weightlifting complexes: build and log one | Barforge Help
   [meta] Weightlifting complexes: build and log one
   [meta] Chain two or more lifts on one bar, check every transition, load it off your weakest part, and log the complex as one set.
   [meta] Chain two or more lifts on one bar, check every transition, load it off your weakest part, and log the complex as one set.
@@ -9178,7 +9178,7 @@
   Next
   Cycle Report
 == help/train/cycle-report/index.html
-  Cycle Report | Barforge Weightlifting Help
+  Cycle Report | Barforge Help
   [meta] Cycle Report
   [meta] When a program ends, see where you started against where you finished and what limited you, so you can pick the next phase.
   [meta] When a program ends, see where you started against where you finished and what limited you, so you can pick the next phase.
@@ -9286,7 +9286,7 @@
   Next
   Log a weightlifting session
 == help/train/log-a-session/index.html
-  Log a weightlifting session | Barforge Weightlifting Help
+  Log a weightlifting session | Barforge Help
   [meta] Log a weightlifting session
   [meta] Start a workout from the Train tab, log each set as Made or Miss, use the rest timer, and finish. Works for the snatch, clean & jerk and accessories.
   [meta] Start a workout from the Train tab, log each set as Made or Miss, use the rest timer, and finish. Works for the snatch, clean & jerk and accessories.
@@ -9495,7 +9495,7 @@
   Next
   Log Book
 == help/train/log-book/index.html
-  Log Book | Barforge Weightlifting Help
+  Log Book | Barforge Help
   [meta] Log Book
   [meta] Find every session you have trained, view it as a list or calendar, and print, share or export it.
   [meta] Find every session you have trained, view it as a list or calendar, and print, share or export it.
@@ -9616,7 +9616,7 @@
   Next
   How Miss Coach works
 == help/train/miss-coach/index.html
-  How Miss Coach works | Barforge Weightlifting Help
+  How Miss Coach works | Barforge Help
   [meta] How Miss Coach works
   [meta] Tag why a lift failed and get the cue for that fault, then see the faults connect over weeks in Technique Doctor.
   [meta] Tag why a lift failed and get the cue for that fault, then see the faults connect over weeks in Technique Doctor.
@@ -9712,7 +9712,7 @@
   Next
   Write your own weightlifting program
 == help/train/program-builder/index.html
-  Write your own weightlifting program | Barforge Weightlifting Help
+  Write your own weightlifting program | Barforge Help
   [meta] Write your own weightlifting program
   [meta] Build a multi-week weightlifting program in Program Builder, set each day's lifts and loads, then run it, print it or send it.
   [meta] Build a multi-week weightlifting program in Program Builder, set each day's lifts and loads, then run it, print it or send it.
@@ -9852,7 +9852,7 @@
   Next
   Weightlifting programs: pick and run one
 == help/train/programs/index.html
-  Weightlifting programs: pick and run one | Barforge Weightlifting Help
+  Weightlifting programs: pick and run one | Barforge Help
   [meta] Weightlifting programs: pick and run one
   [meta] Choose one of the built-in weightlifting programs, follow each session, and handle the days you miss without losing your place.
   [meta] Choose one of the built-in weightlifting programs, follow each session, and handle the days you miss without losing your place.
@@ -10038,7 +10038,7 @@
   Next
   Weightlifting PR tracker and Log Book
 == help/train/prs-and-log-book/index.html
-  Weightlifting PR tracker and Log Book | Barforge Weightlifting Help
+  Weightlifting PR tracker and Log Book | Barforge Help
   [meta] Weightlifting PR tracker and Log Book
   [meta] See whether you are getting stronger, how personal records are saved, how to review past sessions, and how to import bar-speed data.
   [meta] See whether you are getting stronger, how personal records are saved, how to review past sessions, and how to import bar-speed data.
@@ -10212,7 +10212,7 @@
   Next
   Readiness outcomes
 == help/train/readiness/index.html
-  Readiness outcomes | Barforge Weightlifting Help
+  Readiness outcomes | Barforge Help
   [meta] Readiness outcomes
   [meta] See how your pre-session check-in answers line up with the work sets you actually made.
   [meta] See how your pre-session check-in answers line up with the work sets you actually made.
@@ -10317,7 +10317,7 @@
   Next
   Rest timer, spoken cues and heart rate
 == help/train/rest-timer/index.html
-  Rest timer, spoken cues and heart rate | Barforge Weightlifting Help
+  Rest timer, spoken cues and heart rate | Barforge Help
   [meta] Rest timer, spoken cues and heart rate
   [meta] How the rest timer runs between sets, what the Next line shows, how to hear the last seconds of a rest, and what the heart rate setting does.
   [meta] How the rest timer runs between sets, what the Next line shows, how to hear the last seconds of a rest, and what the heart rate setting does.
@@ -10433,7 +10433,7 @@
   Next
   Are you rested for a heavy session?
 == help/train/rested-for-heavy/index.html
-  Are you rested for a heavy session? | Barforge Weightlifting Help
+  Are you rested for a heavy session? | Barforge Help
   [meta] Are you rested for a heavy session?
   [meta] Train tells you, from the sessions you logged, whether you are rested for a heavy session or whether light work fits today.
   [meta] Train tells you, from the sessions you logged, whether you are rested for a heavy session or whether light work fits today.
@@ -10540,7 +10540,7 @@
   Next
   Strength Drivers: what moves your lifts
 == help/train/strength-drivers/index.html
-  Strength Drivers: what moves your lifts | Barforge Weightlifting Help
+  Strength Drivers: what moves your lifts | Barforge Help
   [meta] Strength Drivers: what moves your lifts
   [meta] Find out which habits in your own training log go with your strongest weeks, what each verdict word means, and what to try for two weeks.
   [meta] Find out which habits in your own training log go with your strongest weeks, what each verdict word means, and what to try for two weeks.
@@ -10748,7 +10748,7 @@
   Next
   Fix snatch and clean & jerk faults
 == help/train/technique-doctor/index.html
-  Fix snatch and clean & jerk faults | Barforge Weightlifting Help
+  Fix snatch and clean & jerk faults | Barforge Help
   [meta] Fix snatch and clean & jerk faults
   [meta] Read what your own filmed lifts and tagged misses keep showing, see which snatch or clean & jerk fault to work on first, and browse drills.
   [meta] Read what your own filmed lifts and tagged misses keep showing, see which snatch or clean & jerk fault to work on first, and browse drills.
@@ -10869,7 +10869,7 @@
   Next
   Training volume and intensity for lifters
 == help/train/training-volume/index.html
-  Training volume and intensity for lifters | Barforge Weightlifting Help
+  Training volume and intensity for lifters | Barforge Help
   [meta] Training volume and intensity for lifters
   [meta] See your average relative intensity, how many lifts you took at 70% or more, and how your work splits between the lifts, pulls and squats.
   [meta] See your average relative intensity, how many lifts you took at 70% or more, and how your work splits between the lifts, pulls and squats.
@@ -11008,7 +11008,7 @@
 == help/videos/v2/L4.vtt eb6b40ad823a1a65
 == index.html
   Weightlifting App: Bar Path, Programs and Meet Day | Barforge
-  [meta] Weightlifting app for the snatch and clean & jerk: track your bar path from a phone video, find out why a lift missed, run programs and meet day. Free on iPhone and Android.
+  [meta] Weightlifting app for the snatch and clean & jerk: bar path from phone video, miss fixes, programs and meet day. Free on iPhone and Android.
   [meta] Barforge Weightlifting: Snatch. Clean & Jerk. Measured.
   [meta] Film a lift and see where the bar went. Get the fix before your next set. Built for competitive weightlifting: the snatch and the clean & jerk. No account. No signup. Free to download.
   Skip to content
