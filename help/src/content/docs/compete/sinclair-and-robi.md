@@ -20,7 +20,7 @@ verified_for: "1.8"
 since: "1.8"
 ---
 
-Sinclair and Robi points let you compare totals across bodyweights. Both are free calculators under **Compete** in the **Tools** tab, one tile each: **Sinclair** and **Robi Points**.
+Sinclair and Robi points let you compare totals across bodyweights. Both are free calculators <!-- until next -->under **Compete** in the **Tools** tab<!-- /until --><!-- since next -->under **Calculate** in the **Tools** tab<!-- /since -->, one tile each: **Sinclair** and **Robi Points**.
 
 ## Sinclair
 
