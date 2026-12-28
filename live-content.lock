@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: Accessibility second pass: distinct Android note titles; approved by David 2026-12-28
+# Last change: SEO second pass: import page titles, canonicals, App Store link; approved by David 2026-12-28
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -748,7 +748,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -878,7 +878,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -990,7 +990,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1102,7 +1102,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1231,7 +1231,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1318,7 +1318,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1417,7 +1417,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1570,7 +1570,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1709,7 +1709,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1822,7 +1822,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -1976,7 +1976,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -2101,7 +2101,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -2249,7 +2249,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -2381,7 +2381,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -2529,7 +2529,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -2656,7 +2656,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -2767,7 +2767,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -2935,7 +2935,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3086,7 +3086,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3195,7 +3195,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3330,7 +3330,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3447,7 +3447,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3564,7 +3564,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3677,7 +3677,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3820,7 +3820,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -3969,7 +3969,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -4082,7 +4082,7 @@
   Programs that set your weights from your own maxes
   Bar path and a technique grade from a phone video, no sensor
   A free tier with no account, on iPhone and Android
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -4164,8 +4164,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -4207,7 +4207,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -4278,8 +4278,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -4321,7 +4321,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -4381,8 +4381,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -4424,7 +4424,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -4594,8 +4594,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -4637,7 +4637,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -4708,8 +4708,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -4751,7 +4751,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -4834,8 +4834,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -4877,7 +4877,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -4940,8 +4940,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -4983,7 +4983,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5048,8 +5048,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5091,7 +5091,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5158,8 +5158,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5201,7 +5201,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5277,8 +5277,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5320,7 +5320,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5388,8 +5388,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5431,7 +5431,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5563,8 +5563,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5606,7 +5606,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5684,8 +5684,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5727,7 +5727,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5793,8 +5793,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5836,7 +5836,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -5951,8 +5951,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -5994,7 +5994,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6083,8 +6083,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6126,7 +6126,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6181,8 +6181,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6224,7 +6224,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6307,8 +6307,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6350,7 +6350,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6409,8 +6409,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6452,7 +6452,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6499,10 +6499,10 @@
   Previous
   Gym Branding
   Next
-  Import your history
+  Where to find history import
 == help/more/import-history/index.html
-  Import your history | Barforge Help
-  [meta] Import your history
+  Where to find history import | Barforge Help
+  [meta] Where to find history import
   [meta] Where to find the import, which files it reads, and what to expect before you bring an old log into the Log Book.
   [meta] Where to find the import, which files it reads, and what to expect before you bring an old log into the Log Book.
   Skip to content
@@ -6515,8 +6515,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6558,7 +6558,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6582,7 +6582,7 @@
   Open it
   Steps
   Good to know
-  Import your history
+  Where to find history import
   Import brings workouts from a file or another app into your Log Book, so your records and trends start full. It is free, and nothing leaves your phone.
   Open it
   Section titled “Open it”
@@ -6627,8 +6627,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6670,7 +6670,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6781,7 +6781,7 @@
   Android
   On Android, Pro is billed to your Google Play account. While you are on Free, the Subscription screen lists what Pro includes above the plan buttons. If prices cannot load there is a Try Again button, and if a purchase does not go through, a line under the buttons says so. If you pay with a slower method such as cash or a bank transfer, the screen says the payment is pending, and Pro unlocks as soon as Google Play confirms it. Buying again does not speed it up. Once you have Pro, the screen has a Manage in Google Play button to change or cancel it. There is no Restore Purchases button: the app checks Google Play for your subscription itself, so a new phone signed in with the same Google account gets Pro back. If Google Play cannot be reached when the app opens, Pro stays on from the last time Google Play confirmed it, for up to seven days.
   Previous
-  Import your history
+  Where to find history import
   Next
   Pick a Look
 == help/more/looks/index.html
@@ -6799,8 +6799,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6842,7 +6842,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6886,8 +6886,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -6929,7 +6929,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -6992,8 +6992,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7035,7 +7035,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -7110,8 +7110,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7153,7 +7153,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -7222,8 +7222,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7265,7 +7265,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -7357,8 +7357,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7400,7 +7400,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -7518,8 +7518,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7561,7 +7561,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -7631,8 +7631,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7674,7 +7674,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -7750,8 +7750,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7793,7 +7793,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -7934,8 +7934,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -7977,7 +7977,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -8048,8 +8048,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -8091,7 +8091,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -8173,10 +8173,10 @@
   Previous
   Ask an AI about your training
   Next
-  Import a CSV, Hevy or Strong workout history
+  Import a CSV from Hevy or Strong
 == help/start/import-from-csv/index.html
-  Import a CSV, Hevy or Strong workout history | Barforge Help
-  [meta] Import a CSV, Hevy or Strong workout history
+  Import a CSV from Hevy or Strong | Barforge Help
+  [meta] Import a CSV from Hevy or Strong
   [meta] Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm.
   [meta] Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm.
   Skip to content
@@ -8189,8 +8189,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -8232,7 +8232,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -8258,7 +8258,7 @@
   What the file needs
   How rows are handled
   Review, then import
-  Import a CSV, Hevy or Strong workout history
+  Import a CSV from Hevy or Strong
   The importer also reads your own spreadsheet, with a template, shorthand like 80x2x3, name matching and undo. For those, read
   Import your training history
   . This page covers CSV files from Hevy, Strong and a Barforge Weightlifting export.
@@ -8291,10 +8291,10 @@
   Previous
   Get started with the weightlifting app
   Next
-  Import your weightlifting log from another app
+  Import a spreadsheet training log
 == help/start/import-your-history/index.html
-  Import your weightlifting log from another app | Barforge Help
-  [meta] Import your weightlifting log from another app
+  Import a spreadsheet training log | Barforge Help
+  [meta] Import a spreadsheet training log
   [meta] Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong.
   [meta] Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong.
   Skip to content
@@ -8307,8 +8307,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -8350,7 +8350,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -8380,7 +8380,7 @@
   Already in your log
   Undo and PRs
   What is not read
-  Import your weightlifting log from another app
+  Import a spreadsheet training log
   Go to Settings, then Data &#x26; Privacy, then Import Training History (CSV). Free for everyone. Nothing
   leaves your phone, and nothing is saved until you tap Import.
   Three ways in
@@ -8434,7 +8434,7 @@
   The Import Training History (CSV) row is in the Data section of Settings, next to Export, not under Data &#x26; Privacy. The file picker is the system document picker. The results are the same as on iPhone.
   A workout file (.liftinglabworkout) or program file shared to Barforge Weightlifting from another app shows what is in it first. Nothing is saved until you tap Save, and Cancel saves nothing.
   Previous
-  Import a CSV, Hevy or Strong workout history
+  Import a CSV from Hevy or Strong
   Next
   Kilograms or pounds, and where your data lives
 == help/start/units-and-data/index.html
@@ -8452,8 +8452,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -8495,7 +8495,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -8621,7 +8621,7 @@
   Android: erasing your data
   Android has no iCloud, so the confirmation says all of your data goes from this device. Anything the erase could not clean up is listed after it, for example calendar events to delete in your calendar app.
   Previous
-  Import your weightlifting log from another app
+  Import a spreadsheet training log
   Next
   Build a custom weightlifting workout
 == help/train/build-a-workout/index.html
@@ -8639,8 +8639,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -8682,7 +8682,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -8828,8 +8828,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -8871,7 +8871,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -8938,8 +8938,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -8981,7 +8981,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -9062,8 +9062,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -9105,7 +9105,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -9194,8 +9194,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -9237,7 +9237,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -9302,8 +9302,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -9345,7 +9345,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -9511,8 +9511,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -9554,7 +9554,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -9632,8 +9632,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -9675,7 +9675,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -9728,8 +9728,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -9771,7 +9771,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -9868,8 +9868,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -9911,7 +9911,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -10054,8 +10054,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -10097,7 +10097,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -10228,8 +10228,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -10271,7 +10271,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -10333,8 +10333,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -10376,7 +10376,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -10449,8 +10449,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -10492,7 +10492,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -10556,8 +10556,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -10599,7 +10599,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -10764,8 +10764,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -10807,7 +10807,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -10885,8 +10885,8 @@
   Start here
   Ask an AI about your training
   Get started with the weightlifting app
-  Import a CSV, Hevy or Strong workout history
-  Import your weightlifting log from another app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
   Kilograms or pounds, and where your data lives
   Training
   Build a custom weightlifting workout
@@ -10928,7 +10928,7 @@
   Explore features and tips
   Gym Branding
   Connect Apple Health or Health Connect
-  Import your history
+  Where to find history import
   Profile, XP, badges and settings: the Locker
   Pick a Look
   Reset your numbers
@@ -11026,7 +11026,7 @@
   Snatch. Clean & Jerk. Measured.
   Film a lift and see where the bar went. Get the fix before your next set. Built for competitive weightlifting: the snatch and the clean & jerk.
   No account. No signup. Free to download.
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play
@@ -11225,7 +11225,7 @@
   Meet Planner and Meet Day: blocks back from your meet, warm-up pacing and the attempt board
   Gym Branding: your gym logo, colour and name on the app and your shared clips
   Import data from a VBT sensor you already own
-  [link] https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003
+  [link] https://apps.apple.com/us/app/barforge-weightlifting/id6804514003
   [image] app-store-badge-black.svg Download on the App Store
   [link] https://play.google.com/store/apps/details?id=com.betterbuiltapps.liftinglab
   [image] google-play-badge.png Get it on Google Play

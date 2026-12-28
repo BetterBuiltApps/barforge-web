@@ -1,5 +1,11 @@
 ---
 title: Analyze with AI
+head:
+  # Same subject as /help/start/analyze-with-ai/, which is the page search should show. This address stays because it is linked.
+  - tag: link
+    attrs:
+      rel: canonical
+      href: https://barforgeweightlifting.com/help/start/analyze-with-ai/
 description: Export your own training log as one file, choose what goes in, and ask an AI assistant questions about it.
 covers:
   - shared/ios/App/Features/Me/AnalyzeWithAIView.swift
