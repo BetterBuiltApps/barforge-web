@@ -1,5 +1,5 @@
 ---
-title: "Import a CSV, Hevy or Strong workout history"
+title: "Import a CSV from Hevy or Strong"
 description: "Bring past sessions into your log from the app's own export, Hevy, Strong or a spreadsheet, after a review that saves nothing until you confirm."
 covers:
   - shared/ios/App/Features/Me/DataPrivacySettingsView.swift

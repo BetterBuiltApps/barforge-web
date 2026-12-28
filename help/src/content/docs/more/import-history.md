@@ -1,5 +1,11 @@
 ---
-title: Import your history
+title: Where to find history import
+head:
+  # Same subject as /help/start/import-your-history/, which is the page search should show. This address stays because it is linked.
+  - tag: link
+    attrs:
+      rel: canonical
+      href: https://barforgeweightlifting.com/help/start/import-your-history/
 description: Where to find the import, which files it reads, and what to expect before you bring an old log into the Log Book.
 covers:
   - shared/ios/App/Features/Me/DataPrivacySettingsView.swift

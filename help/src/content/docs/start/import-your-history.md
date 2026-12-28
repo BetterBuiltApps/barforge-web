@@ -1,5 +1,5 @@
 ---
-title: "Import your weightlifting log from another app"
+title: "Import a spreadsheet training log"
 description: "Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong."
 covers:
   - shared/ios/App/Features/Me/DataPrivacySettingsView.swift
