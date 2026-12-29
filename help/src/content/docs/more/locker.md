@@ -38,6 +38,11 @@ Open your profile to set your name, date of birth, bodyweight, weight class, pho
 Other sections in the Locker:
 
 - **My Gyms**: your home, club and competition gyms, each with its own bar and plates. Workouts and tools use your default gym.
+<!-- since next -->
+
+  Pick the bar each gym uses under **Bar**: the men's 20 kg, women's 15 kg, a 7 kg technique bar, a youth 10 kg, the 45 lb bar or the women's 35 lb bar. Setting up in pounds as a woman starts you on the 35 lb bar, which loads in whole pounds. If you change your sex in your profile, your default gym's bar follows, unless you chose a bar yourself. Pick the bar that matches the one you load, so the plates the app shows add up.
+
+<!-- /since -->
 <!-- since 1.8 -->
 
 - **Explore features**: the first row. It lists what the app can do, with search and filters, and counts how many you have tried (see [Explore features and tips](/help/more/explore-features/)).
