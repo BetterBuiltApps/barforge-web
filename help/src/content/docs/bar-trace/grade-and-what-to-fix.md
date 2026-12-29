@@ -32,11 +32,10 @@ The grade is a score out of 100 shown as a letter: A+ from 95, A from 88, B from
 
 The card title tells you what was graded:
 
-- **Technique grade:** the lift is tagged, so the bar path and your body position were both read.
-- **Path score:** no lift is tagged. The card says "Tag the lift for the full technique grade."
-- **Strength grade:** a strength lift, graded rep by rep on bar path, consistency and speed curve. Bar speed itself is not graded because it follows the load.
+- **Technique grade:** a snatch, clean or pull, so the bar path and your body position were both read.
+- **Path score:** no lift is tagged, or the lift is graded on its path only, such as a squat or jerk. With no tag, the card says "Tag the lift for the full technique grade."
 
-If the app could not see you clearly, the card says the lift was graded on the bar alone. If the tracker lost the bar for much of the clip, the card says there is not enough tracking data to grade it, and the next step is to refilm. Where to put the phone is in [Where to put the phone](/help/bar-trace/filming/).
+If the app could not see you clearly, the card says the lift was graded on the bar alone. If the tracker lost the bar for much of the clip, **What the trace says** tells you so and asks you to re-film. Treat that grade with caution. Where to put the phone is in [Where to put the phone](/help/bar-trace/filming/).
 
 A light attempt, under 70% of your best for that lift, gets a note that heavy lifts can move differently. It never lowers the grade.
 

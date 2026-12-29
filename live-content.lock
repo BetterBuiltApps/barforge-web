@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: SEO second pass: import page titles, canonicals, App Store link; approved by David 2026-12-28
+# Last change: help fixes for Weightlifting 1.10 (PR 157), approved by David 2026-12-29
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -4202,7 +4202,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -4245,7 +4245,7 @@
   Before and Now: the older clip is Before (blue) and the newer is Now. Both play together, lined up at liftoff. Use the buttons under them to play, pause, or restart both.
   Paths overlaid: both bar paths on one chart, drawn to the same scale from a shared start.
   Then vs. now: peak speed, mean pull speed, horizontal drift, bar height and path score, each as Before, then Now, with the change. A tick marks a real improvement. A change smaller than the measuring noise is not judged.
-  Rep consistency: for two clips from one workout at one weight, how alike the bar paths were. See
+  Rep consistency: how alike the bar paths were, shown when your two clips come from one workout with at least three filmed reps at that weight. See
   Rep consistency
   .
   The speeds are per clip (the fastest point, and the average over the pull), not rep by rep.
@@ -4316,7 +4316,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -4419,7 +4419,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -4527,7 +4527,7 @@
   A speed PR still only counts against your clips at a similar weight, peak speed counts only the upward pull, and if something could not be read, the screen says why.
   Rep consistency (Pro)
   Section titled “Rep consistency (Pro)”
-  Film three or more reps of one lift at one weight in a workout, each from its set, and the result scores how alike their bar paths were, from 0 to 100, with the average spread in centimetres. The score only appears when there is one: too few reps, rough tracking or a clip imported on its own shows nothing. Compare shows the same score for two clips from one workout at one weight.
+  Film three or more reps of one lift at one weight in a workout, each from its set, and the result scores how alike their bar paths were, from 0 to 100, with the average spread in centimetres. The score only appears when there is one: too few reps, rough tracking or a clip imported on its own shows nothing. Compare shows the same score when the two clips come from a workout with three or more filmed reps at that weight.
   Android: rep consistency
   Android shows the same comparison, phases, positions and consistency score.
   The Setup note about your hips and knees only appears for lifts that start from the floor. Hang, block, segment and tall lifts start with a straighter knee by design, so they get no setup note. If the bar leaves the top of the frame before the catch, the app cannot see the catch and leaves it out of the grade rather than giving you credit for it.
@@ -4538,7 +4538,7 @@
   Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phone up, lift, and turn around to watch the rep without touching anything. Nothing is recorded or saved, and it does not use up an analysis.
   Pick a grading level
   Section titled “Pick a grading level”
-  The technique grade is marked at a grading level: Learning, Standard, Advanced or Masters. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in Settings under Film Room, on iPhone and on Android.
+  The technique grade is marked at a grading level: Learning, Standard, Advanced or Masters. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in Settings under Bar Trace, on iPhone and on Android.
   Learning is the most forgiving. Every part of the grade allows a wider margin, and catch depth is coached but not graded, so a power catch while you are learning does not cost points.
   Standard grades catch depth against the lift you tagged.
   Advanced allows the narrowest margins.
@@ -4548,11 +4548,11 @@
   Grading that fits your body
   Section titled “Grading that fits your body”
   Some bodies can’t reach a full squat catch yet, or shouldn’t while something heals. The grade allows for it, and always says so.
-  Mobility: in Settings under Mobility, just below Film Room, set Squat depth (Full, Limited or Very limited) and Overhead (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
-  Injuries in Body: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury’s screen in Body says what it changes and links to Mobility.
+  Mobility: in Settings, with the grading level under Bar Trace (Android gives it its own Mobility heading just below), set Squat depth (Full, Limited or Very limited) and Overhead (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
+  Logged injuries: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury’s screen under Injuries says what it changes and links to Mobility.
   Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an Adjusted for line lists what was allowed for on that lift, such as “Adjusted for: masters 45-49, left knee (rebuild)”. Old clips are regraded too.
   Android: grading settings
-  The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room and Mobility.
+  The same levels, mobility settings and Adjusted for line are on Android, in Settings under Bar Trace and Mobility.
   Masters grading and mobility
   Section titled “Masters grading and mobility”
   The Masters level is covered under
@@ -4562,7 +4562,7 @@
   .
   Share, compare and manage
   Section titled “Share, compare and manage”
-  Share makes a vertical clip with the trace and stats on it. A NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner). The trace is drawn in phase colours whenever the app found the lift’s phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled “Path grade” (“Strength grade” for a squat, bench or deadlift graded on bar speed), and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.
+  Share makes a vertical clip with the trace and stats on it. A NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner). The trace is drawn in phase colours whenever the app found the lift’s phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled “Path grade”, and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.
   Compare overlays two analyses (Pro). The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds. Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts. A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.
   Re-analyze and Delete are in the menu on the result screen.
   Sort, filter and archive your clips
@@ -4632,7 +4632,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -4746,7 +4746,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -4790,10 +4790,9 @@
   Section titled “Read the grade”
   The grade is a score out of 100 shown as a letter: A+ from 95, A from 88, B from 78, C from 65, and D below that. Each part of the lift has its own bar, such as Pull under, Bar to body, Rhythm and Receive, so you can see which part cost points.
   The card title tells you what was graded:
-  Technique grade: the lift is tagged, so the bar path and your body position were both read.
-  Path score: no lift is tagged. The card says “Tag the lift for the full technique grade.”
-  Strength grade: a strength lift, graded rep by rep on bar path, consistency and speed curve. Bar speed itself is not graded because it follows the load.
-  If the app could not see you clearly, the card says the lift was graded on the bar alone. If the tracker lost the bar for much of the clip, the card says there is not enough tracking data to grade it, and the next step is to refilm. Where to put the phone is in
+  Technique grade: a snatch, clean or pull, so the bar path and your body position were both read.
+  Path score: no lift is tagged, or the lift is graded on its path only, such as a squat or jerk. With no tag, the card says “Tag the lift for the full technique grade.”
+  If the app could not see you clearly, the card says the lift was graded on the bar alone. If the tracker lost the bar for much of the clip, What the trace says tells you so and asks you to re-film. Treat that grade with caution. Where to put the phone is in
   Where to put the phone
   .
   A light attempt, under 70% of your best for that lift, gets a note that heavy lifts can move differently. It never lowers the grade.
@@ -4872,7 +4871,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -4912,10 +4911,11 @@
   It is your first lift at this weight. Film it again at a similar weight and the line appears.
   The trend on the Bar Trace tab
   Section titled “The trend on the Bar Trace tab”
-  With two or more analyses, the list on the Bar Trace tab ends with Bar Speed &#x26; Path Quality.
+  With two or more analyses, the list on the Bar Trace tab ends with Path Quality.
   Use the menu at the top right of the card to pick one lift, Untagged or All lifts.
-  Peak speed (m/s) and Path score (0 to 100) each get a chart once the lift has two clips with that number.
-  Peak speed depends on the weight on the bar, so read it with that in mind. The path score does not: a straighter, smoother path scores higher at any weight. Clips where the tracker lost the bar are left out, and the card says how many.
+  Path score (0 to 100) gets a chart once the lift has two clips with a score.
+  Weight on the bar does not matter here: a straighter, smoother path scores higher at any weight. Clips where the tracker lost the bar are left out, and the card says how many.
+  Tap Show as table under the chart for your latest 8 clips, then Show all for the rest.
   For two clips side by side, see
   Compare two lifts
   .
@@ -4978,7 +4978,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5017,7 +5017,7 @@
   Switch on what to show: Show weight, Show bar speed, Show grade. If your clip was filmed at a high frame rate, Slow motion (0.5x) appears too.
   Tap Create video. When it says “Your video is ready”, tap Share Video to send it or save it from the share sheet.
   The preview shows the layout before you render. Change any option and the finished video is thrown away, so tap Create video again.
-  A clip of a set that set a personal record gets a NEW PR badge. A miss, or a tie of your best, never does.
+  A clip of a made single, filmed from a logged set, that set your record gets a NEW PR badge. A miss, or a tie of your best, never does.
   What the app remembers
   Section titled “What the app remembers”
   The format, weight, speed, grade and slow-motion choices are saved on the phone and open the same way on the next clip. One exception: when the tracker lost the bar for much of a clip, bar speed and the grade start switched off whatever you saved, because a video cannot carry that caveat. You can switch them on.
@@ -5086,7 +5086,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5124,7 +5124,7 @@
   Open the Bar Trace tab and tap a lift.
   Under What the trace says, tap Seen this before? See your patterns.
   Tap Back to return to the clip.
-  You can also open it from the Technique shortcut (the stethoscope) on the Train tab.
+  You can also open it from the Technique shortcut on the Train tab.
   What it reads
   Section titled “What it reads”
   Technique Doctor ranks faults by how often they show up across your filmed lifts, and counts misses you tagged even when you did not film them. Faults that need a side-on view of your body are skipped for clips where the app could not tell which way you faced. Film side-on with your whole body in frame, as in
@@ -5196,7 +5196,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5229,7 +5229,7 @@
   Meet Day is the competition-day assistant: a warm-up card paced by the attempts ahead of you, an attempt board, an attempt clock and a live total. Weights are in kg, as at the meet. Setting up a new meet is Pro. A meet already running is never locked, and your finished meets stay listed.
   Set up
   Section titled “Set up”
-  Open the Tools tab, then Meet Day under Compete.
+  Open the Tools tab, then Meet Day under Meet.
   Enter a Meet name, your Snatch opener and your C&#x26;J opener. If you have records, the openers are filled in at 95% of your current strength. Each must be at least the bar weight, or Start Meet Day stays off and says why.
   Check the Weigh-in bodyweight. It starts from your profile.
   Tap Start Meet Day.
@@ -5241,7 +5241,7 @@
   Warm-Up Card: a bar set, then ascending sets, each showing how many attempts out it falls and the plates per side. Tap a set when you take it. If you change your first attempt, the warm-ups follow it.
   Attempt clock: tap Start clock when your name is called. It counts one minute, or two with Following myself (2 min), and warns at the final call at 0:30 and at time.
   Attempts: three per lift. Type each weight, then mark Good lift or No lift. A make suggests the typical next jump, and a miss suggests repeating. A line warns about a weight that breaks the rules, such as one that is not a whole kilo. Log a change counts the two changes you get on an attempt, and Undo takes one back.
-  Total: your best make in each lift added up, with your Sinclair score under it. The total shows a dash until both lifts have a make.
+  Total: your best make in each lift added up, with your Sinclair score beside it. The total shows a dash until both lifts have a make.
   Tap Finish, then Finish &#x26; Save, to end the meet. Your best makes are saved as competition records where they beat your current ones. Abandon meet discards the attempts.
   To sketch all six attempts before meet day, the free
   meet attempt calculator
@@ -5315,7 +5315,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5350,7 +5350,7 @@
   .
   Plan a meet
   Section titled “Plan a meet”
-  Open the Tools tab, then Meet Planner under Compete.
+  Open the Tools tab, then Meet Planner under Meet.
   Enter the Meet name and the Date.
   Choose a Priority: A to peak for it, with the full build-up and the longest taper, B for a shorter run-in and taper, or C to train through it as a practice meet.
   Optionally set a Target class. Classes follow the sex on your profile.
@@ -5359,13 +5359,13 @@
   Section titled “What it lays out”
   Countdown: days and weeks to go.
   Training blocks: the programs to run, in order, with their dates. For an A meet that is Strength Phase 1, then Specification Phase, then Competition Peak. A B meet runs the last two. A C meet has no blocks. Tap a block to open the program. A date too close for a full block says to keep your current training and taper.
-  Taper: for the last 14 days, workouts the app generates ease off: about 80% of usual volume until a week out, about 60% in the last week with no heavier loads than you have recently planned, and the lightest volume for the final two days. On meet day they give recovery work only. Programs have their own taper built in.
+  Taper: for the last 14 days, workouts the app generates ease off: about 80% of usual volume until a week out, about 60% in the last week with no heavier loads than you have recently planned, and the lightest volume for the final two days. On meet day they stay very light. Programs have their own taper built in.
   Rehearse meet day: two habits with a start date that depends on priority, training with collars on (28, 21 or 14 days out for A, B or C) and warming up with the jumps the warm-up room will use (21, 14 or 7 days).
   Making your class: with a target class, your latest bodyweight is set against the limit and a sentence says whether your pace is on track. A chart appears once bodyweight is logged on two days. Add your bodyweight in your profile first. The open class has no limit, so there is nothing to make.
   The planner does not set your openers. That happens when you start Meet Day.
   More than one meet
   Section titled “More than one meet”
-  Add a later meet under Later meets plans up to three in all. Peak for the A meets and train through the rest. A Season timeline appears once you have more than one. Swipe a later meet to remove it. Clear meet removes the next one and moves the next later meet up. It asks first.
+  Add a later meet under Later meets plans up to three in all. Peak for the A meets and train through the rest. A Season timeline appears once you have more than one. To remove a later meet, swipe it on iPhone or tap Remove on Android. Clear meet removes the next one and moves the next later meet up. It asks first.
   Planning guidance is not medical advice. Talk weight changes through with a coach or a physician.
   Android
   Android has the same screen, sections and Pro lock.
@@ -5426,7 +5426,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5456,14 +5456,14 @@
   Robi
   Gotchas
   Score your total with Sinclair and Robi points
-  Sinclair and Robi points let you compare totals across bodyweights. Both are free calculators under Compete in the Tools tab, one tile each: Sinclair and Robi Points.
+  Sinclair and Robi points let you compare totals across bodyweights. Both are free calculators under Calculate in the Tools tab, one tile each: Sinclair and Robi Points.
   Sinclair
   Section titled “Sinclair”
   Sinclair multiplies your total by a coefficient for your bodyweight, so a lighter and a heavier lifter can be compared.
   Open Tools, then Sinclair.
   Check Sex, Bodyweight, Snatch and Clean &#x26; Jerk. They start from your profile and your current records, and you can type over any of them. Typing does not change your profile.
   Read the score. The line under it shows the coefficient and the total it came from.
-  The coefficient is 10 to the power of A times the square of log10 of bodyweight over b, for bodyweights under b, and 1.0 at or above b. The score is the coefficient times your total. The app uses the 2021 to 2024 IWF constants, the latest set confirmed: men A 0.722762521, b 193.609, women A 0.787004341, b 153.757. The card names the cycle.
+  The coefficient is 10 to the power of A times the square of log10 of bodyweight over b, for bodyweights under b, and 1.0 at or above b. The score is the coefficient times your total. The app uses the 2025-2028 Sinclair coefficients (Alberta Weightlifting Association tables): men A 0.700767819, b 201.159, women A 0.674107991, b 163.918. The card names the cycle.
   Robi
   Section titled “Robi”
   Robi points score your total against the world record total of your bodyweight class, so the record scores 1000.
@@ -5479,7 +5479,7 @@
   on the web.
   Gotchas
   Section titled “Gotchas”
-  Both screens need a total. Without records, enter a snatch and a clean and jerk by hand.
+  Both screens need a total. Without records, enter a snatch and a clean and jerk in Sinclair, or a competition total in Robi Points.
   Sinclair also needs a bodyweight.
   The world records are a snapshot, dated in the footnote on the Robi screen. Check the date before comparing.
   Sinclair is also the score shown in
@@ -5538,7 +5538,7 @@
   Tools and Locker
   Section titled “Tools and Locker”
   Weightlifting calculators and plate loader
-  Train around an injury with Body
+  Train around an injury
   Profile, XP, badges and settings: the Locker
   Add the weightlifting widget to your Home Screen
   Start a session with Siri or a shortcut
@@ -5601,7 +5601,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5653,7 +5653,7 @@
   Section titled “Add it to your home screen”
   Touch and hold an empty spot on your home screen.
   Tap the plus button in the top corner.
-  Search for Barforge Weightlifting and pick the widget.
+  Search for Barforge WL and pick the widget.
   For Training Summary, choose small or medium (the other widgets come in small only), then tap Add Widget.
   Add one to your Lock Screen (iPhone)
   Section titled “Add one to your Lock Screen (iPhone)”
@@ -5662,7 +5662,7 @@
   Section titled “When it updates”
   On iPhone the widget refreshes when you open the app, leave it, finish a session, save a PR, or your Pro status changes. If the numbers were saved on an earlier day, Training Summary shows As of with that date in place of Today or Tomorrow, so you know how old they are. Next Session and the meet countdown move on at midnight by themselves. Open Barforge Weightlifting to bring it up to date.
   Android
-  To add it, touch and hold an empty spot on your home screen, tap Widgets, then find Barforge Weightlifting.
+  To add it, touch and hold an empty spot on your home screen, tap Widgets, then find Barforge WL.
   The Android widget reads your log directly instead of a saved copy, and it refreshes shortly after a session, a set, a PR or a program change is saved, or after your Pro status changes. With no PR logged, the tile reads No PR logged. If it cannot read your log it says so and asks you to open Barforge Weightlifting.
   There are no Lock Screen widgets on Android. The three new widgets are on the home screen only, under Widgets in the same list. They read your log the same way and refresh when a session, set, PR or program change is saved, or your Pro status changes. Next Session and Meet Countdown are short and wide, and Best Lifts is square.
   Previous
@@ -5722,7 +5722,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5759,7 +5759,7 @@
   Open Locker and tap Analyze with AI, the row under Explore features.
   The same screen is also under Settings, Data &#x26; Privacy, next to Export Data (CSV) on iPhone. A tip on Gains and on What is moving your lifts points to it once you have finished ten sessions, and you can reach it from Explore features too. Without Pro, the screen shows a notice that leads to the Pro screen, and the share button stays off.
   Android
-  On Android, CSV export and import are under Data in Settings. Analyze with AI is in Data &#x26; Privacy.
+  On Android, CSV export and import are in the Data &#x26; Privacy section of Settings. Analyze with AI is in Data &#x26; Privacy.
   Choose what goes in
   Section titled “Choose what goes in”
   Range picks the window of sessions, bodyweight, reflections and bar path. Your records, your program and Strength Drivers are always the latest.
@@ -5831,7 +5831,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -5928,17 +5928,17 @@
   If Pro ends, the app goes back to your look or its own colours, and your gym’s logo and details are kept for when Pro comes back.
   Moments from the platform
   Section titled “Moments from the platform”
-  When you make a heavy working set (90% of your best or more), the app stamps MAKE above the Made and Miss buttons. A new PR shows the same stamp on the PR screen. Reduce celebrations in Settings turns these off.
+  When you make a heavy working set (90% of your best or more), the app stamps MAKE above the Made and Miss buttons. A new PR shows the same stamp on the PR screen. Reduce celebrations in Settings turns off the stamp on your sets. The PR screen still shows it, without the animation.
   With Pro and your gym’s details set, the videos you share end on your gym’s card for the last second and a half: its logo, name, motto and founding year, in your gym’s colours. The Barforge Weightlifting logo still shows at the bottom.
   Android
   On Android the theme is in Locker > Settings > Appearance too. The status bar and navigation bar follow the theme you pick.
   Previous
   Analyze with AI
   Next
-  Train around an injury with Body
+  Train around an injury
 == help/more/body/index.html
-  Train around an injury with Body | Barforge Help
-  [meta] Train around an injury with Body
+  Train around an injury | Barforge Help
+  [meta] Train around an injury
   [meta] Log an injury, pick a stage, and the app keeps loading movements out of your weightlifting sessions and brings them back as you recover. Free.
   [meta] Log an injury, pick a stage, and the app keeps loading movements out of your weightlifting sessions and brings them back as you recover. Free.
   Skip to content
@@ -5989,7 +5989,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6011,6 +6011,7 @@
   On this page
   Overview
   Log an injury
+  Change an entry
   The three stages
   What changes in your training
   Check in
@@ -6020,23 +6021,28 @@
   On this page
   Overview
   Log an injury
+  Change an entry
   The three stages
   What changes in your training
   Check in
   Flare-ups
   When you are done
   Grading and mobility in Bar Trace
-  Train around an injury with Body
-  Body tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
+  Train around an injury
+  Injuries tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
   Log an injury
   Section titled “Log an injury”
-  Open the Locker tab and tap Body.
+  Open the Locker tab and tap Injuries.
   Tap Add (the plus). Choose Where: the area, and the side (Left, Right or Both).
   Choose What kind:
   Acute: expected to heal. It starts protective and steps back up as your check-ins improve.
-  Chronic: a standing limit. Set it once and every session works around it, with no daily questions.
-  Check What sets it off. It is pre-selected for the area, so change anything that does not fit.
-  Optionally rate How it feels right now from 0 to 10 and add a private note. Tap Save.
+  Chronic: a standing limit. Set it once and every session works around it. Checking in is optional.
+  Under When did it start? pick This week, Weeks, Months or Years. A long-term entry starts on Years.
+  Optionally rate How it feels right now from 0 to 10. Tap Fine-tune what sets it off only if you want to change the movements it affects: they are pre-selected for the area.
+  Read the line above Save. It says how many exercises will be swapped or skipped. Add a private note if you like, then tap Save.
+  Change an entry
+  Section titled “Change an entry”
+  Open an entry and tap Edit. You can change the area, side, kind, what sets it off, the note and how long it has been going on. Your check-ins and stage are kept. Each entry in the list also says how many movements it limits.
   The three stages
   Section titled “The three stages”
   An acute injury moves through stages. The injury screen always says which one you are in and what it means for your sessions.
@@ -6051,6 +6057,7 @@
   Check in
   Section titled “Check in”
   Tap Log check-in on an injury and rate how it feels now. The screen shows your last readings as a trend. Steady low readings move a rebuild forward. A reading that is high gets a plain message that pain at that level is worth having checked by a professional before you train through it.
+  Long-term limits ask too. When you open the Check In before a workout, each long-term limit shows Fine and Aggravated, or a 0 to 10 slider under Rate 0 to 10. Tap one, or skip it: nothing is recorded for a row you leave alone.
   Flare-ups
   Section titled “Flare-ups”
   If an area flares up, start a Flare-up for a number of days from the injury screen. Everything that loads it is kept out until the date shown, and End flare-up brings your plan back.
@@ -6063,7 +6070,7 @@
   Film a lift and read your bar path
   for the Masters level and the mobility settings.
   Caution
-  Body is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
+  This is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
   Previous
   Light, dark and your gym's look
   Next
@@ -6121,7 +6128,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6163,7 +6170,7 @@
   Android
   There is no cloud sync of clips on Android. Data &#x26; Privacy shows how much space Bar path clips use, and says your data stays on the device. Bar Trace clips are also copied to your gallery on Android 10 and newer, so you keep the video if you change phones.
   Previous
-  Train around an injury with Body
+  Train around an injury
   Next
   Explore features and tips
 == help/more/explore-features/index.html
@@ -6219,7 +6226,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6262,7 +6269,7 @@
   Filters: All, New, Not tried and Pro. When you have used everything in a filter, the screen says so.
   Sections group the features by what they are for, such as training, Bar Trace and settings.
   Tap a row to open the feature itself. A Pro feature opens too: if you do not have Pro you see the feature’s own screen and then what Pro adds, never a surprise lock.
-  Tap the info button at the end of a row to read the guide for that feature. A check mark means you have tried it.
+  Tap the info button at the end of a row to read its guide. Once you have tried a feature, a check mark takes the button’s place.
   A feature counts as tried when you used it or opened its own screen, not just when you passed the row that leads to it. The tried count is kept on your phone and is never sent anywhere.
   The feature card on Train
   Section titled “The feature card on Train”
@@ -6345,7 +6352,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6447,7 +6454,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6486,7 +6493,7 @@
   Adapt rest to heart rate: marks when your heart rate has mostly recovered, as a prompt on the rest card, not a change to the timer. See
   Rest timer
   .
-  Suggest readiness: on iPhone, suggests a level on the program Check In sheet (“Suggested: Normal”) from HRV, resting heart rate and sleep, with the reasons. You always choose. On Android it does not suggest a level: the app reads only sleep, and a suggestion needs at least two of these measures.
+  Suggest readiness: on iPhone, suggests a level on the program Check In sheet (“Suggested: Normal”) from HRV, resting heart rate and sleep, with the reasons. You always choose. On Android it suggests a level from sleep alone, and only when your sleep points to an easier day.
   Save workouts to Health: finished sessions count toward your Fitness rings. On Android the switch is Save workouts to Health Connect and saves each session as a workout.
   Sync bodyweight: offers your latest weigh-in when it is newer than the one you saved, and never overwrites it by itself. On iPhone, tap Use Health value under bodyweight in your profile.
   Each switch asks for permission when you turn it on. If a switch is greyed out, Health is not available on that device. Turning a switch off stops it using the data. On Android, take back the permission itself in Health Connect.
@@ -6553,7 +6560,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6589,11 +6596,11 @@
   Open Locker, then Settings, then Data &#x26; Privacy, and tap Import Training History (CSV).
   Steps
   Section titled “Steps”
-  Choose how to bring it in: Choose File (CSV, TSV or text), Paste from Spreadsheet, or Get the Template.
+  Choose how to bring it in: Choose File (CSV, TSV or text), Paste (on Android, Paste from Spreadsheet), or Get the Template.
   Review what the app read. It shows how it read your dates, your unit, and the first sets as read.
   Confirm any exercise names it is not sure about under Match Exercises. Nothing is guessed.
   Tap Import with the session count, such as “Import 12 Sessions”. They land in your Log Book with the note “Imported from a CSV file.”
-  Optionally let the app set PRs from the history. All are off until you switch on the ones that are real.
+  Optionally let the app set PRs from the history. Lifts with no PR yet start switched on, so switch off any that are not real.
   Good to know
   Section titled “Good to know”
   Hevy and Strong exports, this app’s own export and spreadsheets work. Excel and Numbers files themselves are not read, so export them as CSV or paste the cells.
@@ -6665,7 +6672,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6687,7 +6694,7 @@
   On this page
   Overview
   Your profile and numbers
-  Body
+  Injuries
   Progress, XP and badges
   Settings
   Accessibility
@@ -6696,7 +6703,7 @@
   On this page
   Overview
   Your profile and numbers
-  Body
+  Injuries
   Progress, XP and badges
   Settings
   Accessibility
@@ -6704,7 +6711,7 @@
   Help and support
   Profile, XP, badges and settings: the Locker
   The Locker tab is about you: who you are as a lifter, how you are progressing, and how the app behaves.
-  [image] locker.BpqGJMNS_5qDHC.webp The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, then My Gyms, Body, Profile and Settings.
+  [image] locker.BpqGJMNS_5qDHC.webp The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, and the Locker rows.
   Video, 22 seconds, with narration and captions. 275 / 900 XP to level 4. Records, lifts analyzed, sessions and more. Tracked on the same screen.
   Your profile and numbers
   Section titled “Your profile and numbers”
@@ -6718,45 +6725,43 @@
   Analyze with AI: the row under Explore features. It writes your log as one file for ChatGPT, Claude or Gemini, made on your phone and shared only when you choose. It is part of Pro (see
   Analyze with AI
   ).
-  Training heatmap: opens Gains, where a year of training days is shown as a grid.
-  Body
-  Section titled “Body”
-  Open Body to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment. The row’s second line reads “Injuries and pain, trained around”. Full guide:
-  Train around an injury with Body
+  Injuries
+  Section titled “Injuries”
+  Open Injuries to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment. The row’s second line reads “Sore spots and pain we train around”. Full guide:
+  Train around an injury
   .
   Progress, XP and badges
   Section titled “Progress, XP and badges”
-  Gains also holds a training heatmap: a year of training days as a grid, one square a day, with a darker square for a bigger day. A day counts when you attempted at least one set, and the shades are scaled to your own biggest days. It is free.
   Tap the level strip to open Gains and see your level, an XP breakdown, your streak and your badges. Tap a badge to see more: many locked ones show how close you are, and one you have earned can be shared as an image with Share Badge. Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see
   Read your training volume
-  ). The Train dashboard also has a Gains tile for the last four weeks, and tapping it opens this screen.
+  ).
   Settings
   Section titled “Settings”
   Open Settings from the Locker. The main rows are:
-  Training: rest timer, bar choice, your warm-up ramp, and how custom workouts pick exercises. It also holds Drift heads-up before heavy singles, the note a set card shows before a heavy single when today’s filmed reps show the bar drifting forward. The note is Pro, and the switch is on until you turn it off.
+  Training: rest timer, spoken rest cues, adapting rest to heart rate, bar choice, your warm-up ramp, how custom workouts pick exercises, and Session Coaching. It also holds Drift heads-up before heavy singles, the note a set card shows before a heavy single when today’s filmed reps show the bar drifting forward. The note is Pro, and the switch is on until you turn it off.
   Reset Your Numbers: coming back from illness or injury? Enter what you can lift now and workouts load from that. Your records stay untouched.
   Apple Health (Health Connect on Android): four switches for adapting rest, suggesting readiness, saving workouts and syncing bodyweight.
   Calendar: sync your upcoming sessions and planned meets to your calendar (see
   Put your sessions in your calendar
   ).
-  Film Room: the grading level for technique grades. It changes the technique grade only.
+  Bar Trace: the Grading level for technique grades. It changes the technique grade only.
   Masters is the default for masters lifters. Under it, Mobility (squat depth and overhead) lets the grade allow for a body that can’t reach a full catch yet. See
   Grading that fits your body
   .
-  Session Coaching: Hold to verify, off until you turn it on. On technique sets of a lift with a catch, the set card reminds you to hold the receiving position for a slow two or three count before you recover. It never stops you logging the set and times nothing.
+  Session Coaching (inside Training): Hold to verify, off until you turn it on. On technique sets of a lift with a catch, the set card reminds you to hold the receiving position for a slow two or three count before you recover. It never stops you logging the set and times nothing.
   Sounds, and Units for kilograms or pounds.
   Appearance: light or dark theme, a look, and Gym Branding (see
   Light, dark and your gym’s look
   ).
   Data &#x26; Privacy: clip storage, exporting your data as CSV files and importing a training history from one (see
   Import your training history from a CSV
-  ). On Android those two rows sit under Data in Settings itself, and the Privacy Policy and Terms are in Data &#x26; Privacy under Legal on iPhone, and under About in Settings on Android. Erase all my data is in Data &#x26; Privacy too, under Your data: see
+  ). On Android those two rows sit under Data &#x26; Privacy on the Settings screen, and the Privacy Policy and Terms are in Data &#x26; Privacy on iPhone, and in the Data &#x26; Privacy section of Settings on Android. Erase all my data is in Data &#x26; Privacy too, under Delete everything: see
   Erase all my data
   .
   Accessibility
   Section titled “Accessibility”
   In Settings, the Accessibility section has four switches:
-  Spoken rest cues: says when 30 seconds remain, then when rest is over and what is next.
+  Celebration sounds: plays sounds for celebrations.
   Show charts as tables: opens a table of the same numbers under every chart.
   Accessibility view: draws your next set very large with bigger Made and Miss buttons and clear edges on controls.
   Reduce celebrations: skips confetti, haptics and sounds. You still earn XP and badges.
@@ -6837,7 +6842,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -6924,7 +6929,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7030,7 +7035,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7085,7 +7090,7 @@
   Section titled “Use the Shortcuts app”
   Open the Shortcuts app.
   Tap the plus button to make a new shortcut, then tap Add Action.
-  Search for Barforge Weightlifting and pick Start My Session, Open My Log Book or Show My Next Meet Countdown, or What’s My PR, What’s My Next Session or Log a PR.
+  Search for Barforge WL and pick Start My Session, Open My Log Book or Show My Next Meet Countdown, or What’s My PR, What’s My Next Session or Log a PR.
   Tap Done.
   Android
   Android has no spoken phrases yet. Instead, touch and hold the Barforge Weightlifting icon to see the app’s shortcuts: Start my session, Log Book, Next meet and Log a PR. Drag any of them onto your home screen to keep it there.
@@ -7148,7 +7153,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7181,15 +7186,15 @@
   Strength ratios compare your lifts with each other, such as clean and jerk against snatch, to find the one holding you back. It is free.
   Open it
   Section titled “Open it”
-  Open Tools, then Strength Ratios (under Diagnose, “Find your limiter”). A summary also sits on the PR Tracker and links here.
+  Open Tools, then Strength Ratios (under Diagnose, “Find your limiter”). A summary also sits on the PR Tracker and links here. On the Train tab, when a ratio is what today’s session is working on, it shows as a box with its target.
   What you see
   Section titled “What you see”
   Primary limiter: the ratio furthest out of range, with your number, its ideal range and what to do about it. When every ratio you have entered is in range, it says so.
   Balance: all your ratios on one chart and a count such as “5 of 10 in range”. It needs two ratios to appear. Tap a row to jump to its card.
   Boxes for each lift, filled from your PRs. Type a different number to try “what if”, and every verdict updates. Nothing you type here is saved as a record.
-  One card per ratio: your value, the ideal range, a status dot, advice, and a small history line once there are two points.
+  One card per ratio: your value, the ideal range, a status dot and advice. The primary limiter’s card also has a small history line once there are two points.
   There are ten ratios: C&#x26;J : Snatch, Front Squat : Clean, Back Squat : Front Squat, Snatch : Front Squat, Power Snatch : Snatch, Power Clean : Clean, Snatch : Back Squat, C&#x26;J : Back Squat, Snatch Balance : Snatch and Overhead Squat : Snatch.
-  A ratio needs both of its lifts. If one is missing, the card says which (“Needs Snatch and Back Squat”) and the header counts how many ratios are waiting on a lift.
+  A ratio needs both of its lifts. If one is missing, the card says which (“Needs Snatch and Back Squat”) and a line under the lift boxes counts how many ratios are waiting on a lift.
   The free web versions are the
   strength ratios calculator
   and the
@@ -7260,7 +7265,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7297,7 +7302,7 @@
   .
   The card on Train
   Section titled “The card on Train”
-  Under your start button, the Train tab can show one card with one idea. It has a title, a line about what the feature does and an action button. Ideas include Build My Workout, Body, Compare, Looks and importing from another app.
+  Under your start button, the Train tab can show one card with one idea. It has a title, a line about what the feature does and an action button. Ideas include Build My Workout, Injuries, Compare, Looks and importing from another app.
   Tap the action to go straight to the feature. That idea is done and the card goes away for the day.
   Tap the close button to hide that idea for good. Nothing replaces it today.
   Press and hold the card for a menu with Hide this card and Stop feature ideas. Stop feature ideas turns the whole thing off and shows a message with an undo.
@@ -7315,13 +7320,13 @@
   A tip is a one-line note, usually with one button, that shows up on the screen where it helps. It never appears during a set, on the rest timer, in the camera or while a meet is running. At most one new tip or card shows per day across the whole app. Close a tip and it does not come back, and opening the feature it points to retires it too.
   These are the moments that can bring one:
   After your tenth finished workout: ask an AI about your training. The button opens Analyze with AI, which is Pro.
-  The same muscle sore for a third time in two weeks: the check-in offers to log it in Body, so workouts train around it. It only shows when you have no active injury logged.
+  The same muscle sore for a third time in two weeks: the check-in offers to log it in Injuries, so workouts train around it. It only shows when you have no active injury logged.
   A finished session with two or more misses and no reason tagged: a note on the finish summary points to Miss Coach (see
   How Miss Coach works
   ).
   You filmed the same lift twice: a tip offers Compare, which is Pro. Three times: the next tip points to your progress card for that lift.
   A clip worth sharing: after a clip that graded B or better, or set a speed record, the player offers to share it with the trace and grade on it.
-  You opened the score calculator on two different days: a tip on the calculator asks whether you have a meet coming and offers Meet Planner, which is Pro.
+  You opened the Sinclair calculator on two different days: a tip there asks whether you have a meet coming and offers Meet Planner, which is Pro.
   Your first Build My Workout preview: a line on the builder says every pick has a reason, and where to read it.
   A watch or Health data saw your session: the finish summary says rest can end when your heart rate settles. The button turns it on. (Apple Health on iPhone, Health Connect on Android.)
   Masters age group: on your profile, a tip says grading now accounts for your masters age group, or, if you have filmed a lift and have not added a date of birth, offers masters grading. See
@@ -7395,7 +7400,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7430,7 +7435,7 @@
   Strength Ratios in a nutshell
   Weightlifting calculators and plate loader
   The Tools tab holds quick calculators and planners. They work offline, and weights show in the unit you chose in Settings, except on Meet Day, which is always in kilograms, as competitions are.
-  [image] tools-hub.BAtU3QXm_Z26ebog.webp The Tools tab, with tools grouped under Prep, Diagnose, Calculate and Compete.
+  [image] tools-hub.BAtU3QXm_Z26ebog.webp The Tools tab, with tools grouped under Prep, Reference, Calculate, Meet and Diagnose.
   Video, 21 seconds, with narration and captions. 100 kg: 25 + 15 per side, exact. 103 kg on a 15 kg bar, exact.
   What is in there
   Section titled “What is in there”
@@ -7439,25 +7444,26 @@
   Complex Builder (Pro): chain lifts on one bar and check every transition. See
   Build and log a complex
   .
+  Reference
   Exercise Library: every lift in the app, with demos, cues and a search. It is also on the Train tab. It includes hamstring and posterior chain work such as Romanian, dumbbell, single-leg and snatch-grip RDLs, leg curls, Nordic curls and barbell hip thrusts. Leg curls need a leg curl machine, which you can add to your gym in Locker, under My Gyms.
   Hand Care: keeping calluses low, looking after your hands while you train, what to do when the skin tears, and when to get it looked at. General care tips, not medical advice.
   Calculate
   Training %: working weights at each percentage of a lift, with the plates to load. A lift you reset under Reset Your Numbers loads from that number, not its old record. Its intensity zones guide has five bands that line up with the rest of the app, including the reps per set in the table above it.
   Barbell Loader: shows which plates to put on the bar for a target weight.
   kg ↔ lb: converts between the two.
+  1RM Estimator: estimates your one-rep max from a lighter set.
+  Sinclair: a score that lets you compare totals across bodyweights.
+  Robi Points: your total against the world record for your category.
   The Sinclair, Robi, total, total goal, weight class, meet attempt, 1RM, plate, barbell weight, warm-up, volume, percentage, percent of max, reps at a percentage, Sinclair equivalent, bodyweight multiple, rep max, training max, average intensity, Sinclair by weight class, back-off sets, Prilepin, ratio and kg to lb calculators are also free on the web, without the app, at
   barforgeweightlifting.com/calculators
   .
-  Diagnose
-  1RM Estimator: estimates your one-rep max from a lighter set.
-  Strength Ratios: compares your lifts against each other to show what is holding you back.
-  Compete
+  Meet
   Meet Day (Pro): a warm-up room and six-attempt board, with a clock for attempt timing and a check of your attempts against the platform rules. Type your official weigh-in on the setup screen, or change it on the meet screen once you have weighed in: the Sinclair score and the saved meet use that number, not the weight in your profile. The attempt count, the warm-up marker and the clock stay where you left them if you switch tabs or the app closes mid-meet. So does the lift you switched to, on iPhone and on Android, including when you back out to the Tools tab and return. The warm-ups build to your first attempt as it stands on the board, so if you change your opener, the warm-ups and the hold weight change with it. The warm-up card only shows a Hold weight while the session is running long and you should repeat a lighter set to mark time, and it never asks for more than the heaviest warm-up you have taken. If you have not taken a warm-up yet, it says Wait.
-  Meet Planner (Pro): counts down to your meets and works your training blocks backward from them. Opening it does not plan a meet: nothing is saved until you change the name, date, priority or target class. In the days before a meet, workouts you build drop their volume, use lighter loads in the last two days, and give only recovery work on meet day. The easing starts 14 days out: about 80% of the usual volume until a week out, then about 60% with no heavier loads than you have recently planned, then the lightest volume the builder allows at light loads for the last two days. Programs already include their own taper, so it applies to workouts the app builds for you. Once a meet’s date has passed, the next meet you listed under Later meets takes over: workouts you build taper toward it and the widget counts down to it. The planner itself keeps the passed meet at the top until you clear it. Siri’s countdown on iPhone moves on to the later meet too.
+  Meet Planner (Pro): counts down to your meets and works your training blocks backward from them. Opening it does not plan a meet: nothing is saved until you change the name, date, priority or target class. In the days before a meet, workouts you build drop their volume, use lighter loads in the last two days, and stay very light on meet day. The easing starts 14 days out: about 80% of the usual volume until a week out, then about 60% with no heavier loads than you have recently planned, then the lightest volume the builder allows at light loads for the last two days. Programs already include their own taper, so it applies to workouts the app builds for you. Once a meet’s date has passed, the next meet you listed under Later meets takes over: workouts you build taper toward it and the widget counts down to it. The planner itself keeps the passed meet at the top until you clear it. Siri’s countdown on iPhone moves on to the later meet too.
   Android
   The Meet Planner on Android is Pro as well, and has the same Taper section, with the same 14 days and the same three steps.
-  Sinclair: a score that lets you compare totals across bodyweights.
-  Robi Points: your total against the world record for your category.
+  Diagnose
+  Strength Ratios: compares your lifts against each other to show what is holding you back.
   Pro tools show a lock until you subscribe, and a locked screen has a See Pro button that opens the subscription.
   Weight classes and Robi points
   Section titled “Weight classes and Robi points”
@@ -7470,7 +7476,7 @@
   Robi scores you against the class on your profile.
   If that class is one the IWF retired, Robi scores against the class your bodyweight puts you in and says so under the picker, until you pick a class there or update your profile. With no bodyweight on your profile it falls back to the lightest class, so set a bodyweight or pick a class.
   Where no athlete has set a record in a class yet, the line says “world standard” instead of “world record”. A standard is a published target, not a lift anyone has made.
-  The Sinclair screen names the coefficient set it uses: “2021-2024 IWF coefficients, the latest set confirmed”. That is the newest set the app has confirmed.
+  The Sinclair screen names the coefficient set it uses: the 2025-2028 Sinclair coefficients (Alberta Weightlifting Association tables).
   Load the bar
   Section titled “Load the bar”
   Open Barbell Loader.
@@ -7556,7 +7562,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7669,7 +7675,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7722,7 +7728,7 @@
   Section titled “Add one”
   Touch and hold an empty spot on your home screen.
   Tap the plus button (iPhone) or Widgets (Android).
-  Search for Barforge Weightlifting and choose a widget and a size.
+  Search for Barforge WL and choose a widget and a size.
   Step by step, with what each tile reads and when it refreshes, is in
   Add the weightlifting widget to your Home Screen
   .
@@ -7788,7 +7794,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -7972,7 +7978,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -8086,7 +8092,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -8127,7 +8133,7 @@
   Units. Choose kilograms or pounds. Kilograms are the competition standard. Pounds work everywhere too. See
   Units and your data
   for how this works.
-  Your Numbers. Pick your bar (men’s 20 kg or women’s 15 kg), your experience level, and optionally your bodyweight. This sets your starting bar, your warm-up sets, and how programs scale. Bodyweight is also used for your Sinclair score, a number that lets lifters of different sizes be compared. If you chose pounds, the men’s choice is the 45 lb bar and the women’s choice is the 15 kg bar. The bar choice also sets men’s or women’s scoring for your Sinclair and weight classes.
+  Your Numbers. Pick your bar (men’s 20 kg or women’s 15 kg), your experience level, and optionally your bodyweight. This sets your starting bar, your warm-up sets, and how programs scale. Experience starts on Beginner until you choose. Bodyweight is also used for your Sinclair score, a number that lets lifters of different sizes be compared. If you chose pounds, the men’s choice is the 45 lb bar and the women’s choice is the 35 lb bar, which loads in whole pounds. The bar choice also sets men’s or women’s scoring for your Sinclair and weight classes.
   Current bests (optional). Enter your current best lifts if you know them. Programs use these to work out percentages. Skip any you are unsure of. You can add records later, or set them in a session.
   You’re set up. The last screen suggests three things to try this week (see below) and asks for one confirmation: tick the box that says you are 16 or older, or that a parent or guardian is agreeing on your behalf. Both buttons stay off until you do, and a line says “Tick the box above to start.” Weightlifting carries a risk of injury, so this screen also shows a short safety note, with the Terms and Privacy Policy one tap away.
   If you tap Skip on an earlier screen, you keep anything you already entered and jump to the last screen. You still need to tick the box there.
@@ -8143,8 +8149,8 @@
   Film a lift, get a grade. Bar Trace draws the bar path and names one thing to fix. Three a month are free. See
   Film a lift
   .
-  Train around a sore spot. Log a sore knee or shoulder in Body and every workout trains around it. See
-  Train around an injury with Body
+  Train around a sore spot. Log a sore knee or shoulder in Injuries and every workout trains around it. See
+  Train around an injury
   .
   After you tick the box you have two buttons:
   Build Today’s Workout finishes setup and opens Build My Workout. If you have already picked a program and it has a session for today, the button reads Start Today’s Program and starts that session instead. The list above still describes Build My Workout.
@@ -8227,7 +8233,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -8285,9 +8291,9 @@
   Review, then import
   Section titled “Review, then import”
   Before anything is saved you see a review: the counts, the skipped rows with the reason for each, the exercise names that did not match, and any warnings. Nothing is saved until you tap Import. To stop, leave without tapping it.
-  Imported sessions carry the note Imported from a CSV file. so you can tell them apart in your Log Book. The done screen has Undo This Import while it is open; after that, delete sessions one at a time in the Log Book. If the import finds a made single that beats your PR, or one for a lift with no PR yet, that screen also asks Set your PRs from this history?. Every row is off until you switch it on. If the save fails, nothing from that import is kept, and you can try again.
+  Imported sessions carry the note Imported from a CSV file. so you can tell them apart in your Log Book. The done screen has Undo This Import while it is open; after that, delete sessions one at a time in the Log Book. If the import finds a made single that beats your PR, or one for a lift with no PR yet, that screen also asks Set your PRs from this history?. Lifts with no PR yet start switched on, and a lift that already has a PR starts off. Check the list before you save and switch off anything that is not real. If the save fails, nothing from that import is kept, and you can try again.
   Android
-  The Import Training History (CSV) row is in the Data section of Settings, next to Export, not under Data &#x26; Privacy. Tap it, tap Choose File, then pick the file with the system document picker.
+  The Import Training History (CSV) row is on the Settings screen itself, in the Data &#x26; Privacy section next to Export. Tap it, tap Choose File, then pick the file with the system document picker.
   Previous
   Get started with the weightlifting app
   Next
@@ -8345,7 +8351,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -8424,14 +8430,14 @@
   The done screen has Undo This Import while it is open; it removes exactly what was
   added. After you leave, delete imported sessions one at a time in the Log Book.
   It also offers Set your PRs from this history?: the heaviest made single per lift that
-  beats your current PR. Every row starts off; switch on only the ones that are real.
+  beats your current PR. Lifts with no PR yet start switched on. A lift that already has one starts off. Check the list before you save, and switch off anything that is not real.
   What is not read
   Section titled “What is not read”
   Program plans (a column per day or week, percentages), complexes written with +, timed,
   distance and bodyweight work, notes and body measurements. Each skipped row is listed with
   its reason, and Share Skipped Rows gives you the list as a CSV to fix in the sheet.
   Android
-  The Import Training History (CSV) row is in the Data section of Settings, next to Export, not under Data &#x26; Privacy. The file picker is the system document picker. The results are the same as on iPhone.
+  The Import Training History (CSV) row is on the Settings screen itself, in the Data &#x26; Privacy section next to Export. The file picker is the system document picker. The results are the same as on iPhone.
   A workout file (.liftinglabworkout) or program file shared to Barforge Weightlifting from another app shows what is in it first. Nothing is saved until you tap Save, and Cancel saves nothing.
   Previous
   Import a CSV from Hevy or Strong
@@ -8490,7 +8496,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -8540,7 +8546,7 @@
   You pick a unit during first-run setup, and you can change it at any time.
   Open the Locker tab.
   Open Settings.
-  Find Units, near the top just under Training, and choose Kilograms or Pounds.
+  Find Units, below Training and Subscription, and choose Kilograms or Pounds.
   Weights then show in your chosen unit, including on the set card, your PRs, your history, and the numbers on screen when you load the bar. Meet Day is the exception: it is always in kilograms, as competitions are.
   What happens to your old numbers
   Section titled “What happens to your old numbers”
@@ -8569,27 +8575,27 @@
   Tap Export Data (CSV).
   Tap Export All (3 CSV Files), or choose a single file.
   Pick where to send it from the share sheet: Files, Mail, AirDrop, a spreadsheet app, or any other destination you use.
-  The three files are:
+  The files are these three, plus Rep Records if you have any rep records:
   Lift Summary. One row per lift: your best PR, your training max, your heaviest made set, your best estimated one-rep max, how many sessions and sets you have done, your total tonnage, and when you last trained it.
   Personal Records. Every PR you have logged.
   Training History. Every set you have logged. Warm-up sets are marked and never counted toward your totals. The last two columns, Metric and Quantity, say what a set was measured in: a timed set such as a plank shows its seconds, and a distance set such as a row shows its meters, so neither reads as a rep count or a zero weight.
-  Weights in the files appear in kilograms and in your chosen unit.
+  Most weight columns appear in kilograms and in your chosen unit. Heaviest made, best e1RM and tonnage in Lift Summary are in kilograms only.
   The day columns in Lift Summary (PR Date, Training Max As Of, First Trained and Last Trained) are your own calendar days, in your phone’s time zone. A session you did on a Tuesday morning is dated Tuesday, even if you are east of Greenwich and it was still Monday there.
   If the app cannot prepare a file for the share sheet, for example when the device is out of storage, nothing is sent and a banner tells you so. Your training log is not affected: free some space and export again. A cell that a spreadsheet would read as a formula, such as a note starting with an equals sign, is written so that it opens as plain text.
   A dumbbell set’s weight is per hand, so its exercise is named with “(dumbbell, per hand)”, for example Push Press (dumbbell, per hand). When you import such a file again, those rows are listed as not matched rather than read as a barbell weight.
   Android: CSV export
-  On Android, open Locker, then Settings, and tap Export PRs, stats &#x26; history (CSV) under Data. It sends all three files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with Couldn’t save your last change and names what it was doing, for example “While exporting your training data”. Nothing is sent, and your log is not affected.
+  On Android, open Locker, then Settings, and tap Export PRs, stats &#x26; history (CSV) under Data &#x26; Privacy. It sends all the files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with Couldn’t save your last change and names what it was doing, for example “While exporting your training data”. Nothing is sent, and your log is not affected.
   Note
   On iPhone, Data &#x26; Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in
   Import your training history from a CSV
   and
   Import your training history
-  , the Terms &#x26; Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app’s numbers. On Android, Import Training History (CSV) is in Settings under Data, About the Data is in Settings under About, and Data &#x26; Privacy holds the documents and your acceptance record.
+  , the Terms &#x26; Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app’s numbers. On Android, Import Training History (CSV) and About the Data are in the Data &#x26; Privacy section of Settings, and the Data &#x26; Privacy screen holds the documents and your acceptance record.
   Erase all my data
   Section titled “Erase all my data”
   If you want to start over, or you are handing the phone on, Barforge Weightlifting can wipe everything it holds. There is no undo, so export a copy first if you might want one.
   Open Locker, then Settings, then Data &#x26; Privacy.
-  Under Your data, tap Erase all my data. A sheet opens.
+  Under Delete everything, tap Erase all my data. A sheet opens.
   Read What is erased and What is not. To keep a copy first, tap Export your data first (iPhone) or Export PRs, stats &#x26; history (CSV) on the same sheet (Android).
   Type ERASE in the box. The red Erase all my data button stays off until the word matches exactly.
   Tap Erase all my data, then confirm with Yes, erase everything. No, keep my data backs out.
@@ -8677,7 +8683,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -8728,7 +8734,7 @@
   If you train on your own, the top of the check-in also tells you whether you are rested for a heavy session, or that light work fits today. It is a guideline from your last sessions, your age and Health data if you use it. See
   Are you rested for a heavy session?
   .
-  If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean &#x26; Jerk and Squats, you get exactly those and nothing bolted on. A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it. Your choice is remembered for next time.
+  If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean &#x26; Jerk and Squats, you get exactly those and nothing bolted on. A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it. When you open the check-in, the app has already ticked the blocks your last four weeks say are due, with a line under them saying why, such as “Squats: last trained 5 days ago”. It never ticks a block you already trained today, and it leaves out a block a sore muscle rules out or one you have switched Off. Tap a block to add or remove it, or tap Clear to leave them all blank and let the app choose. With no training logged yet, nothing is ticked.
   Low energy changes what you get. With the blocks left blank, an energy of 1 turns the day into a short recovery session: some light cardio, core work and one easy power lift. With blocks ticked, you still get those blocks, with fewer sets and lighter top sets.
   Tick both Snatch and Clean &#x26; Jerk and you get both, snatch first. Tick both Pulls and Squats and the pulls come first, since they match the lifts before them and squats leave the legs spent. One of them is the day’s main lift and gets the full load for your energy. The other is built one energy step lighter, so two heavy lifts do not stack.
   If an injury you logged rules out the full snatch or clean, a strong day gives you the closest lift your injury allows, such as a power snatch, instead of leaving the lift out.
@@ -8808,7 +8814,7 @@
   [image] workout-builder.DKjaG6SV_1BntkY.webp A workout draft: four blocks with their share of the session, an Add block button, Volume and Intensity sliders, and the Send It button.
   Video, 12 seconds, no sound: tap Build, choose Build My Workout, answer the check-in and tap Load It Up. The draft opens with its blocks, ready to adjust.
   Note
-  Settings > Training has an Exercise variety option under Custom Workouts. Focused sticks to a short list of proven lifts, Varied (the default) uses any movement that does the same job, and Wide reaches into lighter technique and position work.
+  Settings > Training has an Exercise variety option (Movement variety on Android) under Custom Workouts. Focused sticks to a short list of proven lifts, Varied (the default) uses any movement that does the same job, and Wide reaches into lighter technique and position work.
   Previous
   Kilograms or pounds, and where your data lives
   Next
@@ -8866,7 +8872,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -8916,7 +8922,7 @@
   Section titled “Sleep and readiness”
   Sleep only comes in through the readiness check-in at the start of a program session: with Suggest readiness on in your health settings, the app on iPhone suggests a level from your sleep and other readings (see
   Connect Apple Health or Health Connect
-  ). On Android no level is suggested. That check-in belongs to programs, not to Build My Workout.
+  ). On Android the suggestion comes from sleep only. That check-in belongs to programs, not to Build My Workout.
   Android
   The same Check In screen, with the same rows and the same Load It Up and Send It buttons.
   Previous
@@ -8976,7 +8982,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -9100,7 +9106,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -9167,10 +9173,11 @@
   Log a complex
   Section titled “Log a complex”
   The set card lists the parts in order, with one weight and one rest. Warm-ups are one round of the same complex at each lighter weight. Because each round is already several lifts, a complex gets one warm-up fewer than a single lift with the same number of sets.
-  To see how the complex goes, tap the picture button at the top of the session, or the info button on the exercise. You get every lift in order, each with its demo, reps and a couple of cues, and a link to that lift’s own page. Tap Step through the sequence to see one lift at a time, with Back and Next.
+  To see how the complex goes, tap the graduation cap button at the top of the session, or the info button on the exercise. You get every lift in order, each with its demo, reps and a couple of cues, and a link to that lift’s own page. Tap Step through the sequence to see one lift at a time, with Back and Next.
   Tap Made if you finished every part.
   If you miss, the app asks Where did it go? Tap the lift where it went wrong. You can then tag what happened on that lift, as with any miss.
   Complexes cannot be filmed yet, because Bar Trace reads one lift per clip.
+  A complex’s weight is never filled in from the history of a single lift in it, because the hardest part of the complex limits it.
   Records
   Section titled “Records”
   A complex never changes your PRs, rep records or training maxes, because the weight was chosen to suit its weakest part. Each complex keeps its own best instead, shown in your complex list, on the pages of its lifts and in the session’s detail.
@@ -9232,7 +9239,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -9266,7 +9273,7 @@
   When you see it
   Section titled “When you see it”
   When you end a program, or finish its last session, the report opens for that program.
-  Later, open Train, then Programs. Under Previous Programs, each ended or finished program has a Cycle Report link.
+  Later, open Train, then Programs. Previous Programs lists your three most recent ended or finished programs, each with a Cycle Report link.
   The Programs list is on the Train tab, in the row with PRs and Log Book.
   What is in it
   Section titled “What is in it”
@@ -9340,7 +9347,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -9405,7 +9412,7 @@
   Section titled “The set card”
   The session shows one set at a time. For a working set you see the exercise, the weight in large type, the target reps, and a picture of the bar with the plates on each side. The classic lifts, squats, pulls and presses open with warm-up sets first, starting with the empty bar. When the same lift comes back later in the session, such as back-off sets after a heavy top set, it has no second warm-up: you are already warm from the first.
   A warm-up set shows a small heading such as Warm-up 1 of 3 · Not counted, then the weight and reps, for example Empty bar · 20 kg × 5, with the weight control, the bar loading and Reps done below. Log it with Made or Miss like any other set. Skip Warm-Ups marks the rest of this lift’s warm-ups as skipped and takes you to the first working set. A short line shows what comes next, for example “Next: 35 kg × 3, then 50 kg × 2, then working 70 kg”, so you can load ahead. Warm-ups are not counted as training.
-  You always get fewer warm-up sets than working sets, so four working sets come with three warm-ups at most. When the app has to drop warm-ups, it drops repeated weights and the lightest steps first, and keeps the heaviest ones, so the jump to your first working set stays small. For example, four doubles at 72 kg warm up with the bar, 50 and 61. Pulls, presses and squats always keep at least one warm-up.
+  You always get fewer warm-up sets than working sets, so four working sets come with three warm-ups at most. When the app has to drop warm-ups, it drops repeated weights and the lightest steps first, and keeps the heaviest ones, so the jump to your first working set stays small. For example, four clean and jerk doubles at 72 kg warm up with the bar, 50 and 61. Pulls, presses and squats always keep at least one warm-up.
   Every warm-up is lighter than your first working set. When your working sets climb, for example four doubles from 44 kg up to 52 kg, the warm-ups lead up to the 44 kg opener, and the working sets take you the rest of the way.
   Heavy singles are the exception. When every working set is a single, you get at least the empty bar and the two heaviest warm-up steps, even for one working set. A squat single also gets a step at 85%, so a 180 kg single warms up with the bar, 126 and 153.
   You can see and change your warm-up steps in Settings > Training, then Warm-up ramp (iPhone) or Edit Your Ramp (Android). The preview there shows what you get before a few working sets and before a single.
@@ -9417,7 +9424,7 @@
   A lift in a program you wrote yourself can carry a tempo, such as 3-1-X-1. The set card shows it under the weight and spells out what it means: three seconds down, one second still at the bottom, drive up fast, one second at the top. Nothing is timed for you. See
   Write your own program
   .
-  If you turn on Hold to verify in Settings, under Session Coaching, technique sets of a lift with a catch show a reminder under the weight: hold the receiving position for a slow two or three count before you recover. It is only a reminder. Made and Miss work as usual.
+  If you turn on Hold to verify in Settings > Training, under Session Coaching, technique sets of a lift with a catch show a reminder under the weight: hold the receiving position for a slow two or three count before you recover. It is only a reminder. Made and Miss work as usual.
   Pro: before a heavy single, at 85% of your best or more, a short note can appear above the set card when the reps you filmed of that lift today show the bar drifting further forward through the pull. It never changes the weight or stops the set. Close it with the cross, or turn it off in Settings > Training under Drift heads-up before heavy singles.
   Android: tempo and hold cues
   Android shows the tempo, the hold reminder and the drift note the same way.
@@ -9442,7 +9449,7 @@
   Android shows the same eight answers and the same line under them.
   Not every set is a weight. A bodyweight movement such as a pull-up shows the rep count as the big number, with no bar and no plates. A timed hold, such as a plank or an L-sit, shows a clock instead: tap Start, then Pause or Resume, and Reset clears it. You can also tap the time to type the seconds. A distance piece shows the distance in kilometers or miles to match your kg or lb setting, with buttons to step it or a tap to type it. Android has the same controls.
   If you change a weight and make the lift, the remaining sets of that exercise move by the same amount, so you do not have to retype it each time.
-  A complex (several lifts on one bar) is one set with its lifts listed in order. If you miss one, the app asks Where did it go? so you can tap the lift that failed. Complexes cannot be filmed yet. The picture button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues. See
+  A complex (several lifts on one bar) is one set with its lifts listed in order. If you miss one, the app asks Where did it go? so you can tap the lift that failed. Complexes cannot be filmed yet. The graduation cap button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues. See
   Build and log a complex
   .
   A set that asks you to go by feel, with no weight written, can open on what you lifted last time. The line under the weight says where the number came from. It names the reps that weight was made for, for example “From 100 kg for 1 last time, adjusted for 3 this set”, because a weight you made for a single is not a weight to carry unchanged into a triple. If it has been more than four weeks since you did that lift, the weight opens a little lower, by about 2% for each further week and never below 85% of what you made, so you are not reopened on the weight you left. The line still says what you actually lifted. Type your own number and the line goes away.
@@ -9473,7 +9480,7 @@
   Android: rest timer
   Android puts the rest timer below Made and Miss too, shows the same Next line and gives warm-ups the same ladder rest.
   On a built-in program, the rest starts at what suits the program’s phase, and a line under the timer gives the range and why. With the Meet Planner (Pro), it tightens to two to three minutes in the last three weeks before a planned A or B meet. A rest written on the set always wins, and once you change the default rest in Settings > Training, your number is always kept. A program you wrote yourself has no phase, so it keeps your default.
-  If you turn on Spoken rest cues in Settings > Accessibility, the phone says when 30 seconds remain on the countdown and when rest is over. At the end of a rest it names the set you are about to do, numbered the way the card shows it (a warm-up as a warm-up set), at the weight on the bar. After the last set of an exercise it just says rest is over.
+  If you turn on Spoken rest cues in Settings > Training, the phone says when 30 seconds remain on the countdown and when rest is over. At the end of a rest it names the set you are about to do, numbered the way the card shows it (a warm-up as a warm-up set), at the weight on the bar. After the last set of an exercise it just says rest is over.
   The Accessibility view
   Section titled “The Accessibility view”
   If you prop your phone on the floor, or you simply want bigger controls, turn on the Accessibility view. Tap the A in the session’s top corner, or go to Settings > Accessibility. The weight, reps and set label become very large, white on black. Made and Miss grow into huge buttons, and gray controls get a clear outline. You can still type or step the weight and set the reps.
@@ -9484,7 +9491,7 @@
   Switching the view on and off mid-session never changes your logged sets.
   Finish
   Section titled “Finish”
-  When every set is done, tap Finish Session. You can end early with Cut It Short, which saves what you have logged. The button sits at the end of the exercise list, in any kind of session, and asks before it finishes. If you have not logged a single set, there is nothing to save, so the question says that ending now discards the workout, and Yes, Discard removes it instead of counting it as done. A program day you discard goes back on your schedule. A celebration screen shows how many sets you made, the weight you moved, your XP and any badges. New records are announced as you make them. From there, tap Done to leave, Log the Damage to add a note (it reads Edit your note once you have written one), or Share Workout. The note is optional and stays available from the Log Book.
+  When every set is done, tap Finish Session. You can end early with Cut It Short, which saves what you have logged. The button sits at the end of the exercise list, in any kind of session, and asks before it finishes. If you have not logged a single set, there is nothing to save, so the question says that ending now discards the workout, and Yes, Discard removes it instead of counting it as done. A program day you discard goes back on your schedule. A celebration screen shows how many sets you made, the weight you moved, your XP and any badges. New records are announced as you make them. From there, tap Done to leave, Add a Note (it reads Edit your note once you have written one), or Share Workout. The note is optional and stays available from the Log Book.
   Changed your mind about a workout? Discard Workout, at the very bottom of the exercise list, asks before deleting.
   A set of 2 to 5 reps that is heavier than your best for those reps is saved as a rep record as soon as you make it. Most are saved quietly. If the lift has a 1RM on file, a rep record is celebrated only when the weight is close to your max. If it has no 1RM yet, the first one at each rep count is the mark to beat, and a rep record is celebrated when it beats your best from an earlier session. See
   How records are saved
@@ -9549,7 +9556,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -9572,6 +9579,7 @@
   Overview
   Open it
   Look back
+  Body weight and sleep
   Print, share or save a session
   Export everything
   Delete a session
@@ -9579,6 +9587,7 @@
   Overview
   Open it
   Look back
+  Body weight and sleep
   Print, share or save a session
   Export everything
   Delete a session
@@ -9590,12 +9599,24 @@
   Look back
   Section titled “Look back”
   Use the List and Calendar switch at the top to see your sessions as a list or on a calendar.
-  Tap a session to see its sets, notes and clips.
-  Tap Trends for your reflection ratings, sleep and nutrition per session, and
-  readiness outcomes
+  Tap a session to see its sets, notes and clips. Switch from Details to Page to see it as a
+  notebook page
   .
+  Tap Trends for any reflection ratings that are slipping, and how your tired days compare with fresh ones (see
+  readiness outcomes
+  ).
   Tap the pencil to Write a reflection.
   There is no search box in the Log Book. To find an old session, scroll by month or use the calendar.
+  Body weight and sleep
+  Section titled “Body weight and sleep”
+  The list and each session can show a line such as Body weight 82.4kg · Sleep 7h 12m, read from Apple Health (Health Connect on Android). Readings that other apps and devices write there count too.
+  Body weight is the last weigh-in recorded on that training day. It needs Sync bodyweight turned on.
+  Sleep is the night that ended that day. It needs Suggest readiness turned on.
+  Turn both switches on to see both (see
+  Connect Apple Health or Health Connect
+  ). A day with no reading shows nothing. The app reads these when you open the screen and does not save them.
+  Android
+  The Log Book only reads the last 30 days from Health Connect, so older sessions show no body weight or sleep.
   Print, share or save a session
   Section titled “Print, share or save a session”
   Touch and hold a session in the list, then tap Print, Export, or Share…. Inside a session, use the share button at the top.
@@ -9604,7 +9625,7 @@
   Section titled “Export everything”
   Tap the share button at the top of the Log Book, then choose:
   Export All History (CSV): every session as a spreadsheet file.
-  Export PRs, Stats &#x26; History (CSV): your PRs, a summary of each lift and the history.
+  Export PRs, Stats &#x26; History (CSV): your PRs, a summary of each lift and the history. If you have rep records, such as a 2RM or 3RM, they come as a fourth file.
   Export only appears when there is something to export. The same menu has Import Velocity Data (CSV)…, which is Pro. To bring in an old log instead, see
   Import your history
   .
@@ -9670,7 +9691,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -9766,7 +9787,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -9906,7 +9927,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10003,7 +10024,7 @@
   Android applies the same rules and shows the same reasons.
   When recovery is well down. If Suggest readiness is on in Health settings and today’s HRV, resting heart rate and sleep are clearly below your usual, the Check In sheet shows “Held to Tired today” with the numbers behind it. Fresh and Normal then start the session at Tired, which eases fixed weights by 5%. Turn off “Apply this” on the card to train at the level you pick. It only uses readings from today, and it never raises your weights.
   Android: sleep from Health Connect
-  Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. The readiness suggestion needs at least two of these measures, so the “Held to Tired today” card does not appear on Android.
+  Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. Sleep alone can suggest a level, but the “Held to Tired today” card needs heart readings, so it does not appear on Android.
   Open today’s session from the Train tab and it runs in the same live screen as any other workout.
   Pause, end or restart
   Section titled “Pause, end or restart”
@@ -10013,7 +10034,7 @@
   On Android, the Restart from Week 1 button is replaced by a line saying that restarting needs Pro. Continue Program and End Program stay available.
   Skipping and missed days
   Section titled “Skipping and missed days”
-  To skip a day on purpose, tap Skip Today on the Train tab before you start it. The day is recorded as skipped and the program carries on with the next one.
+  To skip a day on purpose, open the three dots menu on the Today card on the Train tab and tap Skip Today before you start it. The day is recorded as skipped and the program carries on with the next one.
   If a scheduled day passes without a session, the app asks what to do about it:
   [image] missed-session.CqlK4UIV_2qDeKd.webp The missed session sheet with three choices: Skip it, Reschedule and Merge into next.
   Skip it: logged as missed, and the program continues from tomorrow. Good late in a cycle, in a deload week, or when you chose to rest.
@@ -10033,8 +10054,8 @@
   Your strength ratios, start to end.
   Bar speed early against late, if you filmed enough clips.
   What to run next, with a suggested program.
-  Ending from inside a workout does not interrupt you with the report. Finished programs keep their report under Previous Programs on the Programs list.
-  [image] train-dashboard.YUmzgtS-_1Qo7CU.webp The Train tab with an active program: a Start Today's Program button, today's session, Skip Today and End Program, and this week's schedule.
+  Ending from inside a workout does not interrupt you with the report. Previous Programs on the Programs list shows your three most recent ended or finished programs, each with its report.
+  [image] train-dashboard.YUmzgtS-_1Qo7CU.webp The Train tab with an active program: a Start Today's Program button, today's session, and this week's schedule.
   Previous
   Write your own weightlifting program
   Next
@@ -10092,7 +10113,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10115,9 +10136,12 @@
   Overview
   The PR Tracker
   Are you getting stronger?
+  Missed weights and lifts with no max
+  When the app suggests testing your max
   How records are saved
-  Make rate
-  Your year of training and your top lifts
+  Top weight each day
+  Load and bar speed
+  Share your top lifts
   The Log Book
   Share a finished workout
   Import bar-speed data (Pro)
@@ -10125,9 +10149,12 @@
   Overview
   The PR Tracker
   Are you getting stronger?
+  Missed weights and lifts with no max
+  When the app suggests testing your max
   How records are saved
-  Make rate
-  Your year of training and your top lifts
+  Top weight each day
+  Load and bar speed
+  Share your top lifts
   The Log Book
   Share a finished workout
   Import bar-speed data (Pro)
@@ -10136,8 +10163,9 @@
   Video, 18 seconds, with narration and captions. Snatch plus clean and jerk. Primary and secondary lifts. Your current best, over time.
   The PR Tracker
   Section titled “The PR Tracker”
-  The tracker shows your strength trend, your Total (calculated for you), your main lifts, your secondary lifts, and a history for each lift with a progress line. A summary of your strength ratios links to the full ratios screen.
+  The tracker shows your strength trend, your Total (calculated for you), your main lifts, your secondary lifts, and a history for each lift. A summary of your strength ratios links to the full ratios screen.
   To add a record by hand, use the new PR button, enter the weight, and set the reps. One rep is a 1RM (the heaviest single you can lift).
+  At the top of the tracker, the Strength box shows your trend for the last 12 weeks as a big number. The line on each lift’s row follows the heaviest weight you made each week over the last 12 weeks, so a stalled lift stands out. It appears once three of those weeks have a made set, and it is left out at the largest text sizes. When one of your ratios is out of range, a Biggest gap box under Coaching Ratios shows it beside its target.
   Are you getting stronger?
   Section titled “Are you getting stronger?”
   You do not need to test a 1RM to see progress. The Strength tile on the Train tab, just under the start of your workout, shows your overall trend over the last 12 weeks, such as +6% getting stronger, holding steady or down a little. Tap it to open the PR Tracker. To see what is going along with the trend, tap What’s moving your lifts on the tile. See
@@ -10145,12 +10173,29 @@
   .
   The trend comes from your best sets of 1 to 5 reps (or 6 reps rated RPE 8 or more) in the snatch, clean and jerk, front squat, back squat and strict press. The app estimates the single each of those sets suggests and follows the best one for each lift, week by week. Warm-ups, misses, complexes and dumbbell work are left out. Each lift is compared with its own first week in that period, and the trend is the average across your lifts. A lift counts at its best from the last four weeks, so one light or deload week does not read as lost strength. A lift joins the trend once you have trained it in two different weeks, and it is left out if you have not trained it in the last four weeks. If your first week in the period was unusually light for a lift, its gain will look bigger than it is. The result is an estimate, and it is never saved as a record.
   It needs a few weeks of training before it shows a number. Until then, and whenever you have not trained any of those lifts in the last four weeks, the tile says Log a few more sets to see your trend.
+  On the tile the figure sits in a box marked 12 weeks. When the app has one thing for you to work on, a Fix next box sits beside it.
   The trend, your training max and the estimated 1RM in exercise history all read your sets the same way, and they use the effort you log. A set of 1 to 5 reps counts, and so does a set of 6 reps when you rated it RPE 8 or more. A hard set of 6 reps or fewer rated RPE 8 or more counts for what your effort says you had left in the tank, so 100 kg for 5 at RPE 8 reads as about 120 kg, not the 117 kg that reps alone suggest. A set of 1 to 5 reps without a hard rating is read by its reps. A set of 6 reps rated below RPE 8 or not rated, a set of 7 or more reps, a miss and a warm-up never count. You can log effort in half points (7.5, 8.5 and 9.5) as well as whole ones. See
   Log a weightlifting session
   .
   In a lift’s exercise history, a day’s Est. 1RM is the best estimate from that day’s qualifying sets, and the Est. 1RM chart plots it. A day with no qualifying set, such as a day of sets of 8, shows no estimate at all, rather than a number that means little.
-  To open a lift’s history, tap Full training history on its PR Tracker page (it appears once the lift has two records). The chart plots Top set, Est. 1RM or Volume, over 3M, 6M, 1Y or All.
-  At the top of the PR Tracker, the Strength chart shows the same trend larger. Choose 12 weeks, 6 months or All under it.
+  The snatch, the clean and jerk and their close variations show no estimated 1RM in exercise history: they usually fail at the turnover, so a double or triple says little about your single.
+  To open a lift’s history, tap Full training history on its PR Tracker page. The chart plots Top set, Est. 1RM (not for the lifts above) or Lifts at 70%+, the reps you made at 70% or more of your max in each session. Choose 3 months, 6 months, 1 year or all.
+  Missed weights and lifts with no max
+  Section titled “Missed weights and lifts with no max”
+  If you miss the same weight three times, the app stops asking for it and brings the load down. It asks for that weight again once you have made 95% of it.
+  If you have never entered a max for a lift, the app remembers the best your training has shown, so the weights do not drift down while you make your sets. On the Strength tile, a drop of 10% or more reads well down.
+  When the app suggests testing your max
+  Section titled “When the app suggests testing your max”
+  Your program weights are worked out from your max. If you only ever do the sets you are given, that max stops rising, and so do your weights. When that happens, a card on the Train tab asks, for example, Time to test your Back Squat?
+  It appears when all of these are true for a lift:
+  You have made every set, with all the reps, for the last 4 weeks, over at least 3 training days.
+  You were already training the lift before those 4 weeks.
+  The weights have not gone up in that time.
+  You have not entered or reset a max for it, or lifted a heavy single, in that time.
+  Next session, work up to a heavy single. If you already know your max, tap Enter a Max and type it in.
+  Not Now hides the card for that lift for 8 weeks.
+  Don’t Ask Again turns these cards off for every lift. Tap Undo right away if you did not mean to.
+  The card is for self-coached athletes. If you have a coach, it does not appear.
   If a lift has no 1RM yet, its row shows your best rep record instead, such as 2RM 117.5 kg, with Best set of 2 and the date under the name. It is labelled with its reps so it is never mistaken for a single, and it does not count toward your Total. A lift with no records at all shows a dash and No records yet.
   How records are saved
   Section titled “How records are saved”
@@ -10167,19 +10212,30 @@
   A lift done inside a complex never counts as a record for that lift, because the weight was chosen to suit the complex’s weakest part. Each complex keeps its own Complex best instead. A session’s detail shows it, along with Save as complex to keep that complex in your library. See
   Build and log a complex
   .
-  Make rate
-  Section titled “Make rate”
-  Each lift’s history includes Make rate by intensity. It shows one bar for each weight band you have attempted (as a share of your best), with the share you made and the number of sets. Bands with fewer than five sets are drawn faint, because a few sets say little. The headline names the heaviest band you make at least four times in five.
-  Below it you may see Effort at the same weight, which shows whether the same loads are feeling harder or easier lately, and Load and bar speed, which plots how fast the bar moves at each weight. It only comments on your last session when the line is a good fit and your weights sit inside the range it covers, so a PR heavier than anything on the line is not called slow. Camera peak speed is a rough measure, so a slow day there is a hint, not proof of fatigue.
-  Your year of training and your top lifts
-  Section titled “Your year of training and your top lifts”
-  Your year of training is on the Gains screen, not the PR Tracker. Open Locker and tap the level strip (or tap the Gains tile on the Train tab). Under Share your top lifts and your streak, the Consistency card shows the last 12 months as a calendar, one small square for each day and one column for each week. A day you trained is shaded, darker the more working sets you did that day, and an untrained day stays plain. Above it a line counts your training days and how many of the last 53 weeks you were active in, for example “Active in 31 of 53 weeks”. A day counts once you attempted any set; warm-up sets do not make its square darker, and the squares are a picture, so nothing opens when you tap one. For a day’s detail, use the Log Book.
+  Top weight each day
+  Section titled “Top weight each day”
+  Tap a lift in the PR Tracker to see how close to your best you have been training it. The chart covers the last 12 weeks, with one dot for each day you trained the lift, at the heaviest weight you attempted: a filled dot for a make and a hollow ring for a miss. A solid line shows your best at the time, and a dashed line sits at 90% of it. Press and hold the chart to read one day.
+  Above the chart, boxes sum it up:
+  Last 90%+: how long ago you last worked at 90% of your best or more.
+  Heavy days: how many days in the last 4 weeks reached it.
+  Made: the share of your sets at 90% or more that you made in the last 4 weeks. It appears when there is at least one.
+  When two or more of those heavy sets were missed in the last 4 weeks and all carry the same miss tag, a line names the tag. Tap it to open that fault.
+  The chart needs three training days of the lift and a best on file. Only barbell work sets count, so warm-ups, dumbbell sets and complexes are left out.
+  Load and bar speed
+  Section titled “Load and bar speed”
+  Below it, Load and bar speed compares your last session with your own bar speed at similar weights, from imported velocity data or from Bar Trace videos, whichever has more points. It needs at least three different weights. When the pattern is clear enough, a Last session box shows how much faster or slower you were, with a chart under it. Otherwise it shows a sentence instead. Camera peak speed is a rough measure, so one slow day there is a hint, not proof of fatigue.
+  Tables under charts show your latest 8 entries. Tap Show all for the rest.
+  Share your top lifts
+  Section titled “Share your top lifts”
   To share your best lifts, tap Share your top lifts at the top of Gains. It makes a square card titled TOP LIFTS with your current record for each of the snatch, clean and jerk, front squat, back squat and strict press that you have one for, your Total when you have both classic lifts, and, when your bodyweight is on file, your Sinclair score with the bodyweight it was scored at. It carries the date and the Barforge name, with no photo and no name of yours. The share sheet opens to send it. With no record yet, the row reads Log a 1RM to share your top lifts.
-  Android: consistency card
-  Android has the same Consistency card and the same Share your top lifts row on Gains.
+  Android: sharing top lifts
+  Android has the same Share your top lifts row on Gains.
   The Log Book
   Section titled “The Log Book”
   The Log Book is a newest-first timeline grouped by month. It holds your sessions and your written reflections.
+  A session can also show that day’s body weight and the previous night’s sleep from Apple Health or Health Connect. See
+  Log Book
+  .
   Tap a session to see summary numbers and every set grouped by exercise. Filmed sets link to their bar path. Warm-up sets stay in the list, labelled in words such as Warm-up 2, so you can read back how you worked up to the bar.
   Switch between List and Calendar to see trained days in a month view.
   Use the notes button to write a reflection. After 28 days the app suggests taking stock.
@@ -10266,7 +10322,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10290,30 +10346,35 @@
   Where the check-in comes from
   Open it
   How to read it
+  Slipping ratings
   On this page
   Overview
   Where the check-in comes from
   Open it
   How to read it
+  Slipping ratings
   Readiness outcomes
   Readiness outcomes answer one question: when you say you feel flat, do you really miss more? It sets your check-in answers beside the work sets you made. It is free.
   Where the check-in comes from
   Section titled “Where the check-in comes from”
-  Before a program session starts, a Check In sheet asks how you feel: Fresh, Normal, Tired or Smoked. Tired eases that day’s weights by 5% and Smoked by 10%. Fresh and Normal leave them as programmed. Your answer is saved with the session. Sessions from Build My Workout use a different check-in and do not feed this chart.
+  Before a program session starts, a Check In sheet asks how you feel: Fresh, Normal, Tired or Smoked. Tired eases that day’s weights by 5% and Smoked by 10%. Fresh and Normal leave them as programmed. Your answer is saved with the session. Sessions from Build My Workout use a different check-in and do not feed this comparison.
   Open it
   Section titled “Open it”
   Open Train, then Log Book.
   Tap Trends.
-  Find Readiness and results.
+  Find Readiness and results. It appears once there is a comparison to make.
   How to read it
   Section titled “How to read it”
-  One bar per answer you have used. Its height is the share of work sets you made, with the count (for example 18/20) above it.
-  After at least 3 sessions on each side, a sentence compares your tired or smoked days with your fresh or normal days. A gap under 5 percentage points reads as about the same.
-  Use Show charts as tables in Settings, or the table toggle under the chart, for the same numbers as text.
-  Only finished sessions count. Warm-ups and skipped sets are left out, so it counts made and missed work sets only. Until you have answered the check-in on a few sessions, the card tells you to do so.
-  The page opens with “Nothing to chart yet” until you have a rating, a reflection or a check-in on record.
+  Readiness and results shows two boxes, Tired days and Fresh days, each with the share of work sets you made. Tired days are the sessions you answered Tired or Smoked, and fresh days are Fresh or Normal. A sentence under them says whether easing the weights on tired days looks worth it. A gap under 5 percentage points reads as about the same.
+  The boxes appear once you have at least 3 finished sessions on each side and at least 3 missed sets between them. Warm-ups and skipped sets are left out.
+  Slipping ratings
+  Section titled “Slipping ratings”
+  The same screen lists any reflection rating that has moved the wrong way over your last 6 rated reflections, such as fatigue going up or sleep going down. Each box shows where it is now out of 5 and where it was. A rating needs 4 entries before it can show here. Tap See what drives your lifts to check whether it matters to your lifting (see
+  See what is moving your lifts
+  ).
+  With nothing to compare and nothing slipping, the screen says Nothing to report.
   Android
-  The same card, in the same place: Train, Log Book, Trends, Readiness and results.
+  The same screen, in the same place: Train, Log Book, Trends.
   Previous
   Weightlifting PR tracker and Log Book
   Next
@@ -10371,7 +10432,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10417,19 +10478,19 @@
   On iPhone the same line shows on the Lock Screen and in the Dynamic Island while a rest runs.
   Spoken rest cues
   Section titled “Spoken rest cues”
-  Open Locker, Settings, and under Accessibility turn on Spoken rest cues. It is off by default.
+  Open Locker, Settings, then Training, and turn on Spoken rest cues. It is off by default.
   On a countdown of 60 seconds or more, the app says “30 seconds” when 30 seconds are left.
   When the rest ends it says “Rest over”, then the next set, such as the exercise, set number, reps and weight.
-  With the countdown off, only “Rest over” is said, when the timer passes its target.
+  With the countdown off, there is no 30 second cue: “Rest over” and the next set are said when the timer passes its target.
   Each cue is said once per rest.
   Heart rate
   Section titled “Heart rate”
-  Open Locker, Settings, then Apple Health (Health Connect on Android) and turn on Adapt rest to heart rate. This does not change the timer. When fresh heart rate readings are available, the rest card shows your heart rate and how far you have recovered, such as “60% recovered”. Once you are mostly recovered, and at least 60 seconds into the rest, it shows Recovered, go. You also feel one haptic. It is a prompt, not a verdict.
+  Open Locker, Settings, then Training, and turn on Adapt rest to heart rate. This does not change the timer. When fresh heart rate readings are available, the rest card shows your heart rate and how far you have recovered, such as “60% recovered”. Once you are mostly recovered, and at least 60 seconds into the rest, it shows Recovered, go. You also feel one haptic. It is a prompt, not a verdict.
   With no recent readings, which is common without a watch or heart rate sensor writing to Health, you simply get the normal timer. See
   Connect Apple Health or Health Connect
   .
   Android
-  The same switches and wording: Default rest, Countdown rest timer and Rest timer alert under Training, Spoken rest cues under Accessibility, and Adapt rest to heart rate under Health Connect. The Next line and Recovered, go appear on the rest card the same way.
+  The same switches and wording: Default rest, Countdown rest timer and Rest timer alert, Spoken rest cues and Adapt rest to heart rate, all under Training. The Next line and Recovered, go appear on the rest card the same way.
   Previous
   Readiness outcomes
   Next
@@ -10487,7 +10548,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10536,7 +10597,7 @@
   Unrated sets. Working sets with no record to compare against and no RPE cannot be judged. When there are some, the card says so, because a heavy session could be hiding among them.
   Light sessions never ask you to wait.
   Android
-  On Android the card and the line in the check-ins read the same, with the same guideline hours. Health data does not lengthen the wait on Android: the app reads only sleep from Health Connect, which is not enough on its own to read a day as Tired or Smoked.
+  On Android the card and the line in the check-ins read the same, with the same guideline hours. On Android only sleep is read, so a very short night can read as Tired and add 12 hours, but never as Smoked.
   Previous
   Rest timer, spoken cues and heart rate
   Next
@@ -10594,7 +10655,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10802,7 +10863,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10923,7 +10984,7 @@
   Add the weightlifting widget to your Home Screen
   Analyze with AI
   Light, dark and your gym's look
-  Train around an injury with Body
+  Train around an injury
   iCloud clip storage
   Explore features and tips
   Gym Branding
@@ -10957,7 +11018,6 @@
   Open it
   Section titled “Open it”
   Go to Locker, tap the level strip to open Gains, and scroll to Training Volume. Pick 4 weeks, 12 weeks or All history at the top of the card.
-  You can also see the last four weeks without leaving the Train tab. The Gains · last 4 weeks tile on the Train dashboard shows your total lifts, your average intensity and a thin bar of how the work splits, with the share for each group under it. Tap the tile to open Gains. With no lifts logged in the last four weeks, the tile says so.
   To add up sets, reps and weight by hand, use the free
   training volume calculator
   .
@@ -10972,7 +11032,7 @@
   Workload split. Lifts, share and tonnage for the snatch, the clean and jerk, pulls, squats and other. The snatch and the clean and jerk include their power, hang, block, pause and tall versions, and the jerks. Pulls are the pull and deadlift variations. Squats include front, back, pause, overhead and split squats. Other is presses, receiving drills and assistance work. A dumbbell set counts both hands in tonnage.
   Complexes and dumbbell sets are in the split but not in the intensity figures, and the card says how many lifts that is. The stacked bar is read out as one description, and the rows under it show the same numbers as text.
   Android
-  The same card sits on the Gains screen with the same numbers, including the one-line note and the About these numbers section. The Train dashboard has the same Gains tile, and tapping it opens Gains. TalkBack reads the split as one chart description, followed by the rows.
+  The same card sits on the Gains screen with the same numbers, including the one-line note and the About these numbers section. TalkBack reads the split as one chart description, followed by the rows.
   Previous
   Fix snatch and clean & jerk faults
   Next

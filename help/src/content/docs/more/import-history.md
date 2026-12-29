@@ -25,11 +25,11 @@ Open **Locker**, then **Settings**, then **Data & Privacy**, and tap **Import Tr
 
 ## Steps
 
-1. Choose how to bring it in: **Choose File** (CSV, TSV or text), **Paste from Spreadsheet**, or **Get the Template**.
+1. Choose how to bring it in: **Choose File** (CSV, TSV or text), **Paste** (on Android, **Paste from Spreadsheet**), or **Get the Template**.
 2. Review what the app read. It shows how it read your dates, your unit, and the first sets as read.
 3. Confirm any exercise names it is not sure about under **Match Exercises**. Nothing is guessed.
 4. Tap **Import** with the session count, such as "Import 12 Sessions". They land in your Log Book with the note "Imported from a CSV file."
-5. Optionally let the app set PRs from the history. <!-- until next -->All are off until you switch on the ones that are real.<!-- /until --><!-- since next -->Lifts with no PR yet start switched on, so switch off any that are not real.<!-- /since -->
+5. Optionally let the app set PRs from the history. Lifts with no PR yet start switched on, so switch off any that are not real.
 
 ## Good to know
 

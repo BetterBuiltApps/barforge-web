@@ -130,7 +130,7 @@ Android applies the same rules and shows the same reasons.
 **When recovery is well down.** If Suggest readiness is on in Health settings and today's HRV, resting heart rate and sleep are clearly below your usual, the Check In sheet shows "Held to Tired today" with the numbers behind it. Fresh and Normal then start the session at Tired, which eases fixed weights by 5%. Turn off "Apply this" on the card to train at the level you pick. It only uses readings from today, and it never raises your weights.
 
 :::note[Android: sleep from Health Connect]
-Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. The readiness suggestion needs at least two of these measures, so the "Held to Tired today" card does not appear on Android.
+Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. Sleep alone can suggest a level, but the "Held to Tired today" card needs heart readings, so it does not appear on Android.
 :::
 
 <!-- /since -->
@@ -163,7 +163,7 @@ On Android, the Restart from Week 1 button is replaced by a line saying that res
 
 <!-- since 1.5 -->
 
-To skip a day on purpose, tap **Skip Today** on the Train tab before you start it. The day is recorded as skipped and the program carries on with the next one.
+To skip a day on purpose, open the three dots menu on the Today card on the Train tab and tap **Skip Today** before you start it. The day is recorded as skipped and the program carries on with the next one.
 
 <!-- /since -->
 
@@ -206,8 +206,8 @@ When a program ends, Pro members see a report of what it changed:
 - Bar speed early against late, if you filmed enough clips.
 - What to run next, with a suggested program.
 
-Ending from inside a workout does not interrupt you with the report. Finished programs keep their report under **Previous Programs** on the Programs list.
+Ending from inside a workout does not interrupt you with the report. **Previous Programs** on the Programs list shows your three most recent ended or finished programs, each with its report.
 
-![The Train tab with an active program: a Start Today's Program button, today's session, Skip Today and End Program, and this week's schedule.](../../../assets/screens/train-dashboard.png)
+![The Train tab with an active program: a Start Today's Program button, today's session, and this week's schedule.](../../../assets/screens/train-dashboard.png)
 
 <!-- /since -->

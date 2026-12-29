@@ -39,7 +39,7 @@ You pick a unit during first-run setup, and you can change it at any time.
 
 1. Open the **Locker** tab.
 2. Open **Settings**.
-3. Find **Units**, near the top just under **Training**, and choose **Kilograms** or **Pounds**.
+3. Find **Units**, below **Training** and **Subscription**, and choose **Kilograms** or **Pounds**.
 
 Weights then show in your chosen unit, including on the set card, your PRs, your history, and the numbers on screen when you load the bar. Meet Day is the exception: it is always in kilograms, as competitions are.
 
@@ -108,13 +108,13 @@ You can take your data out as spreadsheet files at any time. Export is free.
 3. Tap **Export All (3 CSV Files)**, or choose a single file.
 4. Pick where to send it from the share sheet: Files, Mail, AirDrop, a spreadsheet app, or any other destination you use.
 
-The three files are:
+The files are these three, plus **Rep Records** if you have any rep records:
 
 - **Lift Summary.** One row per lift: your best PR, your training max, your heaviest made set, your best estimated one-rep max, how many sessions and sets you have done, your total tonnage, and when you last trained it.
 - **Personal Records.** Every PR you have logged.
 - **Training History.** Every set you have logged. Warm-up sets are marked and never counted toward your totals. The last two columns, Metric and Quantity, say what a set was measured in: a timed set such as a plank shows its seconds, and a distance set such as a row shows its meters, so neither reads as a rep count or a zero weight.
 
-Weights in the files appear in kilograms and in your chosen unit.
+Most weight columns appear in kilograms and in your chosen unit. Heaviest made, best e1RM and tonnage in Lift Summary are in kilograms only.
 
 The day columns in Lift Summary (PR Date, Training Max As Of, First Trained and Last Trained) are your own calendar days, in your phone's time zone. A session you did on a Tuesday morning is dated Tuesday, even if you are east of Greenwich and it was still Monday there.
 
@@ -123,11 +123,11 @@ If the app cannot prepare a file for the share sheet, for example when the devic
 A dumbbell set's weight is per hand, so its exercise is named with "(dumbbell, per hand)", for example Push Press (dumbbell, per hand). When you import such a file again, those rows are listed as not matched rather than read as a barbell weight.
 
 :::note[Android: CSV export]
-On Android, open **Locker**, then **Settings**, and tap **Export PRs, stats & history (CSV)** under **Data**. It sends all three files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with **Couldn't save your last change** and names what it was doing, for example "While exporting your training data". Nothing is sent, and your log is not affected.
+On Android, open **Locker**, then **Settings**, and tap **Export PRs, stats & history (CSV)** under **Data & Privacy**. It sends all the files at once through the share sheet, with no screen in between and no way to pick a single file. The files have the same columns, including Metric and Quantity at the end of Training History, and the same day columns in your own time zone. If the file cannot be prepared, Android shows its save-failure banner, which opens with **Couldn't save your last change** and names what it was doing, for example "While exporting your training data". Nothing is sent, and your log is not affected.
 :::
 
 :::note
-On iPhone, Data & Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in [Import your training history from a CSV](/help/start/import-from-csv/)<!-- since 1.6 --> and [Import your training history](/help/start/import-your-history/)<!-- /since -->, the Terms & Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app's numbers. On Android, Import Training History (CSV) is in **Settings** under **Data**, About the Data is in **Settings** under **About**, and Data & Privacy holds the documents and your acceptance record.
+On iPhone, Data & Privacy also holds Import Training History (CSV), which brings in sessions from a spreadsheet and is covered in [Import your training history from a CSV](/help/start/import-from-csv/)<!-- since 1.6 --> and [Import your training history](/help/start/import-your-history/)<!-- /since -->, the Terms & Conditions and Privacy Policy, which you can read offline, a record of when you accepted the Terms, and an About the Data screen that names the sources behind the app's numbers. On Android, Import Training History (CSV) and About the Data are in the **Data & Privacy** section of **Settings**, and the Data & Privacy screen holds the documents and your acceptance record.
 :::
 
 <!-- /since -->
@@ -161,7 +161,7 @@ The steps are the same on Android.
 If you want to start over, or you are handing the phone on, Barforge Weightlifting can wipe everything it holds. There is no undo, so export a copy first if you might want one.
 
 1. Open **Locker**, then **Settings**, then **Data & Privacy**.
-2. Under **Your data**, tap **Erase all my data**. A sheet opens.
+2. Under **Delete everything**, tap **Erase all my data**. A sheet opens.
 3. Read **What is erased** and **What is not**. To keep a copy first, tap **Export your data first** (iPhone) or **Export PRs, stats & history (CSV)** on the same sheet (Android).
 4. Type **ERASE** in the box. The red **Erase all my data** button stays off until the word matches exactly.
 5. Tap **Erase all my data**, then confirm with **Yes, erase everything**. **No, keep my data** backs out.
