@@ -17,7 +17,7 @@ The Cycle Report looks back over a program you finished or ended and compares th
 ## When you see it
 
 - When you end a program, or finish its last session, the report opens for that program.
-- Later, open **Train**, then **Programs**. Under **Previous Programs**, each ended or finished program has a **Cycle Report** link.
+- Later, open **Train**, then **Programs**. **Previous Programs** lists your three most recent ended or finished programs, each with a **Cycle Report** link.
 
 The Programs list is on the Train tab, in the row with PRs and Log Book.
 

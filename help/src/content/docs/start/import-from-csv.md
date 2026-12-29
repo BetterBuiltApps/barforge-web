@@ -51,8 +51,8 @@ For a spreadsheet, **Date**, **Exercise**, **Reps** and **Weight** are needed, a
 
 Before anything is saved you see a review: the counts, the skipped rows with the reason for each, the exercise names that did not match, and any warnings. Nothing is saved until you tap **Import**. To stop, leave without tapping it.
 
-Imported sessions carry the note **Imported from a CSV file.** so you can tell them apart in your Log Book. The done screen has **Undo This Import** while it is open; after that, delete sessions one at a time in the Log Book. If the import finds a made single that beats your PR, or one for a lift with no PR yet, that screen also asks **Set your PRs from this history?**. <!-- until next -->Every row is off until you switch it on.<!-- /until --><!-- since next -->Lifts with no PR yet start switched on, and a lift that already has a PR starts off. Check the list before you save and switch off anything that is not real.<!-- /since --> If the save fails, nothing from that import is kept, and you can try again.
+Imported sessions carry the note **Imported from a CSV file.** so you can tell them apart in your Log Book. The done screen has **Undo This Import** while it is open; after that, delete sessions one at a time in the Log Book. If the import finds a made single that beats your PR, or one for a lift with no PR yet, that screen also asks **Set your PRs from this history?**. Lifts with no PR yet start switched on, and a lift that already has a PR starts off. Check the list before you save and switch off anything that is not real. If the save fails, nothing from that import is kept, and you can try again.
 
 :::note[Android]
-The **Import Training History (CSV)** row is in the **Data** section of **Settings**, next to Export, not under Data & Privacy. Tap it, tap **Choose File**, then pick the file with the system document picker.
+The **Import Training History (CSV)** row is on the **Settings** screen itself, in the **Data & Privacy** section next to Export. Tap it, tap **Choose File**, then pick the file with the system document picker.
 :::

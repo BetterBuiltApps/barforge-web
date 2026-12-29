@@ -53,7 +53,7 @@ If you train on your own, the top of the check-in also tells you whether you are
 
 <!-- /since -->
 
-If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean & Jerk and Squats, you get exactly those and nothing bolted on.<!-- since 1.5 --> A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it.<!-- /since --><!-- until next --> Your choice is remembered for next time.<!-- /until --><!-- since next --> When you open the check-in, the app has already ticked the blocks your last four weeks say are due, with a line under them saying why, such as "Squats: last trained 5 days ago". It never ticks a block you already trained today, and it leaves out a block a sore muscle rules out or one you have switched Off. Tap a block to add or remove it, or tap Clear to leave them all blank and let the app choose. With no training logged yet, nothing is ticked.<!-- /since -->
+If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean & Jerk and Squats, you get exactly those and nothing bolted on.<!-- since 1.5 --> A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it.<!-- /since --> When you open the check-in, the app has already ticked the blocks your last four weeks say are due, with a line under them saying why, such as "Squats: last trained 5 days ago". It never ticks a block you already trained today, and it leaves out a block a sore muscle rules out or one you have switched Off. Tap a block to add or remove it, or tap Clear to leave them all blank and let the app choose. With no training logged yet, nothing is ticked.
 
 <!-- since next -->
 
@@ -215,5 +215,5 @@ Tap **Send It** to begin. The workout opens in the live session screen, where yo
 <p id="build-a-workout-desc"><em>Video, 12 seconds, no sound: tap Build, choose Build My Workout, answer the check-in and tap Load It Up. The draft opens with its blocks, ready to adjust.</em></p>
 
 :::note
-**Settings > Training** has an **Exercise variety** option under Custom Workouts. Focused sticks to a short list of proven lifts, Varied (the default) uses any movement that does the same job, and Wide reaches into lighter technique and position work.
+**Settings > Training** has an **Exercise variety** option (**Movement variety** on Android) under Custom Workouts. Focused sticks to a short list of proven lifts, Varied (the default) uses any movement that does the same job, and Wide reaches into lighter technique and position work.
 :::

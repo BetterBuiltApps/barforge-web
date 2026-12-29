@@ -20,7 +20,7 @@ verified_for: "1.8"
 
 The Locker tab is about you: who you are as a lifter, how you are progressing, and how the app behaves.
 
-![The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, then My Gyms, Body, Profile and Settings.](../../../assets/screens/locker.png)
+![The Locker tab: your profile card, level and XP, Sinclair, Total and ratio tiles, and the Locker rows.](../../../assets/screens/locker.png)
 
 <video controls playsinline preload="none" poster="/help/videos/v2/K4-poster.webp" width="300" aria-describedby="K4-desc">
   <source src="/help/videos/v2/K4.mp4" type="video/mp4">
@@ -48,47 +48,35 @@ Other sections in the Locker:
 - **Analyze with AI**: the row under Explore features. It writes your log as one file for ChatGPT, Claude or Gemini, made on your phone and shared only when you choose. It is part of Pro (see [Analyze with AI](/help/more/analyze-with-ai/)).
 
 <!-- /since -->
-<!-- until next -->
+## Injuries
 
-- **Training heatmap**: opens **Gains**, where a year of training days is shown as a grid.
-
-<!-- /until -->
-
-## Body
-
-Open **Body** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.8 --> The row's second line reads "Injuries and pain, trained around".<!-- /since --> Full guide: [Train around an injury with Body](/help/more/body/).
+Open **Injuries** to log an area you are training around, check in with a pain rating, and see how the app adjusts. It changes your training, not your treatment.<!-- since 1.8 --> The row's second line reads "Sore spots and pain we train around".<!-- /since --> Full guide: [Train around an injury](/help/more/body/).
 
 ## Progress, XP and badges
 
-<!-- until next -->
-
-**Gains** also holds a **training heatmap**: a year of training days as a grid, one square a day, with a darker square for a bigger day. A day counts when you attempted at least one set, and the shades are scaled to your own biggest days. It is free.
-
-<!-- /until -->
-
-Tap the level strip to open **Gains** and see your level, an XP breakdown, your streak and your badges. Tap a badge to see more: many locked ones show how close you are, and one you have earned can be shared as an image with **Share Badge**.<!-- since 1.5 --> Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see [Read your training volume](/help/train/training-volume/)).<!-- /since --><!-- until next --> The Train dashboard also has a Gains tile for the last four weeks, and tapping it opens this screen.<!-- /until -->
+Tap the level strip to open **Gains** and see your level, an XP breakdown, your streak and your badges. Tap a badge to see more: many locked ones show how close you are, and one you have earned can be shared as an image with **Share Badge**.<!-- since 1.5 --> Further down, Training Volume shows how your logged sets split between the lifts, pulls and squats (see [Read your training volume](/help/train/training-volume/)).<!-- /since -->
 
 ## Settings
 
 Open Settings from the Locker. The main rows are:
 
-- **Training**: rest timer, bar choice, your warm-up ramp, and how custom workouts pick exercises.<!-- since 1.6 --> It also holds **Drift heads-up before heavy singles**, the note a set card shows before a heavy single when today's filmed reps show the bar drifting forward. The note is Pro, and the switch is on until you turn it off.<!-- /since -->
+- **Training**: rest timer, spoken rest cues, adapting rest to heart rate, bar choice, your warm-up ramp, how custom workouts pick exercises, and **Session Coaching**.<!-- since 1.6 --> It also holds **Drift heads-up before heavy singles**, the note a set card shows before a heavy single when today's filmed reps show the bar drifting forward. The note is Pro, and the switch is on until you turn it off.<!-- /since -->
 - **Reset Your Numbers**: coming back from illness or injury? Enter what you can lift now and workouts load from that. Your records stay untouched.
 - **Apple Health** (Health Connect on Android): four switches for adapting rest, suggesting readiness, saving workouts and syncing bodyweight.
 - **Calendar**: sync your upcoming sessions and planned meets to your calendar (see [Put your sessions in your calendar](/help/train/calendar-sync/)).
-- **Film Room**: the grading level for technique grades. It changes the technique grade only.
+- **Bar Trace**: the **Grading level** for technique grades. It changes the technique grade only.
 <!-- since 1.8 -->
   Masters is the default for masters lifters. Under it, **Mobility** (squat depth and overhead) lets the grade allow for a body that can't reach a full catch yet. See [Grading that fits your body](/help/bar-trace/film-a-lift/#grading-that-fits-your-body).
 <!-- /since -->
 <!-- since 1.6 -->
 
-- **Session Coaching**: **Hold to verify**, off until you turn it on. On technique sets of a lift with a catch, the set card reminds you to hold the receiving position for a slow two or three count before you recover. It never stops you logging the set and times nothing.
+- **Session Coaching** (inside **Training**): **Hold to verify**, off until you turn it on. On technique sets of a lift with a catch, the set card reminds you to hold the receiving position for a slow two or three count before you recover. It never stops you logging the set and times nothing.
 
 <!-- /since -->
 
 - **Sounds**, and **Units** for kilograms or pounds.
 - **Appearance**: light or dark theme, a look, and Gym Branding (see [Light, dark and your gym's look](/help/more/appearance/)).
-- **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data** in Settings itself<!-- /since -->, and the Privacy Policy and Terms are in Data & Privacy under **Legal** on iPhone, and under **About** in Settings on Android.<!-- since 1.8 --> **Erase all my data** is in Data & Privacy too, under **Your data**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).<!-- /since -->
+- **Data & Privacy**: clip storage<!-- since 1.5 -->, exporting your data as CSV files and importing a training history from one (see [Import your training history from a CSV](/help/start/import-from-csv/)). On Android those two rows sit under **Data & Privacy** on the Settings screen<!-- /since -->, and the Privacy Policy and Terms are in Data & Privacy on iPhone, and in the **Data & Privacy** section of Settings on Android.<!-- since 1.8 --> **Erase all my data** is in Data & Privacy too, under **Delete everything**: see [Erase all my data](/help/start/units-and-data/#erase-all-my-data).<!-- /since -->
 
 ## Accessibility
 
@@ -96,7 +84,7 @@ Open Settings from the Locker. The main rows are:
 
 In Settings, the Accessibility section has four switches:
 
-- **Spoken rest cues**: says when 30 seconds remain, then when rest is over and what is next.
+- **Celebration sounds**: plays sounds for celebrations.
 - **Show charts as tables**: opens a table of the same numbers under every chart.
 - **Accessibility view**: draws your next set very large with bigger Made and Miss buttons and clear edges on controls.
 

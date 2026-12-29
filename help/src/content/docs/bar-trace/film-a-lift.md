@@ -173,7 +173,7 @@ A speed PR still only counts against your clips at a similar weight, peak speed 
 
 ### Rep consistency (Pro)
 
-Film three or more reps of one lift at one weight in a workout, each from its set, and the result scores how alike their bar paths were, from 0 to 100, with the average spread in centimetres. The score only appears when there is one: too few reps, rough tracking or a clip imported on its own shows nothing. Compare shows the same score for two clips from one workout at one weight.
+Film three or more reps of one lift at one weight in a workout, each from its set, and the result scores how alike their bar paths were, from 0 to 100, with the average spread in centimetres. The score only appears when there is one: too few reps, rough tracking or a clip imported on its own shows nothing. Compare shows the same score when the two clips come from a workout with three or more filmed reps at that weight.
 
 :::note[Android: rep consistency]
 Android shows the same comparison, phases, positions and consistency score.
@@ -223,13 +223,13 @@ Delayed Replay shows the camera feed 3, 5, 8 or 10 seconds behind. Prop the phon
 
 <!-- until 1.8 -->
 
-The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+The technique grade is marked at a grading level: **Learning**, **Standard** (the default) or **Advanced**. Change it from the chip on the grade card, or in **Settings** under **Bar Trace**, on iPhone and on Android.
 
 <!-- /until -->
 
 <!-- since 1.8 -->
 
-The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in **Settings** under Film Room, on iPhone and on Android.
+The technique grade is marked at a grading level: **Learning**, **Standard**, **Advanced** or **Masters**. Standard is the default, and Masters is the default when your date of birth puts you in a masters group (35 and over). Whatever you pick wins. Change it from the chip on the grade card, or in **Settings** under **Bar Trace**, on iPhone and on Android.
 
 <!-- /since -->
 
@@ -253,13 +253,13 @@ The grades on the Bar Trace tab follow the level too: change it, go back to the 
 
 Some bodies can't reach a full squat catch yet, or shouldn't while something heals. The grade allows for it, and always says so.
 
-- **Mobility**: in **Settings** under **Mobility**, just below Film Room, set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
-- **Injuries in Body**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen in Body says what it changes and links to Mobility.
+- **Mobility**: in **Settings**, with the grading level under **Bar Trace** (Android gives it its own **Mobility** heading just below), set **Squat depth** (Full, Limited or Very limited) and **Overhead** (Full or Limited). Limited squat depth allows 4 cm above parallel, Very limited 8 cm and stops depth counting toward the grade. A limited overhead position grades the snatch lockout more gently.
+- **Logged injuries**: a hip, knee, ankle, groin, lower back or hamstring injury, or one that a deep squat or catching the bar sets off, stops depth counting while it is in Protect or Reintroduce, and allows 4 cm once it is in Rebuild. A long-term one also allows 4 cm, but stops depth counting while it is flaring or if you have set deep squats or catches to avoid. A shoulder, elbow or wrist injury grades the lockout more gently. The injury's screen under Injuries says what it changes and links to Mobility.
 
 Everything together allows at most 10 cm. Parallel stays the target: the card still says how far above it you caught, and the coaching still names it. Under the grade, an **Adjusted for** line lists what was allowed for on that lift, such as "Adjusted for: masters 45-49, left knee (rebuild)". Old clips are regraded too.
 
 :::note[Android: grading settings]
-The same levels, mobility settings and Adjusted for line are on Android, in Settings under Film Room and Mobility.
+The same levels, mobility settings and Adjusted for line are on Android, in Settings under Bar Trace and Mobility.
 :::
 
 <!-- /since -->
@@ -275,7 +275,7 @@ The Masters level is covered under [Pick a grading level](#pick-a-grading-level)
 
 ## Share, compare and manage
 
-- **Share** makes a vertical clip with the trace and stats on it.<!-- until 1.8 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge.<!-- /until --><!-- since 1.8 --> A NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it.<!-- /since --><!-- since 1.5 --> If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since --><!-- since 1.8 --> The trace is drawn in phase colours whenever the app found the lift's phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled "Path grade" ("Strength grade" for a squat, bench or deadlift graded on bar speed), and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.<!-- /since -->
+- **Share** makes a vertical clip with the trace and stats on it.<!-- until 1.8 --> On iPhone, a NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it. The Android share clip has no PR badge.<!-- /until --><!-- since 1.8 --> A NEW PR badge is added only when the clip is of a made single, filmed from a logged set, that set your record. A miss, a tie of your best, or a clip imported on its own never carries it.<!-- /since --><!-- since 1.5 --> If the rendered clip is gone before it can be shared, nothing is sent and a banner says the file could not be prepared (on Android, the save-failure banner).<!-- /since --><!-- since 1.8 --> The trace is drawn in phase colours whenever the app found the lift's phases. Your grade sits in the bottom corner as a large letter in a coloured square, labelled "Path grade", and it is the same letter the result screen shows. The Barforge mark is always at the bottom. The format, the weight, speed and grade switches, and slow motion are remembered on your phone for the next clip.<!-- /since -->
 - **Compare** overlays two analyses (Pro).<!-- since 1.5 --> The Compare button appears on the Bar Trace tab once you have two analyses. On a Free plan it is still there: tap it and Barforge Weightlifting shows what Pro adds.<!-- /since --> Once you pick the first clip, only clips of the same exercise are listed, so you can never compare two different lifts.<!-- since 1.5 --> A change too small to measure is not called better or worse, and when the two lifts were at different weights, bar speed is shown but not judged, because the bar moves slower as the weight goes up.<!-- /since -->
 - **Re-analyze** and **Delete** are in the menu on the result screen.
 

@@ -100,7 +100,7 @@ A warm-up set shows a small heading such as **Warm-up 1 of 3 · Not counted**, t
 
 <!-- since 1.6 -->
 
-You always get fewer warm-up sets than working sets, so four working sets come with three warm-ups at most. When the app has to drop warm-ups, it drops repeated weights and the lightest steps first, and keeps the heaviest ones, so the jump to your first working set stays small. For example, four doubles at 72 kg warm up with the bar, 50 and 61. Pulls, presses and squats always keep at least one warm-up.
+You always get fewer warm-up sets than working sets, so four working sets come with three warm-ups at most. When the app has to drop warm-ups, it drops repeated weights and the lightest steps first, and keeps the heaviest ones, so the jump to your first working set stays small. For example, four clean and jerk doubles at 72 kg warm up with the bar, 50 and 61. Pulls, presses and squats always keep at least one warm-up.
 
 Every warm-up is lighter than your first working set. When your working sets climb, for example four doubles from 44 kg up to 52 kg, the warm-ups lead up to the 44 kg opener, and the working sets take you the rest of the way.
 
@@ -132,7 +132,7 @@ Android uses the same rule and gives the same warm-up weights.
 
 A lift in a program you wrote yourself can carry a **tempo**, such as 3-1-X-1. The set card shows it under the weight and spells out what it means: three seconds down, one second still at the bottom, drive up fast, one second at the top. Nothing is timed for you. See [Write your own program](/help/train/program-builder/).
 
-If you turn on **Hold to verify** in **Settings**, under **Session Coaching**, technique sets of a lift with a catch show a reminder under the weight: hold the receiving position for a slow two or three count before you recover. It is only a reminder. Made and Miss work as usual.
+If you turn on **Hold to verify** in **Settings > Training**, under **Session Coaching**, technique sets of a lift with a catch show a reminder under the weight: hold the receiving position for a slow two or three count before you recover. It is only a reminder. Made and Miss work as usual.
 
 **Pro:** before a heavy single, at 85% of your best or more, a short note can appear above the set card when the reps you filmed of that lift today show the bar drifting further forward through the pull. It never changes the weight or stops the set. Close it with the cross, or turn it off in **Settings > Training** under **Drift heads-up before heavy singles**.
 
@@ -199,7 +199,7 @@ If you change a weight and make the lift, the remaining sets of that exercise mo
 
 <!-- since 1.5 -->
 
-A complex (several lifts on one bar) is one set with its lifts listed in order. If you miss one, the app asks **Where did it go?** so you can tap the lift that failed. Complexes cannot be filmed yet.<!-- until next --> The picture button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues.<!-- /until --><!-- since next --> The graduation cap button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues.<!-- /since --> See [Build and log a complex](/help/train/complexes/).
+A complex (several lifts on one bar) is one set with its lifts listed in order. If you miss one, the app asks **Where did it go?** so you can tap the lift that failed. Complexes cannot be filmed yet. The graduation cap button at the top of the session, and the info button on the exercise, show every lift in the complex in order, with its reps and cues. See [Build and log a complex](/help/train/complexes/).
 
 <!-- /since -->
 
@@ -272,7 +272,7 @@ On a built-in program, the rest starts at what suits the program's phase, and a 
 
 <!-- since 1.5 -->
 
-If you turn on **Spoken rest cues** in **Settings > Accessibility**, the phone says when 30 seconds remain on the countdown and when rest is over. At the end of a rest it names the set you are about to do, numbered the way the card shows it (a warm-up as a warm-up set), at the weight on the bar. After the last set of an exercise it just says rest is over.
+If you turn on **Spoken rest cues** in **Settings > Training**, the phone says when 30 seconds remain on the countdown and when rest is over. At the end of a rest it names the set you are about to do, numbered the way the card shows it (a warm-up as a warm-up set), at the weight on the bar. After the last set of an exercise it just says rest is over.
 
 <!-- /since -->
 
@@ -304,7 +304,7 @@ Switching the view on and off mid-session never changes your logged sets.
 
 ## Finish
 
-When every set is done, tap **Finish Session**. You can end early with **Cut It Short**, which saves what you have logged. The button sits at the end of the exercise list, in any kind of session, and asks before it finishes.<!-- since 1.5 --> If you have not logged a single set, there is nothing to save, so the question says that ending now discards the workout, and **Yes, Discard** removes it instead of counting it as done. A program day you discard goes back on your schedule.<!-- /since --> A celebration screen shows how many sets you made, the weight you moved, your XP and any badges. New records are announced as you make them. From there, tap **Done** to leave, **Log the Damage** to add a note (it reads **Edit your note** once you have written one), or **Share Workout**. The note is optional and stays available from the Log Book.
+When every set is done, tap **Finish Session**. You can end early with **Cut It Short**, which saves what you have logged. The button sits at the end of the exercise list, in any kind of session, and asks before it finishes.<!-- since 1.5 --> If you have not logged a single set, there is nothing to save, so the question says that ending now discards the workout, and **Yes, Discard** removes it instead of counting it as done. A program day you discard goes back on your schedule.<!-- /since --> A celebration screen shows how many sets you made, the weight you moved, your XP and any badges. New records are announced as you make them. From there, tap **Done** to leave, **Add a Note** (it reads **Edit your note** once you have written one), or **Share Workout**. The note is optional and stays available from the Log Book.
 
 Changed your mind about a workout? **Discard Workout**, at the very bottom of the exercise list, asks before deleting.
 

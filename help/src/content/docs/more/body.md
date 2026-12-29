@@ -1,5 +1,5 @@
 ---
-title: "Train around an injury with Body"
+title: "Train around an injury"
 description: "Log an injury, pick a stage, and the app keeps loading movements out of your weightlifting sessions and brings them back as you recover. Free."
 covers:
   - shared/ios/App/Features/Me/Body/InjuryListView.swift
@@ -10,25 +10,11 @@ covers:
 verified_for: "1.6"
 ---
 
-**Body** tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
+**Injuries** tells the app which part of you to work around. Log a sore shoulder, a knee or a lower back, and your workouts and programs stop loading it, then bring it back in steps. It is free. It changes your training, not your treatment.
 
 ## Log an injury
 
-<!-- until next -->
-
-1. Open the **Locker** tab and tap **Body**.
-2. Tap **Add** (the plus). Choose **Where**: the area, and the side (Left, Right or Both).
-3. Choose **What kind**:
-   - **Acute**: expected to heal. It starts protective and steps back up as your check-ins improve.
-   - **Chronic**: a standing limit. Set it once and every session works around it, with no daily questions.
-4. Check **What sets it off**. It is pre-selected for the area, so change anything that does not fit.
-5. Optionally rate **How it feels right now** from 0 to 10 and add a private note. Tap **Save**.
-
-<!-- /until -->
-
-<!-- since next -->
-
-1. Open the **Locker** tab and tap **Body**.
+1. Open the **Locker** tab and tap **Injuries**.
 2. Tap **Add** (the plus). Choose **Where**: the area, and the side (Left, Right or Both).
 3. Choose **What kind**:
    - **Acute**: expected to heal. It starts protective and steps back up as your check-ins improve.
@@ -41,7 +27,6 @@ verified_for: "1.6"
 
 Open an entry and tap **Edit**. You can change the area, side, kind, what sets it off, the note and how long it has been going on. Your check-ins and stage are kept. Each entry in the list also says how many movements it limits.
 
-<!-- /since -->
 
 ## The three stages
 
@@ -63,11 +48,8 @@ If your settings would remove every exercise on a day, the app tells you and let
 
 Tap **Log check-in** on an injury and rate how it feels now. The screen shows your last readings as a trend. Steady low readings move a rebuild forward. A reading that is high gets a plain message that pain at that level is worth having checked by a professional before you train through it.
 
-<!-- since next -->
-
 Long-term limits ask too. When you open the Check In before a workout, each long-term limit shows **Fine** and **Aggravated**, or a 0 to 10 slider under **Rate 0 to 10**. Tap one, or skip it: nothing is recorded for a row you leave alone.
 
-<!-- /since -->
 
 ## Flare-ups
 
@@ -84,5 +66,5 @@ Bar Trace can take your injuries and your mobility into account when it grades a
 <!-- /since -->
 
 :::caution
-Body is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
+This is training guidance. It does not diagnose, treat or replace a professional. If something feels wrong, stop and see a qualified professional.
 :::
