@@ -53,7 +53,7 @@ If you train on your own, the top of the check-in also tells you whether you are
 
 <!-- /since -->
 
-If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean & Jerk and Squats, you get exactly those and nothing bolted on.<!-- since 1.5 --> A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it.<!-- /since --><!-- until next --> Your choice is remembered for next time.<!-- /until --><!-- since next --> When you open the check-in, the app has already ticked the blocks your last four weeks say are due, with a line under them saying why, such as "Squats: last trained 5 days ago". It never ticks a block you already trained today, and it leaves out a block a sore muscle rules out or one you have switched Off. Tap a block to add or remove it, or tap Clear to leave them all blank and let the app choose. With no training logged yet, nothing is ticked.<!-- /since -->
+If you leave the blocks blank, the app chooses the shape of the session. If you tick blocks, such as Clean & Jerk and Squats, you get exactly those and nothing bolted on.<!-- since 1.5 --> A block you tick is built even when a sore muscle would normally keep it out, such as Core on a day your core is sore, just with less work in it.<!-- /since --> When you open the check-in, the app has already ticked the blocks your last four weeks say are due, with a line under them saying why, such as "Squats: last trained 5 days ago". It never ticks a block you already trained today, and it leaves out a block a sore muscle rules out or one you have switched Off. Tap a block to add or remove it, or tap Clear to leave them all blank and let the app choose. With no training logged yet, nothing is ticked.
 
 <!-- since next -->
 
@@ -84,7 +84,7 @@ The app looks back over your last four weeks of training.
 
 The "How this session was built" note says why each block is there, for example "Squats: last trained 9 days ago". It only mentions a volume change when the number of sets really changed.
 
-:::note[Android]
+:::note[Android: recent training]
 The Android app looks at the same four weeks and makes the same choices, with the same wording.
 :::
 
@@ -147,7 +147,7 @@ Distances, such as a run, are shown in kilometres or miles to match your kg or l
 
 - **Swap:** tap Swap on an exercise<!-- since 1.5 -->. The closest matches from the same kind of lift appear first<!-- /since -->. Movements that need gear you lack are listed apart under **Missing equipment**, and you can pick one anyway<!-- since next -->, or tap Add ... to my gym under it to add the gear<!-- /since -->.<!-- since 1.5 --> The new exercise keeps the sets, and keeps the reps when they are counted the same way. A plank swapped for sit-ups gets the sit-ups' own rep count, and a rowing machine swapped for a run keeps the same number of minutes. Its weight is set for today the way the app would set it, so swapping in a full clean on a technique day does not jump to a near-maximum.<!-- /since --><!-- since next -->
   If the exercise a block would normally use was replaced because your gym lacks the gear, the row says what it stands in for and what is missing, with an Add ... to my gym button that adds the gear to your gym and swaps the original back in. On iPhone a swapped exercise is also marked "(swapped)" on the closed block.<!-- /since -->
-- **Add exercise:** use Add exercise at the foot of a block.<!-- since 1.5 --> Its weight follows the same rule as a swap.<!-- /since -->
+- **Add exercise:** use Add exercise at the foot of a block.<!-- since 1.5 --> Its weight follows the same rule as a swap.<!-- /since --><!-- since next --> The exercise goes into the block for its kind of lift, whichever block you tapped: a press joins the press block and a clean joins the clean and jerk block. If the workout has no such block yet, the app adds one.<!-- /since -->
 
 <!-- since 1.5 -->
 
@@ -182,7 +182,7 @@ If you gave a time limit, the sets it trimmed stay trimmed when you set a block 
 
 The Light, Normal and Heavy buttons and the Volume slider keep to the same 92% cap (80% for a beginner), even though changing the sets also changes how a ladder ends. Going Light and then back to Normal gives a set the percentage it started at, and a percentage you typed above the cap is never cut just because you touched a dial.
 
-:::note[Android]
+:::note[Android: sets and weights]
 The Android builder gives the same loads, caps and slider range as the iPhone app, so the same check-in builds the same draft on both.
 :::
 
@@ -215,5 +215,5 @@ Tap **Send It** to begin. The workout opens in the live session screen, where yo
 <p id="build-a-workout-desc"><em>Video, 12 seconds, no sound: tap Build, choose Build My Workout, answer the check-in and tap Load It Up. The draft opens with its blocks, ready to adjust.</em></p>
 
 :::note
-**Settings > Training** has an **Exercise variety** option under Custom Workouts. Focused sticks to a short list of proven lifts, Varied (the default) uses any movement that does the same job, and Wide reaches into lighter technique and position work.
+**Settings > Training** has an **Exercise variety** option (**Movement variety** on Android) under Custom Workouts. Focused sticks to a short list of proven lifts, Varied (the default) uses any movement that does the same job, and Wide reaches into lighter technique and position work.
 :::

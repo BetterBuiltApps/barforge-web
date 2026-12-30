@@ -1,0 +1,15 @@
+---
+// Starlight's search button is named "Search" but also shows its keyboard shortcut, so the name left out visible
+// text (WCAG 2.5.3). Wraps the default and adds the shortcut to the name once the default script has set it.
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+<script is:inline>
+	(() => {
+		const button = document.querySelector('button[data-open-modal]');
+		const shortcut = button?.querySelector('kbd');
+		if (!button || !shortcut) return;
+		button.setAttribute('aria-label', `${button.getAttribute('aria-label')} ${shortcut.textContent.trim()}`);
+	})();
+</script>

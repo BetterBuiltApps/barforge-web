@@ -18,7 +18,7 @@ export default defineConfig({
       // Dark only is the brand. The theme picker is replaced with nothing and
       // the light palette is overridden in custom.css, so no visitor can land
       // in a light theme.
-      components: { ThemeSelect: './src/components/NoThemeSelect.astro' },
+      components: { ThemeSelect: './src/components/NoThemeSelect.astro', Search: './src/components/Search.astro' },
       customCss: ['./src/styles/custom.css'],
       head: [
         { tag: 'script', content: "document.documentElement.dataset.theme='dark';try{localStorage.setItem('starlight-theme','dark')}catch(e){}" },

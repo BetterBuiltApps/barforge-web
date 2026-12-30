@@ -5,7 +5,7 @@ import { released } from './release';
 
 /* Renders four JSON-LD blocks. Plain <script> tags in the render tree
    rather than a head-manipulation effect, so they exist on first paint and
-   flow straight into the build's prerendered snapshot (scripts/prerender.mjs)
+   flow straight into the build's prerendered HTML (scripts/prerender.mjs)
    for crawlers that never run the JS at all.
 
    Prices come from SITE.pricing rather than being restated, so a pricing

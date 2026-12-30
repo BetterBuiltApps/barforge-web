@@ -15,11 +15,11 @@ export function detectDevice() {
   return 'other';
 }
 
-/** Starts as 'other' (what the prerendered snapshot and a non-JS visitor both
- * see, same as today's App Store default) and resolves to the real device
- * once this runs client-side, same as every other interactive piece of this
- * page: there's no SSR framework here, just a prerendered snapshot that
- * React re-renders over on mount. */
+/** Starts as 'other' (what the prerendered HTML and a non-JS visitor both see)
+ * and resolves to the real device in an effect. It must not read the UA during
+ * render: the home page is server-rendered at build time and hydrated
+ * (scripts/prerender.mjs, main.jsx), and a first client render that differs
+ * from the server one makes React throw the static page away. */
 export function useDevice() {
   const [device, setDevice] = useState('other');
   useEffect(() => { setDevice(detectDevice()); }, []);

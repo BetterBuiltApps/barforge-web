@@ -55,3 +55,10 @@
   max-width: 36ch;
   margin: 0 auto 1.5rem;
 }
+
+/* The guide videos are 720x1280. Reserve their height before the poster
+   arrives, so the text below does not jump. */
+.sl-markdown-content video[width="300"] {
+  aspect-ratio: 9 / 16;
+  height: auto;
+}

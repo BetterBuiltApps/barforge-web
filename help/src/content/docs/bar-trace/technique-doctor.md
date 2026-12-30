@@ -23,7 +23,7 @@ One Bar Trace result shows the faults of one rep. Technique Doctor reads many of
 2. Under **What the trace says**, tap **Seen this before? See your patterns**.
 3. Tap Back to return to the clip.
 
-You can also open it from the **Technique** shortcut (the stethoscope) on the **Train** tab.
+You can also open it from the **Technique** shortcut on the **Train** tab.
 
 ## What it reads
 
