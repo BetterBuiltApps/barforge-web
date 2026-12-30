@@ -104,7 +104,7 @@ Pro shows a **What would sharpen this** card on the What's moving your lifts scr
 Apart from the strength readings, single lift and unchanging rating lines, a line appears only when that thing fell behind the weeks you trained. If something is in every week you trained, it is just waiting on time, and the strength readings line already says how long.
 <!-- /since -->
 
-:::note[Android]
+:::note[Android: connecting Health Connect]
 On Android only sleep comes from Health Connect; the app does not read HRV or resting heart rate. With Pro, the message reads "Connect Health Connect to see if sleep and recovery matter for you." With Pro, tap **Connect Health Connect** under <!-- until 1.8 -->**To learn more**<!-- /until --><!-- since 1.8 -->**What would sharpen this**<!-- /since --> on the What's moving your lifts screen. That also turns on **Suggest readiness**, which you can switch off later in Settings. The app does not ask for older Health Connect data, so when you first connect it can read only about the last 30 days. Until it has enough history, sleep stays on <!-- until 1.8 -->"keep logging"<!-- /until --><!-- since 1.8 -->a Health Connect line in that card, which counts the days it has<!-- /since -->.
 :::
 
@@ -118,7 +118,7 @@ A failed read is never shown as you having no sleep or heart data. The What's mo
 
 While any of these applies, sleep, HRV and resting heart rate drop out of the <!-- until 1.8 -->"keep logging" list<!-- /until --><!-- since 1.8 -->**What would sharpen this** card<!-- /since -->, because logging more would not help.
 
-:::note[Android]
+:::note[Android: when Health Connect cannot be read]
 On Android the same lines name Health Connect, for example "Health Connect couldn't be read just now", with the same 15 minute wait and the same "Your training log isn't affected." Health Connect does say whether reading is allowed, so Android splits the empty case in two: "None is recorded yet", or reading "isn't allowed", with a pointer to allow access in Health Connect.
 :::
 

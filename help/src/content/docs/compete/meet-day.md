@@ -29,7 +29,7 @@ Meet Day is the competition-day assistant: a warm-up card paced by the attempts 
 
 ## Set up
 
-1. Open the **Tools** tab, then **Meet Day** under **Compete**.
+1. Open the **Tools** tab, then **Meet Day** under **Meet**.
 2. Enter a **Meet name**, your **Snatch opener** and your **C&J opener**. If you have records, the openers are filled in at 95% of your current strength. Each must be at least the bar weight, or **Start Meet Day** stays off and says why.
 3. Check the **Weigh-in bodyweight**. It starts from your profile.
 4. Tap **Start Meet Day**.
@@ -43,7 +43,7 @@ The screen is one scroll, with a **Snatch** and **Clean & Jerk** switch at the t
 3. **Warm-Up Card:** a bar set, then ascending sets, each showing how many attempts out it falls and the plates per side. Tap a set when you take it. If you change your first attempt, the warm-ups follow it.
 4. **Attempt clock:** tap **Start clock** when your name is called. It counts one minute, or two with **Following myself (2 min)**, and warns at the final call at 0:30 and at time.
 5. **Attempts:** three per lift. Type each weight, then mark **Good lift** or **No lift**. A make suggests the typical next jump, and a miss suggests repeating. A line warns about a weight that breaks the rules, such as one that is not a whole kilo. **Log a change** counts the two changes you get on an attempt, and **Undo** takes one back.
-6. **Total:** your best make in each lift added up, with your Sinclair score under it. The total shows a dash until both lifts have a make.
+6. **Total:** your best make in each lift added up, with your Sinclair score beside it. The total shows a dash until both lifts have a make.
 
 Tap **Finish**, then **Finish & Save**, to end the meet. Your best makes are saved as competition records where they beat your current ones. **Abandon meet** discards the attempts.
 

@@ -114,6 +114,9 @@ body {
 }
 .legal-foot a,
 .legal-foot button { color: var(--text-tertiary); font: var(--type-caption); }
+/* 44px tap targets, as in the home page footer. */
+.legal-foot a,
+.legal-foot button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .legal-foot a:hover,
 .legal-foot button:hover { color: var(--text-secondary); }
 /* "Cookie settings" reopens the analytics banner (site/public/consent.js). */

@@ -230,7 +230,7 @@ export function AppStoreButton({ size = 'large' }) {
 
   const playReady = SITE.android.released && SITE.android.playStoreUrl;
   const playBadge = (
-    <a href={SITE.android.playStoreUrl} aria-label="Get it on Google Play">
+    <a href={SITE.android.playStoreUrl} aria-label="Get it on Google Play" data-store="play">
       {/* The official badge, scaled only. The artwork carries its own clear
           space (visible badge is 166 of 250px tall), so the element is
           sized to 250/166 of the height the visible badge should have. */}
@@ -255,11 +255,13 @@ export function AppStoreButton({ size = 'large' }) {
   if (device === 'other' && SITE.released && playReady) {
     return (
       <span style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'var(--copy-justify, flex-start)' }}>
-        <a href={SITE.links.appStore} aria-label={SITE.ctaPrimary}>
+        <a href={SITE.links.appStore} aria-label={SITE.ctaPrimary} data-store="ios">
           <img
             src={asset(SITE.appStoreBadgeBlackSrc)}
             alt="Download on the App Store"
-            style={{ height, display: 'block', padding: height / 4 }}
+            width="120"
+            height="40"
+            style={{ height, width: 'auto', display: 'block', padding: height / 4 }}
           />
         </a>
         {playBadge}
@@ -283,7 +285,9 @@ export function AppStoreButton({ size = 'large' }) {
     <img
       src={asset(SITE.appStoreBadgeSrc)}
       alt="Download on the App Store"
-      style={{ height, display: 'block', padding: height / 4 }}
+      width="120"
+      height="40"
+      style={{ height, width: 'auto', display: 'block', padding: height / 4 }}
     />
   );
   return (
@@ -342,7 +346,9 @@ export function HealthBadge() {
     <img
       src={asset(SITE.healthBadgeSrc)}
       alt="Works with Apple Health"
-      style={{ height: HEALTH_BADGE_HEIGHT, display: 'block', padding: HEALTH_BADGE_HEIGHT / 4 }}
+      width="123"
+      height="34"
+      style={{ height: HEALTH_BADGE_HEIGHT, width: 'auto', display: 'block', padding: HEALTH_BADGE_HEIGHT / 4 }}
     />
   );
 }

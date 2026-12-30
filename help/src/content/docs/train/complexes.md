@@ -64,28 +64,16 @@ In Program Builder on Android, an exercise row also offers **Make it a complex**
 
 The set card lists the parts in order, with one weight and one rest. Warm-ups are one round of the same complex at each lighter weight.<!-- since 1.6 --> Because each round is already several lifts, a complex gets one warm-up fewer than a single lift with the same number of sets.<!-- /since -->
 
-<!-- until next -->
-
-To see how the complex goes, tap the picture button at the top of the session, or the info button on the exercise. You get every lift in order, each with its demo, reps and a couple of cues, and a link to that lift's own page. Tap **Step through the sequence** to see one lift at a time, with **Back** and **Next**.
-
-<!-- /until -->
-
-<!-- since next -->
-
 To see how the complex goes, tap the graduation cap button at the top of the session, or the info button on the exercise. You get every lift in order, each with its demo, reps and a couple of cues, and a link to that lift's own page. Tap **Step through the sequence** to see one lift at a time, with **Back** and **Next**.
 
-<!-- /since -->
 
 1. Tap **Made** if you finished every part.
 2. If you miss, the app asks **Where did it go?** Tap the lift where it went wrong. You can then tag what happened on that lift, as with any miss.
 
 Complexes cannot be filmed yet, because Bar Trace reads one lift per clip.
 
-<!-- since next -->
-
 A complex's weight is never filled in from the history of a single lift in it, because the hardest part of the complex limits it.
 
-<!-- /since -->
 
 ## Records
 
