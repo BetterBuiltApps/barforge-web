@@ -49,15 +49,12 @@ The PR Tracker holds your records. The Log Book holds everything you have traine
 
 ## The PR Tracker
 
-The tracker shows<!-- since 1.5 --> your strength trend,<!-- /since --> your Total (calculated for you), your main lifts, your secondary lifts, and a history for each lift<!-- until next --> with a progress line<!-- /until -->. A summary of your strength ratios links to the full ratios screen.
+The tracker shows<!-- since 1.5 --> your strength trend,<!-- /since --> your Total (calculated for you), your main lifts, your secondary lifts, and a history for each lift. A summary of your strength ratios links to the full ratios screen.
 
 To add a record by hand, use the new PR button, enter the weight, and set the reps. One rep is a 1RM (the heaviest single you can lift).
 
-<!-- since next -->
-
 At the top of the tracker, the **Strength** box shows your trend for the last 12 weeks as a big number. The line on each lift's row follows the heaviest weight you made each week over the last 12 weeks, so a stalled lift stands out. It appears once three of those weeks have a made set, and it is left out at the largest text sizes. When one of your ratios is out of range, a **Biggest gap** box under **Coaching Ratios** shows it beside its target.
 
-<!-- /since -->
 
 <!-- since 1.5 -->
 
@@ -70,11 +67,8 @@ The trend comes from your best sets of 1 to 5 reps (or 6 reps rated RPE 8 or mor
 It needs a few weeks of training before it shows a number. Until then, and whenever you have not trained any of those lifts in the last four weeks, the tile says **Log a few more sets to see your trend.**
 <!-- /since -->
 
-<!-- since next -->
-
 On the tile the figure sits in a box marked **12 weeks**. When the app has one thing for you to work on, a **Fix next** box sits beside it.
 
-<!-- /since -->
 
 
 <!-- since 1.8 -->
@@ -85,21 +79,10 @@ In a lift's exercise history, a day's **Est. 1RM** is the best estimate from tha
 
 <!-- /since -->
 
-<!-- until next -->
-
-To open a lift's history, tap **Full training history** on its PR Tracker page (it appears once the lift has two records). The chart plots **Top set**, **Est. 1RM** or **Volume**, over 3M, 6M, 1Y or All.
-
-<!-- /until -->
-
-<!-- since next -->
-
 The snatch, the clean and jerk and their close variations show no estimated 1RM in exercise history: they usually fail at the turnover, so a double or triple says little about your single.
 
 To open a lift's history, tap **Full training history** on its PR Tracker page. The chart plots **Top set**, **Est. 1RM** (not for the lifts above) or **Lifts at 70%+**, the reps you made at 70% or more of your max in each session. Choose 3 months, 6 months, 1 year or all.
 
-<!-- /since -->
-
-<!-- since next -->
 
 ## Missed weights and lifts with no max
 
@@ -107,9 +90,6 @@ If you miss the same weight three times, the app stops asking for it and brings 
 
 If you have never entered a max for a lift, the app remembers the best your training has shown, so the weights do not drift down while you make your sets. On the **Strength** tile, a drop of 10% or more reads **well down**.
 
-<!-- /since -->
-
-<!-- since next -->
 
 ## When the app suggests testing your max
 
@@ -128,13 +108,6 @@ Next session, work up to a heavy single. If you already know your max, tap **Ent
 - **Don't Ask Again** turns these cards off for every lift. Tap **Undo** right away if you did not mean to.
 
 The card is for self-coached athletes. If you have a coach, it does not appear.
-
-<!-- /since -->
-<!-- until next -->
-
-At the top of the PR Tracker, the **Strength** chart shows the same trend larger. Choose **12 weeks**, **6 months** or **All** under it.
-
-<!-- /until -->
 
 <!-- since 1.5 -->
 
@@ -173,18 +146,6 @@ A lift done inside a complex never counts as a record for that lift, because the
 
 <!-- /since -->
 
-<!-- until next -->
-
-## Make rate
-
-Each lift's history includes **Make rate by intensity**. It shows one bar for each weight band you have attempted (as a share of your best), with the share you made and the number of sets. Bands with fewer than five sets are drawn faint, because a few sets say little. The headline names the heaviest band you make at least four times in five.
-
-Below it you may see **Effort at the same weight**, which shows whether the same loads are feeling harder or easier lately, and **Load and bar speed**, which plots how fast the bar moves at each weight. It only comments on your last session when the line is a good fit and your weights sit inside the range it covers, so a PR heavier than anything on the line is not called slow. Camera peak speed is a rough measure, so a slow day there is a hint, not proof of fatigue.
-
-<!-- /until -->
-
-<!-- since next -->
-
 ## Top weight each day
 
 Tap a lift in the PR Tracker to see how close to your best you have been training it. The chart covers the last 12 weeks, with one dot for each day you trained the lift, at the heaviest weight you attempted: a filled dot for a make and a hollow ring for a miss. A solid line shows your best at the time, and a dashed line sits at 90% of it. Press and hold the chart to read one day.
@@ -205,21 +166,9 @@ Below it, **Load and bar speed** compares your last session with your own bar sp
 
 Tables under charts show your latest 8 entries. Tap **Show all** for the rest.
 
-<!-- /since -->
-
-<!-- until next -->
-
-## Your year of training and your top lifts
-
-Your year of training is on the **Gains** screen, not the PR Tracker. Open **Locker** and tap the level strip (or tap the **Gains** tile on the Train tab). Under **Share your top lifts** and your streak, the **Consistency** card shows the last 12 months as a calendar, one small square for each day and one column for each week. A day you trained is shaded, darker the more working sets you did that day, and an untrained day stays plain. Above it a line counts your training days and how many of the last 53 weeks you were active in, for example "Active in 31 of 53 weeks". A day counts once you attempted any set; warm-up sets do not make its square darker, and the squares are a picture, so nothing opens when you tap one. For a day's detail, use the Log Book.
-
-<!-- /until -->
-
-<!-- since next -->
 
 ## Share your top lifts
 
-<!-- /since -->
 
 <!-- since 1.8 -->
 
@@ -227,21 +176,10 @@ To share your best lifts, tap **Share your top lifts** at the top of Gains. It m
 
 <!-- /since -->
 
-<!-- until next -->
-
-:::note[Android]
-Android has the same **Consistency** card and the same **Share your top lifts** row on Gains.
-:::
-
-<!-- /until -->
-
-<!-- since next -->
-
-:::note[Android]
+:::note[Android: sharing top lifts]
 Android has the same **Share your top lifts** row on Gains.
 :::
 
-<!-- /since -->
 
 <!-- since next -->
 
@@ -257,18 +195,15 @@ The square card shows your finished sessions, the total weight lifted (warm-ups 
 
 The Log Book is a newest-first timeline grouped by month. It holds your sessions and your written reflections.
 
-<!-- since next -->
-
 A session can also show that day's body weight and the previous night's sleep from Apple Health or Health Connect. See [Log Book](/help/train/log-book/#body-weight-and-sleep).
 
-<!-- /since -->
 
 - Tap a session to see summary numbers and every set grouped by exercise. Filmed sets link to their bar path. Warm-up sets stay in the list, labelled in words such as **Warm-up 2**, so you can read back how you worked up to the bar.
 - Switch between **List** and **Calendar** to see trained days in a month view.
 - Use the notes button to write a reflection. After 28 days the app suggests taking stock.
 - To delete a workout, press and hold its row, or use the menu on its detail screen. You are asked to confirm. A PR you set in that session, your Apple Health workout (Health Connect on Android) and any bar-path clip are kept.<!-- since 1.5 --> If the workout belonged to a program, that day goes back on your schedule so you can train or skip it. If it was the last day of a finished program, the program opens again to take it.<!-- /since -->
 
-:::note[Android]
+:::note[Android: Log Book menu]
 Press and hold works the same on Android: the menu on a Log Book row offers share and export, and Delete Workout.
 :::
 
@@ -284,7 +219,7 @@ When you finish a session, tap **Share Workout** on the finish screen. Later you
 
 
 
-:::note[Android]
+:::note[Android: sharing a finished workout]
 Android offers the same **Send as Text**, **Save as PDF** and **Print Workout**: from the finish screen's **Share Workout** sheet, from the menu on a Log Book row (press and hold), or from the share button on the workout.
 :::
 

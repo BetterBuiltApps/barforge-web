@@ -14,7 +14,7 @@ function HealthBadgeNote() {
   const device = useDevice();
   if (device === 'android') return null;
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+    <span data-store="ios" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
       <HealthBadge />
       <span style={{ font: 'var(--type-caption)', color: 'var(--text-secondary)', maxWidth: '16ch' }}>
         Syncs with the Apple Health app.

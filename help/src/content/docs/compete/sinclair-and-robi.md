@@ -20,7 +20,7 @@ verified_for: "1.8"
 since: "1.8"
 ---
 
-Sinclair and Robi points let you compare totals across bodyweights. Both are free calculators under **Compete** in the **Tools** tab, one tile each: **Sinclair** and **Robi Points**.
+Sinclair and Robi points let you compare totals across bodyweights. Both are free calculators under **Calculate** in the **Tools** tab, one tile each: **Sinclair** and **Robi Points**.
 
 ## Sinclair
 
@@ -30,7 +30,7 @@ Sinclair multiplies your total by a coefficient for your bodyweight, so a lighte
 2. Check **Sex**, **Bodyweight**, **Snatch** and **Clean & Jerk**. They start from your profile and your current records, and you can type over any of them. Typing does not change your profile.
 3. Read the score. The line under it shows the coefficient and the total it came from.
 
-The coefficient is 10 to the power of A times the square of log10 of bodyweight over b, for bodyweights under b, and 1.0 at or above b. The score is the coefficient times your total. The app uses the 2021 to 2024 IWF constants, the latest set confirmed: men A 0.722762521, b 193.609, women A 0.787004341, b 153.757. The card names the cycle.
+The coefficient is 10 to the power of A times the square of log10 of bodyweight over b, for bodyweights under b, and 1.0 at or above b. The score is the coefficient times your total. The app uses the 2025-2028 Sinclair coefficients (Alberta Weightlifting Association tables): men A 0.700767819, b 201.159, women A 0.674107991, b 163.918. The card names the cycle.
 
 ## Robi
 
@@ -48,7 +48,7 @@ To score a total without the app, use the free [Sinclair calculator](/calculator
 
 ## Gotchas
 
-- Both screens need a total. Without records, enter a snatch and a clean and jerk by hand.
+- Both screens need a total. Without records, enter a snatch and a clean and jerk in Sinclair, or a competition total in Robi Points.
 - Sinclair also needs a bodyweight.
 - The world records are a snapshot, dated in the footnote on the Robi screen. Check the date before comparing.
 - Sinclair is also the score shown in [Meet Day](/help/compete/meet-day/).

@@ -26,13 +26,11 @@ Open **Train** and tap **Log Book** in the row of links under today's workout.
 ## Look back
 
 - Use the **List** and **Calendar** switch at the top to see your sessions as a list or on a calendar.
-- Tap a session to see its sets, notes and clips.<!-- since next --> Switch from **Details** to **Page** to see it as a [notebook page](/help/train/notebook-page/).<!-- /since -->
-- Tap **Trends** for <!-- until next -->your reflection ratings, sleep and nutrition per session, and [readiness outcomes](/help/train/readiness/)<!-- /until --><!-- since next -->any reflection ratings that are slipping, and how your tired days compare with fresh ones (see [readiness outcomes](/help/train/readiness/))<!-- /since -->.
+- Tap a session to see its sets, notes and clips. Switch from **Details** to **Page** to see it as a [notebook page](/help/train/notebook-page/).
+- Tap **Trends** for any reflection ratings that are slipping, and how your tired days compare with fresh ones (see [readiness outcomes](/help/train/readiness/)).
 - Tap the pencil to **Write a reflection**.
 
 There is no search box in the Log Book. To find an old session, scroll by month or use the calendar.
-
-<!-- since next -->
 
 ## Body weight and sleep
 
@@ -47,7 +45,6 @@ Turn both switches on to see both (see [Connect Apple Health or Health Connect](
 The Log Book only reads the last 30 days from Health Connect, so older sessions show no body weight or sleep.
 :::
 
-<!-- /since -->
 
 ## Print, share or save a session
 
@@ -59,7 +56,7 @@ The Log Book only reads the last 30 days from Health Connect, so older sessions 
 Tap the share button at the top of the Log Book, then choose:
 
 - **Export All History (CSV)**: every session as a spreadsheet file.
-- **Export PRs, Stats & History (CSV)**: your PRs, a summary of each lift and the history.<!-- since next --> If you have rep records, such as a 2RM or 3RM, they come as a fourth file.<!-- /since -->
+- **Export PRs, Stats & History (CSV)**: your PRs, a summary of each lift and the history. If you have rep records, such as a 2RM or 3RM, they come as a fourth file.
 
 Export only appears when there is something to export. The same menu has **Import Velocity Data (CSV)…**, which is **Pro**. To bring in an old log instead, see [Import your history](/help/more/import-history/).
 

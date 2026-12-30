@@ -5,6 +5,7 @@ import { SITE } from '../config';
 import { asset } from '../lib/asset';
 import { DURATION, EASE } from '../lib/motion';
 import { released } from '../lib/release';
+import { useNearScreen } from '../lib/useNearScreen';
 
 // Answers that change with the app release (release flag, RELEASING.md). 1.6 is the first release with 16 built-in programs,
 // widgets on both apps, Siri on iPhone and spreadsheet import, and the one where a bodyweight read from Apple Health stops
@@ -17,7 +18,7 @@ const V16 = released('1.6');
 export const FAQ_ITEMS = [
   ['Do I need an account?', 'No. There is no account and no signup. Setup asks a few questions you can skip, and one tap to confirm you are 16 or older, or that a guardian agrees.'],
   ['Is it really free?', 'Yes, and generously. The daily dashboard, guided workouts, Build My Workout, the Beginner Foundation program, the PR tracker, the illustrated exercise library, every calculator, sharing, and three bar-path analyses a month never expire, never lock, and need no account. Pro is a separate add-on for unlimited analysis and the rest of the programs.'],
-  ['Do I have to follow a fixed program?', `No. Tell Barforge Weightlifting how you feel, what's sore, and how much time you have, and it builds the session, or run ${V16 ? `one of ${released('next') ? 19 : 16} built-in programs` : 'one of the five periodized programs'} if you want a full cycle. Either way, nothing is locked: reorder, swap, or adjust anything before or during the workout.`],
+  ['Do I have to follow a fixed program?', `No. Tell Barforge Weightlifting how you feel, what's sore, and how much time you have, and it builds the session, or run ${V16 ? `one of ${released('1.11') ? 19 : 16} built-in programs` : 'one of the five periodized programs'} if you want a full cycle. Either way, nothing is locked: reorder, swap, or adjust anything before or during the workout.`],
   ['Do I need any hardware?', 'No. Bar Trace reads speed, path and phase timing from a phone video. No sensor, no clip-on unit, no pairing.'],
   ['How accurate is the video analysis?', 'It depends on the clip: side-on, whole bar in frame, steady phone. When tracking is weak, Barforge Weightlifting says so and shows the evidence, rather than giving you a number it can\'t back up.'],
   ['Does my data leave my phone?', `Video analysis runs entirely on-device. No clip or lift data is sent anywhere to score it. On iPhone, training data syncs to your own private iCloud so it follows you across devices (clip sync is a separate opt-in), never to a third-party server. On Android there is no sync: your sessions, records and clips stay on the phone.${V16 ? ' A bodyweight read from Apple Health stays on your iPhone and is not synced.' : ''} Either way, no Barforge Weightlifting account is required.`],
@@ -94,10 +95,11 @@ export function FAQ() {
 }
 
 export function SiteFooter() {
+  const [bgRef, bgNear] = useNearScreen();
   return (
-    <footer style={{
+    <footer ref={bgRef} style={{
       background: `linear-gradient(180deg, rgba(26,26,26,0.9) 0%, rgba(26,26,26,0.6) 40%, var(--bg) 92%),
-        url(${asset('assets/backgrounds/footer-mens-jerk.webp')})`,
+        ${bgNear ? `url(${asset('assets/backgrounds/footer-mens-jerk.webp')})` : 'none'}`,
       backgroundSize: 'auto, cover',
       backgroundPosition: 'center, center 30%',
       backgroundRepeat: 'no-repeat',
@@ -123,8 +125,8 @@ export function SiteFooter() {
             would vanish on the #1A1A1A page. Icons are from Flaticon (free
             licence), credited below. */}
         <nav aria-label="Social" style={{ display: 'flex', gap: 16, justifyContent: 'center' }}>
-          {[['Instagram', SITE.links.instagram, 'assets/social/instagram.png'],
-            ['TikTok', SITE.links.tiktok, 'assets/social/tiktok.png'],
+          {[['Instagram', SITE.links.instagram, 'assets/social/instagram.webp'],
+            ['TikTok', SITE.links.tiktok, 'assets/social/tiktok.webp'],
             ['Facebook', SITE.links.facebook, 'assets/social/facebook.svg'],
             ['YouTube', SITE.links.youtube, 'assets/social/youtube.svg']]
             .filter(([, href]) => href)
@@ -135,7 +137,7 @@ export function SiteFooter() {
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   width: 48, height: 48, borderRadius: 'var(--radius-row)', background: 'var(--text-primary)',
                 }}>
-                <img src={asset(src)} alt="" width="32" height="32" style={{ display: 'block' }} />
+                <img src={asset(src)} alt="" width="32" height="32" loading="lazy" style={{ display: 'block' }} />
               </a>
             ))}
         </nav>

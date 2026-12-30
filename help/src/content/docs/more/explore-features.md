@@ -25,7 +25,7 @@ On the Explore screen:
 - **Filters:** **All**, **New**, **Not tried** and **Pro**. When you have used everything in a filter, the screen says so.
 - **Sections** group the features by what they are for, such as training, Bar Trace and settings.
 - **Tap a row** to open the feature itself. A Pro feature opens too: if you do not have Pro you see the feature's own screen and then what Pro adds, never a surprise lock.
-- **Tap the info button** at the end of a row to read the guide for that feature. A check mark means you have tried it.
+- **Tap the info button** at the end of a row to read its guide. Once you have tried a feature, a check mark takes the button's place.
 
 A feature counts as tried when you used it or opened its own screen, not just when you passed the row that leads to it. The tried count is kept on your phone and is never sent anywhere.
 

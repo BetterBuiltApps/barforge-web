@@ -71,7 +71,13 @@ const noscript = '<noscript><style>#root [style*="opacity:0"]{opacity:1!importan
 
 const shell = readFileSync(outFile, 'utf8');
 if (!shell.includes('<div id="root"></div>')) throw new Error('prerender: no empty <div id="root"></div> in dist/index.html');
-writeFileSync(outFile, shell.replace('</head>', `${noscript}</head>`).replace('<div id="root"></div>', `<div id="root">${app}</div>`));
+// First paint: the home page's stylesheet goes inline, and the script, which the
+// prerendered page does not need in order to paint, is fetched at low priority.
+const fast = shell
+  .replace(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/g,
+    (_, file) => `<style>${readFileSync(resolve(root, 'dist', file), 'utf8')}</style>`)
+  .replace(/<(script type="module"|link rel="modulepreload")/g, '<$1 fetchpriority="low"');
+writeFileSync(outFile, fast.replace('</head>', `${noscript}</head>`).replace('<div id="root"></div>', `<div id="root">${app}</div>`));
 rmSync(ssrOut, { recursive: true, force: true });
 
 const words = app.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').trim().split(/\s+/).length;

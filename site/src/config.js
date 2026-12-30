@@ -18,7 +18,7 @@ export const SITE = {
   // links generated 2026-12-05 (campaigns tiktok, instagram, youtube, facebook). Empty would leave the App Store URL as it is.
   appStoreProviderToken: '129187464',
   links: {
-    appStore: 'https://apps.apple.com/us/app/lifting-lab-weightlifting/id6804514003',
+    appStore: 'https://apps.apple.com/us/app/barforge-weightlifting/id6804514003',
     // Real pages now, built from legal/*.md by tools/legal/build.py and served
     // as their own static files (see the multi-page input in vite.config.js).
     // These were '#privacy' and '#terms', in-page anchors matching no element,
