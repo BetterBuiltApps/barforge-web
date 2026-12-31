@@ -7,8 +7,8 @@ covers:
   - shared/ios/Core/Sources/BarforgeCore/Domain/Competition/MeetAnchor.swift
   - shared/ios/App/Features/Train/Programs/ProgramDetailView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/programs/ProgramDetailScreen.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 First Meet is a beginner program for your first competition: 12 weeks, 3 days a week, ending on your meet day. It is a **Pro** program.

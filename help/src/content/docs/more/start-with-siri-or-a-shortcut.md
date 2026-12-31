@@ -56,7 +56,7 @@ On iPhone, a request made before first-time setup is finished waits until you fi
 
 1. Open the **Shortcuts** app.
 2. Tap the plus button to make a new shortcut, then tap **Add Action**.
-3. Search for **Barforge Weightlifting** and pick **Start My Session**, **Open My Log Book** or **Show My Next Meet Countdown**<!-- since 1.6 -->, or **What's My PR**, **What's My Next Session** or **Log a PR**<!-- /since -->.
+3. Search for **Barforge WL** and pick **Start My Session**, **Open My Log Book** or **Show My Next Meet Countdown**<!-- since 1.6 -->, or **What's My PR**, **What's My Next Session** or **Log a PR**<!-- /since -->.
 4. Tap **Done**.
 
 :::note[Android]

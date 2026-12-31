@@ -60,7 +60,7 @@ For back-off sets, choose **% of top set** as the Load. Put a top set of the sam
 
 The exercise list also shows complexes beside single lifts. A complex row is written as a percentage of the contest lift it belongs to. See [Build and log a complex](/help/train/complexes/).
 
-:::note[Android]
+:::note[Android: editing a day]
 On Android, **Add exercise** lists single lifts only. Use **Add complex** on a day, or **Make it a complex** on a row. The list opened by **Swap** shows complexes too.
 :::
 
@@ -82,7 +82,7 @@ Each set keeps the range of its own unit when a program is imported. A counted l
 If you delete a program that is running, the running copy ends with it. Sessions you already finished stay in your Log Book.
 :::
 
-:::note[Android]
+:::note[Android: export and print]
 On Android the **Export** menu offers the same three choices, and the Programs screen has the same **Add a Program You Were Sent** button. Sets, Reps and Rest have the same ranges.<!-- since 1.5 --> An imported program is held to the same limits of 50 reps, 3,600 seconds and 10,000 meters. Swaps and new rows set the number by the same rule on Android as on iPhone.<!-- /since -->
 :::
 
@@ -100,7 +100,7 @@ A file that was edited by hand, or damaged, is made safe on the way in. A set co
 
 If Barforge Weightlifting cannot prepare the file to send, for example because the device is out of storage, nothing is sent and a banner says so. On iPhone it reads **Couldn't prepare the file to share**. On Android it is the save-failure banner, **Couldn't save your last change**, with the step it was on. Your programs are not affected. The same banner appears when a program PDF, a program file (.liftinglab) or a session file cannot be prepared.
 
-:::note[Android]
+:::note[Android: sharing a workout]
 Long-press the routine card in the same way. The menu item has the same name, and the file goes out through Android's share sheet, so the apps offered are the ones on your phone (AirDrop is iPhone only). Tapping a received file in Files, a chat or an email opens it in Barforge Weightlifting. Workout files work between iPhone and Android in both directions.
 :::
 

@@ -1,5 +1,5 @@
 ---
-title: "Import your weightlifting log from another app"
+title: "Import a spreadsheet training log"
 description: "Bring a training log from a spreadsheet, another app or the template into your Log Book, review it first, and undo it if it is wrong."
 covers:
   - shared/ios/App/Features/Me/DataPrivacySettingsView.swift
@@ -65,7 +65,7 @@ The done screen has **Undo This Import** while it is open; it removes exactly wh
 added. After you leave, delete imported sessions one at a time in the Log Book.
 
 It also offers **Set your PRs from this history?**: the heaviest made single per lift that
-beats your current PR. <!-- until next -->Every row starts off; switch on only the ones that are real.<!-- /until --><!-- since next -->Lifts with no PR yet start switched on. A lift that already has one starts off. Check the list before you save, and switch off anything that is not real.<!-- /since -->
+beats your current PR. Lifts with no PR yet start switched on. A lift that already has one starts off. Check the list before you save, and switch off anything that is not real.
 
 ## What is not read
 
@@ -74,7 +74,7 @@ distance and bodyweight work, notes and body measurements. Each skipped row is l
 its reason, and **Share Skipped Rows** gives you the list as a CSV to fix in the sheet.
 
 :::note[Android]
-The **Import Training History (CSV)** row is in the **Data** section of **Settings**, next to Export, not under Data & Privacy. The file picker is the system document picker. The results are the same as on iPhone.
+The **Import Training History (CSV)** row is on the **Settings** screen itself, in the **Data & Privacy** section next to Export. The file picker is the system document picker. The results are the same as on iPhone.
 
 A workout file (**.liftinglabworkout**) or program file shared to Barforge Weightlifting from another app shows what is in it first. Nothing is saved until you tap **Save**, and **Cancel** saves nothing.
 :::

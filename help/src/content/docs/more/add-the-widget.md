@@ -52,7 +52,7 @@ It comes in two sizes. Small shows **Next session** and **This week**. Medium ad
 
 1. Touch and hold an empty spot on your home screen.
 2. Tap the plus button in the top corner.
-3. Search for **Barforge Weightlifting** and pick the widget.
+3. Search for **Barforge WL** and pick the widget.
 4. For Training Summary, choose small or medium (the other widgets come in small only), then tap **Add Widget**.
 
 <!-- since 1.6 -->
@@ -68,7 +68,7 @@ Touch and hold the Lock Screen, tap **Customize**, then tap the widget area and 
 On iPhone the widget refreshes when you open the app, leave it, finish a session<!-- since 1.6 -->, save a PR<!-- /since -->, or your Pro status changes. If the numbers were saved on an earlier day, Training Summary shows **As of** with that date in place of **Today** or **Tomorrow**, so you know how old they are.<!-- since 1.6 --> Next Session and the meet countdown move on at midnight by themselves.<!-- /since --> Open Barforge Weightlifting to bring it up to date.
 
 :::note[Android]
-To add it, touch and hold an empty spot on your home screen, tap **Widgets**, then find **Barforge Weightlifting**.
+To add it, touch and hold an empty spot on your home screen, tap **Widgets**, then find **Barforge WL**.
 
 The Android widget reads your log directly instead of a saved copy, and it refreshes shortly after a session, a set, a PR or a program change is saved, or after your Pro status changes. With no PR logged, the tile reads **No PR logged**. If it cannot read your log it says so and asks you to open Barforge Weightlifting.
 <!-- since 1.6 -->
