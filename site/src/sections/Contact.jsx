@@ -48,6 +48,8 @@ export function Contact() {
       // is the one failure the sender can never detect.
       if (res.ok && data.success) {
         form.reset();
+        // Counted only for visitors who accepted analytics (consent.js). No form contents are sent.
+        window.llConsent?.lead?.('contact_form', { placement: 'contact' });
         setStatus('sent');
         setNote('Message sent. It lands in the inbox and gets read.');
       } else {
