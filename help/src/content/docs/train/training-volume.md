@@ -20,12 +20,6 @@ Training Volume reads your logged sets and answers three questions a coach asks:
 
 Go to **Locker**, tap the level strip to open **Gains**, and scroll to **Training Volume**. Pick **4 weeks**, **12 weeks** or **All history** at the top of the card.
 
-<!-- until next -->
-
-You can also see the last four weeks without leaving the Train tab. The **Gains · last 4 weeks** tile on the Train dashboard shows your total lifts, your average intensity and a thin bar of how the work splits, with the share for each group under it. Tap the tile to open Gains. With no lifts logged in the last four weeks, the tile says so.
-
-<!-- /until -->
-
 To add up sets, reps and weight by hand, use the free [training volume calculator](/calculators/training-volume-calculator/).
 
 ## What is counted
@@ -47,5 +41,5 @@ Under the numbers the card keeps to one line, "Made sets only. Warm-ups excluded
 Complexes and dumbbell sets are in the split but not in the intensity figures, and the card says how many lifts that is. The stacked bar is read out as one description, and the rows under it show the same numbers as text.
 
 :::note[Android]
-The same card sits on the Gains screen with the same numbers, including the one-line note and the **About these numbers** section.<!-- until next --> The Train dashboard has the same Gains tile, and tapping it opens Gains.<!-- /until --> TalkBack reads the split as one chart description, followed by the rows.
+The same card sits on the Gains screen with the same numbers, including the one-line note and the **About these numbers** section. TalkBack reads the split as one chart description, followed by the rows.
 :::
