@@ -37,6 +37,12 @@ The same card stays all day. Tomorrow brings a different idea, if one fits.
 
 An idea that you have been shown on three different days retires on its own. A Pro idea is marked **Pro**, and the app does not offer one to a free account more than about once a week.
 
+<!-- since 1.11 -->
+
+Two things are separate from the daily card and have their own guides: the [plateau breaker](/help/train/plateau-breaker/) card on Train, which has its own switch, and the [monthly challenge](/help/more/monthly-challenge/) on Gains.
+
+<!-- /since -->
+
 ## Tips at the right moment
 
 A tip is a one-line note, usually with one button, that shows up on the screen where it helps. It never appears during a set, on the rest timer, in the camera or while a meet is running. At most one new tip or card shows per day across the whole app. Close a tip and it does not come back, and opening the feature it points to retires it too.

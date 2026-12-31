@@ -23,7 +23,7 @@ const V17 = released('1.8');
 const PRO_V16_ITEMS = [ /* pro-list:start */
   { features: ['unlimitedBarPath', 'compareLifts'], text: 'Unlimited bar-path analyses, with side-by-side compare and rep consistency' },
   { features: ['techniqueHistory'], text: 'Technique Doctor reading your last 20 filmed lifts, not just your last 5' },
-  { features: ['premiumPrograms'], text: released('1.11') ? '18 more programs, including First Meet, Jerk Specialty, Comeback and four Classic Systems' : '15 more programs, from Daily Max and Wave Loading to four Classic Systems' },
+  { features: ['premiumPrograms'], text: released('1.11') ? '21 more programs, including First Meet, Jerk Specialty, Comeback and four Classic Systems' : '15 more programs, from Daily Max and Wave Loading to four Classic Systems' },
   { features: ['customPrograms', 'complexBuilder'], text: 'Build your own programs and complexes' },
   { features: ['meetDay'], text: 'Meet Planner and Meet Day: blocks back from your meet, warm-up pacing and the attempt board' },
   { features: ['cycleReport'], text: 'The cycle report when a program ends' },
@@ -35,6 +35,7 @@ const PRO_V16_ITEMS = [ /* pro-list:start */
   ] : []),
   ...(released('1.11') ? [
     { features: ['drillPrescriptions'], text: 'Drills for your faults: when a fault keeps coming back, your program day offers the drill for it, added in one tap' },
+    ...(released('1.11') ? [{ features: ['plateauBreaker'], text: 'Plateau breaker: when a lift stops moving, get a 4-week block built to restart it' }] : []),
     ...(released('1.11') ? [{ features: ['trainingReports'], text: 'Training reports: a monthly report, an 8-week technique report and a printable book of your year' }] : []),
   ] : []),
 /* pro-list:end */ ];
@@ -94,7 +95,7 @@ export function Pricing() {
       <div style={{ ...siteWrap, display: 'grid', gap: 36 }}>
         <SiteHead center title="Everything you need to start is free." max={720}
           body={V16
-            ? `Log your training, get an adaptive session every day, and run Beginner Foundation, free, forever. Pro adds unlimited video analysis, ${released('1.11') ? 18 : 15} more programs, and the Meet Planner and Meet Day.`
+            ? `Log your training, get an adaptive session every day, and run Beginner Foundation, free, forever. Pro adds unlimited video analysis, ${released('1.11') ? 21 : 15} more programs, and the Meet Planner and Meet Day.`
             : 'Log your training, get an adaptive session every day, and run Beginner Foundation, free, forever. Pro adds unlimited video analysis, the other four programs, and meet day.'} />
         <div className="pricing-grid">
           {tiers.map((tier) => (
