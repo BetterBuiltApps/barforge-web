@@ -45,6 +45,16 @@ You can type a heavier weight and log it. A note under the weight then says it i
 
 You still have weight, reps, **Made**, **Miss**, the rest timer, notes and undo. The app leaves out the effort question and RPE control, the miss reason question, miss warnings, extra set offers, emphasis choices and the prompt to test your max.
 
+## What else is left out
+
+With youth mode on, or with a date of birth under 18, the app also leaves out:
+
+- **Ready for a PR today?** and **Where your max is heading** on a lift's page.
+- The offer of a plateau block on Train.
+- The monthly challenges that ask for heavy sets or an effort rating (June, September and October).
+
+Weight cut guidance in the Meet Planner is for adults only, and youth mode counts as under 18 there too.
+
 ## Printed sheets
 
 A printed session plan says that planned weights are capped and has a blank line for a coach or guardian to sign by hand. The app never stores their name. A printed program says on its cover that weights are capped.
