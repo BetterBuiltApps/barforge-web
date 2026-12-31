@@ -33,6 +33,9 @@ export const onRequest = defineRouteMiddleware((context) => {
     });
   }
   head.push({ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) });
+  // Search results cut long titles, so the tab title ends in the shorter name. The header keeps the full site title.
+  const title = head.find((h) => h.tag === 'title');
+  if (title?.content) title.content = title.content.replace(/\| Barforge Weightlifting Help$/, '| Barforge Help');
   // Guides are articles; the hub is a plain page.
   if (!isGuide) {
     const og = head.find((h) => h.tag === 'meta' && h.attrs?.property === 'og:type');

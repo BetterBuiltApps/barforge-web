@@ -31,7 +31,7 @@ Without Pro, **Compare** opens the Pro offer instead.
 - **Before and Now:** the older clip is **Before** (blue) and the newer is **Now**. Both play together, lined up at liftoff. Use the buttons under them to play, pause, or restart both.
 - **Paths overlaid:** both bar paths on one chart, drawn to the same scale from a shared start.
 - **Then vs. now:** peak speed, mean pull speed, horizontal drift, bar height and path score, each as Before, then Now, with the change. A tick marks a real improvement. A change smaller than the measuring noise is not judged.
-- **Rep consistency:** for two clips from one workout at one weight, how alike the bar paths were. See [Rep consistency](/help/bar-trace/film-a-lift/#rep-consistency-pro).
+- **Rep consistency:** how alike the bar paths were, shown when your two clips come from one workout with at least three filmed reps at that weight. See [Rep consistency](/help/bar-trace/film-a-lift/#rep-consistency-pro).
 
 The speeds are per clip (the fastest point, and the average over the pull), not rep by rep.
 
