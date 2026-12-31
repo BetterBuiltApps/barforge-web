@@ -41,7 +41,7 @@ Share Video turns an analysed lift into a short video: your footage with the bar
 
 The preview shows the layout before you render. Change any option and the finished video is thrown away, so tap **Create video** again.
 
-A clip of a set that set a personal record gets a **NEW PR** badge. A miss, or a tie of your best, never does.
+A clip of a made single, filmed from a logged set, that set your record gets a **NEW PR** badge. A miss, or a tie of your best, never does.
 
 <!-- since 1.11 -->
 

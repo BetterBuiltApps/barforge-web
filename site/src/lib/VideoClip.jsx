@@ -12,6 +12,7 @@ function PlayIcon() {
   return (
     <span
       aria-hidden="true"
+      className="play-icon"
       style={{
         position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)',
         width: 68, height: 68, borderRadius: '50%', background: 'var(--accent)',

@@ -5,6 +5,7 @@ import { SITE } from '../config';
 import { asset } from '../lib/asset';
 import { released } from '../lib/release';
 import PRO_LIST_ORDER from '../data/pro-list-order.json';
+import { useNearScreen } from '../lib/useNearScreen';
 
 /* What Pro unlocks, from the app's Pro card: barforge shared/contracts/store.json paywallBullets. The barforge gate
    (scripts/gate.d/85-pricing-lists.sh) fails when the list between the pro-list markers misses a feature the app sells.
@@ -22,7 +23,7 @@ const V17 = released('1.8');
 const PRO_V16_ITEMS = [ /* pro-list:start */
   { features: ['unlimitedBarPath', 'compareLifts'], text: 'Unlimited bar-path analyses, with side-by-side compare and rep consistency' },
   { features: ['techniqueHistory'], text: 'Technique Doctor reading your last 20 filmed lifts, not just your last 5' },
-  { features: ['premiumPrograms'], text: released('next') ? '18 more programs, including First Meet, Jerk Specialty, Comeback and four Classic Systems' : '15 more programs, from Daily Max and Wave Loading to four Classic Systems' },
+  { features: ['premiumPrograms'], text: released('1.11') ? '18 more programs, including First Meet, Jerk Specialty, Comeback and four Classic Systems' : '15 more programs, from Daily Max and Wave Loading to four Classic Systems' },
   { features: ['customPrograms', 'complexBuilder'], text: 'Build your own programs and complexes' },
   { features: ['meetDay'], text: 'Meet Planner and Meet Day: blocks back from your meet, warm-up pacing and the attempt board' },
   { features: ['cycleReport'], text: 'The cycle report when a program ends' },
@@ -32,7 +33,7 @@ const PRO_V16_ITEMS = [ /* pro-list:start */
     { features: ['aiExport'], text: 'Analyze with AI: your log as one file for ChatGPT or Claude, with you choosing what goes in' },
     { features: ['gymBranding'], text: 'Gym Branding: your gym logo, colour and name on the app and your shared clips' },
   ] : []),
-  ...(released('next') ? [
+  ...(released('1.11') ? [
     { features: ['drillPrescriptions'], text: 'Drills for your faults: when a fault keeps coming back, your program day offers the drill for it, added in one tap' },
   ] : []),
 /* pro-list:end */ ];
@@ -48,6 +49,7 @@ const PRO_V16 = PRO_V16_ITEMS
   .map(({ item }) => item.text);
 
 export function Pricing() {
+  const [bgRef, bgNear] = useNearScreen();
   const { free, pro } = SITE.pricing;
   const tiers = [
     { t: free.name, price: free.price, note: 'Everything you need to train, forever, no account required.', highlight: false, items: [
@@ -80,9 +82,9 @@ export function Pricing() {
     ] },
   ];
   return (
-    <section id="pricing" style={{
+    <section id="pricing" ref={bgRef} style={{
       background: `linear-gradient(180deg, rgba(35,35,35,0.85) 0%, rgba(35,35,35,0.68) 45%, rgba(35,35,35,0.82) 100%),
-        url(${asset('assets/backgrounds/pricing-womens-clean.webp')})`,
+        ${bgNear ? `url(${asset('assets/backgrounds/pricing-womens-clean.webp')})` : 'none'}`,
       backgroundSize: 'auto, cover',
       backgroundPosition: 'center, center 20%',
       backgroundRepeat: 'no-repeat',
@@ -91,7 +93,7 @@ export function Pricing() {
       <div style={{ ...siteWrap, display: 'grid', gap: 36 }}>
         <SiteHead center title="Everything you need to start is free." max={720}
           body={V16
-            ? `Log your training, get an adaptive session every day, and run Beginner Foundation, free, forever. Pro adds unlimited video analysis, ${released('next') ? 18 : 15} more programs, and the Meet Planner and Meet Day.`
+            ? `Log your training, get an adaptive session every day, and run Beginner Foundation, free, forever. Pro adds unlimited video analysis, ${released('1.11') ? 18 : 15} more programs, and the Meet Planner and Meet Day.`
             : 'Log your training, get an adaptive session every day, and run Beginner Foundation, free, forever. Pro adds unlimited video analysis, the other four programs, and meet day.'} />
         <div className="pricing-grid">
           {tiers.map((tier) => (

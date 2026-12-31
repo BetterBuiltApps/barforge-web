@@ -7,8 +7,8 @@ covers:
   - shared/ios/App/Features/Train/Session/SessionExerciseHub.swift
   - shared/ios/App/Features/Me/TrainingSettingsView.swift
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/train/builder/ReadinessSheet.kt
-verified_for: "next"
-since: "next"
+verified_for: "1.11"
+since: "1.11"
 ---
 
 When the same fault shows up again and again, the check-in before a program day can offer one drill for it. Adding the drill is **Pro**.
