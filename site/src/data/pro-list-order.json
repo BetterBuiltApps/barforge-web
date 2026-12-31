@@ -14,6 +14,7 @@
     "cycleReport",
     "meetDay",
     "gymBranding",
+    "trainingReports",
     "vbtImport"
   ],
   "powerlifting": [
@@ -26,6 +27,7 @@
     "meetDay",
     "gymBranding",
     "customPrograms",
+    "trainingReports",
     "vbtImport"
   ]
 }

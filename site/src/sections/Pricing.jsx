@@ -5,6 +5,7 @@ import { SITE } from '../config';
 import { asset } from '../lib/asset';
 import { released } from '../lib/release';
 import PRO_LIST_ORDER from '../data/pro-list-order.json';
+import { useNearScreen } from '../lib/useNearScreen';
 
 /* What Pro unlocks, from the app's Pro card: barforge shared/contracts/store.json paywallBullets. The barforge gate
    (scripts/gate.d/85-pricing-lists.sh) fails when the list between the pro-list markers misses a feature the app sells.
@@ -32,9 +33,10 @@ const PRO_V16_ITEMS = [ /* pro-list:start */
     { features: ['aiExport'], text: 'Analyze with AI: your log as one file for ChatGPT or Claude, with you choosing what goes in' },
     { features: ['gymBranding'], text: 'Gym Branding: your gym logo, colour and name on the app and your shared clips' },
   ] : []),
-  ...(released('next') ? [
+  ...(released('1.11') ? [
     { features: ['drillPrescriptions'], text: 'Drills for your faults: when a fault keeps coming back, your program day offers the drill for it, added in one tap' },
     ...(released('1.11') ? [{ features: ['plateauBreaker'], text: 'Plateau breaker: when a lift stops moving, get a 4-week block built to restart it' }] : []),
+    ...(released('1.11') ? [{ features: ['trainingReports'], text: 'Training reports: a monthly report, an 8-week technique report and a printable book of your year' }] : []),
   ] : []),
 /* pro-list:end */ ];
 
@@ -49,6 +51,7 @@ const PRO_V16 = PRO_V16_ITEMS
   .map(({ item }) => item.text);
 
 export function Pricing() {
+  const [bgRef, bgNear] = useNearScreen();
   const { free, pro } = SITE.pricing;
   const tiers = [
     { t: free.name, price: free.price, note: 'Everything you need to train, forever, no account required.', highlight: false, items: [
@@ -81,9 +84,9 @@ export function Pricing() {
     ] },
   ];
   return (
-    <section id="pricing" style={{
+    <section id="pricing" ref={bgRef} style={{
       background: `linear-gradient(180deg, rgba(35,35,35,0.85) 0%, rgba(35,35,35,0.68) 45%, rgba(35,35,35,0.82) 100%),
-        url(${asset('assets/backgrounds/pricing-womens-clean.webp')})`,
+        ${bgNear ? `url(${asset('assets/backgrounds/pricing-womens-clean.webp')})` : 'none'}`,
       backgroundSize: 'auto, cover',
       backgroundPosition: 'center, center 20%',
       backgroundRepeat: 'no-repeat',

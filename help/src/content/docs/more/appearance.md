@@ -79,7 +79,7 @@ If Pro ends, the app goes back to your look or its own colours, and your gym's l
 
 ## Moments from the platform
 
-When you make a heavy working set (90% of your best or more), the app stamps **MAKE** above the Made and Miss buttons. A new PR shows the same stamp on the PR screen. **Reduce celebrations** in Settings turns these off.
+When you make a heavy working set (90% of your best or more), the app stamps **MAKE** above the Made and Miss buttons. A new PR shows the same stamp on the PR screen. **Reduce celebrations** in Settings turns off the stamp on your sets. The PR screen still shows it, without the animation.
 
 With **Pro** and your gym's details set, the videos you share end on your gym's card for the last second and a half: its logo, name, motto and founding year, in your gym's colours. The Barforge Weightlifting logo still shows at the bottom.
 

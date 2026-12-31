@@ -30,7 +30,7 @@ Without Pro, Meet Countdown shows a lock and "Meet Planner is Pro" instead of a 
 
 1. Touch and hold an empty spot on your home screen.
 2. Tap the plus button (iPhone) or **Widgets** (Android).
-3. Search for **Barforge Weightlifting** and choose a widget and a size.
+3. Search for **Barforge WL** and choose a widget and a size.
 
 Step by step, with what each tile reads and when it refreshes, is in [Add the weightlifting widget to your Home Screen](/help/more/add-the-widget/).
 

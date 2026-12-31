@@ -19,7 +19,7 @@ The app has more in it than the tabs show. Two quiet helpers point at the parts 
 
 ## The card on Train
 
-Under your start button, the Train tab can show one card with one idea. It has a title, a line about what the feature does and an action button. Ideas include Build My Workout, Body, Compare, Looks and importing from another app.
+Under your start button, the Train tab can show one card with one idea. It has a title, a line about what the feature does and an action button. Ideas include Build My Workout, Injuries, Compare, Looks and importing from another app.
 
 - **Tap the action** to go straight to the feature. That idea is done and the card goes away for the day.
 - **Tap the close button** to hide that idea for good. Nothing replaces it today.
@@ -50,16 +50,24 @@ A tip is a one-line note, usually with one button, that shows up on the screen w
 These are the moments that can bring one:
 
 - **After your tenth finished workout:** ask an AI about your training. The button opens Analyze with AI, which is Pro.
-- **The same muscle sore for a third time in two weeks:** the check-in offers to log it in Body, so workouts train around it. It only shows when you have no active injury logged.
+- **The same muscle sore for a third time in two weeks:** the check-in offers to log it in Injuries, so workouts train around it. It only shows when you have no active injury logged.
 - **A finished session with two or more misses and no reason tagged:** a note on the finish summary points to Miss Coach (see [How Miss Coach works](/help/train/miss-coach/)).
 - **You filmed the same lift twice:** a tip offers Compare, which is Pro. **Three times:** the next tip points to your progress card for that lift.
 - **A clip worth sharing:** after a clip that graded B or better, or set a speed record, the player offers to share it with the trace and grade on it.
-- **You opened the score calculator on two different days:** a tip on the calculator asks whether you have a meet coming and offers Meet Planner, which is Pro.
+- **You opened the Sinclair calculator on two different days:** a tip there asks whether you have a meet coming and offers Meet Planner, which is Pro.
 - **Your first Build My Workout preview:** a line on the builder says every pick has a reason, and where to read it.
 - **A watch or Health data saw your session:** the finish summary says rest can end when your heart rate settles. The button turns it on. (Apple Health on iPhone, Health Connect on Android.)
 - **Masters age group:** on your profile, a tip says grading now accounts for your masters age group, or, if you have filmed a lift and have not added a date of birth, offers masters grading. See [Masters grading and mobility](/help/bar-trace/film-a-lift/#masters-grading-and-mobility).
 
 A tip waits for its moment. If the moment has been true for two weeks and the tip never showed, it is dropped.
+
+<!-- since next -->
+
+## Tell us what's missing
+
+After your third training day, a **What's missing?** card can show on Train. **Tell Us** opens our contact page, **Not Now** hides it for a while, and **Don't Ask Again** turns it off. It never shows next to the max card. After a new record and your fifth training day, the app may also ask for a store review. That is your phone's own review box, shown at most once per version.
+
+<!-- /since -->
 
 ## Turn them off, or bring them back
 

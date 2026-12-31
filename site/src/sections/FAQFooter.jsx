@@ -5,6 +5,7 @@ import { SITE } from '../config';
 import { asset } from '../lib/asset';
 import { DURATION, EASE } from '../lib/motion';
 import { released } from '../lib/release';
+import { useNearScreen } from '../lib/useNearScreen';
 
 // Answers that change with the app release (release flag, RELEASING.md). 1.6 is the first release with 16 built-in programs,
 // widgets on both apps, Siri on iPhone and spreadsheet import, and the one where a bodyweight read from Apple Health stops
@@ -94,10 +95,11 @@ export function FAQ() {
 }
 
 export function SiteFooter() {
+  const [bgRef, bgNear] = useNearScreen();
   return (
-    <footer style={{
+    <footer ref={bgRef} style={{
       background: `linear-gradient(180deg, rgba(26,26,26,0.9) 0%, rgba(26,26,26,0.6) 40%, var(--bg) 92%),
-        url(${asset('assets/backgrounds/footer-mens-jerk.webp')})`,
+        ${bgNear ? `url(${asset('assets/backgrounds/footer-mens-jerk.webp')})` : 'none'}`,
       backgroundSize: 'auto, cover',
       backgroundPosition: 'center, center 30%',
       backgroundRepeat: 'no-repeat',
@@ -123,8 +125,8 @@ export function SiteFooter() {
             would vanish on the #1A1A1A page. Icons are from Flaticon (free
             licence), credited below. */}
         <nav aria-label="Social" style={{ display: 'flex', gap: 16, justifyContent: 'center' }}>
-          {[['Instagram', SITE.links.instagram, 'assets/social/instagram.png'],
-            ['TikTok', SITE.links.tiktok, 'assets/social/tiktok.png'],
+          {[['Instagram', SITE.links.instagram, 'assets/social/instagram.webp'],
+            ['TikTok', SITE.links.tiktok, 'assets/social/tiktok.webp'],
             ['Facebook', SITE.links.facebook, 'assets/social/facebook.svg'],
             ['YouTube', SITE.links.youtube, 'assets/social/youtube.svg']]
             .filter(([, href]) => href)
@@ -135,7 +137,7 @@ export function SiteFooter() {
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   width: 48, height: 48, borderRadius: 'var(--radius-row)', background: 'var(--text-primary)',
                 }}>
-                <img src={asset(src)} alt="" width="32" height="32" style={{ display: 'block' }} />
+                <img src={asset(src)} alt="" width="32" height="32" loading="lazy" style={{ display: 'block' }} />
               </a>
             ))}
         </nav>

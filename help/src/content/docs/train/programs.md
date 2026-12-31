@@ -46,7 +46,7 @@ Beginner Foundation is free. Every other program is Pro, including the Classic S
 
 To check working weights without the app, see the free [weightlifting percentage chart](/calculators/percentage-chart/).
 
-<!-- since next -->
+<!-- since 1.11 -->
 
 Three programs have their own guides: [First Meet](/help/train/first-meet/), which ends on your meet day, [Jerk Specialty](/help/train/jerk-specialty/) and [Comeback](/help/train/comeback/). All three are Pro. On a program day the app can also [offer a drill](/help/train/drill-offers/) for a fault that keeps coming back.
 
@@ -55,6 +55,8 @@ Three programs have their own guides: [First Meet](/help/train/first-meet/), whi
 <!-- since 1.11 -->
 
 The list also has three 4-week plateau blocks, for the snatch, the clean and jerk and the squat. They are Pro. The app can offer one when a lift stalls: see [Plateau breaker](/help/train/plateau-breaker/). For a new goal every month, see [The monthly challenge](/help/more/monthly-challenge/).
+
+For lifters 35 and over, see [Masters Power and Blocks](/help/train/masters/#masters-power-and-blocks-pro), also Pro.
 
 <!-- /since -->
 
@@ -77,7 +79,7 @@ On a daily-heavy-single day, the back-off sets are a percentage of the top singl
 
 In Program Builder, a day's exercise list includes complexes beside single lifts. See [Build and log a complex](/help/train/complexes/).
 
-:::note[Android]
+:::note[Android: adding complexes]
 On Android, **Add exercise** in Program Builder lists single lifts only. Use **Add complex** on a day, or **Make it a complex** on an exercise row. The list opened by **Swap** shows complexes too.
 :::
 
@@ -85,7 +87,7 @@ On Android, **Add exercise** in Program Builder lists single lifts only. Use **A
 
 Without Pro you can still open a Pro program and read its first week. **Unlock with Pro** at the bottom takes you to the upgrade.
 
-:::note[Android]
+:::note[Android: unlocking Pro]
 On Android, **Unlock with Pro** opens Settings, Subscription, where you choose a plan.
 :::
 
@@ -125,7 +127,7 @@ A set you made but finished short of its reps is not treated as a full make. How
 
 The check-in before the day names the reason, for example "A set finished 2 reps short at 140 kg last time."
 
-:::note[Android]
+:::note[Android: reps count]
 Android applies the same rules and shows the same reasons.
 :::
 
@@ -135,8 +137,8 @@ Android applies the same rules and shows the same reasons.
 
 **When recovery is well down.** If Suggest readiness is on in Health settings and today's HRV, resting heart rate and sleep are clearly below your usual, the Check In sheet shows "Held to Tired today" with the numbers behind it. Fresh and Normal then start the session at Tired, which eases fixed weights by 5%. Turn off "Apply this" on the card to train at the level you pick. It only uses readings from today, and it never raises your weights.
 
-:::note[Android]
-Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. The readiness suggestion needs at least two of these measures, so the "Held to Tired today" card does not appear on Android.
+:::note[Android: sleep from Health Connect]
+Android reads only sleep from Health Connect. It does not read HRV or resting heart rate. Sleep alone can suggest a level, but the "Held to Tired today" card needs heart readings, so it does not appear on Android.
 :::
 
 <!-- /since -->
@@ -159,7 +161,7 @@ On the running program's own page you can **End Program** or **Restart from Week
 
 Restarting a Pro program starts it again from the beginning, so it needs Pro. If your subscription has ended, you can still continue or end a Pro program you started, but **Restart from Week 1** is not offered until you have Pro again. Beginner Foundation and your own programs can always be restarted.
 
-:::note[Android]
+:::note[Android: restarting without Pro]
 On Android, the Restart from Week 1 button is replaced by a line saying that restarting needs Pro. Continue Program and End Program stay available.
 :::
 
@@ -169,7 +171,7 @@ On Android, the Restart from Week 1 button is replaced by a line saying that res
 
 <!-- since 1.5 -->
 
-To skip a day on purpose, tap **Skip Today** on the Train tab before you start it. The day is recorded as skipped and the program carries on with the next one.
+To skip a day on purpose, open the three dots menu on the Today card on the Train tab and tap **Skip Today** before you start it. The day is recorded as skipped and the program carries on with the next one.
 
 <!-- /since -->
 
@@ -212,8 +214,8 @@ When a program ends, Pro members see a report of what it changed:
 - Bar speed early against late, if you filmed enough clips.
 - What to run next, with a suggested program.
 
-Ending from inside a workout does not interrupt you with the report. Finished programs keep their report under **Previous Programs** on the Programs list.
+Ending from inside a workout does not interrupt you with the report. **Previous Programs** on the Programs list shows your three most recent ended or finished programs, each with its report.
 
-![The Train tab with an active program: a Start Today's Program button, today's session, Skip Today and End Program, and this week's schedule.](../../../assets/screens/train-dashboard.png)
+![The Train tab with an active program: a Start Today's Program button, today's session, and this week's schedule.](../../../assets/screens/train-dashboard.png)
 
 <!-- /since -->
