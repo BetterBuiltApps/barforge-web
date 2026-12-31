@@ -30,6 +30,9 @@
   // loaded only after Accept, never before a choice or after Decline.
   var CLARITY_ID = 'zmif18yfuy';
   var gaLoaded = false;
+  // True only while this page's choice is Accept (kept here as well as in
+  // storage, which can throw).
+  var accepted = false;
   var clarityLoaded = false;
 
   // The build's prerender (site/scripts/prerender.mjs) snapshots the homepage
@@ -37,7 +40,7 @@
   // googletagmanager.com <script>, into the shipped HTML.
   if (navigator.webdriver) {
     window.llConsent = { get: function () { return null; }, granted: function () { return false; },
-      loaded: function () { return false; }, open: function () {} };
+      loaded: function () { return false; }, open: function () {}, lead: function () {} };
     return;
   }
 
@@ -54,6 +57,7 @@
   // Runs only after an Accept. Consent is set to granted before config, ad
   // signals stay denied, and gtag.js is requested only now.
   function loadAnalytics() {
+    accepted = true;
     if (gaLoaded) return;
     gaLoaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -97,16 +101,49 @@
   function choose(value) {
     write(value);
     if (value === 'granted') {
+      accepted = true;
       if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'granted' });
       else loadAnalytics();
       loadClarity();
     } else {
+      accepted = false;
       gtag('consent', 'update', { analytics_storage: 'denied' });
       if (window.clarity) window.clarity('stop');
       clearGaCookies();
     }
     close(true);
   }
+
+  // GA4 generate_lead: lead_type is store_click, get_link or contact_form.
+  // Sent only while the visitor has accepted analytics. Never pass anything a
+  // visitor typed.
+  function lead(type, params) {
+    if (!accepted) return;
+    var data = { lead_type: type };
+    for (var k in params) data[k] = params[k];
+    gtag('event', 'generate_lead', data);
+  }
+
+  // Which part of the page a link sits in: the calculators' data-cta, the home
+  // page's download row or hero, a section id, else the header or footer.
+  function placement(a) {
+    var box = a.closest('[data-cta], .download-row, .hero-bg, section[id], header, footer');
+    if (!box) return 'page';
+    if (box.hasAttribute('data-cta')) return box.getAttribute('data-cta');
+    if (box.classList.contains('download-row')) return 'download-row';
+    if (box.classList.contains('hero-bg')) return 'hero';
+    return box.id || box.tagName.toLowerCase();
+  }
+
+  // Taps on a store link or on a link to /get/, on every page that loads this
+  // file. /get/ itself loads no analytics, so its redirect is not counted.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var store = a.hostname === 'apps.apple.com' ? 'ios' : a.hostname === 'play.google.com' ? 'android' : null;
+    if (store) lead('store_click', { platform: store, placement: placement(a) });
+    else if (a.hostname === location.hostname && a.pathname === '/get/') lead('get_link', { platform: 'any', placement: placement(a) });
+  });
 
   var lastFocus = null;
 
@@ -191,6 +228,7 @@
     // True only once gtag.js has been requested after an Accept.
     loaded: function () { return gaLoaded; },
     open: function () { open(true); },
+    lead: lead,
   };
 
   // Delegated, so it also catches the React footer's button after re-renders.

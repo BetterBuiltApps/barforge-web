@@ -33,19 +33,6 @@ The comparison only uses clips of the same lift at a similar weight, within 10% 
 
 ## The trend on the Bar Trace tab
 
-<!-- until next -->
-
-With two or more analyses, the list on the **Bar Trace** tab ends with **Bar Speed & Path Quality**.
-
-1. Use the menu at the top right of the card to pick one lift, **Untagged** or **All lifts**.
-2. **Peak speed** (m/s) and **Path score** (0 to 100) each get a chart once the lift has two clips with that number.
-
-Peak speed depends on the weight on the bar, so read it with that in mind. The path score does not: a straighter, smoother path scores higher at any weight. Clips where the tracker lost the bar are left out, and the card says how many.
-
-<!-- /until -->
-
-<!-- since next -->
-
 With two or more analyses, the list on the **Bar Trace** tab ends with **Path Quality**.
 
 1. Use the menu at the top right of the card to pick one lift, **Untagged** or **All lifts**.
@@ -53,9 +40,8 @@ With two or more analyses, the list on the **Bar Trace** tab ends with **Path Qu
 
 Weight on the bar does not matter here: a straighter, smoother path scores higher at any weight. Clips where the tracker lost the bar are left out, and the card says how many.
 
-The table under the chart shows your latest 8 clips. Tap **Show all** for the rest.
+Tap **Show as table** under the chart for your latest 8 clips, then **Show all** for the rest.
 
-<!-- /since -->
 
 For two clips side by side, see [Compare two lifts](/help/bar-trace/compare/).
 

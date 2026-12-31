@@ -72,6 +72,8 @@ h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 var(--space-6); letter-spaci
 }
 .calc-seg input:checked + span { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .calc-seg input:focus-visible + span { outline: 2px solid var(--amber-light); outline-offset: 2px; }
+/* Forced colours drop the accent fill, which was the only sign of which option is picked. */
+@media (forced-colors: active) { .calc-seg input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }
 
 .calc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-normal); }
 .calc-fields.is-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
