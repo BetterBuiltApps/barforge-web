@@ -9,7 +9,6 @@ covers:
   - shared/android/app/src/main/java/com/betterbuiltapps/liftinglab/features/sharing/NotebookPageCard.kt
   - shared/android/domain-core/src/main/kotlin/com/betterbuiltapps/liftinglab/domain/sharing/NotebookPage.kt
 verified_for: "1.9"
-since: "next"
 ---
 
 A notebook page is a whole session at a glance: the date, the unit, and one line for each lift with a short entry for each set. It is free, on iPhone and Android.
