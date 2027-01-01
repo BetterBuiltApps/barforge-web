@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: David approved publishing the Notebook page guide and removing two duplicate guides from the sitemap (2027-01-01)
+# Last change: David chose a new jerk picture for the club email and asked for it to be used (2027-01-01)
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -15,6 +15,7 @@
 == assets/backgrounds/pricing-womens-clean.webp 69ce25d24fc23a1b
 == assets/demo/rest-timer-demo.mp4 cef2aadfb3c462ab
 == assets/email/lift-trace/clean-catch.jpg a0d7a6b6433d7b21
+== assets/email/lift-trace/clean.jpg fd8f993c8f3c90ae
 == assets/email/lift-trace/clean-jerk.jpg d5d651327e3a141b
 == assets/fonts/nunito-latin-ext-var.woff2 2c8d792869818ecb
 == assets/fonts/nunito-latin-var.woff2 ba344451eab25b21
