@@ -36,9 +36,9 @@ Share Video turns an analysed lift into a short video: your footage with the bar
 2. Tap **Share Video** on the result screen.
 3. Pick a format: <!-- until 1.11 -->**9:16 Story** for stories and reels, or **1:1 Square** for feeds and messages.<!-- /until --><!-- since 1.11 -->**9:16 Story** for stories and reels, **4:5 Post** (Pro) for a taller feed post, or **1:1 Square** for feeds and messages.<!-- /since -->
 4. Switch on what to show: **Show weight**, **Show bar speed**, **Show grade**. If your clip was filmed at a high frame rate, **Slow motion (0.5x)** appears too.
-5. Tap **Create video**. When it says "Your video is ready", tap **Share Video** to send it or save it from the share sheet.
+5. <!-- until 1.11 -->Tap **Create video**. When it says "Your video is ready", tap **Share Video** to send it or save it from the share sheet.<!-- /until --><!-- since 1.11 -->Tap **Share Video**. The video renders, then the share sheet opens so you can send it or save it.<!-- /since -->
 
-The preview shows the layout before you render. Change any option and the finished video is thrown away, so tap **Create video** again.
+The preview shows the layout before you render. Change any option and the finished video is thrown away<!-- until 1.11 -->, so tap **Create video** again.<!-- /until --><!-- since 1.11 --> and the next tap renders a new one. If you close the share sheet, tap **Share Video** to open it again without rendering.<!-- /since -->
 
 A clip of a made single, filmed from a logged set, that set your record gets a **NEW PR** badge. A miss, or a tie of your best, never does.
 
@@ -55,8 +55,8 @@ Without Pro these show a lock, and tapping one opens the Pro offer.
 ## Export a GIF (Pro)
 
 1. Set the format, theme and stats as you would for a video.
-2. Tap **Export GIF**.
-3. When it says "Your GIF is ready", tap **Share GIF**.
+2. Tap **Export GIF**. The share sheet opens when the GIF is ready.
+3. If you close the share sheet, tap **Share GIF** to open it again.
 
 A GIF loops and has no sound. It keeps the format, theme, bar path, stats, grade, your gym's logo and the watermark. It has no ghost, slow motion, intro card or end card, and it keeps only the last 6 seconds of a longer lift.
 
