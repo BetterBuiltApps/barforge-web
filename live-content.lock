@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: David approved adding the posted-video sentence to the Privacy Policy and publishing it (2027-01-01)
+# Last change: Privacy: correct what Android reads from Health Connect (approved by David 2027-01-01)
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -11569,9 +11569,10 @@
   Every one of these is optional and can be turned off individually in Settings. None of it is requested up front: iOS asks for each permission only when you first use the specific feature that needs it, with an explanation of why beforehand. Health data is read and written through Apple's HealthKit store on your device. We do not receive a copy of it, we do not use it for advertising, and we do not share it with any third party.
   On Android, Barforge Weightlifting connects to Health Connect, Android's on-device health data store. With your permission, it reads:
   Heart rate, to power the adaptive rest timer during a workout.
-  Heart rate variability, resting heart rate, and sleep, to suggest a readiness level before a session, to hold a program day's suggested level down when last night's recovery is clearly low, and to show how sleep, heart rate variability, and resting heart rate relate to your lifts in Strength Drivers.
+  Sleep, to suggest a lower readiness level before a program session after a short night, to show each training day's sleep in the Log Book, and to show how your sleep relates to your lifts in Strength Drivers.
   Your weight, to keep your bodyweight current.
-  By default, Health Connect lets an app read only about the last 30 days of data. Where your phone supports it, Barforge Weightlifting also asks for permission to read older Health Connect data (up to about a year of daily sleep, heart rate variability, and resting heart rate), used only for the Strength Drivers trends. Without that permission, Strength Drivers works with the shorter history Health Connect allows by default. These readings are processed on your device and are not saved in the app's data.
+  On Android, Barforge Weightlifting does not read heart rate variability or resting heart rate.
+  By default, Health Connect lets an app read only about the last 30 days of data. Barforge Weightlifting does not ask for permission to read older Health Connect data, so Strength Drivers works from about the last 30 days of sleep. Sleep readings are processed on your device and are not saved in the app's data.
   The Log Book also shows each training day's body weight and the sleep from the night before for the last 30 days, read from Health Connect on your device and not stored by the app.
   If you choose to use a weight reading from Health Connect, that one value is saved in the app's database on your device with your other bodyweight entries.
   With your permission, Barforge Weightlifting also writes your finished workouts to Health Connect as exercise sessions with active calories burned, so other health apps you use can show them.
