@@ -19,7 +19,7 @@ Open **Locker**, then **Settings**, then **Gym Branding**.
 - **Logo:** an image from your photos. It shows top left on the Train and workout headers and in the corner of your share videos. The logo of Barforge Weightlifting itself stays where it is.
 - **Accent:** a colour for buttons, tabs and highlights. The app checks it against the light and dark backgrounds and adjusts it if it would be hard to read.
 - **Background:** a light tint of warm, cool or your accent behind every screen. Text keeps its contrast.
-- **Your Gym:** name, motto, founding year and team or club. The name, year and motto show under your name on the Train screen, and on the last card of your share video.
+- **Your Gym:** name, motto, founding year and team or club. The name, year and motto show under your name on the Train screen<!-- until 1.11 -->, and on the last card of your share video<!-- /until -->.
 
 ## Free and Pro
 
