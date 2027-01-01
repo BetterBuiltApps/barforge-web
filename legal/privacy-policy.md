@@ -31,13 +31,13 @@ On iPhone, with your permission, Barforge Weightlifting reads the following from
 
 *   Heart rate, to power the adaptive rest timer during a workout.
 *   Heart rate variability, resting heart rate, and sleep, to suggest a readiness level before a session, to hold a program day's suggested level down when last night's recovery is clearly low, and to show how sleep, heart rate variability, and resting heart rate relate to your lifts in Strength Drivers.
-*   Your latest bodyweight, to keep your profile current.
+*   Your bodyweight readings from the last year, to keep your profile current and chart your bodyweight.
 
 For Strength Drivers, Barforge Weightlifting may read up to about a year of your daily sleep, heart rate variability, and resting heart rate history from Apple Health, so it can compare weeks. These readings are processed on your device and kept only in the app's memory; they are not saved in the app's data.
 
 The Log Book also shows each training day's body weight and the sleep from the night before, read from Apple Health on your device and not stored by the app.
 
-If you choose to use a bodyweight reading from Apple Health, it is stored only on that iPhone. It is not synced to iCloud and is not included in backups. A bodyweight you type in yourself is part of your profile and syncs to your private iCloud.
+Bodyweight readings from Apple Health are stored only on that iPhone. They are not synced to iCloud and are not included in backups. A bodyweight you type in yourself is part of your profile and syncs to your private iCloud.
 
 With your permission, Barforge Weightlifting also writes your finished workouts to Apple Health, so they appear in the Fitness app and count toward your Activity rings.
 
@@ -47,13 +47,13 @@ On Android, Barforge Weightlifting connects to Health Connect, Android's on-devi
 
 *   Heart rate, to power the adaptive rest timer during a workout.
 *   Heart rate variability, resting heart rate, and sleep, to suggest a readiness level before a session, to hold a program day's suggested level down when last night's recovery is clearly low, and to show how sleep, heart rate variability, and resting heart rate relate to your lifts in Strength Drivers.
-*   Your weight, to keep your bodyweight current.
+*   Your weight, to keep your bodyweight current and chart it.
 
 By default, Health Connect lets an app read only about the last 30 days of data. Where your phone supports it, Barforge Weightlifting also asks for permission to read older Health Connect data (up to about a year of daily sleep, heart rate variability, and resting heart rate), used only for the Strength Drivers trends. Without that permission, Strength Drivers works with the shorter history Health Connect allows by default. These readings are processed on your device and are not saved in the app's data.
 
 The Log Book also shows each training day's body weight and the sleep from the night before for the last 30 days, read from Health Connect on your device and not stored by the app.
 
-If you choose to use a weight reading from Health Connect, that one value is saved in the app's database on your device with your other bodyweight entries.
+While bodyweight sync is on, your weight readings from Health Connect are saved in the app's database on your device with your other bodyweight entries.
 
 With your permission, Barforge Weightlifting also writes your finished workouts to Health Connect as exercise sessions with active calories burned, so other health apps you use can show them.
 
