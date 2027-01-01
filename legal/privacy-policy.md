@@ -95,9 +95,13 @@ On Android, a program or session file shared to Barforge Weightlifting from anot
 
 Barforge Weightlifting Pro is a subscription sold through the Apple App Store on iPhone and through Google Play on Android. The store handles the purchase: Apple or Google collects your payment details and manages billing, and Better Built Apps LLC never sees your card or other payment information. The app asks the store whether your account has an active subscription, and on Android it also asks Google Play for the price to display. That is how the app knows whether to unlock Pro features. Neither store's answer is shared with anyone else by us. Apple's and Google's own privacy policies govern what they do with purchase data.
 
+**App updates**
+
+To tell you when a newer version is available, the app asks the store, at most once a day. On iPhone it asks Apple's App Store for the latest version number, and the request contains only the app's identifier and your device's region, along with the technical information any internet request carries, such as your IP address. On Android it asks Google Play, and once you accept an update it checks again while that update downloads. Better Built Apps LLC receives nothing from either check.
+
 **Notifications and other Android permissions**
 
-On Android, the app may ask for permission to show notifications, which it uses for the rest timer: an ongoing notification that counts the rest while you are out of the app, and, if you turn rest alerts on, a "Rest complete" alert. It also uses vibration for haptic feedback. The internet permission exists for Google Play, described above, and nothing else: the only network traffic Barforge Weightlifting generates on Android is with Google Play, for your subscription. The app does not request your location or your contacts.
+On Android, the app may ask for permission to show notifications, which it uses for the rest timer: an ongoing notification that counts the rest while you are out of the app, and, if you turn rest alerts on, a "Rest complete" alert. It also uses vibration for haptic feedback. The internet permission exists for Google Play, described above, and nothing else: the only network traffic Barforge Weightlifting generates on Android is with Google Play, for your subscription and to check for app updates. The app does not request your location or your contacts.
 
 **Sharing a program or session with a coach**
 
