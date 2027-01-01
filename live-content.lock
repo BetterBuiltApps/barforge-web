@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: help fixes for Weightlifting 1.10 (PR 157), approved by David 2026-12-29
+# Last change: David approved the club campaign email and its two lift images going live now (2027-01-01)
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -14,6 +14,8 @@
 == assets/backgrounds/hero-mens-snatch.webp 8b901af61618202c
 == assets/backgrounds/pricing-womens-clean.webp 69ce25d24fc23a1b
 == assets/demo/rest-timer-demo.mp4 cef2aadfb3c462ab
+== assets/email/lift-trace/clean-catch.jpg a0d7a6b6433d7b21
+== assets/email/lift-trace/clean-jerk.jpg d5d651327e3a141b
 == assets/fonts/nunito-latin-ext-var.woff2 2c8d792869818ecb
 == assets/fonts/nunito-latin-var.woff2 ba344451eab25b21
 == assets/google-play-badge.png f72611e2df8e8820
