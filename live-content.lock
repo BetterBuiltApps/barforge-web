@@ -1,5 +1,5 @@
 # What the public site shows. Changes only with an app release or David's approval (tools/live-guard.mjs).
-# Last change: David approved the club campaign email and its two lift images going live now (2027-01-01)
+# Last change: David approved publishing the Notebook page guide and removing two duplicate guides from the sitemap (2027-01-01)
 == 404.html
   Page not found | Barforge Weightlifting
   [image] logo.svg Barforge Weightlifting
@@ -4178,6 +4178,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -4292,6 +4293,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -4395,6 +4397,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -4608,6 +4611,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -4722,6 +4726,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -4847,6 +4852,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -4954,6 +4960,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5062,6 +5069,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5172,6 +5180,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5291,6 +5300,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5402,6 +5412,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5577,6 +5588,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5698,6 +5710,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5807,6 +5820,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -5965,6 +5979,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6104,6 +6119,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6202,6 +6218,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6328,6 +6345,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6430,6 +6448,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6536,6 +6555,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6648,6 +6668,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6818,6 +6839,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -6905,6 +6927,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7011,6 +7034,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7129,6 +7153,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7241,6 +7266,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7376,6 +7402,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7538,6 +7565,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7651,6 +7679,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7770,6 +7799,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -7954,6 +7984,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -8068,6 +8099,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -8209,6 +8241,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -8327,6 +8360,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -8472,6 +8506,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -8659,6 +8694,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -8848,6 +8884,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -8958,6 +8995,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -9082,6 +9120,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -9215,6 +9254,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -9323,6 +9363,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -9532,6 +9573,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -9667,6 +9709,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -9735,6 +9778,125 @@
   Previous
   Log Book
   Next
+  Notebook page
+== help/train/notebook-page/index.html
+  Notebook page | Barforge Help
+  [meta] Notebook page
+  [meta] See a logged session written the way lifters write it, one line per lift, and share it as a picture.
+  [meta] See a logged session written the way lifters write it, one line per lift, and share it as a picture.
+  Skip to content
+  Barforge Weightlifting Help
+  SearchCtrlK
+  Cancel
+  [link] https://barforgeweightlifting.com/
+  barforgeweightlifting.com
+  Menu
+  Start here
+  Ask an AI about your training
+  Get started with the weightlifting app
+  Import a CSV from Hevy or Strong
+  Import a spreadsheet training log
+  Kilograms or pounds, and where your data lives
+  Training
+  Build a custom weightlifting workout
+  Build My Workout
+  Put your sessions in your calendar
+  Weightlifting complexes: build and log one
+  Cycle Report
+  Log a weightlifting session
+  Log Book
+  How Miss Coach works
+  Notebook page
+  Write your own weightlifting program
+  Weightlifting programs: pick and run one
+  Weightlifting PR tracker and Log Book
+  Readiness outcomes
+  Rest timer, spoken cues and heart rate
+  Are you rested for a heavy session?
+  Strength Drivers: what moves your lifts
+  Fix snatch and clean & jerk faults
+  Training volume and intensity for lifters
+  Bar Trace
+  Compare two lifts
+  Watch your set a few seconds later
+  Bar path tracker: film a lift and read it
+  Where to put the phone
+  Your grade and the one thing to fix
+  See your progress over time
+  Share a lift with the bar path
+  Technique Doctor from your Bar Trace clips
+  Compete
+  Run meet day with the warm-up room
+  Plan back from your meet date
+  Score your total with Sinclair and Robi points
+  Tools and Locker
+  Add the weightlifting widget to your Home Screen
+  Analyze with AI
+  Light, dark and your gym's look
+  Train around an injury
+  iCloud clip storage
+  Explore features and tips
+  Gym Branding
+  Connect Apple Health or Health Connect
+  Where to find history import
+  Profile, XP, badges and settings: the Locker
+  Pick a Look
+  Reset your numbers
+  Start a session with Siri or a shortcut
+  Strength ratios
+  The daily idea card and moment tips
+  Weightlifting calculators and plate loader
+  The What's New screen
+  Home screen widgets
+  Release notes
+  What's new: release notes
+  [link] https://barforgeweightlifting.com/
+  barforgeweightlifting.com
+  On this page
+  Overview
+  Open it
+  Read it
+  Share it
+  On this page
+  Overview
+  Open it
+  Read it
+  Share it
+  Notebook page
+  A notebook page is a whole session at a glance: the date, the unit, and one line for each lift with a short entry for each set. It is free, on iPhone and Android.
+  Open it
+  Section titled “Open it”
+  Open Train and tap Log Book.
+  Tap a session.
+  Switch from Details to Page at the top. A session opens on Details each time.
+  Read it
+  Section titled “Read it”
+  Entry
+  Meaning
+  100×3
+  100 for 3 reps
+  100×3×4
+  100 for 3 reps, four sets in a row
+  112✗
+  a missed single at 112
+  100×1+2
+  a complex at 100, 1 rep of the first lift and 2 of the second
+  A circle round an entry
+  a personal record
+  The unit, kg or lb, is shown once at the top of the page.
+  Skipped sets and sets you never logged are left off.
+  Warm-up sets are written too, and are never counted together with working sets.
+  Dumbbell lines say so, and the weight is per hand.
+  Sets timed or measured by distance show the time or the distance.
+  Share it
+  Section titled “Share it”
+  Tap Share page to send the page as a picture, with the Barforge Weightlifting wordmark under it. If the session has notes, an Include notes switch appears above the button. It is off each time you open the page, so your notes go on the picture only when you choose.
+  For a full record as text or PDF, see
+  Log Book
+  .
+  Previous
+  How Miss Coach works
+  Next
   Write your own weightlifting program
 == help/train/program-builder/index.html
   Write your own weightlifting program | Barforge Help
@@ -9763,6 +9925,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -9873,7 +10036,7 @@
   Android: sharing a workout
   Long-press the routine card in the same way. The menu item has the same name, and the file goes out through Android’s share sheet, so the apps offered are the ones on your phone (AirDrop is iPhone only). Tapping a received file in Files, a chat or an email opens it in Barforge Weightlifting. Workout files work between iPhone and Android in both directions.
   Previous
-  How Miss Coach works
+  Notebook page
   Next
   Weightlifting programs: pick and run one
 == help/train/programs/index.html
@@ -9903,6 +10066,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -10089,6 +10253,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -10298,6 +10463,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -10408,6 +10574,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -10524,6 +10691,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -10631,6 +10799,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -10839,6 +11008,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book
@@ -10960,6 +11130,7 @@
   Log a weightlifting session
   Log Book
   How Miss Coach works
+  Notebook page
   Write your own weightlifting program
   Weightlifting programs: pick and run one
   Weightlifting PR tracker and Log Book

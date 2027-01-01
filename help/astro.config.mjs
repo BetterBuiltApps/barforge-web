@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import remarkSince from './src/plugins/remark-since.mjs';
 
 // Served at barforgeweightlifting.com/help/. The deploy workflow copies dist/ into
@@ -11,6 +12,9 @@ export default defineConfig({
   // Release gating: text between since markers is dropped until APP_RELEASE reaches that version (tools/release.mjs).
   markdown: { remarkPlugins: [remarkSince] },
   integrations: [
+    // Listed here so Starlight does not add its own. These two pages name another guide as canonical, so search
+    // engines should not be sent to them. The pages stay: the apps and other guides link to them.
+    sitemap({ filter: (page) => !/\/help\/more\/(analyze-with-ai|import-history)\/$/.test(page) }),
     starlight({
       routeMiddleware: './src/routeData.ts',
       title: 'Barforge Weightlifting Help',
