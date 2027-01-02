@@ -5,7 +5,6 @@ covers:
   - shared/ios/App/Features/BarPath/Share/ShareClipView.swift
   - shared/ios/App/Features/BarPath/Share/ShareClipComposer.swift
   - shared/ios/App/Features/BarPath/Share/ShareOverlayLayers.swift
-  - shared/ios/App/Features/BarPath/Share/ShareEndCard.swift
   - shared/ios/App/Features/BarPath/BarPathPlayerView.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/ShareCrop.swift
   - shared/ios/Core/Sources/BarforgeCore/Domain/BarPath/ShareChoices.swift
@@ -73,7 +72,7 @@ Slow motion is only offered for clips filmed at about 100 frames per second or m
 
 ## Free and Pro
 
-Sharing is free. With Pro, your gym's logo goes in the top corner and your gym card closes the video. See [Gym Branding](/help/more/gym-branding/) to set it up. Without Pro the video carries the Barforge Weightlifting watermark only.<!-- since 1.11 --> Pro also adds the 4:5 format, the Black, Chalk and Steel themes, the intro card and GIF export. If Pro ends, your videos go back to the free look.<!-- /since -->
+Sharing is free. With Pro, your gym's logo goes in the top corner<!-- until 1.11 --> and your gym card closes the video<!-- /until -->. See [Gym Branding](/help/more/gym-branding/) to set it up. Without Pro the video carries the Barforge Weightlifting watermark only.<!-- since 1.11 --> Pro also adds the 4:5 format, the Black, Chalk and Steel themes, the intro card and GIF export. If Pro ends, your videos go back to the free look.<!-- /since -->
 
 :::note[Android]
 Android has the same screen, formats and options, and it also remembers your choices. Its share sheet is Android's own.
