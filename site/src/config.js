@@ -17,6 +17,9 @@ export const SITE = {
   // campaign link and copy `pt=` from it). It identifies the account, is not a secret (it appears in every campaign link), and is set from the
   // links generated 2026-12-05 (campaigns tiktok, instagram, youtube, facebook). Empty would leave the App Store URL as it is.
   appStoreProviderToken: '129187464',
+  // The Brevo sign-up form address under the calculator results. PLACEHOLDER: replace with the form's action URL
+  // (https://....sibforms.com/serve/...). While it is a placeholder the box is not built into any page.
+  signupFormAction: 'PLACEHOLDER_BREVO_FORM_ACTION_URL',
   links: {
     appStore: 'https://apps.apple.com/us/app/barforge-weightlifting/id6804514003',
     // Real pages now, built from legal/*.md by tools/legal/build.py and served

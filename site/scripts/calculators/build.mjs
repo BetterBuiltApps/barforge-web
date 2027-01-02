@@ -21,6 +21,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../src/config.js';
 import { results, barOptions, plateFields, esc } from '../../src/calculators/render.js';
+import { signupBox } from '../../src/calculators/signup.js';
 import {
   SINCLAIR, sinclairCoefficient, RATIOS, LIFT_NAMES, PLATES, CHART_PERCENTAGES, formatNumber,
   KG_PER_LB, totalForSinclair, splitTotal, repsAtPercent, equivalentTotal, weightForReps, trainingMax, backOffSets, roundTo, WARMUP_LADDERS, WEIGHT_CLASS_LIMITS, warmUpRamp, platesPerSide, plateText, ROBI_CLASSES, ROBI_AS_OF, ROBI_EXPONENT, PRILEPIN, attemptLadder, convertWeight,
@@ -987,6 +988,8 @@ const getLink = (slug) => `/get/?src=calc-${slug}`;
 
 // ---------- page parts ----------
 
+const SIGNUP = signupBox(SITE.signupFormAction, { preview: process.env.SIGNUP_PREVIEW === '1' });
+
 function head({ title, description, path, jsonLd, depth, image = 'og.png', imageAlt = 'The Barforge Weightlifting wordmark.' }) {
   const css = `${'../'.repeat(depth)}src/calculators/calculators.css`;
   return `<!doctype html>
@@ -1134,7 +1137,7 @@ ${c.form(c.example)}
 <span class="calc-share-status" role="status" aria-live="polite"></span>
 </div>
 </section>
-${c.note ? `<p class="calc-note">${esc(c.note)}</p>` : ''}
+${c.note ? `<p class="calc-note">${esc(c.note)}</p>` : ''}${SIGNUP ? `\n${SIGNUP}` : ''}
 </div>
 ${appCard(c)}
 </div>
