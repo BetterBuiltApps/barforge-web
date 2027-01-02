@@ -12,7 +12,7 @@
     "//appstore-screenshots": "Renders the App Store Connect submission screenshots (iPhone 6.9\" master, 1320x2868) from real app captures. Writes outside the repo to the private asset folder named in content.mjs, not site/public/, these aren't web assets.",
     "appstore-screenshots": "node scripts/appstore-screenshots/generate.mjs",
     "calculators": "node scripts/calculators/build.mjs",
-    "test:calculators": "node --test scripts/calculators/math.test.mjs && node scripts/calculators/build.mjs --check",
+    "test:calculators": "node --test scripts/calculators/math.test.mjs scripts/calculators/signup.test.mjs && node scripts/calculators/build.mjs --check",
     "a11y": "node scripts/a11y.mjs"
   },
   "dependencies": {

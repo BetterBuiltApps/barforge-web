@@ -17,6 +17,8 @@ export const SITE = {
   // campaign link and copy `pt=` from it). It identifies the account, is not a secret (it appears in every campaign link), and is set from the
   // links generated 2026-12-05 (campaigns tiktok, instagram, youtube, facebook). Empty would leave the App Store URL as it is.
   appStoreProviderToken: '129187464',
+  // The Brevo sign-up form address under the calculator results. It is public (the page posts to it), not a key.
+  signupFormAction: 'https://9844fff5.sibforms.com/serve/MUIFALhM_D2ddt27x6WXXDksKfxl1NUt_w6HIBSfj9qdrrRgxEarVKBq3ctB6asXnFlIZnXgQ1HFcddTCJ4lyo9XkjV_-Lzt0HbHo_TNvzgL0sD5ohaKlDwpNHdRmkEzr_fFGeyoqyJJ5jWOc2qQGnvWk9yB3-VERTeFpkeq231cBAoVfLlwJOeYLC0cTtDNTMMiWOi5c4ROItS-WQ==',
   links: {
     appStore: 'https://apps.apple.com/us/app/barforge-weightlifting/id6804514003',
     // Real pages now, built from legal/*.md by tools/legal/build.py and served

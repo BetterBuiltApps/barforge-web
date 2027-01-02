@@ -114,6 +114,20 @@ h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 var(--space-6); letter-spaci
 .calc-nudge p { margin: 0; flex: 1 1 240px; font: var(--type-subheadline); color: var(--text-secondary); }
 .calc-note { margin: var(--space-6) 0 0; font: var(--type-caption); color: var(--text-secondary); max-width: 66ch; }
 
+/* Email sign-up under the result (src/calculators/signup.js). Quieter than the
+   calculator: no fill, so the answer and its inputs stay the main thing. */
+.signup { margin-top: var(--space-7); border: 1px solid var(--surface-elevated); border-radius: var(--radius-card); padding: var(--space-7); }
+.signup h2 { font-size: var(--text-title); margin: 0 0 var(--space-3); text-wrap: balance; }
+.signup-lead { margin: 0 0 var(--space-6); color: var(--text-secondary); }
+.signup-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-normal); }
+.signup-row .calc-field { flex: 1 1 240px; }
+.signup-row .btn { border: 0; cursor: pointer; }
+.signup-consent { display: flex; gap: var(--space-normal); align-items: flex-start; min-height: var(--tap-target-min); margin-top: var(--space-6); font: var(--type-subheadline); cursor: pointer; }
+.signup-consent input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--amber); }
+.signup-trap { position: absolute; left: -9999px; }
+.signup-fine { margin: var(--space-normal) 0 0; font: var(--type-caption); color: var(--text-secondary); max-width: 66ch; }
+.signup-fine a { text-decoration: underline; text-underline-offset: 3px; }
+
 /* Plates on a bar, one side mirrored. Colours are the app's plate colours. */
 .bar-drawing { display: flex; align-items: center; justify-content: center; margin-top: var(--space-6); height: 96px; overflow: hidden; }
 .bar-sleeve { display: flex; align-items: center; gap: 2px; min-width: 40px; }
@@ -227,6 +241,8 @@ section[aria-labelledby="more"], .hub-group { margin-top: 56px; }
   .nav-links { display: none; }
   .nav .btn-small { margin-left: auto; }
   .calc-nudge .btn { width: 100%; }
+  .signup { padding: var(--space-6); }
+  .signup-row .btn { width: 100%; }
   .nav-logo img { height: 28px; }
   .lead { font-size: var(--text-body); }
   .calc-card { padding: var(--space-6); }
