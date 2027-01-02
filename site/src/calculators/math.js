@@ -10,12 +10,12 @@
 
 export const KG_PER_LB = 0.45359237;
 
-// SeedData/Generated/SinclairData.swift: the IWF 2021-2024 coefficients, the
-// latest set the app has confirmed.
+// SeedData/Generated/SinclairData.swift: the 2025-2028 coefficients. A and b
+// reproduce the Alberta Weightlifting Association's per-bodyweight tables.
 export const SINCLAIR = {
-  cycle: 'IWF 2021-2024',
-  men: { a: 0.722762521, b: 193.609 },
-  women: { a: 0.787004341, b: 153.757 },
+  label: '2025-2028 Sinclair coefficients (Alberta Weightlifting Association tables)',
+  men: { a: 0.700767819, b: 201.159 },
+  women: { a: 0.674107991, b: 163.918 },
 };
 
 /** Sinclair coefficient for a bodyweight in kg. 1 at or above b. */

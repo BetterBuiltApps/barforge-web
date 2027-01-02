@@ -13,14 +13,14 @@ import { results } from '../../src/calculators/render.js';
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
 
 test('Sinclair matches the app at its pinned bodyweights', () => {
-  near(sinclairCoefficient('men', 73), 1.34800639, 1e-7);
-  near(sinclairCoefficient('women', 63), 1.31271417, 1e-7);
-  assert.equal(sinclairCoefficient('men', 200), 1);
+  near(sinclairCoefficient('men', 73), 1.36710622, 1e-7);
+  near(sinclairCoefficient('women', 63), 1.30694821, 1e-7);
+  assert.equal(sinclairCoefficient('men', 202), 1);
 });
 
 test('the worked example on the Sinclair page', () => {
-  assert.equal(sinclairTotal('men', 81, 300).toFixed(1), '380.7');
-  assert.equal(sinclairCoefficient('men', 81).toFixed(4), '1.2691');
+  assert.equal(sinclairTotal('men', 81, 300).toFixed(1), '385.9');
+  assert.equal(sinclairCoefficient('men', 81).toFixed(4), '1.2864');
 });
 
 test('1RM formulas match the app at 100 kg for 5', () => {
@@ -81,7 +81,7 @@ test('Robi matches the app and the IWF calculator: half the record is 100, the r
 test('Sinclair target is the inverse of the Sinclair total', () => {
   const need = totalForSinclair('men', 81, 400);
   near(sinclairTotal('men', 81, need), 400, 1e-9);
-  assert.equal(Math.ceil(need), 316);
+  assert.equal(Math.ceil(need), 311);
 });
 
 test('Prilepin zones match the app rows', () => {
