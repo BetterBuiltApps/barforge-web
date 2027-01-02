@@ -133,6 +133,10 @@ Clarity data is not linked to your name or any account either. Microsoft keeps i
 
 If you reach us through the [contact form](https://barforgeweightlifting.com/#contact) on our website, the form sends your name, email address, and message. It is relayed to us by email by Web3Forms, an India-based form service that acts as our processor. Web3Forms may send your IP address and email address to the spam filters CleanTalk and Akismet, and may keep a copy of your submission for up to 3 years under its own terms (see its [privacy policy](https://web3forms.com/privacy)). If you email us directly, we receive your email address and message. We use these only to reply to you and handle your request. We do not use them for marketing, and we share them only with the service providers that carry them to us (see "Who receives data" below). The one exception is a lifting video you send us: if you tell us in writing that we may post it, we may share that clip, with your club's name and logo, on Barforge's Instagram and TikTok accounts. Only send video of adults who agree to it. A posted clip stays up until you ask us to take it down, which you can do at any time. We keep your messages for as long as we need to handle your request, and delete our copy (in the developer's inbox) no later than 12 months after our last exchange, unless you ask us to delete it sooner.
 
+**Monthly coaching email**
+
+If you sign up on our website, Brevo (Sendinblue SAS, France) stores your email address and the record of your confirmation and sends the email for us. Brevo also records whether an email was opened or a link in it pressed. We use this only for that email, based on your consent. You can stop at any time with the unsubscribe link in any email.
+
 **Our website hosting**
 
 The website is hosted on GitHub Pages, a service of GitHub, Inc. When you visit any page, GitHub's servers receive your IP address and browser details (user agent), as any web server does, and may keep them in server logs for security and operation. GitHub handles those logs under its own privacy statement; we do not receive or use them.
@@ -146,6 +150,7 @@ Where the EU or UK GDPR applies, we rely on these legal bases:
 *   Subscriptions: performance of a contract. The purchase itself is handled by the store you buy through.
 *   Website analytics: your consent, given in the website's cookie banner. You can withdraw it at any time with "Cookie settings".
 *   Messages you send us: our legitimate interest in replying to you, or steps you ask us to take before entering into a contract.
+*   Monthly coaching email: your consent.
 *   Website hosting logs: our legitimate interest in running a secure website.
 
 **Who receives data**
@@ -157,6 +162,7 @@ We do not sell personal data. These are the only outside companies that receive 
 *   Google, which provides Google Analytics on our website, only after you accept analytics.
 *   Microsoft, which provides Clarity on our website, only after you accept analytics.
 *   GitHub, which hosts our website and receives its server logs.
+*   Brevo, which sends our monthly coaching email.
 *   Web3Forms, which relays contact form messages to us by email, and the spam filters CleanTalk and Akismet it uses.
 
 **International transfers**
@@ -215,7 +221,7 @@ Your training data benefits from the security of your device and, on iPhone, you
 
 We may update this policy as the app changes. We'll post the updated version here with a new effective date. If a change is significant, we'll make a reasonable effort to let you know inside the app.
 
-This privacy policy is effective as of 2027-01-01.
+This privacy policy is effective as of 2027-01-02.
 
 **Contact**
 
