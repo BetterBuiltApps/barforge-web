@@ -96,6 +96,14 @@ The Meet Planner on Android is **Pro** as well, and has the same **Taper** secti
 
 - **Strength Ratios**: compares your lifts against each other to show what is holding you back.
 
+<!-- since 1.11 -->
+
+**Gym**
+
+- **Gym Leaderboard**: compare your lifts with your gym by QR code or file. Free, with no account. See [Gym leaderboard](/help/compete/gym-leaderboard/).
+
+<!-- /since -->
+
 Pro tools show a lock until you subscribe<!-- since 1.5 -->, and a locked screen has a See Pro button that opens the subscription<!-- /since -->.
 
 <!-- since 1.8 -->
